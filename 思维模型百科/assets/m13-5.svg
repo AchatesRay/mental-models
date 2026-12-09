@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 560" font-family="system-ui,'Segoe UI','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/>
+    </marker>
+  </defs>
+  <rect width="940" height="560" fill="#ffffff"/>
+  <text x="470" y="34" text-anchor="middle" font-size="19" font-weight="700" fill="#1e293b">自我决定理论：三块心理电池</text>
+  <rect x="40" y="50" width="860" height="44" rx="10" fill="#ffedd5" stroke="#fed7aa" stroke-width="1.5"/>
+  <text x="470" y="77" text-anchor="middle" font-size="13" font-weight="700" fill="#9a3412">三块同时有电，内在动机自然产生；奖励是最常见的漏电</text>
+
+  <rect x="143" y="112" width="64" height="14" rx="4" fill="#ea580c"/>
+  <rect x="90" y="128" width="170" height="140" rx="12" fill="#ffffff" stroke="#ea580c" stroke-width="2"/>
+  <rect x="100" y="178" width="150" height="80" rx="6" fill="#ffedd5"/>
+  <text x="175" y="160" text-anchor="middle" font-size="15" font-weight="800" fill="#7c2d12">自主</text>
+  <text x="175" y="224" text-anchor="middle" font-size="11.5" font-weight="600" fill="#9a3412">我的选择我做主</text>
+  <line x1="175" y1="290" x2="175" y2="270" stroke="#ea580c" stroke-width="2.5" marker-end="url(#arw)"/>
+  <rect x="70" y="292" width="210" height="58" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="175" y="315" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">充电：给真实的选择权</text>
+  <text x="175" y="336" text-anchor="middle" font-size="11" fill="#475569">"先做哪科，你定"</text>
+  <rect x="70" y="362" width="210" height="56" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="1.6"/>
+  <text x="175" y="384" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">耗电：替他做所有决定</text>
+  <text x="175" y="405" text-anchor="middle" font-size="11" fill="#7f1d1d">"都是为你好，听我的"</text>
+
+  <rect x="438" y="112" width="64" height="14" rx="4" fill="#ea580c"/>
+  <rect x="385" y="128" width="170" height="140" rx="12" fill="#ffffff" stroke="#ea580c" stroke-width="2"/>
+  <rect x="395" y="178" width="150" height="80" rx="6" fill="#ffedd5"/>
+  <text x="470" y="160" text-anchor="middle" font-size="15" font-weight="800" fill="#7c2d12">胜任</text>
+  <text x="470" y="224" text-anchor="middle" font-size="11.5" font-weight="600" fill="#9a3412">我能做到</text>
+  <line x1="470" y1="290" x2="470" y2="270" stroke="#ea580c" stroke-width="2.5" marker-end="url(#arw)"/>
+  <rect x="365" y="292" width="210" height="58" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="470" y="315" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">充电：难度贴着能力走</text>
+  <text x="470" y="336" text-anchor="middle" font-size="11" fill="#475569">"跳一跳够得着"的小台阶</text>
+  <rect x="365" y="362" width="210" height="56" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="1.6"/>
+  <text x="470" y="384" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">耗电：一步登天或贬低</text>
+  <text x="470" y="405" text-anchor="middle" font-size="11" fill="#7f1d1d">"你怎么这么笨"</text>
+
+  <rect x="733" y="112" width="64" height="14" rx="4" fill="#ea580c"/>
+  <rect x="680" y="128" width="170" height="140" rx="12" fill="#ffffff" stroke="#ea580c" stroke-width="2"/>
+  <rect x="690" y="178" width="150" height="80" rx="6" fill="#ffedd5"/>
+  <text x="765" y="160" text-anchor="middle" font-size="15" font-weight="800" fill="#7c2d12">归属</text>
+  <text x="765" y="224" text-anchor="middle" font-size="11.5" font-weight="600" fill="#9a3412">我被在乎</text>
+  <line x1="765" y1="290" x2="765" y2="270" stroke="#ea580c" stroke-width="2.5" marker-end="url(#arw)"/>
+  <rect x="660" y="292" width="210" height="58" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="765" y="315" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">充电：无条件接纳</text>
+  <text x="765" y="336" text-anchor="middle" font-size="11" fill="#475569">"不管考成什么样，一起看错题"</text>
+  <rect x="660" y="362" width="210" height="56" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="1.6"/>
+  <text x="765" y="384" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">耗电：有条件的接纳</text>
+  <text x="765" y="405" text-anchor="middle" font-size="11" fill="#7f1d1d">"考好了才带你旅游"</text>
+
+  <rect x="40" y="436" width="860" height="54" rx="10" fill="#fef2f2" stroke="#fecaca" stroke-width="1.5"/>
+  <text x="470" y="459" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b91c1c">奖励与惩罚都在替代内在动机——事先承诺的交易最伤动机</text>
+  <text x="470" y="479" text-anchor="middle" font-size="11" fill="#b91c1c">奖励留作"意想不到的惊喜"，不做事先谈好的报酬</text>
+  <text x="470" y="530" text-anchor="middle" font-size="12.5" fill="#475569">诊断口诀：先查电量再谈方法——自主给选择，胜任给台阶，归属给退路。</text>
+</svg>

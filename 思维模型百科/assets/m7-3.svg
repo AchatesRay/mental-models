@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 600" font-family="system-ui,'Segoe UI','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="mrkG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="mrkP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c026d3"/>
+    </marker>
+  </defs>
+  <rect width="940" height="600" fill="#ffffff"/>
+  <text x="470" y="34" text-anchor="middle" font-size="19" font-weight="700" fill="#1e293b">头脑风暴法：先发散、后收敛的沙漏</text>
+  <text x="470" y="56" text-anchor="middle" font-size="12" fill="#64748b">上半场四条规则撑伞发散，闸门隔断评判，下半场三步收敛</text>
+  <text x="40" y="84" font-size="13.5" font-weight="700" fill="#a21caf">上半场 · 发散</text>
+  <rect x="40" y="92" width="208" height="60" rx="10" fill="#ffffff" stroke="#f5d0fe" stroke-width="1.8"/>
+  <text x="144" y="116" text-anchor="middle" font-size="13" font-weight="700" fill="#a21caf">① 延迟评判</text>
+  <text x="144" y="138" text-anchor="middle" font-size="10.5" fill="#64748b">评判推迟到下半场</text>
+  <rect x="268" y="92" width="208" height="60" rx="10" fill="#ffffff" stroke="#f5d0fe" stroke-width="1.8"/>
+  <text x="372" y="116" text-anchor="middle" font-size="13" font-weight="700" fill="#a21caf">② 以量求质</text>
+  <text x="372" y="138" text-anchor="middle" font-size="10.5" fill="#64748b">先逼尽库存答案</text>
+  <rect x="496" y="92" width="208" height="60" rx="10" fill="#ffffff" stroke="#f5d0fe" stroke-width="1.8"/>
+  <text x="600" y="116" text-anchor="middle" font-size="13" font-weight="700" fill="#a21caf">③ 欢迎狂野</text>
+  <text x="600" y="138" text-anchor="middle" font-size="10.5" fill="#64748b">极端点子当跳板</text>
+  <rect x="724" y="92" width="208" height="60" rx="10" fill="#ffffff" stroke="#f5d0fe" stroke-width="1.8"/>
+  <text x="828" y="116" text-anchor="middle" font-size="13" font-weight="700" fill="#a21caf">④ 搭便车</text>
+  <text x="828" y="138" text-anchor="middle" font-size="10.5" fill="#64748b">在他人想法上加工</text>
+  <line x1="144" y1="156" x2="144" y2="174" stroke="#94a3b8" stroke-width="2" marker-end="url(#mrkG)"/>
+  <line x1="372" y1="156" x2="372" y2="174" stroke="#94a3b8" stroke-width="2" marker-end="url(#mrkG)"/>
+  <line x1="600" y1="156" x2="600" y2="174" stroke="#94a3b8" stroke-width="2" marker-end="url(#mrkG)"/>
+  <line x1="828" y1="156" x2="828" y2="174" stroke="#94a3b8" stroke-width="2" marker-end="url(#mrkG)"/>
+  <polygon points="100,178 840,178 535,260 405,260" fill="#fae8ff" stroke="#f5d0fe" stroke-width="1.5"/>
+  <text x="470" y="210" text-anchor="middle" font-size="12.5" fill="#701a75">轮流预热 → 自由发言</text>
+  <text x="470" y="234" text-anchor="middle" font-size="11" fill="#701a75">数量优先 · 一字不漏上墙</text>
+  <text x="700" y="224" font-size="11" fill="#64748b">宽口进：多多益善</text>
+  <line x1="100" y1="292" x2="840" y2="292" stroke="#c026d3" stroke-width="5" stroke-linecap="round"/>
+  <rect x="280" y="266" width="380" height="52" rx="10" fill="#ffffff" stroke="#c026d3" stroke-width="2"/>
+  <text x="470" y="288" text-anchor="middle" font-size="13" font-weight="700" fill="#a21caf">闸门 · 延迟评判（铁律）</text>
+  <text x="470" y="307" text-anchor="middle" font-size="11.5" fill="#701a75">反对意见只记录，不评价</text>
+  <line x1="470" y1="321" x2="470" y2="339" stroke="#c026d3" stroke-width="2.2" marker-end="url(#mrkP)"/>
+  <text x="40" y="348" font-size="13.5" font-weight="700" fill="#a21caf">下半场 · 收敛</text>
+  <polygon points="350,352 590,352 575,408 365,408" fill="#f5d0fe" stroke="#e879f9" stroke-width="1.5"/>
+  <text x="470" y="376" text-anchor="middle" font-size="13" font-weight="700" fill="#701a75">第一步 · 分类</text>
+  <text x="470" y="397" text-anchor="middle" font-size="10.5" fill="#701a75">亲和图法归组</text>
+  <polygon points="372,414 568,414 550,470 390,470" fill="#e879f9" stroke="#c026d3" stroke-width="1.5"/>
+  <text x="470" y="438" text-anchor="middle" font-size="13" font-weight="700" fill="#701a75">第二步 · 投票</text>
+  <text x="470" y="459" text-anchor="middle" font-size="10.5" fill="#701a75">价值 × 可行性</text>
+  <text x="575" y="445" font-size="11" fill="#64748b">窄口出：3-5 条</text>
+  <polygon points="395,476 545,476 515,532 425,532" fill="#c026d3" stroke="#a21caf" stroke-width="1.5"/>
+  <text x="470" y="500" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">第三步 · 组合</text>
+  <text x="470" y="519" text-anchor="middle" font-size="10.5" fill="#fae8ff">修剪成落地方案</text>
+  <text x="470" y="572" text-anchor="middle" font-size="12" fill="#475569">上半场宽口进、下半场窄口出——闸门一关，评判永远混不进发散。</text>
+</svg>

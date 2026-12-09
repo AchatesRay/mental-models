@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 460" font-family="system-ui,'Segoe UI','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="tre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0d9488"/>
+    </marker>
+  </defs>
+  <rect width="940" height="460" fill="#ffffff"/>
+  <text x="470" y="38" text-anchor="middle" font-size="19" font-weight="700" fill="#1e293b">核心认知偏差地图：大脑走捷径的四个分岔</text>
+  <rect x="370" y="60" width="200" height="58" rx="12" fill="#0d9488"/>
+  <text x="470" y="88" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">大脑走捷径</text>
+  <text x="470" y="106" text-anchor="middle" font-size="10.5" fill="#ccfbf1">系统 1 省力 · 误差方向一致</text>
+  <path d="M470,118 C470,146 125,132 125,163" fill="none" stroke="#0d9488" stroke-width="2" marker-end="url(#tre)"/>
+  <path d="M470,118 C470,144 355,134 355,163" fill="none" stroke="#0d9488" stroke-width="2" marker-end="url(#tre)"/>
+  <path d="M470,118 C470,144 585,134 585,163" fill="none" stroke="#0d9488" stroke-width="2" marker-end="url(#tre)"/>
+  <path d="M470,118 C470,146 815,132 815,163" fill="none" stroke="#0d9488" stroke-width="2" marker-end="url(#tre)"/>
+  <text x="240" y="196" text-anchor="middle" font-size="12" fill="#94a3b8">→</text>
+  <text x="470" y="196" text-anchor="middle" font-size="12" fill="#94a3b8">→</text>
+  <text x="700" y="196" text-anchor="middle" font-size="12" fill="#94a3b8">→</text>
+  <rect x="20" y="166" width="210" height="50" rx="10" fill="#ccfbf1" stroke="#99f6e4" stroke-width="1.5"/>
+  <text x="125" y="190" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">① 信息筛选类</text>
+  <text x="125" y="207" text-anchor="middle" font-size="10.5" fill="#475569">看见什么、信什么</text>
+  <line x1="125" y1="216" x2="125" y2="230" stroke="#99f6e4" stroke-width="2"/>
+  <rect x="20" y="230" width="210" height="74" rx="10" fill="#ffffff" stroke="#99f6e4" stroke-width="1.5"/>
+  <text x="36" y="253" font-size="12.5" font-weight="700" fill="#0f766e">确认偏误</text>
+  <text x="36" y="273" font-size="10.5" fill="#64748b">例：标书调研只留好评，</text>
+  <text x="36" y="290" font-size="10.5" fill="#64748b">客户疑虑被自动过滤</text>
+  <line x1="125" y1="304" x2="125" y2="316" stroke="#99f6e4" stroke-width="2"/>
+  <rect x="20" y="316" width="210" height="74" rx="10" fill="#ffffff" stroke="#99f6e4" stroke-width="1.5"/>
+  <text x="36" y="339" font-size="12.5" font-weight="700" fill="#0f766e">锚定效应</text>
+  <text x="36" y="359" font-size="10.5" fill="#64748b">例：第一份报价定了锚，</text>
+  <text x="36" y="376" font-size="10.5" fill="#64748b">后面都在锚附近谈</text>
+  <rect x="250" y="166" width="210" height="50" rx="10" fill="#ccfbf1" stroke="#99f6e4" stroke-width="1.5"/>
+  <text x="355" y="190" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">② 解释类</text>
+  <text x="355" y="207" text-anchor="middle" font-size="10.5" fill="#475569">成败归给谁</text>
+  <line x1="355" y1="216" x2="355" y2="230" stroke="#99f6e4" stroke-width="2"/>
+  <rect x="250" y="230" width="210" height="74" rx="10" fill="#ffffff" stroke="#99f6e4" stroke-width="1.5"/>
+  <text x="266" y="253" font-size="12.5" font-weight="700" fill="#0f766e">归因偏差</text>
+  <text x="266" y="273" font-size="10.5" fill="#64748b">例：丢单怪客户不懂行，</text>
+  <text x="266" y="290" font-size="10.5" fill="#64748b">中标算自家实力强</text>
+  <line x1="355" y1="304" x2="355" y2="316" stroke="#99f6e4" stroke-width="2"/>
+  <rect x="250" y="316" width="210" height="74" rx="10" fill="#ffffff" stroke="#99f6e4" stroke-width="1.5"/>
+  <text x="266" y="339" font-size="12.5" font-weight="700" fill="#0f766e">幸存者偏差</text>
+  <text x="266" y="359" font-size="10.5" fill="#64748b">例：只研究中标的标书，</text>
+  <text x="266" y="376" font-size="10.5" fill="#64748b">废标死因没人复盘</text>
+  <rect x="480" y="166" width="210" height="50" rx="10" fill="#ccfbf1" stroke="#99f6e4" stroke-width="1.5"/>
+  <text x="585" y="190" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">③ 预测类</text>
+  <text x="585" y="207" text-anchor="middle" font-size="10.5" fill="#475569">未来估成什么样</text>
+  <line x1="585" y1="216" x2="585" y2="230" stroke="#99f6e4" stroke-width="2"/>
+  <rect x="480" y="230" width="210" height="74" rx="10" fill="#ffffff" stroke="#99f6e4" stroke-width="1.5"/>
+  <text x="496" y="253" font-size="12.5" font-weight="700" fill="#0f766e">过度自信</text>
+  <text x="496" y="273" font-size="10.5" fill="#64748b">例：拍胸脯承诺稳过等保，</text>
+  <text x="496" y="290" font-size="10.5" fill="#64748b">测评扫出一堆高危洞</text>
+  <line x1="585" y1="304" x2="585" y2="316" stroke="#99f6e4" stroke-width="2"/>
+  <rect x="480" y="316" width="210" height="74" rx="10" fill="#ffffff" stroke="#99f6e4" stroke-width="1.5"/>
+  <text x="496" y="339" font-size="12.5" font-weight="700" fill="#0f766e">规划谬误</text>
+  <text x="496" y="359" font-size="10.5" fill="#64748b">例：割接计划排两周，</text>
+  <text x="496" y="376" font-size="10.5" fill="#64748b">排障拖成两个月</text>
+  <rect x="710" y="166" width="210" height="50" rx="10" fill="#ccfbf1" stroke="#99f6e4" stroke-width="1.5"/>
+  <text x="815" y="190" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">④ 记忆类</text>
+  <text x="815" y="207" text-anchor="middle" font-size="10.5" fill="#475569">过去记成什么样</text>
+  <line x1="815" y1="216" x2="815" y2="230" stroke="#99f6e4" stroke-width="2"/>
+  <rect x="710" y="230" width="210" height="74" rx="10" fill="#ffffff" stroke="#99f6e4" stroke-width="1.5"/>
+  <text x="726" y="253" font-size="12.5" font-weight="700" fill="#0f766e">峰终定律</text>
+  <text x="726" y="273" font-size="10.5" fill="#64748b">例：客户只记得最痛的</text>
+  <text x="726" y="290" font-size="10.5" fill="#64748b">那次事故和收尾态度</text>
+  <line x1="815" y1="304" x2="815" y2="316" stroke="#99f6e4" stroke-width="2"/>
+  <rect x="710" y="316" width="210" height="74" rx="10" fill="#ffffff" stroke="#99f6e4" stroke-width="1.5"/>
+  <text x="726" y="339" font-size="12.5" font-weight="700" fill="#0f766e">后见之明</text>
+  <text x="726" y="359" font-size="10.5" fill="#64748b">例：事故一曝光，</text>
+  <text x="726" y="376" font-size="10.5" fill="#64748b">人人自称"早料到"</text>
+  <text x="470" y="430" text-anchor="middle" font-size="12.5" fill="#475569">识别偏差 ≠ 免疫偏差——纠偏靠机制：设反方 · 拆锚点 · 预承诺</text>
+</svg>

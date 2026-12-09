@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 410" font-family="system-ui,'Segoe UI','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect width="960" height="410" fill="#ffffff"/>
+  <text x="480" y="30" text-anchor="middle" font-size="18" font-weight="700" fill="#1e293b">留面子效应：先大后小，以退为进</text>
+  <text x="480" y="50" text-anchor="middle" font-size="11.5" fill="#64748b">售前报价的三步让步节奏：大请求 → 显式让步 → 目标达成</text>
+  <rect x="40" y="64" width="260" height="228" rx="12" fill="#ffffff" stroke="#fecaca" stroke-width="1.8"/>
+  <text x="170" y="94" text-anchor="middle" font-size="15.5" font-weight="700" fill="#b91c1c">① 大请求</text>
+  <text x="170" y="113" text-anchor="middle" font-size="10.5" fill="#64748b">大到多半被拒，答应了也愿做</text>
+  <rect x="54" y="126" width="232" height="58" rx="8" fill="#fee2e2" stroke="#fecaca"/>
+  <text x="170" y="147" text-anchor="middle" font-size="11.5" fill="#7f1d1d">例：全集团纵深防御全案</text>
+  <text x="170" y="165" text-anchor="middle" font-size="11.5" fill="#7f1d1d">报价 320 万，答应即交付</text>
+  <rect x="54" y="198" width="232" height="30" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="170" y="217" text-anchor="middle" font-size="10.5" fill="#475569">被拒＝计划之内，稳住不降价</text>
+  <text x="170" y="256" text-anchor="middle" font-size="10.5" fill="#94a3b8">先停几秒，再抛出让步</text>
+  <rect x="350" y="64" width="260" height="228" rx="12" fill="#ffffff" stroke="#fecaca" stroke-width="1.8"/>
+  <text x="480" y="94" text-anchor="middle" font-size="15.5" font-weight="700" fill="#b91c1c">② 真诚让步</text>
+  <text x="480" y="113" text-anchor="middle" font-size="10.5" fill="#64748b">把退让说到明处，落在靶心上</text>
+  <rect x="364" y="126" width="232" height="58" rx="8" fill="#fee2e2" stroke="#fecaca"/>
+  <text x="480" y="147" text-anchor="middle" font-size="11.5" fill="#7f1d1d">“我们内部重排了范围——</text>
+  <text x="480" y="165" text-anchor="middle" font-size="11.5" fill="#7f1d1d">先保出口＋研发网隔离 148 万”</text>
+  <rect x="364" y="198" width="232" height="30" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="480" y="217" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b91c1c">互惠让步：我退一步，你也让一步</text>
+  <rect x="364" y="236" width="232" height="30" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="480" y="255" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b91c1c">知觉对比：148 万不再显大</text>
+  <rect x="660" y="64" width="260" height="228" rx="12" fill="#ffffff" stroke="#fecaca" stroke-width="1.8"/>
+  <text x="790" y="94" text-anchor="middle" font-size="15.5" font-weight="700" fill="#b91c1c">③ 真实目标达成</text>
+  <text x="790" y="113" text-anchor="middle" font-size="10.5" fill="#64748b">让步像对方“谈下来”的战果</text>
+  <rect x="674" y="126" width="232" height="58" rx="8" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <text x="790" y="147" text-anchor="middle" font-size="11.5" fill="#14532d">结果：148 万签约落定</text>
+  <text x="790" y="165" text-anchor="middle" font-size="11.5" fill="#14532d">320 万全案排进三年规划</text>
+  <rect x="674" y="198" width="232" height="30" rx="8" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <text x="790" y="217" text-anchor="middle" font-size="10.5" fill="#15803d">✓ 条件像他自己砍下来的</text>
+  <text x="790" y="256" text-anchor="middle" font-size="10.5" fill="#94a3b8">履约阻力小，二期顺势追加</text>
+  <line x1="306" y1="178" x2="344" y2="178" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arw)"/>
+  <text x="325" y="168" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">被拒</text>
+  <line x1="616" y1="178" x2="654" y2="178" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arw)"/>
+  <text x="635" y="168" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">接受</text>
+  <rect x="40" y="310" width="880" height="58" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="480" y="334" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b91c1c">⚠ 首请求必须真实可交付——否则不是说服，是套路</text>
+  <text x="480" y="354" text-anchor="middle" font-size="11" fill="#7f1d1d">首请求被当场接受时，你也必须愿意按 320 万交付</text>
+  <text x="480" y="394" text-anchor="middle" font-size="11.5" fill="#64748b">序列完整才生效：大请求 → 被拒 → 可见退让，缺一步互惠不启动</text>
+</svg>

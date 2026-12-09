@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 520" font-family="system-ui,'Segoe UI','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="axe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+  <rect width="940" height="520" fill="#ffffff"/>
+  <text x="470" y="34" text-anchor="middle" font-size="19" font-weight="700" fill="#1e293b">峰终定律：一次客户汇报的体验曲线</text>
+  <line x1="90" y1="440" x2="90" y2="60" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#axe)"/>
+  <line x1="90" y1="440" x2="880" y2="440" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#axe)"/>
+  <line x1="90" y1="290" x2="860" y2="290" stroke="#e2e8f0" stroke-width="1.2" stroke-dasharray="4,4"/>
+  <text x="84" y="68" text-anchor="end" font-size="11" fill="#64748b">体验强度</text>
+  <text x="78" y="144" text-anchor="end" font-size="11" fill="#94a3b8">+5</text>
+  <text x="78" y="294" text-anchor="end" font-size="11" fill="#94a3b8">0</text>
+  <text x="78" y="444" text-anchor="end" font-size="11" fill="#94a3b8">-5</text>
+  <line x1="700" y1="80" x2="728" y2="80" stroke="#94a3b8" stroke-width="2.5"/>
+  <text x="736" y="84" font-size="10.5" fill="#64748b">背景板时刻</text>
+  <line x1="700" y1="100" x2="728" y2="100" stroke="#0d9488" stroke-width="3.5"/>
+  <text x="736" y="104" font-size="10.5" fill="#0d9488">记忆锚点（峰/终）</text>
+  <path d="M130,318 C160,300 190,282 240,280 C290,278 320,258 350,238" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M350,238 C385,205 420,140 475,140 C530,140 556,196 582,228" fill="none" stroke="#0d9488" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M582,228 C612,262 632,304 665,308 C698,312 726,298 752,280" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M752,280 C778,258 790,230 815,228 C836,226 848,240 856,246" fill="none" stroke="#0d9488" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="475" cy="140" r="5.5" fill="#ffffff" stroke="#0d9488" stroke-width="2.5"/>
+  <line x1="475" y1="116" x2="475" y2="131" stroke="#0d9488" stroke-width="1.2"/>
+  <text x="475" y="110" text-anchor="middle" font-size="12" font-weight="700" fill="#0d9488">峰值：唯一要砸资源的地方</text>
+  <circle cx="815" cy="228" r="5.5" fill="#ffffff" stroke="#0d9488" stroke-width="2.5"/>
+  <line x1="815" y1="198" x2="815" y2="219" stroke="#0d9488" stroke-width="1.2"/>
+  <text x="812" y="192" text-anchor="middle" font-size="12" font-weight="700" fill="#0d9488">终值：只回扣只承诺</text>
+  <line x1="665" y1="314" x2="665" y2="331" stroke="#94a3b8" stroke-width="1.2"/>
+  <rect x="548" y="333" width="180" height="32" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="638" y="354" text-anchor="middle" font-size="11" fill="#64748b">背景板：几乎不被记住</text>
+  <line x1="165" y1="436" x2="165" y2="444" stroke="#cbd5e1" stroke-width="1.4"/>
+  <line x1="475" y1="436" x2="475" y2="444" stroke="#cbd5e1" stroke-width="1.4"/>
+  <line x1="665" y1="436" x2="665" y2="444" stroke="#cbd5e1" stroke-width="1.4"/>
+  <line x1="815" y1="436" x2="815" y2="444" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="165" y="462" text-anchor="middle" font-size="11.5" fill="#64748b">开场</text>
+  <text x="475" y="462" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0d9488">现场攻防演示</text>
+  <text x="665" y="462" text-anchor="middle" font-size="11.5" fill="#64748b">答问</text>
+  <text x="815" y="462" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0d9488">收尾三句话</text>
+  <text x="485" y="482" text-anchor="middle" font-size="12.5" fill="#64748b">一次客户汇报全程</text>
+  <text x="470" y="507" text-anchor="middle" font-size="12" fill="#475569">评委带走的不是全程平均，而是一个峰值与一个结尾——其余时刻只是成本</text>
+</svg>

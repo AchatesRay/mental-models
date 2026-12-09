@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" font-family="system-ui,'Segoe UI','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <rect width="960" height="470" fill="#ffffff"/>
+  <text x="480" y="36" text-anchor="middle" font-size="19" font-weight="700" fill="#1e293b">系统基模：结构相同，剧本重演</text>
+
+  <rect x="30" y="58" width="430" height="346" rx="16" fill="#f5f8ff" stroke="#bfdbfe" stroke-width="1.5"/>
+  <text x="245" y="90" text-anchor="middle" font-size="16" font-weight="700" fill="#1e40af">舍本逐末：症状解越顺手，根本解越萎缩</text>
+
+  <rect x="197" y="112" width="96" height="40" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="245" y="137" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e3a8a">告警量大</text>
+
+  <rect x="48" y="200" width="168" height="60" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="132" y="224" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e3a8a">症状解：调低灵敏度</text>
+  <text x="132" y="244" text-anchor="middle" font-size="10.5" fill="#64748b">批量加白 · 一周见效</text>
+
+  <rect x="274" y="200" width="168" height="60" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="358" y="224" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e3a8a">根本解：规则调优</text>
+  <text x="358" y="244" text-anchor="middle" font-size="10.5" fill="#64748b">治本 · 滞延数周</text>
+
+  <path d="M222,152 C196,164 165,180 142,197" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arb)"/>
+  <text x="150" y="170" text-anchor="middle" font-size="10" fill="#64748b">见招拆招</text>
+  <path d="M268,152 C294,164 325,180 348,197" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arb)"/>
+  <text x="340" y="170" text-anchor="middle" font-size="10" fill="#64748b">治本之路</text>
+
+  <path d="M220,230 L266,230" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="5,4" marker-end="url(#arr)"/>
+  <text x="245" y="221" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">挤占投入</text>
+
+  <path d="M132,260 L132,272" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arb)"/>
+  <rect x="48" y="280" width="168" height="44" rx="10" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.3"/>
+  <text x="132" y="300" text-anchor="middle" font-size="11" fill="#334155">告警当周回落</text>
+  <text x="132" y="316" text-anchor="middle" font-size="10.5" font-weight="600" fill="#2563eb">立竿见影</text>
+
+  <path d="M358,260 L358,272" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arb)"/>
+  <line x1="353" y1="271" x2="363" y2="264" stroke="#64748b" stroke-width="1.6"/>
+  <line x1="356" y1="274" x2="366" y2="267" stroke="#64748b" stroke-width="1.6"/>
+  <rect x="274" y="280" width="168" height="44" rx="10" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.3"/>
+  <text x="358" y="300" text-anchor="middle" font-size="11" fill="#334155">规则质量真正改善</text>
+  <text x="358" y="316" text-anchor="middle" font-size="10.5" fill="#475569">滞延数周才显现</text>
+
+  <rect x="48" y="344" width="394" height="48" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.3"/>
+  <text x="68" y="373" font-size="11" fill="#475569">识别线索：老问题按同一剧本复发，治本投入总被挤掉</text>
+
+  <rect x="500" y="58" width="430" height="346" rx="16" fill="#f5f8ff" stroke="#bfdbfe" stroke-width="1.5"/>
+  <text x="715" y="90" text-anchor="middle" font-size="16" font-weight="700" fill="#1e40af">目标侵蚀：差距太大，就把目标降下来</text>
+
+  <rect x="640" y="112" width="150" height="40" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="715" y="137" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e3a8a">实际与目标差距大</text>
+
+  <rect x="518" y="200" width="160" height="60" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="598" y="224" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e3a8a">悄悄下调目标</text>
+  <text x="598" y="244" text-anchor="middle" font-size="10.5" fill="#dc2626">响应时效 15分钟→4小时</text>
+
+  <rect x="750" y="200" width="160" height="60" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="830" y="224" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e3a8a">差距消失</text>
+  <text x="830" y="244" text-anchor="middle" font-size="10.5" fill="#64748b">绩效看起来正常</text>
+
+  <path d="M690,152 C660,164 630,180 606,197" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arb)"/>
+  <text x="600" y="182" text-anchor="middle" font-size="10" fill="#64748b">眼不见为净</text>
+  <path d="M682,230 L746,230" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arb)"/>
+  <text x="714" y="221" text-anchor="middle" font-size="10" fill="#64748b">差距缩小</text>
+
+  <path d="M830,260 L830,272" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arb)"/>
+  <rect x="575" y="278" width="280" height="40" rx="10" fill="#fef2f2" stroke="#fecaca" stroke-width="1.5"/>
+  <text x="715" y="303" text-anchor="middle" font-size="11.5" font-weight="600" fill="#991b1b">改进动力消失 · 下轮差距更大</text>
+
+  <path d="M575,296 C505,270 505,160 634,130" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="5,4" marker-end="url(#arr)"/>
+  <text x="545" y="192" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">每轮更低</text>
+
+  <rect x="518" y="344" width="394" height="48" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.3"/>
+  <text x="538" y="373" font-size="11" fill="#475569">识别线索：指标越达越轻松，基线却在悄悄下探</text>
+
+  <text x="480" y="448" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">判型口诀：见效越快的解越要追问——它挤占了什么、推迟了什么</text>
+</svg>

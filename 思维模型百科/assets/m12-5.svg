@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 585" font-family="system-ui,'Segoe UI','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="lpg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <marker id="lpb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <rect width="940" height="585" fill="#ffffff"/>
+  <text x="470" y="40" text-anchor="middle" font-size="19" font-weight="700" fill="#1e293b">杠杆点金字塔：在哪一层动手，比用多大力气更关键</text>
+  <text x="470" y="62" text-anchor="middle" font-size="11" fill="#64748b">梅多斯 12 级干预点清单 · 简化为 8 层（第 7-8 级与第 4 级从略）</text>
+
+  <polygon points="375,84 565,84 597,134 343,134" fill="#1e3a8a" stroke="#1e3a8a" stroke-width="1.5"/>
+  <text x="470" y="107" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">范式 / 心智模式 · 第1-2级</text>
+  <text x="470" y="124" text-anchor="middle" font-size="10.5" fill="#c7d2fe">世界观与默认假设</text>
+
+  <polygon points="343,139 597,139 629,189 311,189" fill="#2563eb" stroke="#1e40af" stroke-width="1.5"/>
+  <text x="470" y="162" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">目标 · 第3级</text>
+  <text x="470" y="179" text-anchor="middle" font-size="10.5" fill="#dbeafe">各条回路共同奔赴的方向</text>
+
+  <polygon points="311,194 629,194 661,244 279,244" fill="#2563eb" stroke="#1e40af" stroke-width="1.5"/>
+  <text x="470" y="217" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">规则 · 第5级</text>
+  <text x="470" y="234" text-anchor="middle" font-size="10.5" fill="#dbeafe">奖惩、准入、资源分配</text>
+
+  <polygon points="279,249 661,249 693,299 247,299" fill="#2563eb" stroke="#1e40af" stroke-width="1.5"/>
+  <text x="470" y="272" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">信息流 · 第6级</text>
+  <text x="470" y="289" text-anchor="middle" font-size="10.5" fill="#dbeafe">信息给谁看、多久看到</text>
+
+  <polygon points="247,304 693,304 725,354 215,354" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="470" y="327" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">滞延 · 第9级</text>
+  <text x="470" y="344" text-anchor="middle" font-size="10.5" fill="#475569">感知与反馈之间的时差</text>
+
+  <polygon points="215,359 725,359 757,409 183,409" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="470" y="382" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">存量-流量结构 · 第10级</text>
+  <text x="470" y="399" text-anchor="middle" font-size="10.5" fill="#475569">物理布局，改动慢而贵</text>
+
+  <polygon points="183,414 757,414 789,464 151,464" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="470" y="437" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">缓冲 · 第11级</text>
+  <text x="470" y="454" text-anchor="middle" font-size="10.5" fill="#475569">缓冲存量有多大</text>
+
+  <polygon points="151,469 789,469 821,519 119,519" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="470" y="492" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">参数与数字 · 第12级</text>
+  <text x="470" y="509" text-anchor="middle" font-size="10.5"><tspan font-weight="700" fill="#b91c1c">✗ 降层陷阱：</tspan><tspan fill="#64748b">多数干预停留在调参数——加班、加人、加预算</tspan></text>
+
+  <line x1="584" y1="108" x2="596" y2="108" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="602" y="112" font-size="10.5" fill="#64748b">最深，但见效最慢、阻力最大</text>
+
+  <rect x="698" y="186" width="228" height="58" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="812" y="211" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e40af">高性价比干预区</text>
+  <text x="812" y="230" text-anchor="middle" font-size="10.5" fill="#1e40af">代价小 · 效果深远 · 4-8 周可验证</text>
+  <line x1="694" y1="215" x2="652" y2="215" stroke="#2563eb" stroke-width="2" marker-end="url(#lpb)"/>
+
+  <text x="95" y="534" text-anchor="middle" font-size="12" font-weight="700" fill="#64748b">浅</text>
+  <line x1="95" y1="512" x2="95" y2="104" stroke="#64748b" stroke-width="2" marker-end="url(#lpg)"/>
+  <text x="95" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#64748b">深</text>
+  <text transform="rotate(-90 58 308)" x="58" y="308" text-anchor="middle" font-size="11" fill="#64748b">杠杆深度：越往上，干预越省力，但见效更慢、阻力更大</text>
+
+  <text x="470" y="560" text-anchor="middle" font-size="12.5" fill="#475569">用法：把候选方案逐条入座——数数几条落在底部灰层，几条够得着中部蓝区？</text>
+</svg>

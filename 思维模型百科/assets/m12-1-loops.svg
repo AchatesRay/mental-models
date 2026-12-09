@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 530" font-family="system-ui,'Segoe UI','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <rect width="960" height="530" fill="#ffffff"/>
+  <text x="480" y="36" text-anchor="middle" font-size="19" font-weight="700" fill="#1e293b">增强回路 R 与调节回路 B：一个放大，一个拉回</text>
+
+  <!-- 左：增强回路 -->
+  <rect x="30" y="60" width="430" height="410" rx="16" fill="#fff8f8" stroke="#fecaca" stroke-width="1.5"/>
+  <text x="245" y="92" text-anchor="middle" font-size="16" font-weight="700" fill="#b91c1c">增强回路 R</text>
+  <text x="245" y="112" text-anchor="middle" font-size="11" fill="#94a3b8">Reinforcing Loop · 滚雪球 / 复利 / 马太效应</text>
+
+  <rect x="197" y="158" width="96" height="40" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.6"/>
+  <text x="245" y="183" text-anchor="middle" font-size="11.5" font-weight="600" fill="#7f1d1d">素材复用率 ↑</text>
+  <rect x="297" y="258" width="96" height="40" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.6"/>
+  <text x="345" y="283" text-anchor="middle" font-size="11.5" font-weight="600" fill="#7f1d1d">标书编写更快</text>
+  <rect x="197" y="358" width="96" height="40" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.6"/>
+  <text x="245" y="383" text-anchor="middle" font-size="11.5" font-weight="600" fill="#7f1d1d">腾出时间沉淀</text>
+  <rect x="97" y="258" width="96" height="40" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.6"/>
+  <text x="145" y="283" text-anchor="middle" font-size="11.5" font-weight="600" fill="#7f1d1d">素材库更好用</text>
+
+  <path d="M293,182 C323,182 345,206 345,254" fill="none" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arr)"/>
+  <path d="M345,298 C345,335 315,368 295,374" fill="none" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arr)"/>
+  <path d="M197,378 C170,368 145,335 145,300" fill="none" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arr)"/>
+  <path d="M145,258 C145,222 165,190 193,184" fill="none" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <text x="332" y="210" font-size="14" font-weight="700" fill="#dc2626">+</text>
+  <text x="334" y="348" font-size="14" font-weight="700" fill="#dc2626">+</text>
+  <text x="158" y="348" font-size="14" font-weight="700" fill="#dc2626">+</text>
+  <text x="156" y="210" font-size="14" font-weight="700" fill="#dc2626">+</text>
+
+  <circle cx="245" cy="278" r="26" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="245" y="286" text-anchor="middle" font-size="20" font-weight="800" fill="#dc2626">R</text>
+  <text x="245" y="328" text-anchor="middle" font-size="11" fill="#b91c1c">越转越快</text>
+  <text x="245" y="442" text-anchor="middle" font-size="12" fill="#475569">转一圈，初始变化被放大——好的越滚越好，坏的越滚越糟</text>
+
+  <!-- 右：调节回路 -->
+  <rect x="500" y="60" width="430" height="410" rx="16" fill="#f6f9ff" stroke="#bfdbfe" stroke-width="1.5"/>
+  <text x="715" y="92" text-anchor="middle" font-size="16" font-weight="700" fill="#1d4ed8">调节回路 B</text>
+  <text x="715" y="112" text-anchor="middle" font-size="11" fill="#94a3b8">Balancing Loop · 恒温器 / 体温 / 库存补货</text>
+
+  <rect x="667" y="158" width="96" height="40" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="715" y="183" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e3a8a">水位低于目标</text>
+  <rect x="767" y="258" width="96" height="40" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="815" y="283" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e3a8a">打开进水阀</text>
+  <rect x="667" y="358" width="96" height="40" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="715" y="383" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e3a8a">水位上升</text>
+  <rect x="567" y="258" width="96" height="40" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="615" y="274" text-anchor="middle" font-size="11" font-weight="600" fill="#1e3a8a">差距缩小</text>
+  <text x="615" y="290" text-anchor="middle" font-size="11" fill="#1e3a8a">阀门关小</text>
+
+  <path d="M763,182 C793,182 815,206 815,254" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arb)"/>
+  <path d="M815,298 C815,335 785,368 765,374" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arb)"/>
+  <path d="M667,378 C640,368 615,335 615,300" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arb)"/>
+  <path d="M615,258 C615,222 635,190 663,184" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arb)"/>
+
+  <text x="802" y="210" font-size="14" font-weight="700" fill="#2563eb">+</text>
+  <text x="804" y="348" font-size="14" font-weight="700" fill="#2563eb">+</text>
+  <text x="628" y="348" font-size="14" font-weight="700" fill="#2563eb">+</text>
+  <text x="626" y="210" font-size="15" font-weight="800" fill="#1d4ed8">−</text>
+
+  <circle cx="715" cy="278" r="26" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="715" y="286" text-anchor="middle" font-size="20" font-weight="800" fill="#2563eb">B</text>
+  <text x="715" y="328" text-anchor="middle" font-size="11" fill="#1e40af">守在目标附近</text>
+  <text x="715" y="442" text-anchor="middle" font-size="12" fill="#475569">转一圈，把现状拉回目标——提供稳定（负反馈=修正偏差）</text>
+
+  <!-- 底部判型口诀 -->
+  <text x="480" y="510" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">判型口诀：转一圈让变化更大 = R　｜　转一圈把它拉回某个目标 = B</text>
+</svg>

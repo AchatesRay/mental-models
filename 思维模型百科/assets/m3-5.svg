@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 560" font-family="system-ui,'Segoe UI','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="tre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#a78bfa"/>
+    </marker>
+  </defs>
+  <rect width="940" height="560" fill="#ffffff"/>
+  <text x="470" y="38" text-anchor="middle" font-size="19" font-weight="700" fill="#1e293b">决策树与期望值：从树梢折叠出最优枝</text>
+  <text x="470" y="62" text-anchor="middle" font-size="11" fill="#64748b">□ 决策节点＝我可定　　　○ 机会节点＝天来定　　　△ 末端结果值</text>
+
+  <rect x="36" y="252" width="122" height="56" rx="10" fill="#7c3aed"/>
+  <text x="97" y="276" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">决策节点</text>
+  <text x="97" y="295" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">自建 vs 采购</text>
+
+  <path d="M158,280 L210,280" fill="none" stroke="#a78bfa" stroke-width="2"/>
+  <path d="M210,140 L210,420" fill="none" stroke="#a78bfa" stroke-width="2"/>
+  <path d="M210,140 L281,140" fill="none" stroke="#a78bfa" stroke-width="2" marker-end="url(#tre)"/>
+  <path d="M210,280 L281,280" fill="none" stroke="#a78bfa" stroke-width="2" marker-end="url(#tre)"/>
+  <path d="M210,420 L281,420" fill="none" stroke="#a78bfa" stroke-width="2" marker-end="url(#tre)"/>
+  <text x="216" y="132" font-size="11" font-weight="600" fill="#4c1d95">A 全自建</text>
+  <text x="216" y="272" font-size="11" font-weight="600" fill="#4c1d95">B 整体采购</text>
+  <text x="216" y="412" font-size="11" font-weight="600" fill="#4c1d95">C 混合搭建</text>
+
+  <circle cx="310" cy="140" r="26" fill="#ffffff" stroke="#7c3aed" stroke-width="2.5"/>
+  <circle cx="310" cy="280" r="26" fill="#ffffff" stroke="#7c3aed" stroke-width="2.5"/>
+  <circle cx="310" cy="420" r="26" fill="#ffffff" stroke="#7c3aed" stroke-width="2.5"/>
+  <text x="310" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#7c3aed">EV=64</text>
+  <text x="310" y="244" text-anchor="middle" font-size="11" font-weight="700" fill="#7c3aed">EV=64</text>
+  <text x="310" y="384" text-anchor="middle" font-size="11" font-weight="700" fill="#7c3aed">EV=64</text>
+
+  <path d="M336,140 L372,140 L372,92 L414,92" fill="none" stroke="#a78bfa" stroke-width="2" marker-end="url(#tre)"/>
+  <path d="M336,140 L372,140 L372,188 L414,188" fill="none" stroke="#a78bfa" stroke-width="2" marker-end="url(#tre)"/>
+  <text x="378" y="120" font-size="10.5" fill="#64748b">成功 0.7</text>
+  <text x="378" y="168" font-size="10.5" fill="#64748b">失败 0.3</text>
+  <polygon points="428,92 414,83 414,101" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <polygon points="428,188 414,179 414,197" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="436" y="96.5" font-size="12.5" font-weight="700" fill="#16a34a">+100</text>
+  <text x="436" y="192.5" font-size="12.5" font-weight="700" fill="#dc2626">−20</text>
+
+  <path d="M336,280 L372,280 L372,232 L414,232" fill="none" stroke="#a78bfa" stroke-width="2" marker-end="url(#tre)"/>
+  <path d="M336,280 L372,280 L372,328 L414,328" fill="none" stroke="#a78bfa" stroke-width="2" marker-end="url(#tre)"/>
+  <text x="378" y="260" font-size="10.5" fill="#64748b">成功 0.7</text>
+  <text x="378" y="308" font-size="10.5" fill="#64748b">失败 0.3</text>
+  <polygon points="428,232 414,223 414,241" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <polygon points="428,328 414,319 414,337" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="436" y="236.5" font-size="12.5" font-weight="700" fill="#16a34a">+100</text>
+  <text x="436" y="332.5" font-size="12.5" font-weight="700" fill="#dc2626">−20</text>
+
+  <path d="M336,420 L372,420 L372,372 L414,372" fill="none" stroke="#a78bfa" stroke-width="2" marker-end="url(#tre)"/>
+  <path d="M336,420 L372,420 L372,468 L414,468" fill="none" stroke="#a78bfa" stroke-width="2" marker-end="url(#tre)"/>
+  <text x="378" y="400" font-size="10.5" fill="#64748b">成功 0.7</text>
+  <text x="378" y="448" font-size="10.5" fill="#64748b">失败 0.3</text>
+  <polygon points="428,372 414,363 414,381" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <polygon points="428,468 414,459 414,477" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="436" y="376.5" font-size="12.5" font-weight="700" fill="#16a34a">+100</text>
+  <text x="436" y="472.5" font-size="12.5" font-weight="700" fill="#dc2626">−20</text>
+
+  <rect x="560" y="64" width="376" height="440" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="748" y="94" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">逐层折叠：从树梢算回根部</text>
+
+  <rect x="578" y="112" width="340" height="88" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="594" y="136" font-size="12" font-weight="700" fill="#4c1d95">① 末梢 · 概率 × 结果</text>
+  <text x="594" y="160" font-size="12" fill="#334155">0.7 × (+100) = +70</text>
+  <text x="594" y="180" font-size="12" fill="#334155">0.3 × (−20) = −6</text>
+
+  <rect x="578" y="212" width="340" height="88" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="594" y="236" font-size="12" font-weight="700" fill="#4c1d95">② 机会节点 ○ · 加权求和</text>
+  <text x="594" y="262" font-size="13" font-weight="700" fill="#7c3aed">EV = 70 + (−6) = 64</text>
+  <text x="594" y="284" font-size="10.5" fill="#64748b">同一节点的概率合计须为 100%</text>
+
+  <rect x="578" y="312" width="340" height="88" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="594" y="336" font-size="12" font-weight="700" fill="#4c1d95">③ 决策节点 □ · 各枝取大</text>
+  <text x="594" y="360" font-size="12" fill="#334155">三枝同构，各枝 EV 均为 64</text>
+  <text x="594" y="380" font-size="12" fill="#334155">决策节点取最大 → 64</text>
+
+  <rect x="578" y="412" width="340" height="72" rx="10" fill="#ede9fe" stroke="#ddd6fe"/>
+  <text x="594" y="434" font-size="11" font-weight="700" fill="#4c1d95">EV=64 的正确读法</text>
+  <text x="594" y="453" font-size="11" fill="#4c1d95">长期平均水位，不是单次保证；</text>
+  <text x="594" y="471" font-size="11" fill="#4c1d95">单次结果只会落在某一枝上。</text>
+
+  <text x="470" y="542" text-anchor="middle" font-size="12.5" fill="#475569">口诀：□ 是我能选的，○ 是天定的；从树梢往根折叠——○ 取加权平均，□ 取各枝最大。</text>
+</svg>

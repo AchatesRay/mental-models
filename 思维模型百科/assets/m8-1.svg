@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 545" font-family="system-ui,'Segoe UI','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="mUp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="940" height="545" fill="#ffffff"/>
+  <text x="470" y="40" text-anchor="middle" font-size="19" font-weight="700" fill="#1e293b">马斯洛需求层次：五层动机金字塔</text>
+  <text x="470" y="63" text-anchor="middle" font-size="12.5" fill="#64748b">优势律：主导行为的，通常是此刻未被满足的最低层</text>
+
+  <!-- 左侧：优势律上行箭头 -->
+  <line x1="56" y1="430" x2="56" y2="102" stroke="#64748b" stroke-width="2.5" marker-end="url(#mUp)"/>
+  <text transform="translate(40,266) rotate(-90)" text-anchor="middle" font-size="11" fill="#64748b">低层相对满足，高层才登场</text>
+
+  <!-- 五层金字塔：自上而下为自我实现→生理 -->
+  <polygon points="338,76 522,76 566,148 294,148" fill="#0d9488"/>
+  <text x="430" y="104" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">⑤ 自我实现</text>
+  <text x="430" y="128" text-anchor="middle" font-size="10.5" fill="#f0fdfa">把攻坚项目做成代表作</text>
+
+  <polygon points="282,156 578,156 622,228 238,228" fill="#14b8a6"/>
+  <text x="430" y="184" text-anchor="middle" font-size="13" font-weight="700" fill="#134e4a">④ 尊重</text>
+  <text x="430" y="208" text-anchor="middle" font-size="10.5" fill="#134e4a">头衔、署名与当众认可</text>
+
+  <polygon points="226,236 634,236 678,308 182,308" fill="#5eead4" stroke="#2dd4bf" stroke-width="1.5"/>
+  <text x="430" y="264" text-anchor="middle" font-size="13" font-weight="700" fill="#134e4a">③ 社交 · 爱与归属</text>
+  <text x="430" y="288" text-anchor="middle" font-size="10.5" fill="#0f766e">被项目组接纳、有人并肩</text>
+
+  <polygon points="170,316 690,316 734,388 126,388" fill="#99f6e4" stroke="#5eead4" stroke-width="1.5"/>
+  <text x="430" y="344" text-anchor="middle" font-size="13" font-weight="700" fill="#134e4a">② 安全</text>
+  <text x="430" y="368" text-anchor="middle" font-size="10.5" fill="#0f766e">稳定的合同与收入</text>
+
+  <polygon points="114,396 746,396 790,468 70,468" fill="#ccfbf1" stroke="#99f6e4" stroke-width="1.5"/>
+  <text x="430" y="424" text-anchor="middle" font-size="13" font-weight="700" fill="#134e4a">① 生理</text>
+  <text x="430" y="448" text-anchor="middle" font-size="10.5" fill="#0f766e">连轴转后的睡眠与调休</text>
+
+  <!-- 右上：黄色纠错注 -->
+  <line x1="634" y1="128" x2="592" y2="150" stroke="#64748b" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#mUp)"/>
+  <rect x="640" y="88" width="288" height="88" rx="10" fill="#fef3c7" stroke="#fde68a" stroke-width="1.8"/>
+  <text x="658" y="113" font-size="12.5" font-weight="700" fill="#92400e">⚠ 纠错注</text>
+  <text x="658" y="136" font-size="11.5" fill="#78350f">非严格层级：可并行、可回落</text>
+  <text x="658" y="157" font-size="11.5" fill="#78350f">——面包与尊重可以同时缺</text>
+
+  <text x="470" y="512" text-anchor="middle" font-size="12.5" fill="#475569">心法：先诊断对方缺哪一层，再选钥匙——层不对，给再多也开不了锁</text>
+</svg>

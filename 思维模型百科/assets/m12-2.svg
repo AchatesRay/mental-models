@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 560" font-family="system-ui,'Segoe UI','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect width="940" height="560" fill="#ffffff"/>
+  <text x="470" y="36" text-anchor="middle" font-size="19" font-weight="700" fill="#1e293b">存量与流量：为什么漏洞"越修越多"</text>
+
+  <!-- 流入阀 -->
+  <rect x="120" y="64" width="210" height="52" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="225" y="86" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">流入：新发现漏洞</text>
+  <text x="225" y="104" text-anchor="middle" font-size="10" fill="#1d4ed8">每期新发现速率（流量）</text>
+  <line x1="225" y1="120" x2="225" y2="162" stroke="#2563eb" stroke-width="3" marker-end="url(#ab)"/>
+
+  <!-- 浴缸 -->
+  <rect x="100" y="170" width="380" height="190" rx="16" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+  <rect x="114" y="228" width="352" height="118" fill="#dbeafe"/>
+  <line x1="114" y1="228" x2="466" y2="228" stroke="#2563eb" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="290" y="270" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8">存量：未修复漏洞数</text>
+  <text x="290" y="292" text-anchor="middle" font-size="10.5" fill="#1d4ed8">任一时点可测 · 缓慢变化 · 有惯性</text>
+  <text x="290" y="328" text-anchor="middle" font-size="10.5" fill="#64748b">存量怎么走，只看两侧流量的差</text>
+
+  <!-- 排水口 -->
+  <path d="M262,360 L318,360 L306,386 L274,386 z" fill="#94a3b8"/>
+  <line x1="290" y1="390" x2="290" y2="410" stroke="#2563eb" stroke-width="3" marker-end="url(#ab)"/>
+  <rect x="185" y="414" width="210" height="52" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="290" y="436" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">流出：修复漏洞</text>
+  <text x="290" y="454" text-anchor="middle" font-size="10" fill="#1d4ed8">每期修复速率（流量）</text>
+
+  <!-- 红色错误标注 -->
+  <rect x="580" y="150" width="330" height="176" rx="14" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="745" y="178" text-anchor="middle" font-size="13.5" font-weight="700" fill="#b91c1c">✗ 典型误判</text>
+  <text x="602" y="206" font-size="11.5" fill="#7f1d1d">只盯排水口使劲——拼命修漏洞</text>
+  <text x="602" y="228" font-size="11.5" fill="#7f1d1d">却不管进水阀——还在批量上新系统</text>
+  <text x="602" y="250" font-size="11.5" fill="#7f1d1d">结果：流入 ＞ 流出，水位照样涨</text>
+  <text x="602" y="286" font-size="10.5" font-weight="600" fill="#b91c1c">别问"修了多少"，先问"净流量什么方向"</text>
+  <path d="M580,196 C480,130 400,88 344,84" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ar)"/>
+
+  <!-- 净流量公式条 -->
+  <rect x="40" y="492" width="880" height="46" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="470" y="521" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">净流量公式：存量变化 ＝ 流入 − 流出；流入 ＞ 流出，修复再猛，水位照样涨</text>
+</svg>

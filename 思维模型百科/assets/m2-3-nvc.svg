@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" font-family="system-ui,'Segoe UI','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0284c7"/>
+    </marker>
+  </defs>
+  <rect width="960" height="430" fill="#ffffff"/>
+  <text x="480" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#1e293b">非暴力沟通四要素：观察 → 感受 → 需要 → 请求</text>
+
+  <!-- 卡片 1：观察 -->
+  <rect x="40" y="56" width="205" height="180" rx="12" fill="#ffffff" stroke="#bae6fd" stroke-width="1.8"/>
+  <text x="142" y="86" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0369a1">① 观察</text>
+  <text x="142" y="106" text-anchor="middle" font-size="10.5" fill="#64748b">只说摄像机拍得到的</text>
+  <rect x="54" y="118" width="177" height="46" rx="8" fill="#f0f9ff" stroke="#bae6fd"/>
+  <text x="142" y="137" text-anchor="middle" font-size="11" fill="#0c4a6e">「这周三次评审你都在</text>
+  <text x="142" y="154" text-anchor="middle" font-size="11" fill="#0c4a6e">截止后才交稿」</text>
+  <text x="142" y="188" text-anchor="middle" font-size="10.5" fill="#dc2626">✗ 污染：「你总是拖延」（评判）</text>
+  <text x="142" y="208" text-anchor="middle" font-size="10.5" fill="#dc2626">✗ 污染：「你又交晚了」（夸大频率）</text>
+
+  <!-- 卡片 2：感受 -->
+  <rect x="275" y="56" width="205" height="180" rx="12" fill="#ffffff" stroke="#bae6fd" stroke-width="1.8"/>
+  <text x="377" y="86" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0369a1">② 感受</text>
+  <text x="377" y="106" text-anchor="middle" font-size="10.5" fill="#64748b">用纯情绪词，不夹指责</text>
+  <rect x="289" y="118" width="177" height="46" rx="8" fill="#f0f9ff" stroke="#bae6fd"/>
+  <text x="377" y="137" text-anchor="middle" font-size="11" fill="#0c4a6e">「我心里很不踏实」</text>
+  <text x="377" y="188" text-anchor="middle" font-size="10.5" fill="#dc2626">✗ 污染：「我觉得被针对」（想法）</text>
+  <text x="377" y="208" text-anchor="middle" font-size="10.5" fill="#dc2626">✗ 污染：「你让我很失望」（归罪）</text>
+
+  <!-- 卡片 3：需要 -->
+  <rect x="510" y="56" width="205" height="180" rx="12" fill="#ffffff" stroke="#bae6fd" stroke-width="1.8"/>
+  <text x="612" y="86" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0369a1">③ 需要</text>
+  <text x="612" y="106" text-anchor="middle" font-size="10.5" fill="#64748b">说出感受背后的需要</text>
+  <rect x="524" y="118" width="177" height="46" rx="8" fill="#f0f9ff" stroke="#bae6fd"/>
+  <text x="612" y="137" text-anchor="middle" font-size="11" fill="#0c4a6e">「因为我需要节点可控」</text>
+  <text x="612" y="188" text-anchor="middle" font-size="10.5" fill="#dc2626">✗ 污染：「我需要你听话」（要求）</text>
+  <text x="612" y="208" text-anchor="middle" font-size="10.5" fill="#dc2626">✗ 污染：「我都是为了你好」（越界）</text>
+
+  <!-- 卡片 4：请求 -->
+  <rect x="745" y="56" width="205" height="180" rx="12" fill="#ffffff" stroke="#bae6fd" stroke-width="1.8"/>
+  <text x="847" y="86" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0369a1">④ 请求</text>
+  <text x="847" y="106" text-anchor="middle" font-size="10.5" fill="#64748b">具体、可执行、可拒绝</text>
+  <rect x="759" y="118" width="177" height="46" rx="8" fill="#f0f9ff" stroke="#bae6fd"/>
+  <text x="847" y="137" text-anchor="middle" font-size="11" fill="#0c4a6e">「下次能否提前一天</text>
+  <text x="847" y="154" text-anchor="middle" font-size="11" fill="#0c4a6e">给我初稿？」</text>
+  <text x="847" y="188" text-anchor="middle" font-size="10.5" fill="#dc2626">✗ 污染：「你必须改」（命令）</text>
+  <text x="847" y="208" text-anchor="middle" font-size="10.5" fill="#dc2626">✗ 污染：「你看着办」（含糊）</text>
+
+  <!-- 连接箭头 -->
+  <line x1="251" y1="146" x2="269" y2="146" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arw)"/>
+  <line x1="486" y1="146" x2="504" y2="146" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arw)"/>
+  <line x1="721" y1="146" x2="739" y2="146" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arw)"/>
+
+  <!-- 完整表达 -->
+  <rect x="40" y="256" width="880" height="66" rx="12" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5"/>
+  <text x="60" y="281" font-size="12.5" font-weight="700" fill="#1e40af">连起来说：</text>
+  <text x="470" y="284" text-anchor="middle" font-size="12" fill="#1e293b">这周三次评审你都在截止后才交稿<tspan font-weight="700" fill="#0369a1">（观察）</tspan>，我心里很不踏实<tspan font-weight="700" fill="#0369a1">（感受）</tspan>——</text>
+  <text x="470" y="306" text-anchor="middle" font-size="12" fill="#1e293b">因为我需要节点可控<tspan font-weight="700" fill="#0369a1">（需要）</tspan>：下次能否提前一天给我初稿？<tspan font-weight="700" fill="#0369a1">（请求）</tspan></text>
+
+  <!-- 提示卡 -->
+  <rect x="40" y="340" width="428" height="66" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="64" y="362" font-size="12" font-weight="700" fill="#475569">开口前四问</text>
+  <text x="64" y="381" font-size="11" fill="#64748b">观察可拍吗？感受是纯情绪词吗？</text>
+  <text x="64" y="397" font-size="11" fill="#64748b">需要中性吗？请求被拒后愿协商吗？</text>
+  <rect x="492" y="340" width="428" height="66" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="516" y="362" font-size="12" font-weight="700" fill="#475569">什么时候先别用</text>
+  <text x="516" y="381" font-size="11" fill="#64748b">安全违规先叫停、平息后再复盘；</text>
+  <text x="516" y="397" font-size="11" fill="#64748b">对方情绪激烈时，先用 3F 倾听接住。</text>
+</svg>

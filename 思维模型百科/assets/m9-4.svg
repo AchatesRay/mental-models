@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 560" font-family="system-ui,'Segoe UI','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="gmk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="rmk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect width="940" height="560" fill="#ffffff"/>
+  <text x="470" y="36" text-anchor="middle" font-size="19" font-weight="700" fill="#1e293b">框架效应：同一事实，两种说法</text>
+  <circle cx="470" cy="132" r="66" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <text x="470" y="104" text-anchor="middle" font-size="10.5" fill="#64748b">客观事实</text>
+  <text x="470" y="134" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">检出率 99.4%</text>
+  <text x="470" y="156" text-anchor="middle" font-size="10" fill="#64748b">（另有 0.6% 未检出）</text>
+  <path d="M446,192 C414,220 330,214 262,244" fill="none" stroke="#16a34a" stroke-width="2.5" marker-end="url(#gmk)"/>
+  <path d="M494,192 C526,220 610,214 678,244" fill="none" stroke="#dc2626" stroke-width="2.5" marker-end="url(#rmk)"/>
+  <rect x="60" y="252" width="380" height="200" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="84" y="284" font-size="15.5" font-weight="700" fill="#15803d">收益框架</text>
+  <rect x="356" y="266" width="60" height="25" rx="12" fill="#16a34a"/>
+  <text x="386" y="283" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">绿灯</text>
+  <text x="84" y="306" font-size="10.5" fill="#64748b">把同一事实说成『得到』</text>
+  <rect x="84" y="318" width="332" height="50" rx="8" fill="#ffffff" stroke="#bbf7d0" stroke-width="1.5"/>
+  <text x="250" y="348" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">『99.4% 检出率，行业第一梯队』</text>
+  <text x="84" y="396" font-size="11.5" font-weight="700" fill="#16a34a">客户倾向：接受、安心</text>
+  <text x="84" y="416" font-size="10.5" fill="#64748b">参照点在『已得到』，人趋于保守</text>
+  <text x="84" y="436" font-size="10" fill="#64748b">→ 适合：价值主张、汇报收尾</text>
+  <rect x="500" y="252" width="380" height="200" rx="14" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="524" y="284" font-size="15.5" font-weight="700" fill="#b91c1c">损失框架</text>
+  <rect x="796" y="266" width="60" height="25" rx="12" fill="#dc2626"/>
+  <text x="826" y="283" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">红灯</text>
+  <text x="524" y="306" font-size="10.5" fill="#64748b">把同一事实说成『失去』</text>
+  <rect x="524" y="318" width="332" height="50" rx="8" fill="#ffffff" stroke="#fecaca" stroke-width="1.5"/>
+  <text x="690" y="348" text-anchor="middle" font-size="13" font-weight="700" fill="#991b1b">『0.6% 漏检，等于每天漏掉 30 条』</text>
+  <text x="524" y="396" font-size="11.5" font-weight="700" fill="#dc2626">客户倾向：回避，急于止损</text>
+  <text x="524" y="416" font-size="10.5" fill="#64748b">参照点在『正失去』，损失厌恶被唤醒</text>
+  <text x="524" y="436" font-size="10" fill="#64748b">→ 适合：投标开场、争取预算</text>
+  <rect x="290" y="476" width="400" height="36" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="470" y="500" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">同一事实，框架即说服</text>
+  <text x="470" y="540" text-anchor="middle" font-size="11" fill="#64748b">事实未换一个字，换的只是参照点——售前的第一句话，就在选框架</text>
+</svg>

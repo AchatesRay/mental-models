@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 572" font-family="system-ui,'Segoe UI','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect width="940" height="572" fill="#ffffff"/>
+  <text x="470" y="40" text-anchor="middle" font-size="19" font-weight="700" fill="#1e293b">库伯经验学习圈：经验转完一圈，才变成能力</text>
+  <text x="470" y="66" text-anchor="middle" font-size="12" fill="#64748b">从一段经历出发：反思差异、提炼规律、再回现场实验——能力在循环中抬升</text>
+  <rect x="370" y="118" width="200" height="62" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.6"/>
+  <text x="470" y="142" text-anchor="middle" font-size="13.5" font-weight="700" fill="#065f46">① 具体经验</text>
+  <text x="470" y="160" text-anchor="middle" font-size="10.5" fill="#64748b">发生了什么</text>
+  <text x="470" y="174" text-anchor="middle" font-size="10" fill="#059669">只拼时间线，不评价</text>
+  <rect x="620" y="249" width="200" height="62" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.6"/>
+  <text x="720" y="273" text-anchor="middle" font-size="13.5" font-weight="700" fill="#065f46">② 反思观察</text>
+  <text x="720" y="291" text-anchor="middle" font-size="10.5" fill="#64748b">我注意到什么</text>
+  <text x="720" y="305" text-anchor="middle" font-size="10" fill="#059669">找差异，暂不归因</text>
+  <rect x="370" y="380" width="200" height="62" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.6"/>
+  <text x="470" y="404" text-anchor="middle" font-size="13.5" font-weight="700" fill="#065f46">③ 抽象概念</text>
+  <text x="470" y="422" text-anchor="middle" font-size="10.5" fill="#64748b">我得出什么规律</text>
+  <text x="470" y="436" text-anchor="middle" font-size="10" fill="#059669">强制写成"如果-那么"</text>
+  <rect x="120" y="249" width="200" height="62" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.6"/>
+  <text x="220" y="273" text-anchor="middle" font-size="13.5" font-weight="700" fill="#065f46">④ 主动实验</text>
+  <text x="220" y="291" text-anchor="middle" font-size="10.5" fill="#64748b">下次怎么试</text>
+  <text x="220" y="305" text-anchor="middle" font-size="10" fill="#059669">定场景、动作与期限</text>
+  <path d="M574,150 C646,152 682,178 690,242" fill="none" stroke="#059669" stroke-width="2.5" marker-end="url(#arc)"/>
+  <path d="M714,311 C706,366 664,396 580,394" fill="none" stroke="#059669" stroke-width="2.5" marker-end="url(#arc)"/>
+  <path d="M370,394 C294,396 246,370 227,318" fill="none" stroke="#059669" stroke-width="2.5" marker-end="url(#arc)"/>
+  <path d="M222,249 C236,192 288,152 364,148" fill="none" stroke="#059669" stroke-width="2.5" marker-end="url(#arc)"/>
+  <text x="236" y="182" text-anchor="end" font-size="10.5" fill="#047857">回到经验</text>
+  <rect x="352" y="232" width="236" height="100" rx="12" fill="#d1fae5" stroke="#a7f3d0" stroke-width="1.5"/>
+  <text x="470" y="260" text-anchor="middle" font-size="14" font-weight="700" fill="#065f46">缺一环即非学习</text>
+  <text x="470" y="282" text-anchor="middle" font-size="11.5" fill="#047857">只有①是经历，不是学习</text>
+  <text x="470" y="302" text-anchor="middle" font-size="10.5" fill="#475569">断在哪一环，学习就停在哪一环</text>
+  <rect x="40" y="470" width="860" height="58" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="62" y="492" font-size="11" fill="#475569"><tspan font-weight="700" fill="#065f46">示例 · 三连败投标复盘：</tspan>① 技术分商务分接近，差距全在"客户信任"主观项——对手售前在需求形成期已进场交流，我方首见客户已是交标前</text>
+  <text x="62" y="512" font-size="11" fill="#475569">② 差异定位在标前触达 → ③ 规律："客户没在需求形成期见过我们，方案再好也只是纸面文章" → ④ 承办需求研讨会验证——第四单中标</text>
+  <text x="470" y="554" text-anchor="middle" font-size="12" fill="#475569">复盘四步：拼事实 → 找差异 → 提规律（写成"如果-那么"）→ 定实验；转完一圈，能力抬升一层</text>
+</svg>

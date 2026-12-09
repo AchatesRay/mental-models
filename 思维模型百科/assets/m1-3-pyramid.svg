@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 480" font-family="system-ui,'Segoe UI','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="940" height="480" fill="#ffffff"/>
+  <text x="470" y="42" text-anchor="middle" font-size="19" font-weight="700" fill="#1e293b">金字塔原理：先给答案，再给理由</text>
+
+  <!-- 左侧：凭什么？（向下验证） -->
+  <text x="120" y="86" text-anchor="middle" font-size="14.5" font-weight="700" fill="#334155">凭什么？</text>
+  <line x1="120" y1="98" x2="120" y2="378" stroke="#64748b" stroke-width="2.5" marker-end="url(#ah)"/>
+  <text transform="translate(104,238) rotate(-90)" text-anchor="middle" font-size="11" fill="#94a3b8">自上而下 · 逐层验证</text>
+
+  <!-- 右侧：所以呢？（向上概括） -->
+  <text x="820" y="86" text-anchor="middle" font-size="14.5" font-weight="700" fill="#334155">所以呢？</text>
+  <line x1="820" y1="378" x2="820" y2="98" stroke="#64748b" stroke-width="2.5" marker-end="url(#ah)"/>
+  <text transform="translate(838,238) rotate(90)" text-anchor="middle" font-size="11" fill="#94a3b8">自下而上 · 逐层概括</text>
+
+  <!-- 塔尖：总结论 -->
+  <polygon points="365,110 575,110 620,185 320,185" fill="#6366f1"/>
+  <text x="470" y="141" text-anchor="middle" font-size="14.5" font-weight="700" fill="#ffffff">塔尖 · 总结论</text>
+  <text x="470" y="165" text-anchor="middle" font-size="11" fill="#e0e7ff">我司是本项目风险最小的选择</text>
+
+  <!-- 中层：三大支撑 -->
+  <polygon points="300,195 640,195 720,285 220,285" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1.5"/>
+  <rect x="300" y="210" width="110" height="58" rx="8" fill="#ffffff" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="355" y="235" text-anchor="middle" font-size="12.5" font-weight="700" fill="#312e81">理由一</text>
+  <text x="355" y="253" text-anchor="middle" font-size="10.5" fill="#475569">能力覆盖需求点</text>
+  <rect x="415" y="210" width="110" height="58" rx="8" fill="#ffffff" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="470" y="235" text-anchor="middle" font-size="12.5" font-weight="700" fill="#312e81">理由二</text>
+  <text x="470" y="253" text-anchor="middle" font-size="10.5" fill="#475569">同类经验背书</text>
+  <rect x="530" y="210" width="110" height="58" rx="8" fill="#ffffff" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="585" y="235" text-anchor="middle" font-size="12.5" font-weight="700" fill="#312e81">理由三</text>
+  <text x="585" y="253" text-anchor="middle" font-size="10.5" fill="#475569">交付保障完善</text>
+
+  <!-- 底层：事实证据 -->
+  <polygon points="215,295 725,295 790,390 150,390" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="218" y="302" width="160" height="82" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="298" y="320" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6366f1">支撑理由一的事实</text>
+  <text x="232" y="336" font-size="10" fill="#64748b">• 覆盖招标 47 项需求点</text>
+  <text x="232" y="350" font-size="10" fill="#64748b">• 独立评测进入第一梯队</text>
+  <text x="232" y="364" font-size="10" fill="#64748b">• 同类项目案例 12 个</text>
+  <rect x="390" y="302" width="160" height="82" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="470" y="320" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6366f1">支撑理由二的事实</text>
+  <text x="404" y="336" font-size="10" fill="#64748b">• 团队平均从业 8 年</text>
+  <text x="404" y="350" font-size="10" fill="#64748b">• 客户续约率 92%</text>
+  <text x="404" y="364" font-size="10" fill="#64748b">• 双认证工程师 6 名</text>
+  <rect x="562" y="302" width="160" height="82" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="642" y="320" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6366f1">支撑理由三的事实</text>
+  <text x="576" y="336" font-size="10" fill="#64748b">• 本地常驻工程师 12 人</text>
+  <text x="576" y="350" font-size="10" fill="#64748b">• 备件库同城 4 小时达</text>
+  <text x="576" y="364" font-size="10" fill="#64748b">• SLA 条款写入合同</text>
+
+  <!-- 四原则 -->
+  <rect x="140" y="424" width="150" height="32" rx="16" fill="#f1f5f9" stroke="#e2e8f0"/>
+  <text x="215" y="445" text-anchor="middle" font-size="12.5" fill="#475569">① 结论先行</text>
+  <rect x="310" y="424" width="150" height="32" rx="16" fill="#f1f5f9" stroke="#e2e8f0"/>
+  <text x="385" y="445" text-anchor="middle" font-size="12.5" fill="#475569">② 以上统下</text>
+  <rect x="480" y="424" width="150" height="32" rx="16" fill="#f1f5f9" stroke="#e2e8f0"/>
+  <text x="555" y="445" text-anchor="middle" font-size="12.5" fill="#475569">③ 归类分组</text>
+  <rect x="650" y="424" width="150" height="32" rx="16" fill="#f1f5f9" stroke="#e2e8f0"/>
+  <text x="725" y="445" text-anchor="middle" font-size="12.5" fill="#475569">④ 逻辑递进</text>
+</svg>

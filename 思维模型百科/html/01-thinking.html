@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>思考与思维 · 思维模型百科</title>
+<style>
+
+:root{--accent:#6366f1;--bg:#f5f6fa;--card:#fff;--text:#1e293b;--muted:#64748b;--border:#e2e8f0;
+--radius:16px;--shadow:0 1px 2px rgba(15,23,42,.05),0 10px 30px rgba(15,23,42,.07)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+background:var(--bg);color:var(--text);line-height:1.75;font-size:15.5px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.topbar{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);
+border-bottom:1px solid var(--border)}
+.topbar-in{max-width:1180px;margin:0 auto;padding:8px 22px;min-height:60px;display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:17px;color:var(--text);white-space:nowrap}
+.brand .b-ic{margin-right:8px}
+.topnav{display:flex;gap:3px;flex-wrap:wrap;flex:1;justify-content:flex-end}
+.topnav a{padding:4px 10px;border-radius:99px;font-size:12.5px;color:var(--muted);white-space:nowrap;transition:.18s;background:#f1f3f9}
+.topnav a:hover{background:color-mix(in srgb,var(--accent) 14%,#fff);color:var(--accent);text-decoration:none}
+.topnav a.active{background:var(--accent);color:#fff;font-weight:600}
+main{max-width:1180px;margin:0 auto;padding:34px 22px 70px}
+.footer{border-top:1px solid var(--border);padding:26px 22px;text-align:center;color:var(--muted);font-size:13px;background:#fff}
+/* ---------- hero ---------- */
+.hero{background:linear-gradient(135deg,#fff,#fbfbff);border:1px solid var(--border);border-radius:18px;
+padding:20px 26px 18px;margin-bottom:20px;position:relative;overflow:hidden;box-shadow:var(--shadow);
+display:grid;grid-template-columns:auto 1fr;column-gap:16px;row-gap:4px;align-items:center}
+.hero::before{content:"";position:absolute;right:-70px;top:-70px;width:260px;height:260px;border-radius:50%;
+background:radial-gradient(circle,color-mix(in srgb,var(--accent) 18%,transparent),transparent 70%)}
+.hero-badge{grid-row:span 2;width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+font-size:26px;background:color-mix(in srgb,var(--accent) 12%,#fff);border:1px solid color-mix(in srgb,var(--accent) 25%,#fff)}
+.hero h1{font-size:24px;letter-spacing:.5px}
+.hero-en{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0}
+.hero-intro{grid-column:1/-1;max-width:900px;color:var(--muted);font-size:14px}
+.hero-meta{grid-column:1/-1;margin-top:6px;display:flex;gap:10px;flex-wrap:wrap}
+.pill{background:color-mix(in srgb,var(--accent) 10%,#fff);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 30%,#fff);
+padding:4px 14px;border-radius:99px;font-size:13px;font-weight:600}
+/* ---------- 首页 ---------- */
+.idx-hero{text-align:center;padding:32px 20px 26px}
+.idx-hero h1{font-size:34px;font-weight:900;letter-spacing:1px;background:linear-gradient(120deg,#4f46e5,#0ea5e9 45%,#10b981);
+-webkit-background-clip:text;background-clip:text;color:transparent}
+.idx-hero .sub{color:var(--muted);font-size:15px;margin:10px 0 18px}
+.idx-hero .sub span{display:block}
+.stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.stat{background:#fff;border:1px solid var(--border);border-radius:14px;padding:8px 20px;box-shadow:var(--shadow);min-width:132px;text-align:center}
+.stat b{display:block;font-size:20px;color:var(--text)}
+.stat span{font-size:12.5px;color:var(--muted)}
+.sec-title{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;margin:32px 0 16px}
+.sec-title .dot{width:10px;height:10px;border-radius:3px;background:linear-gradient(135deg,#6366f1,#0ea5e9)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.d-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;
+box-shadow:var(--shadow);transition:.22s;position:relative;overflow:hidden}
+.d-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--accent) 45%,var(--border))}
+.d-card .dc-top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.d-card .dc-ic{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:23px;
+background:color-mix(in srgb,var(--accent) 12%,#fff);border:1px solid color-mix(in srgb,var(--accent) 24%,#fff)}
+.d-card h3{font-size:18px}
+.d-card h3 a{color:var(--text)}
+.d-card .dc-en{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-weight:700}
+.d-card .dc-intro{font-size:13.5px;color:var(--muted);margin-bottom:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.dc-chips{display:flex;flex-wrap:wrap;gap:6px}
+.dc-chips a{font-size:12px;color:var(--muted);background:#f1f3f9;border:1px solid var(--border);
+padding:3px 10px;border-radius:99px;transition:.15s}
+.dc-chips a:hover{background:color-mix(in srgb,var(--accent) 12%,#fff);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 35%,var(--border));text-decoration:none}
+/* ---------- 速查总表 ---------- */
+.tbl-wrap{overflow-x:auto}
+.qi-table{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--radius);overflow:hidden;
+box-shadow:var(--shadow);font-size:14px}
+.qi-table th{background:#f1f3f9;text-align:left;padding:12px 14px;font-size:13px;color:var(--muted);border-bottom:2px solid var(--border)}
+.qi-table td{padding:11px 14px;border-bottom:1px solid #eef1f6;vertical-align:top}
+.qi-table tr:last-child td{border-bottom:none}
+.qi-table tr:hover td{background:#f8f9fd}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;
+background:color-mix(in srgb,var(--accent) 11%,#fff);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 28%,#fff)}
+/* ---------- 领域页：页签 ---------- */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 10px;margin-bottom:22px;scrollbar-width:thin}
+.tab-btn{border:1px solid var(--border);background:#fff;border-radius:12px;padding:9px 18px;font-size:14px;
+cursor:pointer;white-space:nowrap;color:var(--muted);font-family:inherit;transition:.18s;box-shadow:var(--shadow)}
+.tab-btn b{color:var(--accent);margin-right:7px;font-size:12.5px}
+.tab-btn:hover{border-color:color-mix(in srgb,var(--accent) 40%,var(--border));color:var(--text)}
+.tab-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tab-btn.active b{color:#fff}
+.tab-panel{display:none}
+.tab-panel.active{display:block;animation:fadein .28s}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* ---------- 模型卡 ---------- */
+.m-card{background:var(--card);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);
+margin-bottom:28px;overflow:hidden;scroll-margin-top:96px}
+.m-head{padding:26px 30px 20px;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 6%,#fff),#fff);
+border-bottom:1px solid var(--border)}
+.m-title-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.m-num{display:inline-block;background:var(--accent);color:#fff;font-weight:800;font-size:13px;
+padding:3px 11px;border-radius:9px;letter-spacing:.5px}
+.m-head h2{font-size:25px;display:inline}
+.m-en{color:var(--muted);font-size:13.5px;font-weight:600}
+.m-oneline{margin-top:12px;font-size:15.5px;padding:12px 16px;border-left:4px solid var(--accent);
+background:color-mix(in srgb,var(--accent) 6%,#fff);border-radius:0 12px 12px 0;color:var(--text)}
+.m-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:14px}
+.fact{background:#f8f9fd;border:1px solid var(--border);border-radius:12px;padding:10px 14px}
+.fact .fk{display:block;font-size:11.5px;color:var(--muted);margin-bottom:2px;letter-spacing:.5px}
+.fact .fv{font-size:13.5px;font-weight:600}
+.fact .fv.gold{color:#d97706}
+.m-body{padding:8px 30px 28px}
+.sec{margin-top:22px}
+.sec h3{font-size:17.5px;font-weight:800;display:flex;align-items:center;gap:9px;margin-bottom:12px;
+padding-bottom:8px;border-bottom:2px solid color-mix(in srgb,var(--accent) 22%,transparent)}
+.sec-ic{width:30px;height:30px;border-radius:9px;background:color-mix(in srgb,var(--accent) 12%,#fff);
+display:inline-flex;align-items:center;justify-content:center;font-size:15px;border:1px solid color-mix(in srgb,var(--accent) 22%,#fff)}
+.sec p{margin:10px 0;color:#334155}
+.sec ul,.sec ol{margin:10px 0 10px 4px;list-style:none}
+.sec ul>li{position:relative;padding-left:22px;margin:7px 0}
+.sec ul>li::before{content:"";position:absolute;left:4px;top:11px;width:7px;height:7px;border-radius:50%;
+background:color-mix(in srgb,var(--accent) 60%,#fff)}
+.sec ol{counter-reset:oli}
+.sec ol>li{position:relative;padding-left:34px;margin:9px 0;counter-increment:oli}
+.sec ol>li::before{content:counter(oli);position:absolute;left:0;top:3px;width:22px;height:22px;border-radius:7px;
+background:color-mix(in srgb,var(--accent) 13%,#fff);color:var(--accent);font-weight:800;font-size:12.5px;
+display:flex;align-items:center;justify-content:center;border:1px solid color-mix(in srgb,var(--accent) 25%,#fff)}
+.sec ul ul,.sec ol ul{margin:6px 0 2px}
+.sec ul ul>li::before{background:color-mix(in srgb,var(--accent) 30%,#fff)}
+.sec table{border-collapse:collapse;width:100%;margin:12px 0;background:#fff;font-size:14px;border-radius:12px;overflow:hidden}
+.sec th{background:color-mix(in srgb,var(--accent) 9%,#fff);text-align:left;padding:9px 13px;font-size:13px;
+border-bottom:2px solid color-mix(in srgb,var(--accent) 25%,var(--border))}
+.sec td{padding:9px 13px;border-bottom:1px solid #eef1f6}
+.sec tr:last-child td{border-bottom:none}
+.sec code{background:#eef1f8;border:1px solid var(--border);border-radius:6px;padding:1px 7px;font-size:13px;
+font-family:Consolas,"Microsoft YaHei",monospace;color:#c2410c}
+.sec strong{color:var(--text)}
+/* ---------- pager ---------- */
+.pager{display:flex;gap:12px;margin-top:38px}
+.pager a{display:block;flex:1;background:#fff;border:1px solid var(--border);border-radius:14px;padding:12px 18px;font-size:14px;
+color:var(--text);box-shadow:var(--shadow);transition:.18s;text-align:center}
+.pager a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none;transform:translateY(-2px)}
+.pager small{display:block;color:var(--muted);font-size:11.5px;margin-bottom:2px}
+.pager b{font-size:14.5px}
+@media (max-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:620px){.grid{grid-template-columns:1fr}}
+@media (max-width:900px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  main{padding:22px 14px 50px}
+  .hero{padding:30px 22px}
+  .idx-hero h1{font-size:32px}
+  .m-head,.m-body{padding-left:18px;padding-right:18px}
+  .topbar-in{padding:8px 14px}
+  .topnav{justify-content:flex-start;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
+  .pager{flex-direction:column}
+}
+/* ---------- 增强模块 ---------- */
+.sec figure.fig{margin:14px 0}
+.sec figure.fig img{width:100%;height:auto;border:1px solid var(--border);border-radius:12px;display:block}
+.sec figure.fig figcaption{margin-top:10px;font-size:13px;color:#475569;background:#f8fafc;
+border:1px dashed #cbd5e1;border-radius:10px;padding:11px 15px;line-height:1.7}
+.sec-qr{border:2px solid color-mix(in srgb,var(--accent) 40%,transparent);border-radius:16px;
+padding:6px 20px 12px;background:color-mix(in srgb,var(--accent) 3%,#fff)}
+.sec-dlg .sec-body p:first-of-type{background:#fef2f2;border-radius:10px;padding:10px 14px}
+.scene-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:8px}
+@media (max-width:760px){.scene-grid{grid-template-columns:1fr}}
+.scene{background:#fff;border:1px solid var(--border);border-radius:14px;padding:14px 18px;box-shadow:var(--shadow)}
+.scene b{display:block;margin-bottom:8px;font-size:14.5px}
+.scene .sc-chips{display:flex;flex-wrap:wrap;gap:6px}
+.scene .sc-chips a{font-size:12px;color:var(--muted);background:#f1f3f9;border:1px solid var(--border);
+padding:3px 10px;border-radius:99px;transition:.15s}
+.scene .sc-chips a:hover{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 35%,var(--border));text-decoration:none}
+.map-wrap{background:#fff;border:1px solid var(--border);border-radius:14px;padding:10px;box-shadow:var(--shadow)}
+.map-wrap img{width:100%;height:auto;border-radius:8px;display:block}
+/* ---------- 领域页：使用场景页签 ---------- */
+.dsc-intro{margin:2px 0 18px;color:var(--muted);font-size:14px;line-height:1.75;
+background:color-mix(in srgb,var(--accent) 5%,#fff);border:1px dashed color-mix(in srgb,var(--accent) 30%,var(--border));
+border-radius:12px;padding:12px 18px}
+.dsc-card{background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);
+padding:20px 26px;margin-bottom:16px}
+.dsc-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.dsc-no{flex:none;width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+font-weight:700;font-size:14.5px;color:var(--accent);
+background:color-mix(in srgb,var(--accent) 12%,#fff);border:1px solid color-mix(in srgb,var(--accent) 30%,#fff)}
+.dsc-card h4{margin:0;font-size:17px;color:var(--text)}
+.dsc-card .sec-body ul{list-style:none;margin:4px 0 0;padding:0}
+.dsc-card .sec-body li{position:relative;padding:8px 0 8px 20px;line-height:1.9;color:var(--text);
+border-bottom:1px dashed #eef1f6}
+.dsc-card .sec-body li:last-child{border-bottom:none}
+.dsc-card .sec-body li::before{content:"";position:absolute;left:3px;top:17px;width:7px;height:7px;border-radius:50%;
+background:color-mix(in srgb,var(--accent) 45%,#fff)}
+.dsc-card .sec-body li strong{color:var(--accent);margin-right:5px}
+a.dsc-chip{display:inline-block;padding:1px 9px;margin:0 1px;border-radius:99px;font-size:12.5px;font-weight:600;
+background:color-mix(in srgb,var(--accent) 10%,#fff);color:var(--accent);
+border:1px solid color-mix(in srgb,var(--accent) 30%,#fff);text-decoration:none;white-space:nowrap;cursor:pointer}
+a.dsc-chip:hover{background:color-mix(in srgb,var(--accent) 20%,#fff)}
+.dsc-tag{flex:none;padding:1px 10px;border-radius:99px;font-size:12px;font-weight:600;
+background:color-mix(in srgb,var(--accent) 10%,#fff);color:var(--accent);
+border:1px solid color-mix(in srgb,var(--accent) 30%,#fff)}
+.dsc-filter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.dsc-filter button{border:1px solid var(--border);background:#fff;border-radius:999px;
+padding:4px 14px;font-size:13px;color:var(--muted);cursor:pointer;font-family:inherit;line-height:1.5}
+.dsc-filter button:hover{border-color:color-mix(in srgb,var(--accent) 40%,var(--border));color:var(--accent)}
+.dsc-filter button.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+
+</style>
+</head>
+<body style="--accent:#6366f1">
+<header class="topbar"><div class="topbar-in">
+<a class="brand" href="index.html"><span class="b-ic">🧭</span>思维模型百科</a>
+<nav class="topnav">
+<a href="index.html" class="">🏠 总览</a>
+<a href="01-thinking.html" class="active">🧠 思考与思维</a>
+<a href="02-communication.html">💬 沟通表达</a>
+<a href="03-decision.html">⚖️ 决策判断</a>
+<a href="04-learning.html">📚 学习成长</a>
+<a href="05-efficiency.html">⏱️ 时间与效率</a>
+<a href="06-management.html">🎯 目标与管理</a>
+<a href="07-innovation.html">💡 创新方法</a>
+<a href="08-psychology.html">🌱 心理认知</a>
+<a href="09-persuasion.html">🎭 影响力与说服</a>
+<a href="10-critical.html">🔍 信息甄别与批判性思维</a>
+<a href="11-emotion.html">🧘 情绪与压力管理</a>
+<a href="12-systems.html">🔄 系统思考</a>
+<a href="13-parenting.html">👨‍👩‍👧 育儿理念</a>
+<a href="14-questioning.html">❓ 学会提问</a>
+<a href="15-sales.html">🤝 销售沟通</a>
+</nav>
+</div></header>
+<main>
+<div class="hero" style="--accent:#6366f1">
+<div class="hero-badge">🧠</div>
+<h1>思考与思维</h1>
+<div class="hero-en">THINKING</div>
+<p class="hero-intro">思考模型是「思考的脚手架」：面对复杂、模糊、无先例可循的问题时，它们提供结构化的思考路径，防止你被直觉带偏或陷入信息海洋。本领域与「决策判断」的边界在于：这里管的是如何把问题想透，而非在方案之间抉择。</p>
+<div class="hero-meta"><span class="pill">5 个模型</span><span class="pill">图解 · 模板 · 速查卡</span><span class="pill">页签切换</span></div>
+</div>
+<nav class="tabs"><button class="tab-btn active" data-tab="m-1-1"><b>1.1</b>第一性原理</button><button class="tab-btn" data-tab="m-1-2"><b>1.2</b>六顶思考帽</button><button class="tab-btn" data-tab="m-1-3"><b>1.3</b>金字塔原理</button><button class="tab-btn" data-tab="m-1-4"><b>1.4</b>5W2H 分析法</button><button class="tab-btn" data-tab="m-1-5"><b>1.5</b>第二序思维</button><button class="tab-btn" data-tab="sc-01"><b>🗺</b>使用场景</button></nav>
+<section class="m-card tab-panel active" id="m-1-1"><div class="m-head">
+  <div class="m-title-row"><span class="m-num">1.1</span><h2>第一性原理</h2><span class="m-en">First Principles Thinking</span></div>
+  <div class="m-oneline">“拒绝类比与惯例，把问题拆解到不可再分的基本事实，再从事实出发向上重构解决方案。”</div>
+  <div class="m-facts"><div class="fact"><span class="fk">提出者</span><span class="fv">亚里士多德（公元前 4 世纪提出概念）；埃隆·马斯克（2010 年代工程化普及）</span></div><div class="fact"><span class="fk">上手难度</span><span class="fv gold">★★★★☆</span></div><div class="fact"><span class="fk">最佳用途</span><span class="fv">突破行业惯例、成本重构、假设审计、投标差异化</span></div></div>
+</div>
+<div class="m-body">
+<div class="sec sec-fig"><h3><span class="sec-ic">📊</span>核心图解</h3><div class="sec-body"><figure class="fig"><img src="../assets/m1-1.svg" alt="第一性原理：从类比层拆到事实层，再向上重构"><figcaption>第一性原理：从类比层拆到事实层，再向上重构</figcaption></figure>
+<p><strong>怎么看</strong>：① 看顶部根节点——"驻场 6 人报价 400 万"是类比层结论，行业都这么报，但没人验证过它凭什么成立；② 看中间三连追问与底部四张绿卡——"事实还是共识、数据在哪里、拆到底了吗"把结论一路拆到物理约束、成本数据、法规条文、行为数据四类不可再分的事实，拆到这里才准停；③ 看两条出路——右侧粗箭头只从事实层向上长出"平台 + 专家"的重构方案，左侧灰色路径"别人这么报我也这么报"绕开追问直通同质化落标，这是投标失利的默认路线。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔬</span>核心原理</h3><div class="sec-body"><p>第一性原理的思想源头是亚里士多德。这位公元前 4 世纪的古希腊哲学家在《形而上学》中主张：任何严谨知识体系都应从少数不可再分、不证自明的初始命题推演——它们不能被违背或删除，后世称之为"第一性原理"。两千多年后，这套认识论被工程师重新激活：2002 年马斯克创立 SpaceX，面对"火箭动辄数千万美元"的行业报价，他把问题拆到原材料层——按伦敦金属交易所价格，航天级铝合金、钛、铜、碳纤维的采购成本仅约为整箭价格的 2%（马斯克访谈估算）；此后他在访谈中把方法总结为"用第一性原理思考，而非类比推理"，使其进入硅谷主流语汇。</p>
+<p>机制上，它是对默认思维的系统性纠偏，可拆三点：</p>
+<ul><li><span><strong>对照物是类比思维（reasoning by analogy）</strong>。心理学家菲斯克与泰勒 1984 年提出"认知吝啬鬼"（Cognitive Miser）概念：人脑默认从记忆里调取现成答案做增量修改，而非从零推演。类比思维效率极高，但答案上限被参照物锁死；第一性原理（reasoning from first principles）付出更高思考成本，换来突破上限的可能。</span></li><li><span><strong>拆解触底才算数</strong>。判断标准是再往下拆只剩物理定律、数学关系、成本数据、法规条文这类无法用"大家觉得"推翻的东西。停在"电池贵是因为工艺"这类中间层，本质仍是类比层结论。</span></li><li><span><strong>拆后必须重构</strong>。只完成"破"、不完成"立"，产出的是分析报告而非解决方案。</span></li></ul>
+<p>支撑研究方面：特沃斯基与卡尼曼 1974 年提出锚定效应（Anchoring Effect），证明先出现的数字会系统性拉偏后续判断——这正是类比思维被锚住的机制；卢钦斯（Abraham Luchins）1942 年的水罐实验揭示心理定势（Einstellung Effect）：一旦熟悉某种解法，人们会沿用旧路径，即使更简单的解法可用。马斯克拆电池是教科书式操作：2013 年前后电池组市价约 600 美元/kWh，"电池贵"是行业共识；拆到原材料层，钴、镍、铝、碳合计约 80 美元/kWh——"贵的不是材料，是组合方式"，于是有了自建超级工厂。</p>
+<p>概念边界：第一性原理是重构工具，不是否定工具。与 5 Why 的区别在方向——前者沿因果链纵向追根因，本模型横向拆构成要素再重构；与批判性思维的区别在闭环——后者只审计论证，本模型还要给出重建方案。它借用还原论（Reductionism）的拆解动作，但还原论止步于拆，本模型的完整闭环是"拆到底，再从事实出发重新搭"。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🛠️</span>使用方法</h3><div class="sec-body"><ol><li><span><strong>写下问题本身</strong>。用一句不含方案词的话描述目标："在满足招标响应要求的前提下，把安全运营服务成本压到最低"，而不是"如何优化 6 人驻场方案"——后者已把答案焊死在问题里。</span></li><li><span><strong>列出显性假设</strong>。把当前做法依赖的前提摊开、编号上白板。话术："这个结论成立，依赖哪几个前提？哪些验证过，哪些只是'行业都这样'？"</span></li><li><span><strong>逐条追问拆解</strong>。对每条假设连问："这是事实还是共识？""支撑它的数据在哪里？""若它不成立，会怎样？"直到触达四类事实：物理数学约束、成本数据、法规条文、行为数据。中间结论继续追问——"贵是因为工艺"要追到"哪道工序、贵多少、为什么"。</span></li><li><span><strong>给断言贴标签</strong>。分"事实 / 共识 / 猜测"三档：事实保留；共识标"待验证"并补路径；猜测降级为假设。</span></li><li><span><strong>从事实重构</strong>。只基于保留的事实重新推演。话术："如果今天从零开始、不受既有做法限制，我会怎么设计？"允许结论离经叛道。</span></li><li><span><strong>小成本验证</strong>。为关键假设设计最小实验：拉一个季度工单、跑一个月试点、访谈三位客户使用者。</span></li></ol>
+<p>检查清单：拆到的那一层是可验证的数据或规律，还是另一层观点？专家经验是被验证后继承，还是被情绪化抛弃？重构收益是否覆盖拆解成本？每条新假设有验证路径吗？工具建议：白板画"假设—追问树"（每条假设下列追问链与证据）；用 BOM（物料清单）思路做成本拆解表。</p></div></div>
+<div class="sec sec-tpl"><h3><span class="sec-ic">🃏</span>模板工具卡</h3><div class="sec-body"><p>假设—追问树画布（投标报价、架构选型等高杠杆决策前，对"大家都这么做"的惯例做拆解时使用）：</p>
+<div class="tbl-wrap"><table><thead><tr><th>栏</th><th>填写区</th></tr></thead><tbody><tr><td>① 惯例结论</td><td>（照抄当前做法，如"安全运营＝N 人驻场 × 人头单价"，不加修饰）</td></tr><tr><td>② 假设</td><td>（该结论依赖的前提，逐条编号；最"理所当然"的那条也要摊出来）</td></tr><tr><td>③ 追问链</td><td>（对每条假设连问：这是事实还是共识？数据在哪里？不成立会怎样？）</td></tr><tr><td>④ 证据</td><td>（只收四类：物理约束 / 成本数据 / 法规条文 / 行为数据，逐条标出处）</td></tr><tr><td>⑤ 结论</td><td>（断言贴标签：事实保留、共识待验证、猜测降级；再只用事实重构方案）</td></tr></tbody></table></div>
+<p><strong>使用规则</strong>：③ 栏没拆到可验证的事实，不得进入 ④ 栏；④ 栏拿不出出处的断言一律标"共识待验证"；⑤ 栏只准使用已被证据支持的要素，共识被推翻前旧做法可沿用。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🎯</span>适用与不适用</h3><div class="sec-body"><ul><li><span>✅ 适合：高杠杆决策前的假设审计（投标报价模型、架构选型、重大采购）；行业惯例成本高企、需结构性降本时；"大家都这么做"却没人说得清为什么的环节；资源受限、无法按惯例出牌的破局场景。</span></li><li><span>❌ 不适合：高频小决策（写周报、订会议室），拆解成本远超收益，用检查清单和习惯即可；强隐性经验领域（品牌审美、客户关系温度），硬拆会丢失隐性信息，改用专家判断加小步试错；以小时计的应急场景（如攻防处置中），先套成熟预案，事后再复盘拆解。</span></li></ul></div></div>
+<div class="sec "><h3><span class="sec-ic">📖</span>实例</h3><div class="sec-body"><p><strong>实例一：安全运营投标重构（工作场景）</strong></p>
+<p>背景：某安全集成商连续两次在省级单位"安全运营服务"投标中落标，评审反馈"方案同质化、价格偏高"。方案按惯例以"驻场工程师人头 × 单价"报价，6 人驻场一年近 400 万元，比对手高两成。</p>
+<p>过程：售前总监带队做第一性拆解。第一步列假设："安全运营必须 7×24 驻场""服务能力等于人数""告警必须人看"。第二步逐一验证：招标文件只要求"5×8 远程响应 + 重大事件 2 小时到场"，驻场并非硬指标——共识一被推翻；调阅客户公开的运营月报，重复误报占大头、可自动化处置——共识三动摇，需专家研判的只占少数。第三步重构：报价模型从"人头堆叠"改为"平台 + 专家"——SOAR 自动处置重复告警，3 名远程分析师加 1 名驻场经理替代 6 人配置。</p>
+<p>结果：报价降约三成仍有合理毛利，"以更少人力实现更快响应"成为技术评审的差异化亮点，最终中标；交付后处置时效反而缩短，人效接近翻倍。公司顺势把拆解沉淀为投标模板，报价逻辑从"比人头"变成"比效果"。</p>
+<p><strong>实例二：减脂计划（生活场景）</strong></p>
+<p>背景：36 岁的售前经理体检超重、脂肪肝预警，认定"减脂 = 办健身卡 + 每天跑步一小时"，坚持三周后因出差中断。</p>
+<p>过程：用第一性原理拆这次"失败"。"必须跑步"来自类比。拆到事实层：减脂的第一性约束是能量守恒，体重变化约等于摄入热量减去总消耗（基础代谢 + 活动消耗）；跑步只是制造热量缺口的手段之一，且他有膝伤，执行成本异常高。重构：目标从"坚持跑步"改为"维持可持续的热量缺口"——砍掉含糖饮料与夜宵、蛋白质优先；运动改为每天 20 分钟居家力量训练，保住肌肉量与基础代谢，不与出差冲突。</p>
+<p>结果：六个月减重约 9 公斤，复查指标恢复。他总结：拆到"热量缺口"这层后，问题就从"选哪种运动"变成"如何让缺口可持续"——这是惯例方案永远问不出来的一层。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔗</span>延伸与组合</h3><div class="sec-body"><p><strong>演进脉络</strong>：从亚里士多德的"第一哲学"（公元前 4 世纪），到笛卡尔 1641 年《第一哲学沉思集》的普遍怀疑，再到近代物理学从基本定律建模的传统，2010 年代经马斯克（SpaceX、Tesla）进入商业世界。常见变体：丰田 5 Why 是它的因果链版本，费米估算（Fermi Estimation）是它的数量级版本，笛卡尔怀疑法是它的哲学原型。</p>
+<p><strong>组合用法</strong>：</p>
+<ul><li><span>与 01.4 5W2H：先扫全问题边界，再对关键项做第一性拆解；</span></li><li><span>与 01.3 金字塔原理：拆出的事实层正好做塔基，"凭什么"追问与拆解动作同构；</span></li><li><span>与 07 创新方法：本模型负责定义真问题，SCAMPER、设计思维负责生成解法；</span></li><li><span>与 03 决策判断、10 信息甄别与批判性思维：共用"假设审计 + 证据分级"动作，本模型多了重构半步；</span></li><li><span>与 12 系统思考：一个纵向拆到要素之底，一个横向连反馈结构，先拆后连，避免只见零件不见整机。</span></li></ul>
+<p><strong>推荐延伸阅读</strong>：亚里士多德《形而上学》；彼得·蒂尔《从0到1》（2014），"垂直进步"论述与本模型同源；阿什利·万斯《硅谷钢铁侠》（2015），马斯克案例背景；理查德·费曼《发现的乐趣》。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">⚠️</span>常见误区</h3><div class="sec-body"><ul><li><span><strong>经验虚无主义</strong>：错误表现——把"专家都这么说"当靶子，全盘推翻经验另起炉灶，新方案漏洞百出——正确做法：把经验当"压缩包"而非敌人，它压缩着大量未及表述的真事实；拆解的目的是打开验证，验证通过的直接继承，推翻的只是伪装成事实的共识。</span></li><li><span><strong>半途而废的拆解</strong>：错误表现——追问两三层就下结论，"贵是因为工艺"仍是类比层——正确做法：继续追问"哪道工序、贵多少、为什么"，直到出现可验证的数字或条文；每条结论都要答得上"证据在哪里"。</span></li><li><span><strong>只破不立</strong>：错误表现——拆解报告列出十条"行业错觉"，却没有替代方案——正确做法：拆解只是手段，拆完必须回答"如果今天从零开始，我会怎么做"并给出重构方案与验证路径，形成闭环。</span></li><li><span><strong>高射炮打蚊子</strong>：错误表现——写周报、定例会也做假设审计，决策效率反而崩塌——正确做法：给使用设门槛，只在高金额、长影响的决策上启用；日常小决策交给检查清单和习惯。</span></li><li><span><strong>质疑变抬杠</strong>：错误表现——把"这是事实还是共识"当口头禅到处开火，只质疑不验证——正确做法：每次"我怀疑"必须附带验证路径（查什么数据、问谁、跑什么试点），否则不出口；产出应是新方案，不是新争论。</span></li></ul></div></div>
+<div class="sec sec-qr"><h3><span class="sec-ic">📌</span>速查卡</h3><div class="sec-body"><p><strong>六步</strong>：写真问题 → 摊开假设 → 问到触底 → 贴标签 → 事实重构 → 小步验证。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"它成立，依赖哪些前提？"</span></li><li><span>"这是事实，还是只是共识？"</span></li><li><span>"从零开始，你会怎么设计？"</span></li></ol>
+<p><strong>开工自检</strong>：问题藏方案词了吗 / 假设摊全了吗 / 拆到数据触底了吗 / 经验验证后继承了吗 / 重构有验证路径吗。</p>
+<p><strong>陷阱提醒</strong>：拆解是打开经验做验证，不是推翻另起炉灶——只质疑不附验证路径，就成了抬杠。</p></div></div>
+</div></section>
+<section class="m-card tab-panel" id="m-1-2"><div class="m-head">
+  <div class="m-title-row"><span class="m-num">1.2</span><h2>六顶思考帽</h2><span class="m-en">Six Thinking Hats</span></div>
+  <div class="m-oneline">“用六顶帽子把事实、情感、风险、价值、创意、流程六种视角分时切换，让全员同一时刻朝同一方向思考，避免观点混战。”</div>
+  <div class="m-facts"><div class="fact"><span class="fk">提出者</span><span class="fv">爱德华·德·博诺（Edward de Bono），1985 年</span></div><div class="fact"><span class="fk">上手难度</span><span class="fv gold">★★☆☆☆</span></div><div class="fact"><span class="fk">最佳用途</span><span class="fv">方案评审、团队决策、投标风险自查、争议性会议</span></div></div>
+</div>
+<div class="m-body">
+<div class="sec sec-fig"><h3><span class="sec-ic">📊</span>核心图解</h3><div class="sec-body"><figure class="fig"><img src="../assets/m1-2.svg" alt="六顶思考帽：六顶帽环形全景，蓝帽居顶，底部为限时走帽序列条"><figcaption>六顶思考帽：六顶帽环形全景，蓝帽居顶，底部为限时走帽序列条</figcaption></figure>
+<p><strong>怎么看</strong>：① 看环上六个节点——六种视角各有其帽、各配一句定义，蓝帽居于环顶，因为流程控制先于任何观点；② 看环心与顺时针箭头——平行思维要求全场同一时刻只戴一顶帽，换的是帽子不是人，视角轮转而人不轮转；③ 看底部时间条——蓝帽首尾包夹全程，黄帽黑帽分钟数对等、红帽最短，这正是防止批评吞没价值与直觉的限时设计。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔬</span>核心原理</h3><div class="sec-body"><p>爱德华·德·博诺（Edward de Bono）是马耳他裔医生、心理学家，曾执教于牛津、剑桥，1967 年提出"水平思维"（Lateral Thinking），1985 年在《六顶思考帽》一书中发表本模型，其 1969 年《思维的机制》中"大脑是自组织系统"的假说可视为理论底座。他批评以辩论为核心的西方思辨传统：靠否定与反驳逼近真相，判断"谁对"时高效，共同设计新方案时却制造对立——发言者捍卫观点往往不是因为观点正确，而是因为那是"他的"观点；自我（ego）与观点一旦绑定，讨论就退化为立场攻防。</p>
+<p>德·博诺的解法是<strong>平行思维</strong>（Parallel Thinking）：让所有人在同一时刻只从一个方向看问题，像探照灯轮流照向同一目标，而不是互相照射。六顶帽子就是六个思考方向的显性化符号：</p>
+<ul><li><span>⚪ <strong>白帽·事实</strong>：只谈数据与客观信息——"我们已知什么？还缺什么数据？"</span></li><li><span>🔴 <strong>红帽·情感</strong>：直觉与情绪，无需讲理由——"我对这方案就是不放心。"</span></li><li><span>⚫ <strong>黑帽·谨慎</strong>：风险、困难与隐患——"哪里最可能出问题？"</span></li><li><span>🟡 <strong>黄帽·价值</strong>：收益与可行性，且必须给出理由——"它好在哪？为什么行？"</span></li><li><span>🟢 <strong>绿帽·创造</strong>：新点子与替代方案——"还有别的做法吗？"</span></li><li><span>🔵 <strong>蓝帽·控制</strong>：管理思考流程本身——"现在该戴哪顶帽？还剩几分钟？"</span></li></ul>
+<p>机制上有三个关键设计。其一，<strong>帽子是去人格化的指令</strong>：批评只发生在"黑帽时间"，针对方案而非发言人，提出异议不必承担人际压力。其二，<strong>强制全谱系覆盖</strong>：黑帽是天然强势帽，批评显得深刻且社交上更安全，若无结构保护，黄帽与绿帽会被系统性压缩。其三，<strong>分时而非分人</strong>：传统会议各说各话、思维互相抵消，六顶帽让全场同帽同向，六种视角都被完整听一遍。</p>
+<p>实证层面需如实说明：本模型的证据主要来自实践案例而非严格的对照实验。据德·博诺培训机构的记录，ABB 曾用六顶帽把一项跨国项目讨论从 30 天压缩到 2 天，IBM、西门子等公司也将其纳入内部培训；学术界一般认为它能改善会议的参与均衡度与效率，但对决策质量的增益证据有限，宜当作流程工具而非万能方法。</p>
+<p>边界上需澄清三点：它<strong>不是性格测评</strong>——描述的是当下的思考方向而非人格类型，与 MBTI 类工具有本质区别；它<strong>不是辩论的改良版</strong>——辩论看对方、找漏洞，平行思维看问题、找方向；它也<strong>不等于头脑风暴</strong>——头脑风暴只对应绿帽的纯发散，六顶帽还包含黄、黑、红的评价与收敛节奏，是完整的思考循环。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🛠️</span>使用方法</h3><div class="sec-body"><ol><li><span><strong>指定蓝帽主持</strong>：主持人保持中立，只管流程不谈观点。开场话术："今天的议题是××，按蓝→白→绿→黄→黑→红→蓝走，每顶帽子限时 5 分钟。"</span></li><li><span><strong>蓝帽开场</strong>（2 分钟）：界定议题与产出物，议题太宽先收窄："我们要决定的是'报价下浮几个点'，不是'要不要做这个市场'。"</span></li><li><span><strong>白帽摆事实</strong>：只陈述信息，不夹判断。纠偏话术："'客户预算可能不够'是推断，请留到黑帽；白帽只说'客户预算 300 万'这类事实。"</span></li><li><span><strong>绿帽生成选项</strong>：只记录不评价："每人至少贡献一个新思路，哪怕不成熟；反对意见我记下来，留到黑帽环节处理。"</span></li><li><span><strong>黄帽找价值</strong>：必须给理由："觉得好，请说出好在哪、依据是什么。"</span></li><li><span><strong>黑帽挑风险</strong>：只针对方案："最可能坏在哪三个环节？最坏情况是什么？"</span></li><li><span><strong>红帽表直觉</strong>：每人一句、限时、免解释、免质疑："不用讲理由，此刻你的直觉是什么？"</span></li><li><span><strong>蓝帽收口</strong>（3-5 分钟）：归纳结论与行动项："结论是什么？谁在什么时间前做什么？"</span></li></ol>
+<p>序列服务于议题：评估既有方案用"白→黄→黑→绿"；激烈争端把红帽提到第二位，先摊开情绪；纯找创意则拉长绿帽、压缩黑帽。工具建议：六色便利贴或六色马克笔对应六顶帽子，发言写下来贴到对应分区；线上用飞书白板或协作文档加彩色标签；配倒计时器严格执行限时；会议桌放一张"帽子提示卡"（每帽一句话定义），新成员也能快速跟上。收尾自检：是否有人戴错帽子？红帽是否被质疑？黄帽黑帽时间是否对等？行动项是否落实到人？</p></div></div>
+<div class="sec sec-dlg"><h3><span class="sec-ic">🗣️</span>对话实录</h3><div class="sec-body"><p><strong>场景</strong>：投标方案评审会：技术/销售/交付三方僵持，主持人用六顶帽收口。</p>
+<p><strong>❌ 直觉版</strong>（否定产出、立场压人、和稀泥，三方各戴各的帽，观点混战）：</p>
+<ol><li><span>"方案写这么厚，评委根本没时间看，砍掉一半。"（否定对方产出，不给理由）</span></li><li><span>"报价再压五个点，丢单了方案再漂亮也白搭。"（立场先行，用输赢压人）</span></li><li><span>"都别吵了，先投了再说，中不中听天由命。"（和稀泥收场，无结论无行动项）</span></li></ol>
+<p><strong>✅ 模型版</strong>（按帽子要素逐句标注）：</p>
+<ol><li><span>"今晚议题只有一个：这个标的方案深度和报价结构怎么定。蓝帽先定流程——白帽 10 分钟，只摆评分办法和客户预算这类事实，不带判断。"【蓝帽定题 + 白帽摆事实】</span></li><li><span>"绿帽 10 分钟：每人至少出一个会上还没出现过的思路，反对意见先贴到黑帽栏，这一轮只记录不评价。"【绿帽：只记录不评价】</span></li><li><span>销售总监："我反对加托管运营包，客户压根没这笔预算，纯属瞎折腾。"（不配合回合：戴着黑帽闯进绿帽）</span></li><li><span>"这条记进黑帽栏，两轮之后处理。另外提醒：'客户没预算'是推断——白帽环节摆过，客户预算 380 万、含三年运营费。现在是绿帽时间，请出一个新思路。"【主持人接住：错帽归位 + 用事实纠偏，不否定人】</span></li><li><span>"黄帽：基础版加可选托管的双层结构，理由是评分办法里三年运维占 12 分，去年同类客户续约率 85%。"【黄帽：价值必须给理由】</span></li><li><span>"红帽每人一句直觉，免解释免质疑。最后蓝帽收口：主体报基础版、托管列为可选项，明早十点定稿，交付负责工期倒排。"【红帽限时 + 蓝帽收口出行动项】</span></li></ol>
+<p><strong>要点</strong>：把"谁对谁错"的立场攻防，换成"此刻该戴哪顶帽"的流程裁决——错帽发言被归位而不是被打压，僵局才有出口。</p></div></div>
+<div class="sec sec-tpl"><h3><span class="sec-ic">🃏</span>模板工具卡</h3><div class="sec-body"><p><strong>六帽主持卡</strong>（评审会、投标决策会前 5 分钟填好，主持人照单走场）：</p>
+<div class="tbl-wrap"><table><thead><tr><th>环节</th><th>会前填写</th></tr></thead><tbody><tr><td>蓝帽 · 定题</td><td>（议题收窄成一句话：拍板"报价结构"，不是"要不要做市场"）</td></tr><tr><td>白帽 · 摆事实</td><td>（3-5 条双方都认的数字：评分权重 / 预算 / 工期 / 资质门槛）</td></tr><tr><td>绿帽 · 出选项</td><td>（规定每人出几个新思路；备好"只记录不评价"提示牌）</td></tr><tr><td>黄帽 · 讲价值</td><td>（写下追问栏：好在哪？凭什么行？）</td></tr><tr><td>黑帽 · 挑风险</td><td>（分钟数与黄帽对等；风险只对方案，不点名）</td></tr><tr><td>红帽 · 表直觉</td><td>（每人一句、免解释；备好收尾句"谢谢，不追问理由"）</td></tr><tr><td>蓝帽 · 收口</td><td>（结论 / 行动项 / 责任人与时限，缺一不算收口）</td></tr></tbody></table></div>
+<p><strong>使用规则</strong>：序列服务议题——争端议题把红帽提前到白帽之后，评估既有方案可压缩绿帽；黑帽超时由蓝帽当场叫停，黄黑分钟数必须对等。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🎯</span>适用与不适用</h3><div class="sec-body"><ul><li><span>✅ 适合：多人参加、观点混杂的方案评审会与投标决策会；销售、技术、交付立场冲突的内部协调；售前交流前的"客户会问什么"预演；换房、择校、老人赡养这类情绪与事实搅在一起的家庭决策。</span></li><li><span>❌ 不适合：需要深度专业对抗的技术路线对垒（用结构化辩论或红蓝对抗更充分）；两人以下的简单沟通（直接谈更快）；争分夺秒的应急响应（跳过流程）；纯发散的早期头脑风暴（直接用头脑风暴更纯粹）。</span></li></ul></div></div>
+<div class="sec "><h3><span class="sec-ic">📖</span>实例</h3><div class="sec-body"><p><strong>工作实例：等保三级整改项目的投标评审会</strong>。投标前三天召开方案评审会：技术经理主张全量改造，销售担心报价太高丢单，交付负责人认为工期太激进，僵持不下。主持人启动六顶帽：白帽 10 分钟列出招标合规条款、客户资产清单与历史报价区间；绿帽要求每人至少提一个新思路，产出"基础合规、增强、托管运营"三个方案；黄帽发现托管版能带来三年持续服务收入；黑帽集中挑刺——增强版需采购新设备，供货周期 45 天，赶不上招标文件要求的实施工期；红帽每人一句直觉，销售说"客户其实就想要个稳妥过测评的答案"；蓝帽收口：确定"基础合规版为主体、增强项列为可选项"的双层报价。原定两小时的争论 50 分钟收口，最终以低于客户预算 8% 的报价中标，毛利率守住了底线。</p>
+<p><strong>生活实例：要不要把独居的父亲接来同住</strong>。张家兄妹为此开过两次家庭会，都不欢而散：哥哥主张接来同住，"尽孝不能等"；嫂子担心住不开、矛盾多；妹妹怕父亲离开熟悉环境。第三次家庭会，妹妹提议用六顶帽：先戴红帽，每人一句直觉——哥哥说"我怕别人说我们不孝"，嫂子说"我怕伺候不好反而结怨"，情绪摊开后气氛松了下来。白帽列事实：父亲 72 岁，患高血压，老家三甲医院车程 40 分钟；哥哥家是三居室，同小区有空置两居室出租。绿帽给出四个选项：同住、同小区另租、老宅适老化改造加每日探视、养老社区。黄帽黑帽逐项评估：同住省成本但双方没有退让空间；同小区租住既独立又能照应，月租约 3500 元。蓝帽收口：先租一年试住，父亲保留老家房产和生活半径。90 分钟的会第一次没有争吵收场。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔗</span>延伸与组合</h3><div class="sec-body"><p>六顶帽脱胎于德·博诺 1967 年的水平思维，1985 年成书后，他又开发了面向中小学的 CoRT 思维课程与企业培训体系，模型从个人思考法演变为标准会议流程。常见变体：个人决策用的"六帽自问清单"（独自决策时按白→绿→黄→黑→红逐帽自问）、课堂讨论用的六色便利贴法。</p>
+<p>组合上，六顶帽负责"收集视角"，是其他模型的天然入口：评审会产出的散装素材，用 <strong>01.3 金字塔原理</strong>组织成投标方案的论证结构；黄帽黑帽的评估结论，交给 <strong>03 决策判断</strong>的决策矩阵量化打分；绿帽卡壳时，引入 <strong>07 创新方法</strong>的 SCAMPER 提示词激发思路；黑帽识别的风险，用 <strong>12 系统思考</strong>追溯反馈结构、判断是否系统性风险；售前预演中用六帽推演"客户会戴哪顶帽子"，再结合 <strong>09 影响力与说服</strong>与 <strong>15 销售沟通</strong>的方法逐帽回应。</p>
+<p>延伸阅读：《六顶思考帽》（爱德华·德·博诺，1985）；《严肃的创造力》（Serious Creativity，同作者，1992，操作细节更全）。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">⚠️</span>常见误区</h3><div class="sec-body"><ul><li><span><strong>帽子变成人的标签</strong>：给同事贴"他就是黑帽型人格"的标签，把思考模式当性格分类——帽子只描述当下的思考方向，主持人每轮换帽时应重申"六顶帽人人轮着戴"。</span></li><li><span><strong>跳过红帽</strong>：认为谈情绪不专业而砍掉红帽，结果情绪化整为零，渗进黑帽的攻击性发言里——红帽限时、免解释、免质疑，情绪被显性承认后，反而不再污染后续讨论。</span></li><li><span><strong>绿帽被打断</strong>：新点子刚出口就被"这不行""成本太高"掐灭，从此无人愿意发散——主持人把反对意见记下来留到黑帽环节，绿帽期间只记录不评价。</span></li><li><span><strong>黑帽超时失控</strong>：批评显得深刻、发言踊跃，黑帽越拖越长，黄帽绿帽被挤占——给黑帽设定与黄帽对等的时间上限，用倒计时严格执行。</span></li><li><span><strong>顺序僵化</strong>：任何议题都套同一序列——序列服务议题：争端议题红帽提前，发散议题延长绿帽，评估既有方案可压缩绿帽直入黄黑。</span></li></ul></div></div>
+<div class="sec sec-qr"><h3><span class="sec-ic">📌</span>速查卡</h3><div class="sec-body"><p><strong>七步</strong>：蓝定题 → 白摆事实 → 绿出选项 → 黄讲价值 → 黑挑风险 → 红表直觉 → 蓝收口。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"现在全场只戴白帽，先摆事实。"</span></li><li><span>"这条反对记入黑帽栏，绿帽先出新思路。"</span></li><li><span>"红帽时间：每人一句直觉，免讲理由。"</span></li></ol>
+<p><strong>开工自检</strong>：定了主持人吗 / 议题一句话了吗 / 黄黑对等吗 / 红帽留位了吗 / 有行动项吗。</p>
+<p><strong>陷阱提醒</strong>：有人赖在黑帽里不停挑刺时，别接招，宣告换帽即可——"风险已记录，现在全场戴黄帽"。</p></div></div>
+</div></section>
+<section class="m-card tab-panel" id="m-1-3"><div class="m-head">
+  <div class="m-title-row"><span class="m-num">1.3</span><h2>金字塔原理</h2><span class="m-en">Pyramid Principle</span></div>
+  <div class="m-oneline">“用"结论先行、以上统下、归类分组、逻辑递进"四原则组织表达，先给答案再给理由，让观点如金字塔般层层支撑。”</div>
+  <div class="m-facts"><div class="fact"><span class="fk">提出者</span><span class="fv">芭芭拉·明托（Barbara Minto），麦肯锡，1973 年</span></div><div class="fact"><span class="fk">上手难度</span><span class="fv gold">★★★☆☆</span></div><div class="fact"><span class="fk">最佳用途</span><span class="fv">安全方案与投标、项目汇报、售前交流、向上沟通</span></div></div>
+</div>
+<div class="m-body">
+<div class="sec sec-fig"><h3><span class="sec-ic">📊</span>核心图解</h3><div class="sec-body"><figure class="fig"><img src="../assets/m1-3-pyramid.svg" alt="金字塔原理：先给答案，再给理由"><figcaption>金字塔原理：先给答案，再给理由</figcaption></figure>
+<p><strong>怎么看</strong>：① 看塔尖——全文只有一个总结论，且必须是能被反对的"观点句"，不是"技术方案"这类类别标签；② 看两条验证路径——自上而下问"凭什么"，每层都要答得上，自下而上问"所以呢"，下层事实必须撑得起上层观点；③ 看塔基——踩不到可核查事实（数据、资质、案例）的塔是空塔，答辩一问就塌。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔬</span>核心原理</h3><div class="sec-body"><p>芭芭拉·明托（Barbara Minto）毕业于哈佛商学院，1963 年加入麦肯锡，是公司最早的女性顾问之一。她发现顾问的备忘录常让人读不懂——不在文笔，而在结构。1966 年起她在伦敦分公司培训写作，1973 年将方法结集为《金字塔原理》（The Pyramid Principle），此后成为麦肯锡新人必修与商务写作通用标准。</p>
+<p>明托的核心洞察是：<strong>表达顺序应服从接收方的理解规律，而非思考者的探索顺序</strong>。她援引认知心理学两个结论：</p>
+<ul><li><span><strong>短期记忆容量有限</strong>：乔治·米勒（George A. Miller）1956 年提出"神奇的数字 7±2"——人一次能保持的组块约 7±2 个（Nelson Cowan 2001 年修正为约 4 个），因此每层要点不宜超过 3-5 个。</span></li><li><span><strong>大脑会自动寻找概括关系</strong>：人听到零散信息会本能预测"接下来是什么"并自动归类，格式塔心理学（Gestalt）称之为完形倾向——表达顺应它，理解成本最低。</span></li></ul>
+<p>由此得到四条原则：</p>
+<ol><li><span><strong>结论先行</strong>：每层先给观点再给支撑，答案放在开头。</span></li><li><span><strong>以上统下</strong>：任一层论点是对下一层的概括，塔尖即全文总论点。</span></li><li><span><strong>归类分组</strong>：同一层要点属于同一逻辑范畴。</span></li><li><span><strong>逻辑递进</strong>：同层要点按时间、结构或重要性排序，而非想到哪写到哪。</span></li></ol>
+<p>组内支撑只有两种：<strong>演绎</strong>（大前提→小前提→结论，说服力强但一环断则全盘输）与<strong>归纳</strong>（并列证据推出结论，容错性好）；商务表达宜用归纳式——单条证据被质疑，结论不至于崩塌。</p>
+<p>边界上：它是<strong>输出的语法，不是思考的全部</strong>——思考可发散，落笔前必重排；它与 <strong>MECE</strong>（相互独立、完全穷尽）同源，即横向分组的检验尺；它与大纲、思维导图有别——大纲各级是"类别标签"，金字塔每一级必须是"观点句"（如"功能覆盖招标要点"）；思维导图管发散，金字塔管收敛。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🛠️</span>使用方法</h3><div class="sec-body"><ol><li><span><strong>写序言（SCQA）</strong>：用"情境—冲突—疑问—回答"开场，模板："系统稳定运行三年（情境）；但等保测评提前、涉及六个系统（冲突）；如何一次通过且不中断业务（疑问）？核心建议是……（回答）。"</span></li><li><span><strong>自上而下搭塔</strong>（结论先定）：写塔尖，按 MECE 拆出 2-4 个一级支撑，逐层下拆到事实层（数据、资质、案例）。</span></li><li><span><strong>自下而上搭塔</strong>（素材先行）：罗列要点，按"同一维度"归堆，每堆提炼一句概括，逐级上抛塔尖。话术："这几条共同说明……"</span></li><li><span><strong>纵向往返检验</strong>：自下而上问"<strong>所以呢？</strong>"——下层推不出上层即概括过度；自上而下问"<strong>凭什么？</strong>"——答不上就补证据，补不上就撤论点。</span></li><li><span><strong>横向检查排序</strong>：同层要点有无重叠（不 ME）、遗漏（不 CE）；能否按时间、结构或重要性排序——"找不到顺序"常是分组错了。</span></li></ol>
+<p><strong>成稿清单</strong>：第一段是否含完整结论；各级标题是否为结论句；任一层要点是否不超过 5 个；正文是否不超过 3 层、深层证据入附件。</p>
+<p><strong>工具建议</strong>：Word 大纲视图适合搭塔；PPT 的"一页一句话标题"（标题连读即摘要）是最日常的练习。</p></div></div>
+<div class="sec sec-tpl"><h3><span class="sec-ic">🃏</span>模板工具卡</h3><div class="sec-body"><p>搭塔工作表（复制即可填写）：</p>
+<div class="tbl-wrap"><table><thead><tr><th>步骤</th><th>填写区</th></tr></thead><tbody><tr><td>① 塔尖句</td><td>（谁）在（什么范围）做到（什么结果），凭什么选我们——一句话</td></tr><tr><td>② 支撑理由一</td><td>观点句，不超过 20 字</td></tr><tr><td>③ 支撑理由二</td><td>观点句，不超过 20 字</td></tr><tr><td>④ 支撑理由三</td><td>观点句，不超过 20 字</td></tr><tr><td>⑤ 证据清单</td><td>每条理由 ≥ 2 个：数据 / 资质 / 案例，标注可核查来源与页码</td></tr><tr><td>⑥ MECE 自检</td><td>三条理由有重叠吗（不 ME）？有遗漏吗（不 CE）？各级标题连读能还原论证吗？</td></tr></tbody></table></div></div></div>
+<div class="sec "><h3><span class="sec-ic">🎯</span>适用与不适用</h3><div class="sec-body"><ul><li><span>✅ 适合：安全方案与投标文件编写（评委限时浏览、按点给分）、项目与风险汇报、售前交流与宣讲、邮件与向上沟通——一切"听众关心结论、需快速说服"的场合。</span></li><li><span>❌ 不适合：叙事与情感表达（悬念即体验，结论先行毁掉节奏，宜用叙事弧线、结尾点题）；头脑风暴（先套结构会扼杀发散，宜先发散后收口）；坏消息传达（直接甩结论易引发对抗，宜先摆事实共情、再给判断）。</span></li></ul></div></div>
+<div class="sec "><h3><span class="sec-ic">📖</span>实例</h3><div class="sec-body"><p><strong>实例一：等保投标方案的目录重构（工作场景）</strong></p>
+<p>背景：某安全公司投标等保三级整改项目，方案初稿 120 余页，目录按"公司介绍→产品→架构→流程"平铺；上轮落标，评委只说"优势没讲清楚"，距截标仅 5 天。</p>
+<p>过程：售前带队用金字塔重构：塔尖定为"我司是本项目风险最小、长期价值最大的选择"，下拆产品能力、同类经验、交付保障三个支撑，各自落到可核查事实（功能覆盖招标全部需求点、同行业等保三级案例等），每页标题改成结论句，如"检测能力覆盖招标全部 47 项要求"。</p>
+<p>结果：正文压到 80 页，评委沿标题连读 10 分钟即可还原论证链，技术分排名第一——金字塔没增加新证据，只是把证据放到评委注意力最聚焦处。</p>
+<p><strong>实例二：装修预算的家庭会议（生活场景）</strong></p>
+<p>背景：装修公司全包报价 42 万，超预算上限三成；以往类似讨论越谈越乱，两小时没有结论。</p>
+<p>过程：丈夫先搭塔再开会。塔尖："分两期装：先做厨卫和主卧，客厅留到明年，总价控制在 33 万内。"支撑：现金流（今年只付 20 万）、需求（厨卫天天用、客厅闲置）、时机（年底人工费上浮）。妻子只质疑"时机"，当场查价后折中：主材今年锁价、人工明年再签。</p>
+<p>结果：20 分钟达成一致——分歧收窄到单条证据的验证，而非整场混战。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔗</span>延伸与组合</h3><div class="sec-body"><ul><li><span><strong>演进与变体</strong>：明托 2002 年再版《The Minto Pyramid Principle》；SCQA 衍生出多种开场变体；"电梯法则"（30 秒讲清方案）本质是塔尖训练，"空·雨·伞"（事实→解读→行动）是其极简版。</span></li><li><span><strong>组合用法</strong>：与本领域 5W2H 组合，一管输入、一管输出；与 02 沟通表达的 PREP 组合，作即席发言的轻量版；与 12 系统思考组合，一个定骨架、一个补因果回路；与 10 信息甄别与批判性思维组合，读报告时反向套用、追问"凭什么"，快速识别论证漏洞。</span></li><li><span><strong>延伸阅读</strong>：《金字塔原理》（芭芭拉·明托）；《麦肯锡教我的写作武器》（高杉尚孝）。</span></li></ul></div></div>
+<div class="sec sec-cmp"><h3><span class="sec-ic">⚖️</span>易混淆辨析</h3><div class="sec-body"><p>与 <strong>PREP 结构化表达（2.5）</strong> 的一句话区分：金字塔管整篇文档的骨架（多层支撑的静态结构），PREP 管 30 秒即席发言（单层小闭环）；前者是写作架构，后者是说话模板。</p>
+<div class="tbl-wrap"><table><thead><tr><th>维度</th><th>金字塔原理</th><th>PREP 结构化表达</th></tr></thead><tbody><tr><td>使用场景</td><td>文档、方案、汇报材料</td><td>即席发言、快速表态</td></tr><tr><td>结构</td><td>多层级、可向下延伸</td><td>单层四步、首尾闭合</td></tr><tr><td>训练目标</td><td>想清楚、写清楚</td><td>张口就能说</td></tr></tbody></table></div></div></div>
+<div class="sec "><h3><span class="sec-ic">⚠️</span>常见误区</h3><div class="sec-body"><ul><li><span><strong>结论先行变成立场先行</strong>：先拍脑袋定论、再倒找证据——塔尖必须经得起逐层"凭什么"检验，答不上先修结论而非补说辞，否则是给确认偏误（Confirmation Bias）开绿灯。</span></li><li><span><strong>金字塔堆的是名词不是观点</strong>：各级标题写成"技术方案"等类别标签，看似有结构、实则无论证——每级应是判断句，连读能还原全文逻辑。</span></li><li><span><strong>层数过深、细节喧宾夺主</strong>：正文铺到四五层，听众第二层就失焦——保持 2-3 层，更深的证据入附件，答疑时取用。</span></li><li><span><strong>伪 MECE</strong>："产品好、服务好、价格好"内部重叠——分组前先统一维度（如按评标打分项），再过"相互独立、完全穷尽"两道检验。</span></li><li><span><strong>不分场合结论先行</strong>：讲故事、头脑风暴、坏消息也硬套——叙事要悬念，发散要留白，坏消息要先共情；金字塔是默认项，不是唯一项。</span></li></ul></div></div>
+<div class="sec sec-qr"><h3><span class="sec-ic">📌</span>速查卡</h3><div class="sec-body"><p><strong>五步</strong>：定塔尖 → MECE 拆支撑 → 逐层下探到事实 → 向上问"所以呢" → 向下问"凭什么"。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"一句话说，我们的建议是……"</span></li><li><span>"这三条共同说明……"</span></li><li><span>"凭什么？证据在第 X 页。"</span></li></ol>
+<p><strong>开工自检</strong>：第一段有完整结论吗 / 各级标题是判断句吗 / 每层要点 ≤ 5 个吗 / 正文不超过 3 层吗 / 塔基是可核查事实吗。</p>
+<p><strong>陷阱提醒</strong>：先有结论再倒找证据 = 给确认偏误开绿灯——塔尖必须经得起逐层"凭什么"检验，答不上先修结论，而不是补说辞。</p></div></div>
+</div></section>
+<section class="m-card tab-panel" id="m-1-4"><div class="m-head">
+  <div class="m-title-row"><span class="m-num">1.4</span><h2>5W2H 分析法</h2><span class="m-en">5W2H Framework</span></div>
+  <div class="m-oneline">“用 What/Why/Who/When/Where/How/How much 七问扫描一件事，暴露盲区，把模糊任务变成可执行、可验收的描述。”</div>
+  <div class="m-facts"><div class="fact"><span class="fk">提出者</span><span class="fv">古罗马修辞学"七种情境"（赫尔玛戈拉斯，公元前 2 世纪）；现代形态定型于二战前后美军管理实践</span></div><div class="fact"><span class="fk">上手难度</span><span class="fv gold">★☆☆☆☆</span></div><div class="fact"><span class="fk">最佳用途</span><span class="fv">需求澄清、任务布置与交接、计划完整性检查、事件事实采集</span></div></div>
+</div>
+<div class="m-body">
+<div class="sec sec-fig"><h3><span class="sec-ic">📊</span>核心图解</h3><div class="sec-body"><figure class="fig"><img src="../assets/m1-4.svg" alt="5W2H 分析法：中心任务＋七问放射卡，一问一卡一填空"><figcaption>5W2H 分析法：中心任务＋七问放射卡，一问一卡一填空</figcaption></figure>
+<p><strong>怎么看</strong>：① 看中心圆与七根辐条——任务居中、七问向外放射，七个维度近似正交，任何一问空着，其余六问答得再满也补不上这块盲区；② 看每张卡里的下划线——下划线即信息缺口，答案必须落到人名、日期、数字这类“物证级”实词，译不出的当场标记；③ 看副标题的三组分法——What／Why 定“事”、Who／When／Where 定“坐标”、How／How much 定“路径与代价”，扫盘时按组核对，哪组整组发虚就重点补问。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔬</span>核心原理</h3><div class="sec-body"><p>5W2H 的血统远比教科书古老：公元前 2 世纪，古希腊修辞学家赫尔玛戈拉斯（Hermagoras）提出论证须考察七种"情境"（circumstances）——何人、何事、何时、何地、何因、如何、以何手段。现代形态一般认为定型于二战期间美军管理实践，后经日本质量管理界推广，在 5W1H 上加 How much 成 5W2H。</p>
+<p>机制有三。<strong>其一，维度正交。</strong> 5W2H 把混沌的事切成七个近似正交（orthogonal）的维度：What/Why 管"事"，Who/When/Where 管"坐标"，How/How much 管"路径与代价"；一维缺漏无法被其他维补偿——讲清"做什么"不等于讲清"谁验收、何时交"。<strong>其二，清单对抗认知惯性。</strong> 克鲁格兰斯基（Kruglanski）20 世纪 80 年代末提出"认知闭合需求"（need for closure）：人在不确定时急于拿确定答案而过早停止搜集；卡德斯（Kardes）等人 20 世纪 90 年代起的"遗漏忽视"（omission neglect）研究发现人基于残缺信息照样形成判断且自信不减。大脑天生"问不全"，清单强迫思考在"想闭合"处再停一轮——2009 年一项 8 家医院研究（Haynes 等）显示，手术安全清单使并发症与死亡率显著下降——没有新技术，只是问全了该问的。<strong>其三，Why 与 How much 是两道闸。</strong> 卡尼曼与特沃斯基 1979 年描述的"计划谬误"（planning fallacy）指出，人系统性低估时间成本，When/How much 正是强制校准；Why 则防止"手段目的化"——这是返工与需求变更的常见源头。</p>
+<p>边界：它是完整性扫描工具而非深度分析工具——保证"要素齐"而非"因果清"，后者是 5 Why 与鱼骨图的领地；它常被与拉斯维尔 1948 年的传播学"5W 模式"混淆，后者并非提问清单；它更非填表练习，答案须落到人名、日期与数字。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🛠️</span>使用方法</h3><div class="sec-body"><ol><li><span><strong>起"一句话事名"。</strong> 把要描述的事压成一句话，如"9 月底前完成 XX 医院等保整改并过测评"——这句写歪，后面全歪。</span></li><li><span><strong>七问逐项作答，答案要"物证级"。</strong> 话术："关于 Who——责任人是____，验收人是____"，每空须有实词。</span></li><li><span><strong>含糊词当场"翻译"。</strong> "尽快"译成日期，"相关人员"译成名字，"配合"译成动作；译不出处即信息缺口。</span></li><li><span><strong>Why 至少问两层。</strong> "您为什么做？""背后又是为了什么？"第二层答案常异于第一层，决定方案方向。</span></li><li><span><strong>How much 写成验收标准。</strong> 如"闭环率 100%、测评 75 分以上且无高危项"，能交第三方复现才算数。</span></li><li><span><strong>空白项写"未定＋决策人＋期限"。</strong> 如"云上审计设备未定，由王主任 8 月 10 日前定"而非"待定"。</span></li><li><span><strong>双向使用。</strong> 布置任务用它写任务书；接受任务时反向核对："我复述一遍，您看对不对"</span></li></ol>
+<p>收尾自查：责任是否唯一？日期是否到天？标准能否第三方复核？工具上，一张七列 Excel 表即可，可嵌入任务书与纪要首页。</p></div></div>
+<div class="sec sec-tpl"><h3><span class="sec-ic">🃏</span>模板工具卡</h3><div class="sec-body"><p><strong>七问检查卡</strong>（接任务、布置任务、动笔写方案或标书交付物清单前，花三分钟逐格填一遍）：</p>
+<div class="tbl-wrap"><table><thead><tr><th>七问</th><th>物证级答案</th></tr></thead><tbody><tr><td>What 做什么</td><td>（对象＋结果：把____做到____）</td></tr><tr><td>Why 为什么做</td><td>（为了____；背后又为了____——至少问两层）</td></tr><tr><td>Who 谁执行谁验收</td><td>（执行：____；验收：____——写具体人名，不写“相关”）</td></tr><tr><td>When 何时</td><td>（日期到天：____前完成，____前验收）</td></tr><tr><td>Where 在哪范围</td><td>（覆盖____，不含____——边界写清，防范围蔓延）</td></tr><tr><td>How 怎么做</td><td>（实施路线：已有____，新增____）</td></tr><tr><td>How much 花多少钱</td><td>（预算≤____万；验收标准____，须可第三方复核）</td></tr><tr><td>空白项</td><td>（未定＋决策人＋期限，如“测评机构未定，李主任 8 月 8 日前定”）</td></tr></tbody></table></div>
+<p><strong>使用规则</strong>：每格必须落到人名、日期、数字等实词，译不出的一律按“未定＋决策人＋期限”补位；接任务时反向使用——填完向布置人复述一遍，请其确认。</p>
+<p><strong>模糊任务 vs 5W2H 任务</strong>（对照小条）：</p>
+<div class="tbl-wrap"><table><thead><tr><th>模糊说法</th><th>过筛后</th></tr></thead><tbody><tr><td>“方案抓紧改一下”</td><td>“7 月 12 日 18:00 前交 V2 版”——When</td></tr><tr><td>“这事你盯着就行”</td><td>“张工盯实施，周经理周五验收”——Who</td></tr><tr><td>“安全上再加强一些”</td><td>“互联网出口上双机防火墙，预算 12 万内”——What＋How much</td></tr></tbody></table></div></div></div>
+<div class="sec "><h3><span class="sec-ic">🎯</span>适用与不适用</h3><div class="sec-body"><ul><li><span>✅ 适合：售前需求澄清与报价访谈；任务布置与交接（任务书、纪要）；投标文件交付物与实施计划的完整性自查；安全事件初步事实采集；个人计划（装修、旅行等）。</span></li><li><span>❌ 不适合：根因分析——改用 5 Why 追问法或鱼骨图；高度不确定的创新探索——先用小成本实验探路；深度权衡——改用 03 决策判断领域的模型。</span></li></ul></div></div>
+<div class="sec "><h3><span class="sec-ic">📖</span>实例</h3><div class="sec-body"><p><strong>工作实例：售前需求澄清——"帮我们做个安全整改"。</strong> 背景：三甲医院信息科主任来电："帮我做个安全整改"，范围预算一概没讲。过程：售前 40 分钟电话会逐项问——What：HIS 与新上线互联网诊疗平台，等保三级；Why：互联网诊疗须接监管平台，9 月底前过备案测评，否则下线；Who：验收人是信息科主任与测评机构；When：8 月中旬完成整改、9 月初进测评；Where：本地机房两套系统＋公有云；How：客户已有防火墙，缺日志审计与堡垒机；How much：预算上限 40 万，验收为测评 75 分以上、无高危项。结果：答卷成一页回执请客户确认，当场补正"云上不用管"的误解，据此报 36.8 万"整改＋托管"中标；按"打补丁"报 8 万则必亏。</p>
+<p><strong>生活实例：家庭装修的七问表。</strong> 背景：夫妻俩拿到 89 平新房，初次沟通总觉得"还有事没说清"。过程：第二次沟通前先填七问表——What：89 平两居、拎包入住；Why：自住三年后出租，耐用易维护优先于造型；Who：老人盯工地，夫妻双周验收；When：避开 6 月雨季做水电，十一前完工；Where：预算重点投厨卫；How：半包、主材自购；How much：总预算 25 万、硬装上限 15 万，另留 10% 备用金。结果：设计师给出半包 14.8 万、工期 90 天的方案；三次追加均对照表中 Why 取舍，超支约 8000 元，仍在备用金内。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔗</span>延伸与组合</h3><div class="sec-body"><p><strong>变体与演进</strong>：从古罗马七种情境、吉卜林"六个诚实的仆人"到管理领域的 5W1H、5W2H，演进逻辑是"往清单里加最易漏的维度"——6W2H 加 Which（选路径），5W3H 加 How many（数量）；安全从业者不妨自加一问 Risk（风险）——最可能在哪里出事？</p>
+<p><strong>与百科其他模型的组合</strong>：× 金字塔原理（01.3），七问"采全"、金字塔"讲清"；× 5 Why 追问法，先画边界再挖根因；× SMART（06 目标与管理），When/How much 据此落地；× SPIN（15 销售沟通）挖动机、5W2H 收事实。</p>
+<p><strong>推荐延伸阅读</strong>：《清单革命》（阿图·葛文德）；《思考，快与慢》（丹尼尔·卡尼曼）——理解计划谬误即理解 When/How much 的价值。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">⚠️</span>常见误区</h3><div class="sec-body"><ul><li><span><strong>当深度分析工具用</strong>：答完七问就宣布"问题清楚了"——七问只保证信息齐整，因果须另挖；它是体检登记表，不是手术刀。</span></li><li><span><strong>Why 只问一层</strong>：把客户的表面指令当真实需求，字面执行后大量返工——至少追问两层，区分"任务"与"目的"。</span></li><li><span><strong>How much 缺席或含糊</strong>：任务书只写"做什么"，不写花多少钱、何标准算完成——时间与预算须开工前锁定，否则交付各执一词。</span></li><li><span><strong>填表式敷衍</strong>：为填满表格写"待定""领导协调""尽快"——含糊词等于没答；填不出的写"未定＋决策人＋期限"，把空白变成行动。</span></li><li><span><strong>闭门造车式自答</strong>：一个人凭想象填完七问，把猜测当事实——答案应来自客户与当事人，关键项须书面确认。</span></li></ul></div></div>
+<div class="sec sec-qr"><h3><span class="sec-ic">📌</span>速查卡</h3><div class="sec-body"><p><strong>四步</strong>：一句话定事名 → 七问逐格填实词 → 含糊词当场翻成人名、日期、数字 → 空白写「未定＋决策人＋期限」。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>“我按七问复述一遍，您随时打断。”</span></li><li><span>“您说的‘尽快’，最晚是哪一天？”</span></li><li><span>“这一项由谁、哪天前定下来？”</span></li></ol>
+<p><strong>开工自检</strong>：事名能一句说清 / Why 问到第二层 / 每格都是实词 / 日期精确到天 / 标准可复核。</p>
+<p><strong>陷阱提醒</strong>：七格填满只是开工门槛，不等于问题已看清——因果与根因，另用 5 Why 去挖。</p></div></div>
+</div></section>
+<section class="m-card tab-panel" id="m-1-5"><div class="m-head">
+  <div class="m-title-row"><span class="m-num">1.5</span><h2>第二序思维</h2><span class="m-en">Second-Order Thinking</span></div>
+  <div class="m-oneline">“不满足于看清行动的直接结果，持续追问"然后呢"，把选择的连锁后果一并算进决策总账。”</div>
+  <div class="m-facts"><div class="fact"><span class="fk">提出者</span><span class="fv">巴斯夏（Frédéric Bastiat，1850，思想源头）；霍华德·马克斯（Howard Marks，2011，正式命名）</span></div><div class="fact"><span class="fk">上手难度</span><span class="fv gold">★★★☆☆</span></div><div class="fact"><span class="fk">最佳用途</span><span class="fv">重大决策评估、投标报价策略、制度与激励设计、方案评审找隐患</span></div></div>
+</div>
+<div class="m-body">
+<div class="sec sec-fig"><h3><span class="sec-ic">📊</span>核心图解</h3><div class="sec-body"><figure class="fig"><img src="../assets/m1-5.svg" alt="第二序思维：免费送检测换签单的三层后果链棋树"><figcaption>第二序思维：免费送检测换签单的三层后果链棋树</figcaption></figure>
+<p><strong>怎么看</strong>：① 看三列颜色的走向——一阶清一色蓝盒"好账"，越往右红盒越密，说明甜头集中在一阶、代价摊在二三阶；② 看三条红色支路的来源——客户预期改变、对手跟进、资源挤占，最贵的二阶后果大半不在自己身上，而在别人的反应里；③ 看两列表头的"然后呢？"——每跨一层连问一声，链条推到三阶才收口，追问停在二阶常常漏掉市场级的账。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔬</span>核心原理</h3><div class="sec-body"><p>思想源头是法国经济学家巴斯夏 1850 年的《看得见的与看不见的》：顽童砸碎面包店玻璃，围观者只看到玻璃匠有了生意，看不到店主本要用这笔钱买新鞋——净财富反而减少。黑兹利特 1946 年《一课经济学》将其提炼为戒律：不能只看即期效应，还要追踪长期效应与所有群体的得失。1936 年，社会学家默顿提出"非预期后果"（unintended consequences）——目的明确的行动会产生未曾预料的后果。2011 年，投资家霍华德·马克斯在《投资最重要的事》中命名为"第二层思维"（second-level thinking）：第一层说"这是家好公司，买它"；第二层说"人人都认为它是好公司，所以它不便宜，该卖"。</p>
+<p>机制上有三点。其一，任何行动都有两本账：第一序结果直接、即时、可见——降价赢订单、加班赶方案；第二序结果是它触发的新变化——客户价格预期被锚定、团队疲劳在下个项目爆发。第一序思维止步于第一本账，第二序思维要把后面的账也摆上桌。其二，二阶后果藏在三处：他人的反应（对手跟进、下属应付）、激励结构的改变（考核什么就得到什么）、预期的自我调整（承诺出口，各方重新布局）。其三，多数人停在第一层：直接结果具体、立刻兑现，二阶后果抽象、滞后、分散——行为经济学"时间贴现"（temporal discounting）研究表明，近期收益的感知权重远高于远期代价；按卡尼曼《思考，快与慢》（2011）的划分，第二序须由系统 2 刻意调用。</p>
+<p>边界上有三处易混：它不是风险规避——复利、信任、学习曲线都是正面二阶后果，反对的不是行动，而是"只算一阶账"；它不等于"想得远"——长期主义拉长时间维度，第二序下钻因果链深度；它也不同于系统思考——前者看结构与回路如何决定行为，它追踪单个决策的后果逐级传导，而风险分析问"哪里会出错"，它还要问"一切按计划成功之后，会开启什么"。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🛠️</span>使用方法</h3><div class="sec-body"><ol><li><span><strong>写下动作与一阶结果</strong>。话术："如果我做 X，直接得到 Y。"不落纸面的预期，常是"感觉不错"这类无法检验的模糊账。</span></li><li><span><strong>连问三声"然后呢"</strong>。对一阶结果逐级追问，每层答案单独成行，直到不再出现重要新变化。话术："客户接受这个低价——然后呢？明年续约他怎么出价？"</span></li><li><span><strong>按干系人扫一遍</strong>。二阶后果大半藏在别人的反应里：客户、对手、交付团队、上级、监管，谁会因此改变行为？</span></li><li><span><strong>给每条后果贴标签</strong>：方向（得/失）、概率（高/中/低）、时点（立即/本季度/一年后），正面是护城河、负面是隐性负债，列全再排。</span></li><li><span><strong>重算总账再拍板</strong>。工具：一张五列表格（行动｜一阶后果｜二阶后果｜三阶后果｜受影响的人）＋一份决策日志，事前记预判、事后核对校准。</span></li><li><span><strong>过一遍收尾清单</strong>：谁的既得利益被触动？这会改变未来的什么预期？一年后我要为此多付什么？对手这样对我，我会怎么反击？四问答得出，二阶账才算算完。</span></li></ol></div></div>
+<div class="sec sec-tpl"><h3><span class="sec-ic">🃏</span>模板工具卡</h3><div class="sec-body"><p>后果链推演表（投标报价、服务承诺、激励制度出手前填一张，约 5 分钟）：</p>
+<div class="tbl-wrap"><table><thead><tr><th>要素</th><th>填写区</th></tr></thead><tbody><tr><td>① 行动 X</td><td>（一句动词开头，如"免费送检测服务"）</td></tr><tr><td>② 一阶结果</td><td>（立刻兑现的那笔账，尽量带数字）</td></tr><tr><td>③ 然后呢 ×2-3 层</td><td>（对上一层逐级追问，每层单独一行）</td></tr><tr><td>④ 谁会变招</td><td>（客户/对手/团队/上级各写一句反应）</td></tr><tr><td>⑤ 贴标签</td><td>（每条后果标：得或失、高中低概率、时点）</td></tr><tr><td>⑥ 总账结论</td><td>（正负二阶合并后：做、不做、还是改做法）</td></tr></tbody></table></div>
+<p><strong>使用规则</strong>：追问限 2-3 层、覆盖 1-2 个周期，更远的标"待观察"；每条后果链必配一问"谁会因此改变行为"；表格与结论存入决策日志，事后核对校准。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🎯</span>适用与不适用</h3><div class="sec-body"><ul><li><span>✅ 适合：影响面大的决策——投标报价、方案选型、服务承诺；有对手博弈的场景——竞争性谈判、攻防策略；制度与激励设计（KPI 与安全考核最易被"刷指标"反噬）；购房、换岗等个人重大选择。</span></li><li><span>❌ 不适合：低风险高频小决策（午饭吃什么、邮件措辞），交给习惯与清单；一次性、影响孤立的小事；分秒必争且可逆的现场决策——先按一阶处理，事后补推演。</span></li></ul></div></div>
+<div class="sec "><h3><span class="sec-ic">📖</span>实例</h3><div class="sec-body"><p><strong>投标报价的二阶账</strong>。某安全集成商参与政企客户态势感知平台项目，预算 600 万元，三家入围。销售主张报价 480 万、应答全部写"完全满足"以博取价格分。技术负责人把"然后呢"链条摊开：①超低价中标锚定客户价格预期，次年续约的价格天花板被锁死；②扣设备成本后人天不足，只能派初级工程师驻场，调优不到位、满意度下滑；③5 项应答性能指标实际达不到，"完全满足"变成验收卡点与回款风险；④对手看到不计成本的价格，下个项目用更狠的低价对冲。结果：改为"550 万合理报价 + 分级应答"——真实达标的写满足，边缘指标如实写偏离并附补偿方案，另打包两年运营服务对冲价格劣势。最终综合评分第一中标、验收一次通过，次年追加 200 万元运营合同：一阶账让掉的价差，二阶账加倍收回。</p>
+<p><strong>带娃递手机的"安静税"</strong>。一位家长为让孩子安静吃饭，孩子一哭就递手机，一阶结果立竿见影：三十秒全场清净。用"然后呢"追问：孩子学到"哭闹＝手机"的因果，哭闹频次上升、时长拉长；短视频口味越喂越重，睡前看屏幕入睡困难，全家陷入"困—闹—给手机—更困"的循环。后来改为"提前约定 + 有限选择"，接受头几天哭闹反而变长的"过渡期成本"，三周后孩子能不带手机吃完一顿饭——它常要求先付眼前的小代价，避免未来的大代价。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔗</span>延伸与组合</h3><div class="sec-body"><p>演进脉络：巴斯夏（1850）→ 默顿（1936）→ 黑兹利特《一课经济学》（1946）→ 马克斯（2011）→ 塔勒布《反脆弱》（2012）的"医源性损伤"是其医学版；"眼镜蛇效应"——悬赏蛇尸反而催生养蛇产业——是经典反面注脚。</p>
+<p>组合用法：与「01 思考与思维」的第一性原理接力——先拆到底层重构方案，再用"然后呢"做压力测试；与「03 决策判断」的事前验尸法互为镜像——它预演失败路径，第二序追问成功之后的连锁账；与「12 系统思考」的增强回路、时间滞延互补——二阶后果常经回路放大、经滞延爆发；「13 育儿理念」的行为塑造，本质是替孩子设计二阶后果。</p>
+<p>延伸阅读：《投资最重要的事》霍华德·马克斯；《一课经济学》黑兹利特；《反脆弱》塔勒布。</p></div></div>
+<div class="sec sec-cmp"><h3><span class="sec-ic">⚖️</span>易混淆辨析</h3><div class="sec-body"><p>与 <strong>10/10/10 法则（3.2）</strong> 的一句话区分：10/10/10 用三个时间镜头看自己的感受，第二序思维沿因果链推演对他人和系统的影响。</p>
+<div class="tbl-wrap"><table><thead><tr><th>维度</th><th>本模型（第二序思维）</th><th>10/10/10 法则（3.2）</th></tr></thead><tbody><tr><td>性质</td><td>因果链推演工具</td><td>时间镜头感受工具</td></tr><tr><td>回答的问题</td><td>"然后呢？各方会怎么变招？"</td><td>"10 分钟/10 个月/10 年后我怎么想？"</td></tr><tr><td>典型时机</td><td>出手前算连锁账：报价、承诺、制度</td><td>情绪上头、犹豫不决时拉远视角</td></tr><tr><td>使用动作</td><td>列后果链、扫干系人、贴概率时点</td><td>三个时点自问感受，比对当前冲动</td></tr></tbody></table></div></div></div>
+<div class="sec "><h3><span class="sec-ic">⚠️</span>常见误区</h3><div class="sec-body"><ul><li><span><strong>把二阶思维等同于风险厌恶</strong>：凡是"然后呢"都往坏处想，越想越不敢动——正确做法是把正面二阶（复利、信任、口碑）与负面二阶同列一张表，它反对的是"只算一阶"而非行动。</span></li><li><span><strong>无限递归，越推越远</strong>：一路追到五、六层后果，陷入分析瘫痪——正确做法是限定追问 2-3 层、覆盖 1-2 个周期，更远的标记"待观察"。</span></li><li><span><strong>只见时间、不见博弈</strong>：只想到"以后会怎样"，忘了问对手、客户、下属会怎么反应——正确做法是每条后果链必配一问"谁会因此改变行为"。</span></li><li><span><strong>把二阶后果当确定性</strong>：把"可能"当"必然"，用低概率尾部吓退自己——正确做法是给每条后果标注概率与时点，与期望值思维合用。</span></li><li><span><strong>事后诸葛亮式滥用</strong>：复盘时用二阶逻辑把坏事解释得头头是道，事前却从不追问——正确做法是把"然后呢"固化成事前程序，用决策日志留下预判，逼自己负责。</span></li></ul></div></div>
+<div class="sec sec-qr"><h3><span class="sec-ic">📌</span>速查卡</h3><div class="sec-body"><p><strong>三步</strong>：写下行动与一阶结果 → 连问三声"然后呢" → 按干系人贴标签重算总账。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"这个结果落地后，各方会怎么变招？"</span></li><li><span>"一年后我要为今天多付什么？"</span></li><li><span>"对手这样对我，我会怎么反击？"</span></li></ol>
+<p><strong>开工自检</strong>：一阶落纸了吗 / 问满三层了吗 / 干系人扫全了吗 / 每条标概率时点了吗 / 正负同列一张表了吗。</p>
+<p><strong>陷阱提醒</strong>：别把"然后呢"问成只往坏处想的恐惧清单——正负二阶同列一张表，反对的是只算一阶账，不是行动。</p></div></div>
+</div></section>
+<section class="tab-panel" id="sc-01"><div class="dsc-intro">按任务场景查用法：每张场景卡给出「何时用 → 动线 → 话术 → 避坑」四要素；动线中的模型名可点击直达对应详解页签。</div><div class="dsc-card"><div class="dsc-head"><span class="dsc-no">1</span><h4>接手一句模糊指令，怎么破题开工</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：领导丢一句"你把这个搞一下"就没了下文——范围、验收人、截止时间都没有，而你今天就得开工。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-1-4">5W2H 分析法</a>（反向核对七问：Why 至少问两层，"尽快"翻译成日期、"相关"翻译成人名，空白项写"未定＋决策人＋期限"）→ <a class="dsc-chip" href="#m-1-3">金字塔原理</a>（答案压成塔尖一句话加三条支撑，成一页任务书，复述确认后再动手）。</span></li><li><span><strong>话术</strong>："王总，我按七问复述一遍您看对不对：等保方案 7 月 18 日 18:00 前交 V2 版，重点改互联网边界，预算 40 万内，验收以测评 75 分以上无高危项为准；测评机构这项没定，想请您 7 月 12 日前拍板。"</span></li><li><span><strong>避坑</strong>：① 不好意思追问，凭想象填七问，把猜测当事实；② Why 只问一层，方向跑偏返工；③ 空白写"待定"——译不出的必须落到人名、日期。</span></li></ul></div></div><div class="dsc-card"><div class="dsc-head"><span class="dsc-no">2</span><h4>方案评审会争到僵持，怎么收口</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：截标前三天开方案评审会，技术要功能、销售要压价、交付喊工期，三方吵两小时没有结论。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-1-2">六顶思考帽</a>（蓝帽定题，白帽只摆评分办法、客户预算这类事实，绿帽出新思路只记录不评价，黄黑对等，红帽一句免解释，蓝帽收口）→ <a class="dsc-chip" href="#m-1-3">金字塔原理</a>（散装观点收成结论先行的一页决议：塔尖定方案与报价结构，三条支撑各配责任人和时限）。</span></li><li><span><strong>话术</strong>："各位，现在全场只戴白帽，只摆事实：三年运维占 12 分，客户预算 380 万。李经理这条反对记入黑帽栏，两轮后处理。收口：主体报基础版、托管列可选项，明早十点定稿，交付张工倒排工期。"</span></li><li><span><strong>避坑</strong>：① 没有蓝帽主持，批评对人不对方案，会开成立场攻防；② 黑帽超时失控，黄绿帽被挤占；③ 收口没有行动项——"谁在什么时间前做什么"缺一不算收口。</span></li></ul></div></div><div class="dsc-card"><div class="dsc-head"><span class="dsc-no">3</span><h4>投标方案与对手同质化，怎么差异化</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：连续两个标被评"方案同质化、价格偏高"——驻场人头堆的方案，评委记不住哪本是你的。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-1-1">第一性原理</a>（把"人头×单价"惯例摊开假设追问——驻场是硬指标吗？服务能力等于人数吗？拆到招标条文、成本数据这类事实层再重构报价）→ <a class="dsc-chip" href="#m-1-5">第二序思维</a>（连问三声"然后呢"：客户预期怎么被锚定、对手低价对冲、人天够不够，正负同列一张表再定稿）。</span></li><li><span><strong>话术</strong>："李总，老方案依赖三个前提：必须 7×24 驻场、人越多越强、告警必须人看。招标只要求 5×8 远程加 2 小时到场——前两条是共识不是事实。建议改平台 + 专家：3 名远程分析师加 1 名驻场经理，报价降三成，先跑一个月试点。"</span></li><li><span><strong>避坑</strong>：① 只破不立，拆出"行业错觉"却没替代方案；② 拆到"贵是因为工艺"就收手，仍是类比层；③ 没算二阶账就上会——对手跟进、交付失速没着落。</span></li></ul></div></div><div class="dsc-card"><div class="dsc-head"><span class="dsc-no">4</span><h4>定了方向，动手前推演连带后果</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：报价策略、服务承诺已定方向，就怕一步棋引发连锁反应，出手前再算一遍总账。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-1-5">第二序思维</a>（写下行动与一阶结果，连问三声"然后呢"推 2-3 层，按客户、对手、团队贴方向、概率、时点，重算总账定做不做还是改做法）→ <a class="dsc-chip" href="#m-1-4">5W2H 分析法</a>（落成任务书：What 改成什么、Who 执行谁验收、When 到天、How much 可复核）。</span></li><li><span><strong>话术</strong>："李经理，免费送检测直接是拿单，但推三层看：客户明年续约按白送锚定，对手用更低价对冲，人天被挤到交付上调优不到位。建议改成收费含首年服务，张工 8 月 8 日前出一页验收标准，请您定。"</span></li><li><span><strong>避坑</strong>：① 把"然后呢"问成只往坏处想的恐惧清单；② 只想"以后会怎样"，漏了对手、客户的变招；③ 追到五六层陷入分析瘫痪——限定 2-3 层、覆盖 1-2 个周期即可。</span></li></ul></div></div><div class="dsc-card"><div class="dsc-head"><span class="dsc-no">5</span><h4>从零搭一份复杂方案/汇报的结构</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：明天要交 80 页等保方案或汇报，素材堆了一桌，不知道第一页写什么。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-1-3">金字塔原理</a>（塔尖一句话——凭什么选我们，MECE 拆 2-4 个一级支撑，下探到数据、资质、案例，每层不超 5 个要点，标题写成结论句）→ <a class="dsc-chip" href="#m-1-4">5W2H 分析法</a>（七问扫盲区：实施缺 When、验收缺 Who、报价缺 How much，补实词再动笔）。</span></li><li><span><strong>话术</strong>："王总，一句话说结论：我司是本项目风险最小、长期价值最大的选择——产品覆盖招标全部 47 项要求、三个同行业等保三级案例、工期有保障。实施按七问补齐：张工盯，每周五验收，总预算 40 万内。"</span></li><li><span><strong>避坑</strong>：① 塔尖写成"技术方案"这类标签——标题应是判断句，连读能还原论证；② 素材乱塞——每条要答得上"凭什么"，答不上就撤；③ 正文铺到四五层，读者第二页就失焦——保持 3 层，证据入附件。</span></li></ul></div></div><div class="dsc-card"><div class="dsc-head"><span class="dsc-no">6</span><h4>行业惯例拿不准该不该照做</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>："安全服务必须 7×24 驻场""报价按人头×单价"——行业都这么干，却没人说得清凭什么。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-1-1">第一性原理</a>（把惯例结论原样抄下，摊开假设逐条编号，连问"这是事实还是共识、数据在哪里"，拆到成本数据、法规条文这类不可再分的事实，贴标签后只用事实重构，配一季度工单这样的最小验证）。</span></li><li><span><strong>话术</strong>："张工，服务能力等于人数——这是事实还是共识？拉上季度 3000 条工单看看：重复误报占大头、可自动化处置，告警必须人看就不成立。共识没验证前旧做法照用，验证通过直接继承——不是推翻经验，是打开验一遍。"</span></li><li><span><strong>避坑</strong>：① 把"专家都这么说"当靶子全盘推翻；② 追问两三层就下结论，停在"贵是因为工艺"这类中间层；③ 只质疑不附验证路径——"我怀疑"必须带上查什么数据、跑什么试点，否则就是抬杠。</span></li></ul></div></div><div class="dsc-card"><div class="dsc-head"><span class="dsc-no">7</span><h4>生活：家庭大额消费决策（装修/买车）</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：装修全包、买车谈价——几万几十万的支出，怕被销售带着当场拍板。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-1-4">5W2H 分析法</a>（进店前七问填实词：Why 问到第二层，自住还是出租；How much 写死预算上限和验收标准）→ <a class="dsc-chip" href="#m-1-5">第二序思维</a>（对"今天下定"连问三声"然后呢"：定金一交议价权还在吗、礼包真送还是搭售、贷款两年后多付多少，同列一张表再定）。</span></li><li><span><strong>话术</strong>："咱先别急着交定金。按表来：总预算 25 万、硬装上限 15 万，环保不达标不签。销售说今天定送礼包——问他折现多少？今天不定，明天就不卖了吗？定金一交，主材加装就没得谈了。"</span></li><li><span><strong>避坑</strong>：① 预算只写总数不写上限，"差不多就行"给超支留口子；② 被"最后一天""仅剩名额"推着拍板——大额消费隔一晚再定无损失；③ 只算一阶的账（优惠多少），不算二阶的账（利息、加装捆绑、售后绑定）。</span></li></ul></div></div></section>
+<nav class="pager"><div class="pg-side "></div><div class="pg-mid"><a href="index.html"><small>目录</small><b>🏠 返回总览</b></a></div><div class="pg-side r"><a href="02-communication.html"><small>下一领域 →</small><b>💬 沟通表达</b></a></div></nav>
+</main>
+<div class="footer">思维模型百科 · 个人学习速查手册 · 生成于 2026-09-15</div>
+<script>
+(function(){
+  var tabs=document.querySelectorAll('.tab-btn');
+  if(!tabs.length)return;
+  function act(id,scroll){
+    tabs.forEach(function(b){b.classList.toggle('active',b.dataset.tab===id);});
+    var panels=document.querySelectorAll('.tab-panel');
+    panels.forEach(function(p){p.classList.toggle('active',p.id===id);});
+    if(scroll!==false){
+      var t=document.querySelector('.tabs');
+      var y=t.getBoundingClientRect().top+window.pageYOffset-84;
+      window.scrollTo({top:y,behavior:'smooth'});
+    }
+  }
+  tabs.forEach(function(b){
+    b.addEventListener('click',function(){
+      act(b.dataset.tab);
+      history.replaceState(null,'','#'+b.dataset.tab);
+    });
+  });
+  var h=location.hash?location.hash.slice(1):'';
+  if(h&&document.getElementById(h)){act(h);}
+  window.addEventListener('hashchange',function(){
+    var hh=location.hash?location.hash.slice(1):'';
+    if(hh&&document.getElementById(hh)){act(hh);}
+  });
+  var filters=document.querySelectorAll('.dsc-filter');
+  filters.forEach(function(f){
+    f.addEventListener('click',function(e){
+      var b=e.target.closest('button');if(!b)return;
+      f.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});
+      b.classList.add('on');
+      var t=b.getAttribute('data-ftag');
+      var panel=f.closest('.tab-panel')||document;
+      panel.querySelectorAll('.dsc-card').forEach(function(c){
+        c.style.display=(!t||c.getAttribute('data-tag')===t)?'':'none';
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>影响力与说服 · 思维模型百科</title>
+<style>
+
+:root{--accent:#6366f1;--bg:#f5f6fa;--card:#fff;--text:#1e293b;--muted:#64748b;--border:#e2e8f0;
+--radius:16px;--shadow:0 1px 2px rgba(15,23,42,.05),0 10px 30px rgba(15,23,42,.07)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+background:var(--bg);color:var(--text);line-height:1.75;font-size:15.5px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.topbar{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);
+border-bottom:1px solid var(--border)}
+.topbar-in{max-width:1180px;margin:0 auto;padding:8px 22px;min-height:60px;display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:17px;color:var(--text);white-space:nowrap}
+.brand .b-ic{margin-right:8px}
+.topnav{display:flex;gap:3px;flex-wrap:wrap;flex:1;justify-content:flex-end}
+.topnav a{padding:4px 10px;border-radius:99px;font-size:12.5px;color:var(--muted);white-space:nowrap;transition:.18s;background:#f1f3f9}
+.topnav a:hover{background:color-mix(in srgb,var(--accent) 14%,#fff);color:var(--accent);text-decoration:none}
+.topnav a.active{background:var(--accent);color:#fff;font-weight:600}
+main{max-width:1180px;margin:0 auto;padding:34px 22px 70px}
+.footer{border-top:1px solid var(--border);padding:26px 22px;text-align:center;color:var(--muted);font-size:13px;background:#fff}
+/* ---------- hero ---------- */
+.hero{background:linear-gradient(135deg,#fff,#fbfbff);border:1px solid var(--border);border-radius:18px;
+padding:20px 26px 18px;margin-bottom:20px;position:relative;overflow:hidden;box-shadow:var(--shadow);
+display:grid;grid-template-columns:auto 1fr;column-gap:16px;row-gap:4px;align-items:center}
+.hero::before{content:"";position:absolute;right:-70px;top:-70px;width:260px;height:260px;border-radius:50%;
+background:radial-gradient(circle,color-mix(in srgb,var(--accent) 18%,transparent),transparent 70%)}
+.hero-badge{grid-row:span 2;width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+font-size:26px;background:color-mix(in srgb,var(--accent) 12%,#fff);border:1px solid color-mix(in srgb,var(--accent) 25%,#fff)}
+.hero h1{font-size:24px;letter-spacing:.5px}
+.hero-en{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0}
+.hero-intro{grid-column:1/-1;max-width:900px;color:var(--muted);font-size:14px}
+.hero-meta{grid-column:1/-1;margin-top:6px;display:flex;gap:10px;flex-wrap:wrap}
+.pill{background:color-mix(in srgb,var(--accent) 10%,#fff);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 30%,#fff);
+padding:4px 14px;border-radius:99px;font-size:13px;font-weight:600}
+/* ---------- 首页 ---------- */
+.idx-hero{text-align:center;padding:32px 20px 26px}
+.idx-hero h1{font-size:34px;font-weight:900;letter-spacing:1px;background:linear-gradient(120deg,#4f46e5,#0ea5e9 45%,#10b981);
+-webkit-background-clip:text;background-clip:text;color:transparent}
+.idx-hero .sub{color:var(--muted);font-size:15px;margin:10px 0 18px}
+.idx-hero .sub span{display:block}
+.stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.stat{background:#fff;border:1px solid var(--border);border-radius:14px;padding:8px 20px;box-shadow:var(--shadow);min-width:132px;text-align:center}
+.stat b{display:block;font-size:20px;color:var(--text)}
+.stat span{font-size:12.5px;color:var(--muted)}
+.sec-title{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;margin:32px 0 16px}
+.sec-title .dot{width:10px;height:10px;border-radius:3px;background:linear-gradient(135deg,#6366f1,#0ea5e9)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.d-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;
+box-shadow:var(--shadow);transition:.22s;position:relative;overflow:hidden}
+.d-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--accent) 45%,var(--border))}
+.d-card .dc-top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.d-card .dc-ic{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:23px;
+background:color-mix(in srgb,var(--accent) 12%,#fff);border:1px solid color-mix(in srgb,var(--accent) 24%,#fff)}
+.d-card h3{font-size:18px}
+.d-card h3 a{color:var(--text)}
+.d-card .dc-en{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-weight:700}
+.d-card .dc-intro{font-size:13.5px;color:var(--muted);margin-bottom:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.dc-chips{display:flex;flex-wrap:wrap;gap:6px}
+.dc-chips a{font-size:12px;color:var(--muted);background:#f1f3f9;border:1px solid var(--border);
+padding:3px 10px;border-radius:99px;transition:.15s}
+.dc-chips a:hover{background:color-mix(in srgb,var(--accent) 12%,#fff);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 35%,var(--border));text-decoration:none}
+/* ---------- 速查总表 ---------- */
+.tbl-wrap{overflow-x:auto}
+.qi-table{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--radius);overflow:hidden;
+box-shadow:var(--shadow);font-size:14px}
+.qi-table th{background:#f1f3f9;text-align:left;padding:12px 14px;font-size:13px;color:var(--muted);border-bottom:2px solid var(--border)}
+.qi-table td{padding:11px 14px;border-bottom:1px solid #eef1f6;vertical-align:top}
+.qi-table tr:last-child td{border-bottom:none}
+.qi-table tr:hover td{background:#f8f9fd}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;
+background:color-mix(in srgb,var(--accent) 11%,#fff);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 28%,#fff)}
+/* ---------- 领域页：页签 ---------- */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 10px;margin-bottom:22px;scrollbar-width:thin}
+.tab-btn{border:1px solid var(--border);background:#fff;border-radius:12px;padding:9px 18px;font-size:14px;
+cursor:pointer;white-space:nowrap;color:var(--muted);font-family:inherit;transition:.18s;box-shadow:var(--shadow)}
+.tab-btn b{color:var(--accent);margin-right:7px;font-size:12.5px}
+.tab-btn:hover{border-color:color-mix(in srgb,var(--accent) 40%,var(--border));color:var(--text)}
+.tab-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tab-btn.active b{color:#fff}
+.tab-panel{display:none}
+.tab-panel.active{display:block;animation:fadein .28s}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* ---------- 模型卡 ---------- */
+.m-card{background:var(--card);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);
+margin-bottom:28px;overflow:hidden;scroll-margin-top:96px}
+.m-head{padding:26px 30px 20px;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 6%,#fff),#fff);
+border-bottom:1px solid var(--border)}
+.m-title-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.m-num{display:inline-block;background:var(--accent);color:#fff;font-weight:800;font-size:13px;
+padding:3px 11px;border-radius:9px;letter-spacing:.5px}
+.m-head h2{font-size:25px;display:inline}
+.m-en{color:var(--muted);font-size:13.5px;font-weight:600}
+.m-oneline{margin-top:12px;font-size:15.5px;padding:12px 16px;border-left:4px solid var(--accent);
+background:color-mix(in srgb,var(--accent) 6%,#fff);border-radius:0 12px 12px 0;color:var(--text)}
+.m-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:14px}
+.fact{background:#f8f9fd;border:1px solid var(--border);border-radius:12px;padding:10px 14px}
+.fact .fk{display:block;font-size:11.5px;color:var(--muted);margin-bottom:2px;letter-spacing:.5px}
+.fact .fv{font-size:13.5px;font-weight:600}
+.fact .fv.gold{color:#d97706}
+.m-body{padding:8px 30px 28px}
+.sec{margin-top:22px}
+.sec h3{font-size:17.5px;font-weight:800;display:flex;align-items:center;gap:9px;margin-bottom:12px;
+padding-bottom:8px;border-bottom:2px solid color-mix(in srgb,var(--accent) 22%,transparent)}
+.sec-ic{width:30px;height:30px;border-radius:9px;background:color-mix(in srgb,var(--accent) 12%,#fff);
+display:inline-flex;align-items:center;justify-content:center;font-size:15px;border:1px solid color-mix(in srgb,var(--accent) 22%,#fff)}
+.sec p{margin:10px 0;color:#334155}
+.sec ul,.sec ol{margin:10px 0 10px 4px;list-style:none}
+.sec ul>li{position:relative;padding-left:22px;margin:7px 0}
+.sec ul>li::before{content:"";position:absolute;left:4px;top:11px;width:7px;height:7px;border-radius:50%;
+background:color-mix(in srgb,var(--accent) 60%,#fff)}
+.sec ol{counter-reset:oli}
+.sec ol>li{position:relative;padding-left:34px;margin:9px 0;counter-increment:oli}
+.sec ol>li::before{content:counter(oli);position:absolute;left:0;top:3px;width:22px;height:22px;border-radius:7px;
+background:color-mix(in srgb,var(--accent) 13%,#fff);color:var(--accent);font-weight:800;font-size:12.5px;
+display:flex;align-items:center;justify-content:center;border:1px solid color-mix(in srgb,var(--accent) 25%,#fff)}
+.sec ul ul,.sec ol ul{margin:6px 0 2px}
+.sec ul ul>li::before{background:color-mix(in srgb,var(--accent) 30%,#fff)}
+.sec table{border-collapse:collapse;width:100%;margin:12px 0;background:#fff;font-size:14px;border-radius:12px;overflow:hidden}
+.sec th{background:color-mix(in srgb,var(--accent) 9%,#fff);text-align:left;padding:9px 13px;font-size:13px;
+border-bottom:2px solid color-mix(in srgb,var(--accent) 25%,var(--border))}
+.sec td{padding:9px 13px;border-bottom:1px solid #eef1f6}
+.sec tr:last-child td{border-bottom:none}
+.sec code{background:#eef1f8;border:1px solid var(--border);border-radius:6px;padding:1px 7px;font-size:13px;
+font-family:Consolas,"Microsoft YaHei",monospace;color:#c2410c}
+.sec strong{color:var(--text)}
+/* ---------- pager ---------- */
+.pager{display:flex;gap:12px;margin-top:38px}
+.pager a{display:block;flex:1;background:#fff;border:1px solid var(--border);border-radius:14px;padding:12px 18px;font-size:14px;
+color:var(--text);box-shadow:var(--shadow);transition:.18s;text-align:center}
+.pager a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none;transform:translateY(-2px)}
+.pager small{display:block;color:var(--muted);font-size:11.5px;margin-bottom:2px}
+.pager b{font-size:14.5px}
+@media (max-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:620px){.grid{grid-template-columns:1fr}}
+@media (max-width:900px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  main{padding:22px 14px 50px}
+  .hero{padding:30px 22px}
+  .idx-hero h1{font-size:32px}
+  .m-head,.m-body{padding-left:18px;padding-right:18px}
+  .topbar-in{padding:8px 14px}
+  .topnav{justify-content:flex-start;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
+  .pager{flex-direction:column}
+}
+/* ---------- 增强模块 ---------- */
+.sec figure.fig{margin:14px 0}
+.sec figure.fig img{width:100%;height:auto;border:1px solid var(--border);border-radius:12px;display:block}
+.sec figure.fig figcaption{margin-top:10px;font-size:13px;color:#475569;background:#f8fafc;
+border:1px dashed #cbd5e1;border-radius:10px;padding:11px 15px;line-height:1.7}
+.sec-qr{border:2px solid color-mix(in srgb,var(--accent) 40%,transparent);border-radius:16px;
+padding:6px 20px 12px;background:color-mix(in srgb,var(--accent) 3%,#fff)}
+.sec-dlg .sec-body p:first-of-type{background:#fef2f2;border-radius:10px;padding:10px 14px}
+.scene-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:8px}
+@media (max-width:760px){.scene-grid{grid-template-columns:1fr}}
+.scene{background:#fff;border:1px solid var(--border);border-radius:14px;padding:14px 18px;box-shadow:var(--shadow)}
+.scene b{display:block;margin-bottom:8px;font-size:14.5px}
+.scene .sc-chips{display:flex;flex-wrap:wrap;gap:6px}
+.scene .sc-chips a{font-size:12px;color:var(--muted);background:#f1f3f9;border:1px solid var(--border);
+padding:3px 10px;border-radius:99px;transition:.15s}
+.scene .sc-chips a:hover{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 35%,var(--border));text-decoration:none}
+.map-wrap{background:#fff;border:1px solid var(--border);border-radius:14px;padding:10px;box-shadow:var(--shadow)}
+.map-wrap img{width:100%;height:auto;border-radius:8px;display:block}
+/* ---------- 领域页：使用场景页签 ---------- */
+.dsc-intro{margin:2px 0 18px;color:var(--muted);font-size:14px;line-height:1.75;
+background:color-mix(in srgb,var(--accent) 5%,#fff);border:1px dashed color-mix(in srgb,var(--accent) 30%,var(--border));
+border-radius:12px;padding:12px 18px}
+.dsc-card{background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);
+padding:20px 26px;margin-bottom:16px}
+.dsc-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.dsc-no{flex:none;width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+font-weight:700;font-size:14.5px;color:var(--accent);
+background:color-mix(in srgb,var(--accent) 12%,#fff);border:1px solid color-mix(in srgb,var(--accent) 30%,#fff)}
+.dsc-card h4{margin:0;font-size:17px;color:var(--text)}
+.dsc-card .sec-body ul{list-style:none;margin:4px 0 0;padding:0}
+.dsc-card .sec-body li{position:relative;padding:8px 0 8px 20px;line-height:1.9;color:var(--text);
+border-bottom:1px dashed #eef1f6}
+.dsc-card .sec-body li:last-child{border-bottom:none}
+.dsc-card .sec-body li::before{content:"";position:absolute;left:3px;top:17px;width:7px;height:7px;border-radius:50%;
+background:color-mix(in srgb,var(--accent) 45%,#fff)}
+.dsc-card .sec-body li strong{color:var(--accent);margin-right:5px}
+a.dsc-chip{display:inline-block;padding:1px 9px;margin:0 1px;border-radius:99px;font-size:12.5px;font-weight:600;
+background:color-mix(in srgb,var(--accent) 10%,#fff);color:var(--accent);
+border:1px solid color-mix(in srgb,var(--accent) 30%,#fff);text-decoration:none;white-space:nowrap;cursor:pointer}
+a.dsc-chip:hover{background:color-mix(in srgb,var(--accent) 20%,#fff)}
+.dsc-tag{flex:none;padding:1px 10px;border-radius:99px;font-size:12px;font-weight:600;
+background:color-mix(in srgb,var(--accent) 10%,#fff);color:var(--accent);
+border:1px solid color-mix(in srgb,var(--accent) 30%,#fff)}
+.dsc-filter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.dsc-filter button{border:1px solid var(--border);background:#fff;border-radius:999px;
+padding:4px 14px;font-size:13px;color:var(--muted);cursor:pointer;font-family:inherit;line-height:1.5}
+.dsc-filter button:hover{border-color:color-mix(in srgb,var(--accent) 40%,var(--border));color:var(--accent)}
+.dsc-filter button.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+
+</style>
+</head>
+<body style="--accent:#dc2626">
+<header class="topbar"><div class="topbar-in">
+<a class="brand" href="index.html"><span class="b-ic">🧭</span>思维模型百科</a>
+<nav class="topnav">
+<a href="index.html" class="">🏠 总览</a>
+<a href="01-thinking.html">🧠 思考与思维</a>
+<a href="02-communication.html">💬 沟通表达</a>
+<a href="03-decision.html">⚖️ 决策判断</a>
+<a href="04-learning.html">📚 学习成长</a>
+<a href="05-efficiency.html">⏱️ 时间与效率</a>
+<a href="06-management.html">🎯 目标与管理</a>
+<a href="07-innovation.html">💡 创新方法</a>
+<a href="08-psychology.html">🌱 心理认知</a>
+<a href="09-persuasion.html" class="active">🎭 影响力与说服</a>
+<a href="10-critical.html">🔍 信息甄别与批判性思维</a>
+<a href="11-emotion.html">🧘 情绪与压力管理</a>
+<a href="12-systems.html">🔄 系统思考</a>
+<a href="13-parenting.html">👨‍👩‍👧 育儿理念</a>
+<a href="14-questioning.html">❓ 学会提问</a>
+<a href="15-sales.html">🤝 销售沟通</a>
+</nav>
+</div></header>
+<main>
+<div class="hero" style="--accent:#dc2626">
+<div class="hero-badge">🎭</div>
+<h1>影响力与说服</h1>
+<div class="hero-en">PERSUASION</div>
+<p class="hero-intro">说服模型研究「如何改变他人的态度与行为」。与「沟通表达」（信息无损传递）的边界在于：说服解决的是心理阻力，用的是心理杠杆——互惠、承诺、社会认同、框架与故事。这些杠杆既能帮你推动共识，也能帮你识别被推动的自己。</p>
+<div class="hero-meta"><span class="pill">5 个模型</span><span class="pill">图解 · 模板 · 速查卡</span><span class="pill">页签切换</span></div>
+</div>
+<nav class="tabs"><button class="tab-btn active" data-tab="m-9-1"><b>9.1</b>西奥迪尼影响力六原则</button><button class="tab-btn" data-tab="m-9-2"><b>9.2</b>登门槛效应</button><button class="tab-btn" data-tab="m-9-3"><b>9.3</b>留面子效应</button><button class="tab-btn" data-tab="m-9-4"><b>9.4</b>框架效应</button><button class="tab-btn" data-tab="m-9-5"><b>9.5</b>故事化说服</button><button class="tab-btn" data-tab="sc-09"><b>🗺</b>使用场景</button></nav>
+<section class="m-card tab-panel active" id="m-9-1"><div class="m-head">
+  <div class="m-title-row"><span class="m-num">9.1</span><h2>西奥迪尼影响力六原则</h2><span class="m-en">Cialdini's Six Principles of Influence</span></div>
+  <div class="m-oneline">“人靠心理捷径快速决策，互惠、承诺一致、社会认同、喜好、权威、稀缺正是触发捷径、让人自愿说"是"的六个杠杆。”</div>
+  <div class="m-facts"><div class="fact"><span class="fk">提出者</span><span class="fv">罗伯特·西奥迪尼（Robert Cialdini），1984 年</span></div><div class="fact"><span class="fk">上手难度</span><span class="fv gold">★★☆☆☆</span></div><div class="fact"><span class="fk">最佳用途</span><span class="fv">投标述标与售前交流、安全整改推动、安全意识宣贯、识别营销套路</span></div></div>
+</div>
+<div class="m-body">
+<div class="sec sec-fig"><h3><span class="sec-ic">📊</span>核心图解</h3><div class="sec-body"><figure class="fig"><img src="../assets/m9-1.svg" alt="西奥迪尼影响力六原则：六格话术轮盘与三类缺口对症连线"><figcaption>西奥迪尼影响力六原则：六格话术轮盘与三类缺口对症连线</figcaption></figure>
+<p><strong>怎么看</strong>：① 看外圈三张缺口卡——客户说"不"无非不信你、不着急、不选你，先诊断缺口再决定用哪根杠杆，别六把一起抡；② 看轮盘每格的话术——每个原则都落成一句可当场兑现的售前话术，互惠先给、权威亮条款、稀缺给真实排期；③ 看灰虚线的走向——每张缺口卡只连向一至两个对症原则，轮心"一次主打 1-2 个"提醒：触发点宁少勿多，穿帮一次全盘归零。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔬</span>核心原理</h3><div class="sec-body"><p>罗伯特·西奥迪尼（Robert Cialdini）是美国亚利桑那州立大学心理学教授。20 世纪 70 年代，他不满说服研究困在实验室，便以参与式观察进入销售、广告、募捐等"影响力行业"卧底受训，从职业话术中反向提炼被说服的规律。1984 年，他将成果写成《影响力》（Influence: The Psychology of Persuasion），提炼出六个跨文化反复出现的心理杠杆。</p>
+<p><strong>机制起点：心理捷径。</strong> 西奥迪尼用"咔嗒—哗"（click-whirr）形容自动反应：环境复杂度远超认知带宽，人便依赖"一按就播"的判断捷径——见专家背书就信、见人排队就跟、欠了人情就想还。捷径多数时候高效正确，但正因其自动，可被刻意触发。六原则即最常被利用的捷径：</p>
+<ul><li><span><strong>互惠（Reciprocity）</strong>：先给予再索取。受人之惠的负债感驱动回报，回报常大于所得；让步也是"给予"，"拒绝—后撤"（先提大要求再退真实要求）因此有效。</span></li><li><span><strong>承诺与一致（Commitment and Consistency）</strong>：人一旦做出公开、主动、书面的承诺，便自我施压维持言行一致，小承诺会逐级滚成大承诺。</span></li><li><span><strong>社会认同（Social Proof）</strong>：越不确定，越参考他人——尤其相似者——的做法。</span></li><li><span><strong>喜好（Liking）</strong>：人难以拒绝喜欢的人；相似性、真诚恭维、合作经历都能抬升好感。</span></li><li><span><strong>权威（Authority）</strong>：头衔、制服、资历等权威符号会自动触发服从。</span></li><li><span><strong>稀缺（Scarcity）</strong>：机会越少见越显珍贵，"怕失去"强于"想得到"；其心理基础是布雷姆（Brehm，1966）提出的心理抗拒（Reactance）——被限制的自由反而更想抓。</span></li></ul>
+<p><strong>支撑研究。</strong> 弗里德曼与弗雷泽（Freedman &amp; Fraser，1966）的登门槛实验中，先请主妇贴小窗贴，两周后再请她们竖大广告牌，同意率比直接提出高出数倍，是承诺一致的直接证据。阿希（Asch，1951）从众实验中，面对明显错误的多数意见，约三分之一被试跟随；米尔格拉姆（Milgram，1963）服从实验中，仅凭"实验要求你继续"的权威指令，约三分之二的普通人施加了最高强度电击。戈德斯坦等与西奥迪尼（2008）的酒店毛巾实验发现，"本房间多数客人重复使用了毛巾"的提示优于环保口号——相似性让社会认同更精准。</p>
+<p><strong>概念边界。</strong> 六原则作用于"意愿"层面：降低对方说"好"的心理阻力，但不提供说"好"的理由——理由须靠事实与论证。按佩蒂与卡乔波（Petty &amp; Cacioppo，1986）的精细加工可能性模型（ELM），六原则多走外周路径（peripheral route），与论据的中心路径互补。它不是权力（Power）：权力以奖惩强制，影响力让人自愿；也不是话术库：触发物必须真实，伪造的稀缺或假案例穿帮，摧毁的是长期信任。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🛠️</span>使用方法</h3><div class="sec-body"><ol><li><span><strong>诊断阻力</strong>：说服前先回答"对方为什么说'不'"，通常落在三类缺口——信任（不了解你）、紧迫（不觉得必须现在做）、关系（没理由选你）。匹配：信任缺口用权威与社会认同，紧迫缺口用稀缺，关系缺口用喜好与互惠。</span></li><li><span><strong>先设计"给予"（互惠先行）</strong>：说服动作之前，先提供一次与成交无关的价值。话术模板："这一周先不谈方案，我们免费帮贵司梳理一轮暴露面，无论是否合作，结果归您。"</span></li><li><span><strong>铺设证据链（权威＋社会认同）</strong>：把"凭什么是你"变成可当场验证的材料——同行业案例、认证资质、标准条款。话术模板："这条整改建议对应 GB/T 22239-2019 的具体条款""同行业客户在等保测评前也遇到过同样问题，处置顺序是……"</span></li><li><span><strong>制造最小的公开承诺（承诺一致）</strong>：不求对方答应"购买"，先争取低成本、公开、书面的小承诺，再逐级放大。话术模板："如果评估确认这三个风险点，您是否同意下一阶段做 POC 验证？"对方调研中亲笔确认的优先级，务必在方案封面原样引用。</span></li><li><span><strong>给出真实的稀缺窗口</strong>：稀缺必须来自客观约束（政策节点、测评排期、资源档期），而非制造焦虑。话术模板："测评机构初测排期在两个月后，POC 部署需四周，我方团队下月档期只剩两个窗口。"</span></li><li><span><strong>事后自查</strong>：①每个触发点是否真实、可当场验证？②一次沟通的原则是否不超过两个？③客户当面核对案例与资质时能否对答如流？④对方感到"被帮助"还是"被套路"？</span></li></ol>
+<p>工具建议：平时维护三张证据表——客户案例、资质认证、标准条款对照；述标前用"六原则×阻力"映射通查 PPT，删掉冗余触发点。</p></div></div>
+<div class="sec sec-dlg"><h3><span class="sec-ic">🗣️</span>对话实录</h3><div class="sec-body"><p><strong>场景</strong>：制造集团数据安全整改项目技术交流，信息中心主任开门见山："三家方案看不出差别，你们报价还高出一截，给我个理由。"</p>
+<p><strong>❌ 直觉版</strong>（自夸＋贬低＋假让步，客户的疑问没被接住，火药味渐浓）：</p>
+<ol><li><span>"我们的产品自主研发，性能业内领先。"（口号式自夸，无凭据）</span></li><li><span>"低价中标的，多半先低价后加项。"（贬低对手，客户皱眉）</span></li><li><span>"您今天定下来，我去申请特批折扣。"（假让步，触发警觉）</span></li></ol>
+<p><strong>✅ 模型版</strong>（会前一次接触＋现场一问一答，每次不超过两个原则）：</p>
+<ol><li><span>【会前电话】"暴露面扫描做完了，ERP 对外两个映射端口有弱口令，报告和清单已发您邮箱；隔壁汽车集团去年也遇到过同类情况，处置纪要附在附件里——是否合作，这些先归您。"【互惠＋社会认同：先给予＋相似者】</span></li><li><span>【现场】"这两个弱口令对应 GB/T 22239 身份鉴别条款，测评时会被直接开不符合项。"【权威：标准条款背书】</span></li><li><span>【现场】"'先关停、再改造'的顺序您若认可，我们先只做这两个端口的整改验证，两周出报告，通过了再谈整体方案，行吗？"【承诺一致：小到不好意思拒绝的承诺】</span></li></ol>
+<p><strong>要点</strong>：全程不接"贵"的茬，把价格之争换轨成"凭什么信"的证据问题；报告、条款、纪要全部经得起当场核对——触发点真实，原则才敢少用。</p></div></div>
+<div class="sec sec-tpl"><h3><span class="sec-ic">🃏</span>模板工具卡</h3><div class="sec-body"><p>述标前"缺口—原则"通查卡（述标或客户交流前 10 分钟，对着 PPT 逐行填写）：</p>
+<div class="tbl-wrap"><table><thead><tr><th>要素</th><th>填写提示</th></tr></thead><tbody><tr><td>① 主缺口（三选一）</td><td>（信任 / 紧迫 / 关系，附客户原话为证）</td></tr><tr><td>② 主打原则（至多两个）</td><td>（信任→权威·社会认同；紧迫→稀缺；关系→喜好·互惠）</td></tr><tr><td>③ 互惠物</td><td>（会前可给、与成交无关的价值：评估报告、检查清单）</td></tr><tr><td>④ 证据链</td><td>（同行业案例 / 资质认证 / 标准条款，标注所在页码）</td></tr><tr><td>⑤ 最小承诺</td><td>（本次只求对方答应的一个小动作：同意 POC、安排一次汇报）</td></tr><tr><td>⑥ 真实稀缺</td><td>（政策节点 / 测评排期 / 团队档期，写明可核验的日期）</td></tr><tr><td>⑦ 收尾自查</td><td>（触发点都真实吗？原则超两个吗？案例经得起追问吗？）</td></tr></tbody></table></div>
+<p><strong>使用规则</strong>：先填①再填②，顺序不可颠倒——未诊断缺口就挑原则，等于闭着眼开药方；一场沟通只执行一版，散场后 5 分钟补记客户反应，作为下次①的输入。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🎯</span>适用与不适用</h3><div class="sec-body"><ul><li><span>✅ 适合：投标述标与售前交流（在事实充分的前提下放大可信度与紧迫感）；推动安全整改与安全意识宣贯（用社会认同与权威降低组织内阻力）；团队管理中推动新流程落地；客户续约与增购的信任经营。</span></li><li><span>❌ 不适合：技术正确性的论证（应依靠测试数据与证据分级，参考 10 信息甄别与批判性思维）；对方处于高警觉、敌意或刚被套路过的状态（先修复关系与情绪，参考 11 情绪与压力管理）；为短期成交透支信任的推销式逼单（长期客户关系应转向 15 销售沟通的顾问式方法）。</span></li></ul></div></div>
+<div class="sec "><h3><span class="sec-ic">📖</span>实例</h3><div class="sec-body"><p><strong>实例一：安全项目投标（工作场景）。</strong> 某安全厂商投标一家三甲医院的等保整改与安全运营项目，预算约 400 万元，三家竞标，与医院素无往来。售前诊断出两个缺口：医院不信"外来厂商懂医疗行业"（信任缺口），也不认为"必须现在做"（紧迫缺口）。团队布阵：投标前一个月，免费出具《互联网暴露面快速评估报告》直送信息科（互惠——先给予）；述标时讲透同省两家三甲医院的整改路径与前后对比（社会认同——相似对象），亮出医疗行业三年经历与等保测评师资质（权威）；方案封面原样引用信息科调研中亲笔确认的三大优先问题（承诺一致——回扣对方的承诺）；收尾给出真实约束："贵院测评初测排期在两个月后，POC 需四周，我方团队下月只剩两个档期。"（稀缺）。结果：技术分领先，中标。复盘确认全部触发点可当场验证——报告是真的、案例经得起追问、档期确实紧张；评标专家追问细节时，售前当场调出实施记录。</p>
+<p><strong>实例二：说服父亲体检（生活场景）。</strong> 父亲 62 岁，烟龄三十年，常年拒绝体检："没病找病。"儿子讲多年道理、发无数科普文章均无效——正面说教失灵后，改走影响力路径。先借父亲信任的老同事闲聊提到：某人体检查出早期问题，及时处理后一切正常（社会认同——相似群体）；再安排当医生的亲戚聚餐时"顺便"聊一句老年男性体检建议（权威——可信信源）；最后不求全套体检，只约十分钟的最小动作——去社区医院量血压（登门槛——小承诺）。血压临界偏高，医生顺势建议全面检查，父亲当场答应，一周后完成体检，查出两项早期问题。全程零说教，却完成了从"拒绝体检"到"主动预约"的转变：先递小台阶，让承诺长大。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔗</span>延伸与组合</h3><div class="sec-body"><p><strong>变体与演进。</strong> 六原则出自 1984 年初版《影响力》，此后西奥迪尼将其拓展至公共政策助推（如用社会认同设计节能提示）。2016 年《先发影响力》（Pre-Suasion）把焦点前移：胜负常在说服之前，由注意力的预先布阵决定。2021 年新版新增第七原则"联盟"（Unity）：共享身份（同乡、同好、同组织）比相似性更进一步。在数字产品中六原则已被工程化：评分评论系统是社会认同的规模化，"仅剩 3 件""24 人在看"是稀缺的界面化。</p>
+<p><strong>与其他模型组合。</strong> 与 02 沟通表达的金字塔原理、讲故事组合：六原则决定说服的杠杆点，金字塔与故事决定信息结构。与 10 信息甄别与批判性思维组合可反向使用：下单前自问"我在被倒计时压着做决定吗"。与 08 心理认知的损失厌恶组合：稀缺的心理基础正是损失厌恶，可设计"不做会失去什么"的表达。与 15 销售沟通的顾问式销售组合：用互惠做价值前置，用承诺一致管理采购里程碑。与 03 决策判断组合：向管理层呈报安全选项时，用权威与社会认同提高采纳率。</p>
+<p><strong>推荐延伸阅读。</strong> 《影响力》《先发影响力》（罗伯特·西奥迪尼）；《细节：如何轻松影响他人》（史蒂夫·马丁、诺厄·戈德斯坦、西奥迪尼）。</p></div></div>
+<div class="sec sec-cmp"><h3><span class="sec-ic">⚖️</span>易混淆辨析</h3><div class="sec-body"><p>三组最容易混的：</p>
+<ul><li><span><strong>互惠 vs 登门槛（9.2）</strong>：看谁先动。互惠是我先给、对方欠情，回报压力在"还"；登门槛是对方先答应小事、再为维持自我形象追加答应，压力在"一致"。</span></li><li><span><strong>互惠 vs 留面子效应</strong>：留面子先提一个注定被拒的大要求、再退回真实要求——它送出去的是让步，互惠送出去的是价值；对天天见供应商的客户，这招最易被识破，售前慎用。</span></li><li><span><strong>影响力 vs 权力</strong>：影响力让人自愿说"是"，权力靠奖惩强制；被权力压出来的配合，奖惩一撤就停，还常连本带利记在账上。</span></li></ul></div></div>
+<div class="sec "><h3><span class="sec-ic">⚠️</span>常见误区</h3><div class="sec-body"><ul><li><span><strong>把影响力当操纵术</strong>：错误表现——伪造"仅剩 3 件"、编造案例、借用无关头衔，赌对方识不破；正确做法——每个触发点必须真实且可当场验证；穿帮一次，六原则集体反噬，信任归零。</span></li><li><span><strong>六原则一次全上</strong>：错误表现——一页 PPT 塞满倒计时、案例墙与限时折扣，反而激活防御；正确做法——先诊断主要阻力，一次沟通主打 1-2 个原则，其余自然带过。</span></li><li><span><strong>重杠杆轻实质</strong>：错误表现——方案存在技术硬伤，却指望包装与话术翻盘；正确做法——六原则是放大器不是地基，先保证方案质量过硬，再谈呈现与触发。</span></li><li><span><strong>忽视对象的警觉水平</strong>：错误表现——对天天见供应商的评标专家、信息中心主任使用低级外周套路；正确做法——对象越专业，越要减少外周触发、增加事实密度，只亮直接相关的资质。</span></li><li><span><strong>只学进攻不学防守</strong>：错误表现——研究怎么说服别人，却意识不到自己的购物决策天天被同样的原则设计；正确做法——定期用六原则复盘自己的消费决定，把每个原则转化为"防套路自检问题"。</span></li></ul></div></div>
+<div class="sec sec-qr"><h3><span class="sec-ic">📌</span>速查卡</h3><div class="sec-body"><p><strong>四步</strong>：诊断缺口（不信/不急/不选你）→选 1-2 个对症原则→备齐可验证触发点→散场复核原则数。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"评估结果先归您，谈不谈都用得上。"</span></li><li><span>"这条对应 GB/T 22239 具体条款。"</span></li><li><span>"测评排期就在下月，POC 要两周。"</span></li></ol>
+<p><strong>开工自检</strong>：主缺口是什么 / 原则≤2个 / 触发点可验证 / 案例经得起追问 / 客户被帮助还是被套路。</p>
+<p><strong>陷阱提醒</strong>：触发点只是放大器，方案不过关时，最先被放大的是缺陷。</p></div></div>
+</div></section>
+<section class="m-card tab-panel" id="m-9-2"><div class="m-head">
+  <div class="m-title-row"><span class="m-num">9.2</span><h2>登门槛效应</h2><span class="m-en">Foot-in-the-Door Effect</span></div>
+  <div class="m-oneline">“先用一个低成本的小请求赢得对方的第一步承诺，再顺势提出更大请求，使其为保持自我形象一致而持续答应。”</div>
+  <div class="m-facts"><div class="fact"><span class="fk">提出者</span><span class="fv">弗里德曼与弗雷泽（斯坦福大学，1966 年）</span></div><div class="fact"><span class="fk">上手难度</span><span class="fv gold">★☆☆☆☆</span></div><div class="fact"><span class="fk">最佳用途</span><span class="fv">售前破冰与试点、投标前联合调研、推动流程落地、说服家人改变习惯</span></div></div>
+</div>
+<div class="m-body">
+<div class="sec sec-fig"><h3><span class="sec-ic">📊</span>核心图解</h3><div class="sec-body"><figure class="fig"><img src="../assets/m9-2.svg" alt="登门槛效应：五级承诺阶梯，一级一级把小答应变成大承诺"><figcaption>登门槛效应：五级承诺阶梯，一级一级把小答应变成大承诺</figcaption></figure>
+<p><strong>怎么看</strong>：① 看五级台阶自左向右逐级升高——从"5 分钟电话访谈"起步落到"签约"，相邻两级落差都小到"顺手就能迈上去"，这正是阶梯成立的前提；② 看台阶下重复的那句自我叙事——每答应一级，"我是认真对待安全的人"就被再确认一次，台阶的承重不在话术而在身份；③ 看台阶间的进阶节奏——每提一级前先兑现上一级的价值（免费报告、复测结果），对方"因帮小忙而受益"，说"不"的成本随台阶一路走高。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔬</span>核心原理</h3><div class="sec-body"><p>登门槛效应得名于推销行话"foot in the door"——推销员先把一只脚伸进门缝，就很难再被拒之门外。1966 年，斯坦福大学社会心理学家乔纳森·弗里德曼与斯科特·弗雷泽发表论文《无压力的顺从》，首次用实验证明：先请对方答应一个小请求，能显著提高其随后接受更大请求的概率，且几乎不需要施压。</p>
+<p>经典实验中，研究者以交通安全宣传名义联系加州帕洛阿尔托的家庭主妇：直接请求在其前院竖一块又大又丑的"小心驾驶"广告牌，仅约 17% 的人同意；而两周前答应过小请求（在窗上贴一张巴掌大的安全标语，或在请愿书上签名）的主妇，同意率升至约 76%。</p>
+<p>小请求为何有如此大的后坐力？一般认为有三种机制：</p>
+<ol><li><span><strong>自我知觉理论</strong>（Self-perception Theory，心理学家贝姆，1967 年提出）：人们通过观察自己的行为反推"我是谁"。当主妇答应贴安全标语，便推断"我是个关心公共安全的人"，并倾向于继续做同类的事。行为先发生，态度随后追认。</span></li><li><span><strong>承诺与一致性</strong>：人一旦做出表态或行动，就有保持前后一致的压力，"出尔反尔"的心理成本，往往高于再多答应一次的代价。</span></li><li><span><strong>决策惯性</strong>：小请求决策成本极低，常在"顺手答应"中完成；每一次答应都会降低下一次说"不"的阈值。</span></li></ol>
+<p>后续研究补充了生效条件：首请求要小到"几乎不好意思拒绝"，且须出于自愿——若被报酬或压力驱动，行为会归因于外部而非自我认同，效应随之失效；两次请求间需关联与适度间隔，太久则自我归因淡化；请求领域可不同，但指向的身份（热心、专业、重视安全）应一致。</p>
+<p>概念上需辨析：登门槛是"由小到大的承诺阶梯"。它与互惠原理不同——后者先给予好处再期待回报，不依赖对方的先行承诺；与留面子效应（Door-in-the-Face，先提预期会被拒的大请求，再退回真实小请求，利用让步心理）顺序相反；与低球技术（Low-ball，先以优厚条件诱使承诺再悄悄变更条件）的区别在于：登门槛每一级请求都真实且当场兑现，撬动的是自我一致与逐步投入，而非信息欺骗。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🛠️</span>使用方法</h3><div class="sec-body"><ol><li><span><strong>画出请求阶梯</strong>。把终极目标（如签下年度服务合同）拆成 3-5 级递进请求，相邻两级心理落差要小，第一级须"5 分钟内可完成、零成本"。安全售前的典型阶梯：填一张自查表 → 听一次结果解读 → 接受一次免费检测 → 参加一次方案汇报 → 项目立项。</span></li><li><span><strong>把首请求设计成"请人帮忙"而非"推销"</strong>。</span><ul><li><span>话术："王主任，我们在做行业等保建设情况调研，想请您帮忙在问卷上勾 5 个选项，只占用您三分钟。"</span></li></ul></li><li><span><strong>及时固化身份标签</strong>。对方答应后，用一句话把行为升格为身份。</span><ul><li><span>话术："您对数据安全这么上心，在同行里真不多见。"</span></li></ul></li><li><span><strong>逐级兑现价值再进阶</strong>。每级先交付成果（报告、清单、复测），让对方"因帮小忙而受益"，再引出下一级。</span><ul><li><span>话术："上次发现的 3 个高危项，我们免费帮您复测验证，顺便把整改思路画成一页纸，您看周四下午方便吗？"</span></li></ul></li><li><span><strong>控制节奏与衔接</strong>。两级请求间隔数天到数周，同一人跟进，每次回溯上一步成果；若被拒绝，退一级而非加压硬推。</span></li></ol>
+<p><strong>检查清单</strong>：第一级是否 5 分钟内可完成？是否无物质报酬？上一级承诺是否兑现？新请求与已建立的自我形象是否同向？被拒时是否留有退路？</p>
+<p><strong>工具建议</strong>：在 CRM 或客户跟进表中标注"承诺阶梯层级"与"最近答应的事项"；大项目启动前先做一页阶梯规划表（各级请求、交付物、时间点），把登门槛从灵感变成流程。</p></div></div>
+<div class="sec sec-dlg"><h3><span class="sec-ic">🗣️</span>对话实录</h3><div class="sec-body"><p><strong>场景</strong>：售前四级递进：从免费梳理暴露面到签订试点。</p>
+<p><strong>❌ 直觉版</strong>（开场就抛大请求，把"帮小忙"的入口直接堵死）：</p>
+<ol><li><span>"王主任，我们下周办一场半天的安全调研会，您带团队来参加一下吧？"（首请求太大，半天成本直接触发拒绝）</span></li><li><span>"不了，最近实在抽不出人。"（第一级被拒，整条阶梯还没搭就断了）</span></li><li><span>"那正好，会上顺便讲讲我们很成熟的安全运营服务。"（顺势推销，对方把你的目的归因为"卖东西"而非"请帮忙"）</span></li></ol>
+<p><strong>✅ 模型版</strong>（微请求 → 兑现价值 → 身份标签 → 逐级进阶）：</p>
+<ol><li><span>"王主任，我们在做行业互联网暴露面调研，想请您帮个小忙——确认这份清单上 5 个域名是否还在用，5 分钟就够。"【微请求：5 分钟内、零成本、姿态是请人帮忙】</span></li><li><span>"最近实在没人手，你们这个会不会很占时间？"【对方第一反应仍是推脱——不配合的一轮】</span></li><li><span>"不用您动手，清单我们已经列好，您扫一眼勾 5 个框就行；整理出的结果只发您本人，不给别人。"【接住：把请求再磨小半级，守住"自愿"而非施压】</span></li><li><span>"那行，你发我吧。"【第一级承诺到手】</span></li><li><span>"三个工作日后我把核对结果连同《暴露面速览》一并发您——发现 2 个域名证书即将过期。您亲自核这个，对数据安全是真上心。"【兑现价值：先交付再进阶；身份标签：把行为升格为身份】</span></li><li><span>"安全问题不敢马虎。那下一步你们能做什么？"</span></li><li><span>"顺着这 2 个过期证书，我们可以免费做一轮 POC 验证，两周出报告，结果您可以直接拿去立项。"【中请求：回溯上一步成果，自然引出】</span></li><li><span>"可以，先走个试点协议试试。"</span></li></ol>
+<p><strong>要点</strong>：被拒时不加压、不换话术硬推，而是把首请求再磨小一级——"自愿"保住了，第一级承诺才能到手；之后每一步都顺着"我是认真对待安全的人"这条身份线索往上走。</p></div></div>
+<div class="sec sec-tpl"><h3><span class="sec-ic">🃏</span>模板工具卡</h3><div class="sec-body"><p>承诺阶梯规划表（大项目首次接触前，先在一页纸上把整条阶梯画出来，再开始第一通电话）：</p>
+<div class="tbl-wrap"><table><thead><tr><th>阶梯要素</th><th>填写提示</th></tr></thead><tbody><tr><td>终极大请求</td><td>（一句话加数字化，如：3 个月内签订试点协议）</td></tr><tr><td>第 ① 级 微请求</td><td>（5 分钟内可完成、零成本零风险，如：勾 5 个选项、核 5 个域名）</td></tr><tr><td>第 ② 级 价值兑现</td><td>（答应后 3-7 天内交付什么，如：一页速览、同行对比结果）</td></tr><tr><td>第 ③ 级 身份标签</td><td>（一句话把行为升格为身份，如：您对数据安全真上心）</td></tr><tr><td>第 ④ 级 中请求</td><td>（顺上一级成果自然引出，如：POC 验证、方案汇报）</td></tr><tr><td>第 ⑤ 级 大请求</td><td>（终极大请求本身，须经得起"单独提出是否合理"的检验）</td></tr><tr><td>间隔与退路</td><td>（两级间隔数天到数周、同一人跟进；被拒时退回哪一级）</td></tr></tbody></table></div>
+<p><strong>使用规则</strong>：每提一级新请求前，先确认上一级承诺已兑现；被拒退一级、磨小再试，不加压硬推。辨析对方为留面子效应（9.3）——一句话区分：登门槛由小到大（先赢小承诺），留面子由大到小（先提大请求再退让）。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🎯</span>适用与不适用</h3><div class="sec-body"><ul><li><span>✅ <strong>适合</strong>：售前破冰与免费评估转正式项目；投标前促成联合调研或试点合作；推动领导与客户接受新理念；团队推行新流程（先试点再铺开）；生活场景如说服家人锻炼、引导孩子做家务。</span></li><li><span>❌ <strong>不适合</strong>：一次性接触、无后续互动机会的场合——改用利益陈述与框架效应；对方敌意明显、信任未立时——先借第三方背书与社会认同修复关系；合同签署等重大不可逆环节——回归价值论证与风险分析；两级请求毫无身份关联、易被识破时——坦率说明意图效果更好。</span></li></ul></div></div>
+<div class="sec "><h3><span class="sec-ic">📖</span>实例</h3><div class="sec-body"><p><strong>实例一：安全售前，从一张勾选表到年度合同</strong></p>
+<p>背景：安全厂商售前工程师小周负责一家三甲医院。医院年度预算未定，信息科对安全服务认识有限，此前某厂商直接推销"安全运营服务"被婉拒。</p>
+<p>过程：第一级，小周不谈项目，只请信息科主任帮个小忙——完成 10 道题的等保自查勾选表并回赠同行对比结果，主任 10 分钟做完。第二级，他以"汇报对比结果"为名登门 30 分钟，指出 3 个明显缺口，顺势提出免费做一次边界设备策略核查，主任应允。第三级，核查报告完成后，主任主动安排他向分管副院长汇报，并给了"年度安全整改建议书"的编制资格。第四级，建议书转化为次年约 80 万元的安全服务合同，续约时扩展至互联网医院业务。</p>
+<p>结果：从 10 分钟的勾选表到 80 万元合同，历时约 5 个月。竞品以低价直投，却缺少"已帮过忙、已受益"的关系起点。小周每提一级请求前都先兑现上一级承诺，对方的每次答应都在强化"我们医院在认真做安全"的自我叙事。</p>
+<p><strong>实例二：说服家人开始锻炼</strong></p>
+<p>背景：老陈想让久坐的妻子开始锻炼，多次劝她"每天去健身房一小时"，都被"没时间、太累"挡回。</p>
+<p>过程：他改用阶梯法：第一级只约"晚饭后陪我下楼走 10 分钟"，门槛低到无法拒绝；两周后升级为"周末陪我去公园快走半小时"；一个多月后，再升级为"陪我体验一节羽毛球课"。</p>
+<p>结果：三个月后，妻子主动提出办羽毛球卡，如今每周打两次。目标不是靠讲道理达成，而是让对方在一次次小答应中形成"我是个在运动的人"的自我认知——这正是登门槛的生活化路径。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔗</span>延伸与组合</h3><div class="sec-body"><ul><li><span><strong>反向变体——留面子效应</strong>：西奥迪尼等人于 1975 年提出：先提预期会被拒的大请求，再退回真实小请求，利用对方的让步心理促成合作。登门槛适合可多次接触的关系型场景，留面子适合一次性博弈。</span></li><li><span><strong>产品化形态</strong>：软件免费试用与 Freemium（免费增值）模式正是其规模化应用——先用零成本使用换取承诺，再推动付费升级；转化优化中的"微承诺"（micro-commitment，如先让访客勾选需求再留联系方式）同理。</span></li><li><span><strong>组合用法</strong>：与「09 影响力与说服」的互惠原理组合，每级请求前先给予（免费报告、行业洞察）以降低拒绝率；与社会认同组合，提下一级请求时引用"同级单位大多已开展"，为新身份提供参照；与「06 目标与管理」的目标分解组合，把大目标拆成小里程碑维持投入；与「05 时间与效率」的微习惯组合，即其自我应用版本；与「15 销售沟通」的 SPIN 提问法组合，用提问让对方自己说出需求并迈出第一步。</span></li><li><span><strong>推荐延伸阅读</strong>：《影响力：经典版》《先发影响力》（罗伯特·西奥迪尼）、《微习惯》（斯蒂芬·盖斯）；原始文献为 Freedman 与 Fraser 的《Compliance without Pressure》（1966）。</span></li></ul></div></div>
+<div class="sec sec-cmp"><h3><span class="sec-ic">⚖️</span>易混淆辨析</h3><div class="sec-body"><p>与 <strong>留面子效应（9.3）</strong> 的一句话区分：登门槛先请对方帮个小忙、借"我是这样的人"的自我一致逐级加码；留面子先提大请求、借你的让步逼出我的让步。</p>
+<div class="tbl-wrap"><table><thead><tr><th>维度</th><th>本模型（登门槛效应）</th><th>留面子效应（9.3）</th></tr></thead><tbody><tr><td>顺序</td><td>由小到大，逐级加码</td><td>由大到小，以退为进</td></tr><tr><td>心理机制</td><td>自我知觉与承诺一致：我是认真对待安全的人</td><td>互惠让步与知觉对比：你退了我也退</td></tr><tr><td>典型时机</td><td>可多次接触的关系型售前，从破冰到签约</td><td>一次性博弈，如报价谈判、争取预算</td></tr><tr><td>使用动作</td><td>先赢 5 分钟微请求，兑现价值再进阶</td><td>先报大概率被拒的大请求，再退回真实目标</td></tr></tbody></table></div></div></div>
+<div class="sec "><h3><span class="sec-ic">⚠️</span>常见误区</h3><div class="sec-body"><ul><li><span><strong>第一级请求太大</strong>：开场就请对方"抽半天参加调研会"，拒绝率极高——把第一级压到 5 分钟内、零成本、可顺手完成；第一级被拒，整条阶梯就断了。</span></li><li><span><strong>用报酬收买第一步</strong>：以礼品、抽奖换取首个承诺，对方会把行为归因于"为了奖品"而非自我认同，效应随之失效——首请求不附带物质利益，让"自愿"成为唯一解释。</span></li><li><span><strong>两级请求脱节或间隔过久</strong>：上次小忙是三个月前的事，今天突然抛出大请求，自我归因早已淡化——数天到数周内推进，并回溯上一步成果，保持身份线索连续。</span></li><li><span><strong>只索取不兑现</strong>：每级只提要求、不给价值，对方很快会感到被套路——每级请求前先交付上一级承诺的价值，形成"帮小忙、得收益、再进一步"的循环。</span></li><li><span><strong>不加分辨地连续加码</strong>：把登门槛当作收割工具，大请求与对方真实利益无关——大请求必须经得起"单独提出是否合理"的检验；识别别人对自己用这一计时，先问：抛开已有承诺，这个新请求本身值不值得答应？</span></li></ul></div></div>
+<div class="sec sec-qr"><h3><span class="sec-ic">📌</span>速查卡</h3><div class="sec-body"><p><strong>五步</strong>：微请求 → 兑现价值 → 身份标签 → 中请求 → 大请求。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"想请您帮个小忙，只占您 5 分钟。"</span></li><li><span>"结果整理好只发您本人。"</span></li><li><span>"您对数据安全真上心，我们顺手帮您复测一轮？"</span></li></ol>
+<p><strong>开工自检</strong>：首请求 5 分钟内吗 / 无物质报酬吗 / 上一级兑现了吗 / 新请求同向吗 / 被拒留退路吗。</p>
+<p><strong>陷阱提醒</strong>：第一级被拒时别硬推——把请求再磨小一级或换个身份线索，别让"自愿"变成"被迫"。</p></div></div>
+</div></section>
+<section class="m-card tab-panel" id="m-9-3"><div class="m-head">
+  <div class="m-title-row"><span class="m-num">9.3</span><h2>留面子效应</h2><span class="m-en">Door-in-the-Face Effect</span></div>
+  <div class="m-oneline">“先提出一个大概率被拒的大请求，再退让到真实目标，借互惠让步与对比效应提高对方接受率的说服技术。”</div>
+  <div class="m-facts"><div class="fact"><span class="fk">提出者</span><span class="fv">罗伯特·西奥迪尼（Robert Cialdini）团队，1975 年</span></div><div class="fact"><span class="fk">上手难度</span><span class="fv gold">★★☆☆☆</span></div><div class="fact"><span class="fk">最佳用途</span><span class="fv">售前报价与让步节奏、投标澄清谈判、向上争取预算、家庭与团队协商</span></div></div>
+</div>
+<div class="m-body">
+<div class="sec sec-fig"><h3><span class="sec-ic">📊</span>核心图解</h3><div class="sec-body"><figure class="fig"><img src="../assets/m9-3.svg" alt="留面子效应：大请求退到靶心的三步让步节奏"><figcaption>留面子效应：大请求退到靶心的三步让步节奏</figcaption></figure>
+<p><strong>怎么看</strong>：① 看三张卡里数字的走向——从 320 万到 148 万，开口是"大而真实"的全集团全案，落点才是真实目标，第一张卡底部那行提醒：被拒在计划之内，先稳住；② 看第二张卡的两条机制条——"互惠让步"把你的后退变成对方该回应的义务，"知觉对比"让 148 万紧跟在大数后面显得合理，退让必须说到明处，这两个机制才被点着；③ 看底部警示条——首请求必须真实可交付，被当场接受你也得能做，否则说服就滑向套路。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔬</span>核心原理</h3><div class="sec-body"><p>留面子效应，又译"门面效应"，由美国社会心理学家罗伯特·西奥迪尼（Robert Cialdini）及同事于 1975 年提出并验证。发表于《人格与社会心理学杂志》的经典实验中，研究者请求大学生为少年犯提供志愿服务：先问对方是否愿意每周两小时、持续两年担任辅导员，几乎无人答应；研究者随即退让——"那能否花两小时陪孩子们去趟动物园？"结果约半数学生同意，而只听到小请求的对照组，同意比例明显更低（一般引用为不足两成）。这种先大后小、以退为进的顺序因此得名：先吃闭门羹，反而更易进门。</p>
+<p>其机制一般认为有四层。其一，互惠式让步（reciprocal concessions），这是核心：人际交往存在"你退一步、我让一步"的规范，对方把你的后退解读为让步，产生以让步回应让步的义务感。其二，知觉对比（perceptual contrast）：同一请求放在大请求之后会显得更小、更合理——120 万的方案单独看是预算压力，紧跟 320 万方案之后则像精打细算的妥协。其三，内疚与关系修复：拒绝真诚利他的请求会引发轻微内疚与"是否伤了关系"的不安，接受第二个请求成为成本最低的补偿。其四，责任错觉：对方感到最终方案是自己"拒绝争取来的"，因而更愿履约——人们对自己谈出来的条件更认账。</p>
+<p>概念边界需辨析三点。第一，与登门槛效应（foot-in-the-door effect，弗里德曼与弗雷泽 1963 年提出）方向相反：登门槛先小后大，靠自我认知一致性起作用，适合塑造长期态度；留面子靠互惠让步起作用，适合换取即时让步。第二，与锚定效应不同：锚定是认知层面的参考点偏差，一个数字即可生效；留面子是社会规范层面的过程，必须完整经历"真诚大请求—明确拒绝—可见让步"的序列。第三，与抛低球（lowballing）不同：抛低球先用优惠条件骗取承诺再改条件；留面子不篡改任何已承诺内容，且大请求必须真诚——若你无意兑现大请求，性质就从说服滑向欺骗。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🛠️</span>使用方法</h3><div class="sec-body"><p>分五步操作。</p>
+<ol><li><span><strong>锚定真实目标。</strong> 把想要的请求写成一句话并数字化——预算 120 万、周报提前一天、每天手机一小时。这是靶心，后续让步为它服务。</span></li><li><span><strong>设计首请求。</strong> 同一议题内设计明显更大的请求（经验区间为目标 1.5–3 倍），大到大概率被拒，但对方真答应你也愿意交付。自查：这数字报出去你脸不脸红？对方会不会离场？</span></li><li><span><strong>呈现并等待拒绝。</strong> 被拒是流程的一部分，不辩解、不降价。话术："我理解，这个体量确实不小。"停顿两三秒，让内疚发酵。</span></li><li><span><strong>显式让步，抛出靶心。</strong> 用语言标出退让，激活互惠。参考话术：</span><ul><li><span>投标报价："纵深防御全案 280 万，你们预算确实紧。这样吧，先做互联网出口和核心业务区，控制在 120 万以内，其余放二期。"</span></li><li><span>团队管理："本来想请你这季度牵头两个专项。那这样，你只牵头等保整改，应急演练我安排小王。"</span></li><li><span>家庭场景："周末本想让你陪我清理储藏室——那这样，周六只整理书柜那面墙。"</span></li></ul></li><li><span><strong>轻推收尾。</strong> 补一个温和时限："这周内定下来，排期可以优先。"</span></li></ol>
+<p>检查清单：两请求同属一个议题？首请求可信可兑现？让步是否显式标出？间隔足够短？对方有决策权？这位对手是否已吃过这一招？任何一条存疑，退回透明报价。工具上，用谈判准备表列明底线、备选方案（BATNA）与让步台阶，并记录客户报价历史，避免跨季度重复同一剧本。</p></div></div>
+<div class="sec sec-dlg"><h3><span class="sec-ic">🗣️</span>对话实录</h3><div class="sec-body"><p><strong>场景</strong>：报价谈判：320 万被拒后退到 148 万的真实节奏。</p>
+<p><strong>❌ 直觉版</strong>（被拒就慌、一步降到底，让步不标价，报价水分全写在脸上）：</p>
+<ol><li><span>"320 万确实高了……我打个申请，150 万，最低了。"（被拒即降价，一步到底）</span></li><li><span>"这真是砍到骨头了，你们别再压了。"（诉苦代替论证）</span></li><li><span>"要不你们说个数，我们照着改方案。"（靶心丢失，定价权拱手让出）</span></li></ol>
+<p><strong>✅ 模型版</strong>（先大后小，让步显式标价）：</p>
+<ol><li><span>"这套全集团四层纵深防御做完，两年内不用再大额投入，320 万，建议清单都在这里。"【首请求：大而真实，答应即交付】</span></li><li><span>"这个体量我理解，清单留这儿，你们几位先合计合计。"【等拒：不辩解、不降价，留物离场】</span></li><li><span>"合计也没用，预算就 100 万，按这个数改方案，改不了就算了。"【对方不配合：压价＋最后通牒】</span></li><li><span>"100 万连互联网出口都罩不全，我不能交一个罩不住的方案。这样——我们内部重排了范围，这期只做出口和研发网隔离，148 万，运营挪到二期。"【显式让步：标出退让，抛出靶心】</span></li><li><span>"这版是砍掉三分之二范围换来的，价格再动只能再砍范围；这周定下来，二期还能按今年这版价格锁定。"【守靶心＋轻推收尾】</span></li></ol>
+<p><strong>要点</strong>：转折在"内部重排了范围"这句显式标价——降价一旦被说成让步，对方回应的就是互惠，不是得寸进尺；面对 100 万的最后通牒，不接数字、先接"罩不住"的立场，让步才换得回对价。</p></div></div>
+<div class="sec sec-tpl"><h3><span class="sec-ic">🃏</span>模板工具卡</h3><div class="sec-body"><p>让步节奏准备卡（报价谈判或争取预算前 10 分钟填写，一张卡只服务一个真实目标）：</p>
+<div class="tbl-wrap"><table><thead><tr><th>要素</th><th>填写提示</th></tr></thead><tbody><tr><td>① 真实目标（靶心）</td><td>（一句话＋数字化，如"本期合同 148 万、范围两块"）</td></tr><tr><td>② 首请求</td><td>（同一议题，靶心的 1.5-3 倍；自问：对方答应了我也能交付吗）</td></tr><tr><td>③ 拒绝应答</td><td>（稳住不降价的一句＋停顿，如"这个体量我理解"）</td></tr><tr><td>④ 显式让步</td><td>（标出退让的话术："内部重排了范围——只做 X，N 万，其余放二期"）</td></tr><tr><td>⑤ 让步台阶</td><td>（预设 2-3 级、幅度递减；每级要换回的对价：工期 / 回款 / 增项）</td></tr><tr><td>⑥ 收尾轻推</td><td>（温和时限＋小甜头："这周定，排期优先"）</td></tr></tbody></table></div>
+<p><strong>使用规则</strong>：首请求报出前自问"真被当场接受我也愿意做吗"，答案为否就退回透明分档报价；让步必须显式标价、幅度递减，每次让步换回一点对价；同一客户低频使用。辨析对方为登门槛效应（9.2）——一句话区分：留面子由大到小（让步式），登门槛由小到大（递进式）。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🎯</span>适用与不适用</h3><div class="sec-body"><ul><li><span>✅ 适合：一次性或低频的让步型谈判——售前首次报价与折扣释放、投标澄清后的范围调整、向上争取预算与编制、跨部门求助、公益劝募、家庭协商。共同点：需要在一次对话里拿到明确的"是"。</span></li><li><span>❌ 不适合：长期深度合作中的反复使用（每次都高开低走会透支信任）；对手是采购或谈判老手（会反向锚定或点破）；首请求无法真诚兑现的场景（等同于欺骗）。替代方向：透明分层报价加价值论证（借框架效应），或先小试点再扩大的登门槛路径（借承诺一致性）。</span></li></ul></div></div>
+<div class="sec "><h3><span class="sec-ic">📖</span>实例</h3><div class="sec-body"><p><strong>实例一（工作：售前报价与投标）。</strong> 背景：安全厂商售前工程师老周对接一家制造业集团的安全整改，客户口头预算约 150 万，公司希望提升合同额。过程：首轮交流，老周完整呈现"全集团纵深防御"蓝图——边界、终端、数据、运营四层，报价 320 万，明说"这是彻底解决问题的版本"。客户当即表示超预算太多（预期之内）。老周不争辩，只留下四层清单："你们先消化。"一周后复谈："内部重新做了取舍，这版聚焦最疼的两块——互联网出口和研发网隔离，148 万，运营放二期。"结果：客户技术负责人觉得老周"听得进意见、有诚意"，谈判围绕 148 万顺利签约；320 万蓝图被写进集团三年安全规划，半年后二期追加约 90 万。关键在于 320 万方案真实可交付——是说服，不是欺诈。</p>
+<p><strong>实例二（生活：亲子协商屏幕时间）。</strong> 背景：初二学生小林刷短视频失控，母亲多次没收手机，冲突升级。过程：父亲改用协商，先提"从今天起每天使用不超过 40 分钟，晚上九点手机放客厅"。小林激烈反对（预期之内）。父亲沉默几秒后说："那这样——上学日每天一小时，周末一个半小时，十点半前你自己把手机放客厅充电；写作业时手机放书房。"结果：小林对比后觉得"算谈下来了"，接受了规则；因为方案像自己争取来的，执行抵触明显小于以往。父亲的真实目标本就是一小时档，40 分钟是他愿意兑现的真诚方案。半年后该规则成为默认习惯。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔗</span>延伸与组合</h3><div class="sec-body"><p><strong>变体与演进。</strong> 西奥迪尼之后，伯格（Burger）于 1986 年提出"不止这些"技术（that's-not-all）：不等对方拒绝，卖方主动连续加赠降价，把让步压缩进一次报价。研究趋势表明，其强度受文化（集体主义文化互惠规范往往更强）、首请求可信度、两请求间隔等条件调节，部分复现存在波动——实战中应视作提高成功率的工具，而非必胜公式。</p>
+<p><strong>与其他模型组合。</strong> 与「互惠原理」（09 影响力与说服）同源叠加：先送小惠再演让步，双重激活互惠；与「锚定效应」（03 决策判断）配套：首请求即价格锚，其可信度决定后续一切；与「框架效应」（02 沟通表达）接力：第二请求用损失规避框架描述——"先堵住出口风险，再谈体验"；与「登门槛效应」形成节奏：投标用留面子定框架与预算，履约用登门槛让客户逐步追加二期；「15 销售沟通」的让步纪律（幅度递减、每次换对价）可直接迁移。</p>
+<p><strong>延伸阅读。</strong> 《影响力》《先发影响力》（罗伯特·西奥迪尼）、《优势谈判》（罗杰·道森）。</p></div></div>
+<div class="sec sec-cmp"><h3><span class="sec-ic">⚖️</span>易混淆辨析</h3><div class="sec-body"><p>与 <strong>登门槛效应（9.2）</strong> 的一句话区分：留面子在一次对话里由大到小，借互惠让步换当场接受；登门槛跨阶段由小到大，借承诺一致性换持续投入。</p>
+<div class="tbl-wrap"><table><thead><tr><th>维度</th><th>本模型（留面子效应）</th><th>登门槛效应（9.2）</th></tr></thead><tbody><tr><td>方向</td><td>由大到小：先开大口，再退到靶心</td><td>由小到大：先小试点，再逐级加码</td></tr><tr><td>借用的机制</td><td>互惠式让步＋知觉对比</td><td>承诺与自我认知一致性</td></tr><tr><td>典型时机</td><td>报价、投标澄清、争取预算等让步型谈判</td><td>试点切入、二期追加、习惯养成</td></tr><tr><td>组合姿势</td><td>投标时用它定框架与预算</td><td>履约时用它让客户逐步追加二期</td></tr></tbody></table></div></div></div>
+<div class="sec "><h3><span class="sec-ic">⚠️</span>常见误区</h3><div class="sec-body"><ul><li><span><strong>开局漫天要价</strong>：首请求高到离谱，对方直接判定你没诚意、终止沟通——首请求应"大而可信"，且你愿意兑现。</span></li><li><span><strong>让步不标价</strong>：被拒后若无其事抛出第二个请求，对方感知不到你退了步，互惠无从激活——必须用语言显式标出让步："这样吧，我们把范围收缩一半。"</span></li><li><span><strong>两个请求不同域</strong>：先求预算被拒、转头求人力支援，互惠机制失效——首请求与真实目标必须同属一个议题、一个方案谱系。</span></li><li><span><strong>对同一对象反复使用</strong>：每季度都高开低走，客户会建立免疫甚至反向锚定，信任折价——低频使用；面对老练采购，改用透明分档报价加价值论证。</span></li><li><span><strong>被拒后一步降到底</strong>：立刻退到最低价，既显得报价水分大，又耗尽让步空间——预设两三级台阶、幅度递减，每级让步都换回一点对价（工期、回款、增项）。</span></li></ul></div></div>
+<div class="sec sec-qr"><h3><span class="sec-ic">📌</span>速查卡</h3><div class="sec-body"><p><strong>三步</strong>：大请求（大而真实）→ 等拒（稳住不降价）→ 标价让步（退到靶心）。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"这个体量我理解，你们先合计。"</span></li><li><span>"这版只做出口和研发网两块，148 万，其余放二期。"</span></li><li><span>"这周定下来，排期可以优先。"</span></li></ol>
+<p><strong>开工自检</strong>：首请求愿兑现吗 / 两请求同一议题吗 / 让步标价了吗 / 台阶留了两级吗 / 对面是谈判老手吗。</p>
+<p><strong>陷阱提醒</strong>：被拒后心一慌直降到底、让步不换对价——对方看到的是水分，不是诚意。</p></div></div>
+</div></section>
+<section class="m-card tab-panel" id="m-9-4"><div class="m-head">
+  <div class="m-title-row"><span class="m-num">9.4</span><h2>框架效应</h2><span class="m-en">Framing Effect</span></div>
+  <div class="m-oneline">“同一组事实换个说法，人的判断与选择就会随之改变——呈现方式本身就是说服力。”</div>
+  <div class="m-facts"><div class="fact"><span class="fk">提出者</span><span class="fv">阿莫斯·特沃斯基、丹尼尔·卡尼曼（1981）</span></div><div class="fact"><span class="fk">上手难度</span><span class="fv gold">★★☆☆☆</span></div><div class="fact"><span class="fk">最佳用途</span><span class="fv">投标价值主张、售前交流定调、安全风险汇报、争取预算</span></div></div>
+</div>
+<div class="m-body">
+<div class="sec sec-fig"><h3><span class="sec-ic">📊</span>核心图解</h3><div class="sec-body"><figure class="fig"><img src="../assets/m9-4.svg" alt="框架效应：一个事实分叉成收益与损失两种框架"><figcaption>框架效应：一个事实分叉成收益与损失两种框架</figcaption></figure>
+<p><strong>怎么看</strong>：① 看顶部灰色的"事实球"——99.4% 与 0.6% 本是同一份数据，中性、未加工，框架尚未登场；② 看分叉后的两张卡——同一事实说成"得到"是绿灯（客户倾向接受），说成"失去"是红灯（客户倾向回避），措辞一换、参照点就移了位；③ 看底部注——换框架不换事实，售前与投标方案的第一句话，就是在替客户选参照点。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔬</span>核心原理</h3><div class="sec-body"><p>框架效应（Framing Effect）指同一个问题以不同方式描述时，人们的判断与偏好会系统性改变，尽管各选项在客观上完全等价。它是行为决策研究的基石发现之一，直接动摇了"人会理性权衡利弊"的古典假设。</p>
+<p>提出背景：该效应由心理学家阿莫斯·特沃斯基（Amos Tversky）与丹尼尔·卡尼曼（Daniel Kahneman）在 1981 年发表于《科学》杂志的论文《决策的框架与选择的心理学》中系统提出，理论根基是两人 1979 年的前景理论（Prospect Theory）：人对得失的感知不对称，等量损失带来的痛苦强于等量收益带来的愉悦，即损失厌恶（Loss Aversion）。卡尼曼因这一系列研究获 2002 年诺贝尔经济学奖，特沃斯基于 1996 年去世，未能分享该奖。</p>
+<p>经典实验"亚洲疾病问题"：一种流行病预计导致 600 人死亡，请选择应对方案。以"救活"表述——A：确定救活 200 人；B：三分之一概率救活 600 人，否则一无所获——约七成受访者选择稳妥的 A；换成等价的"死亡"表述——C：确定死亡 400 人；D：三分之一概率无人死亡、三分之二概率 600 人全部死亡——多数人转而选择冒险的 D。数学上 A 与 C、B 与 D 完全等价，仅措辞翻转，风险偏好便随之反转。</p>
+<p>机制上一般认为有三层：</p>
+<ol><li><span>参照点依赖：人评估结果不看绝对值，而看相对参照点的得与失，框架的作用就是移动参照点——"拦截率 99%"把参照点定在"已拦截"，"漏拦 1%"定在"损失"。</span></li><li><span>损失厌恶：参照点落入损失区后，人愿意承担更大风险，也更愿意为"止损"付钱，这是安全行业"风险话术"有效的底层原因。</span></li><li><span>直觉加工接管：框架调用的是快而省的直觉系统，多数受众不会停下来重算"这两种说法是不是一回事"。</span></li></ol>
+<p>换句话说，框架不需要改变任何事实就能改变选择——讲道理改变的是信念内容，框架改变的是同一组事实下的参照点，这正是它威力大、也容易被滥用的原因。</p>
+<p>概念边界：Levin、Schneider 与 Gaeth（1998）将其分为三型——风险选择框架（如亚洲疾病问题）、属性框架（"瘦肉占 75%"对"肥肉占 25%"）、目标框架（做的收益对不做的代价）。它不是撒谎：框架不改变事实成分，只改变呈现重心；不等同于锚定效应：锚定是数值估计向参照数字靠拢，框架是偏好随等价表述反转；也不同于社会学家戈夫曼（Erving Goffman，1974）的"框架分析"：那研究人如何理解情境，本条是决策心理学的实证效应。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🛠️</span>使用方法</h3><div class="sec-body"><p>按六步操作：</p>
+<ol><li><span>定结论：先想清楚要对方做出的那个决定（批准预算、选你的方案、启动整改），并把它写成一句话。</span></li><li><span>还原默认框架：问"对方现在怎么理解这件事"。客户说"安全投入是成本"，说明其参照点已定在支出上，这正是你要移动的对象。</span></li><li><span>选框架类型：安全场景三选一——损失框架（不做的代价）、收益框架（做完的收益）、合规框架（不做即违规）。对风险钝感者优先损失框架，对成熟决策者用合规框架打底。</span></li><li><span>重写关键句：把摘要与开场的第一句换框架重写。收益版："本方案可将威胁拦截率提升至 99.9%。"损失版："按贵司 800 台终端测算，一次勒索事件意味着至少三天的停机与数据恢复成本；本方案让这笔损失大概率不发生。"</span></li><li><span>对照测试：把两版话术各念一遍，或请同事各看一版，问"哪一版让你更想马上行动"。</span></li><li><span>伦理自查：确认框架只改变了呈现重心，数字均有出处，且没有隐去对方决策必需的反面信息。</span></li></ol>
+<p>检查清单：两种说法事实等价吗？数字有出处吗？听众是决策者还是把关者？点完损失之后紧跟解决方案了吗？</p>
+<p>工具建议：维护一张框架对照表，左列写收益表述、右列写等价的损失表述；投标前对执行摘要逐句过一遍，挑出仍然平铺直叙的句子重新入框。</p></div></div>
+<div class="sec sec-dlg"><h3><span class="sec-ic">🗣️</span>对话实录</h3><div class="sec-body"><p><strong>场景</strong>：售前交流，客户拿着三家检测产品的参数表比价："你们的检出率多少？别家都标 99% 以上。"</p>
+<p><strong>❌ 直觉版</strong>（留在客户"比参数"的框架里，参数一旦打平，就只剩拼价格）：</p>
+<ol><li><span>"我们 99.4%，比另外两家都高。"</span></li><li><span>"扫描速度也更快，价格上还可以再谈。"</span></li></ol>
+<p><strong>✅ 模型版</strong>（先在对方的框架里坐实事实，再把参照点搬到对方更痛的位置）：</p>
+<ol><li><span>"检出率 99.4%，与第一梯队持平——这个数您随时抽检实测，我们都敢认。"【接住事实】</span></li><li><span>"不过我建议您换个问法：剩下那 0.6% 是什么？按贵司日均 5000 条告警算，就是每天约 30 条漏检。"【收益翻成损失】</span></li><li><span>"这个量级靠人盯是盯不住的——真出事那天，没人记得 99.4%，只记得漏掉的那一条。"【损失具象化】</span></li><li><span>"所以这套方案的重点不是把 99.4 提到 99.5，而是给那 30 条配人工兜底：高危漏检 15 分钟响应。"【框架落到方案】</span></li><li><span>"检出率守下限，兜底守出事那天的局面——两件事齐了，才叫可用的安全。"【收益收尾】</span></li></ol>
+<p><strong>要点</strong>：客户带着"比参数"的框架进门，硬顶打不赢；先在他给定的框架里把事实坐实，再把参照点搬到"漏检的账"上——同一份参数表，评估维度从价格换成了确定性。</p></div></div>
+<div class="sec sec-tpl"><h3><span class="sec-ic">🃏</span>模板工具卡</h3><div class="sec-body"><p>关键句换框卡（写投标执行摘要或售前开场白之前，把最重要的一句话过六格）：</p>
+<div class="tbl-wrap"><table><thead><tr><th>步骤</th><th>填写区</th></tr></thead><tbody><tr><td>① 定结论</td><td>（要对方做的那个决定，一句话：批准预算 / 选本方案 / 启动整改）</td></tr><tr><td>② 抄默认框架</td><td>（把对方的原话抄下来，如"这笔安全投入是成本"，参照点已被定在哪）</td></tr><tr><td>③ 选框架</td><td>（损失：不做的代价 / 收益：做完的获得 / 合规：不做即违规，三选一）</td></tr><tr><td>④ 重写关键句</td><td>（数字不动只换重心，收益版与损失版各写一句，并排对照）</td></tr><tr><td>⑤ 对照测试</td><td>（两版各念一遍，或请同事各看一版：哪一版让你更想马上行动）</td></tr><tr><td>⑥ 伦理自查</td><td>（两种说法事实等价吗 / 数字有出处吗 / 对方决策必需的反面信息给了吗）</td></tr></tbody></table></div>
+<p><strong>使用规则</strong>：事实与数字一概不动，只动呈现重心；损失框架开场、收益框架收尾，点完风险立刻给方案；技术评审与监管报送场合整卡停用，改回中立表述。</p>
+<p>框架三轴：收益 vs 损失（说得到还是说失去）/ 长期 vs 即时（说三年总账还是只说当下）/ 绝对 vs 相对（说 99.4% 还是说每天漏 30 条）。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🎯</span>适用与不适用</h3><div class="sec-body"><ul><li><span>✅ 适合：投标方案的执行摘要与价值主张；售前交流的开场定调；向管理层汇报安全风险、争取预算；给客户的整改建议书；安全意识培训的案例引入；给团队布置困难任务时重塑任务意义。</span></li><li><span>❌ 不适合：技术评审、监管报送、事故复盘等要求事实完整客观的场合，应改用完整数据与中立表述；对方是领域专家且对你有戒心时，明显框架会被识别为操纵，应改为并列两种框架、给足数据，让对方自己得出结论。</span></li></ul></div></div>
+<div class="sec "><h3><span class="sec-ic">📖</span>实例</h3><div class="sec-body"><p><strong>工作实例：投标方案的价值重述</strong></p>
+<p>背景：某安全集成商参与一家连锁零售企业的终端安全项目投标。首轮交流用收益框架讲方案——"统一管控 1200 台收银终端，威胁拦截能力行业领先"，客户反应平淡，采购明显要按最低价走。</p>
+<p>过程：售前把执行摘要改写为损失框架："近两年零售行业勒索事件多发，贵司 1200 台收银终端一旦被加密，按单日门店流水测算，停机一天的损失就会超过本项目三年的采购与服务成本；本方案的价值，是把这笔'低概率、高损失'的支出压到接近于零。"摘要附上损失测算表（停机天数×单日流水）与三份公开的同行业事件通报，把损失从"说法"变成"可算的数"。评标答辩时，客户技术负责人主动追问部署周期与应急演练安排，问题从"你们多少钱"变成了"你们多快能上线"。</p>
+<p>结果：项目以非最低价中标，报价比最低对手高约一成——客户在损失框架下把评标关注点从价格换成了确定性；那张损失测算表随后被客户拿去做内部汇报，厂商顺带进入其年度供应商短名单。</p>
+<p><strong>生活实例：劝长辈做胃肠镜</strong></p>
+<p>背景：劝六十岁的父亲做一次胃肠镜，前两次用收益框架——"做了放心，现在都是无痛的"，都被"没病查什么"挡回。</p>
+<p>过程：改用目标框架加属性框架："这个检查不只是查，发现息肉当场就能切掉，以后连变的机会都没有；真等有症状再查，性质就完全不一样了。"把检查从"找病"重定义为"顺手拆弹"，把不做检查从"省事"重定义为"给隐患留时间"。</p>
+<p>结果：父亲一周内预约了检查，查出两枚腺瘤性息肉并当场切除。对风险钝感的受众，收益框架几乎无效——他们的参照点根本不在风险上，只有损失框架才触达。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔗</span>延伸与组合</h3><div class="sec-body"><p>演进脉络：框架效应提出后，医疗决策研究很快跟进——同一手术以"存活率"或"死亡率"表述会显著改变医患选择（McNeil 等，1982）；此后研究从"等价框架"扩展到"强调框架"（选择性突出问题的一面）；2000 年代塞勒与桑斯坦将其嫁接到选择架构（Choice Architecture）与助推（Nudge），成为公共政策工具；语言学家莱考夫则把框架分析引入政治传播。研究趋势表明，框架强度受受众专业度与卷入度调节，专家并非免疫，只是阈值更高。</p>
+<p>组合用法：与同领域的社会认同组合是安全售前的标准打法——损失框架点出风险，"同行过半已完成同类改造"补上社会证明；与 03 决策判断的前景理论互为表里，前景理论解释损失框架为何有效；与 02 沟通表达的结构化表达组合，框架决定第一句说什么，结构决定后面怎么排；与 10 信息甄别与批判性思维组合，把框架效应当"解毒剂"，读新闻与竞品材料先问"换成等价的另一面怎么说"；与 15 销售沟通的痛点提问组合，好问题本身就在帮客户把参照点移进损失区。</p>
+<p>延伸阅读：《思考，快与慢》丹尼尔·卡尼曼；《助推》理查德·塞勒、卡斯·桑斯坦；《别想那只大象》乔治·莱考夫。</p></div></div>
+<div class="sec sec-cmp"><h3><span class="sec-ic">⚖️</span>易混淆辨析</h3><div class="sec-body"><p>与 <strong>锚定效应</strong>（8.2 核心认知偏差）的一句话区分：锚定是先出现的数字把后续"估计"拉偏，框架是等价的说法让"偏好"反转——前者动你算出的数，后者动你算账的方式。</p>
+<div class="tbl-wrap"><table><thead><tr><th>维度</th><th>框架效应</th><th>锚定效应</th></tr></thead><tbody><tr><td>动的对象</td><td>得失参照点（说"得到"还是"失去"）</td><td>数值锚点（先亮出哪个数）</td></tr><tr><td>典型结果</td><td>等价表述下偏好反转</td><td>估计值向锚点靠拢</td></tr><tr><td>售前用法</td><td>决定第一句把事实说成什么</td><td>决定报价单上先出现哪个数</td></tr><tr><td>识破问法</td><td>"换成等价的另一面，我还这么选吗？"</td><td>"这个数是证据推的，还是先入为主的？"</td></tr></tbody></table></div>
+<p>两者常同场：报价单先放旗舰版再放推荐版是锚定，把同一份维保费说成"每天不到一杯咖啡的止损成本"是框架。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">⚠️</span>常见误区</h3><div class="sec-body"><ul><li><span><strong>只当话术模板用</strong>：背几个"换个说法"的句式到处套——框架的本质是移动对方的参照点，先弄清对方现在的参照点在哪，再决定往哪移。</span></li><li><span><strong>逢事必用损失框架</strong>：每次汇报都做成"不出事要出大事"式的恐吓——焦虑过度会让受众麻木甚至反感，标准打法是损失框架开场、收益框架收尾，先点风险、再给获得感。</span></li><li><span><strong>框架越过事实边界</strong>：为效果夸大损失概率或隐去关键反面数据——框架只能改变呈现重心，不能改变事实成分，选择性省略到失真就是误导，在投标与监管场景更是合规风险。</span></li><li><span><strong>对所有人用同一个框架</strong>：把客户当成一个人——决策者看损失、使用者看省事、财务看回报，同一方案对不同角色的摘要应当换不同框架。</span></li><li><span><strong>以为框架只对外不对我</strong>：只用它说服别人，从不自查——重大判断前把自己的结论用相反框架重述一遍，若结论随之翻转，说明你在被框架牵着走，而不是被事实牵着走。</span></li></ul></div></div>
+<div class="sec sec-qr"><h3><span class="sec-ic">📌</span>速查卡</h3><div class="sec-body"><p><strong>三步</strong>：定结论 → 抄下对方默认框架 → 换轴重写关键句（数字不动）。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"剩下那 0.6% 是什么？"</span></li><li><span>"按贵司的量，等于每天……"</span></li><li><span>"这笔账放到三年算，是……"</span></li></ol>
+<p><strong>开工自检</strong>：结论一句话了吗 / 对方原话抄了吗 / 两版对照过吗 / 数字有出处吗 / 反面信息给了吗。</p>
+<p><strong>陷阱提醒</strong>：损失框架场场用就成了恐吓营销——开场点一次损失即可，随后必须切回收益与方案。</p></div></div>
+</div></section>
+<section class="m-card tab-panel" id="m-9-5"><div class="m-head">
+  <div class="m-title-row"><span class="m-num">9.5</span><h2>故事化说服</h2><span class="m-en">Storytelling Persuasion</span></div>
+  <div class="m-oneline">“以真实叙事包裹观点，让听众在情感代入与心理模拟中自行得出结论，从而绕过说教式说服必然触发的心理抗拒。”</div>
+  <div class="m-facts"><div class="fact"><span class="fk">提出者</span><span class="fv">约瑟夫·坎贝尔（1949）奠基，罗伯特·麦基（2003）引入商业说服</span></div><div class="fact"><span class="fk">上手难度</span><span class="fv gold">★★★☆☆</span></div><div class="fact"><span class="fk">最佳用途</span><span class="fv">售前交流开场、投标方案叙事线、安全意识培训、争取安全预算</span></div></div>
+</div>
+<div class="m-body">
+<div class="sec sec-fig"><h3><span class="sec-ic">📊</span>核心图解</h3><div class="sec-body"><figure class="fig"><img src="../assets/m9-5.svg" alt="故事化说服：停线事故叙事的四段张力弧"><figcaption>故事化说服：停线事故叙事的四段张力弧</figcaption></figure>
+<p><strong>怎么看</strong>：① 看弧线的四段爬升——背景先让听众对号入座（同级工厂、规模相当），冲突把张力推向峰值，转折交代可信度，落点把故事拉回听众自己的账上；② 看峰值标注——情感代入点出现在冲突最高处，此处只摆事实不下结论，"停线一天损失约是年费五倍"这笔账让听众自己算出来；③ 看落点收尾——主角的损失已被换算成听众的损失，故事在请求发出前自然闭合，全程没有一句"你们应该"。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔬</span>核心原理</h3><div class="sec-body"><p>叙事是人类组织经验最古老的方式，把它变成一套可学习的说服方法论则成型于 20 世纪末至 21 世纪初。1949 年，神话学家约瑟夫·坎贝尔（Joseph Campbell）在《千面英雄》中提炼出"英雄之旅"（Hero's Journey）结构，证明从远古神话到现代电影，打动人心的叙事共享同一副骨架。2003 年，好莱坞编剧教练罗伯特·麦基（Robert McKee）在《哈佛商业评论》发表《Storytelling That Moves People》，系统论证"故事比说理更能改变人"，把叙事方法正式引入商业世界。同期心理学的"叙事传输"研究，为它补上了科学地基。</p>
+<p>机制详解：</p>
+<ol><li><span><strong>叙事传输（Narrative Transportation）削弱心理抗拒</strong>。心理学家格林与布鲁克（Melanie Green &amp; Timothy Brock）2000 年提出：听众沉浸于故事时，会暂时搁置批判与反驳，态度随情节自然改变。直接断言"你该做 X"必然触发防御性反驳，而故事让防御松懈——结论是听众自己"得出"的，不是被强加的。</span></li><li><span><strong>心理模拟（Mental Simulation）</strong>。奇普·希思与丹·希思在 2007 年《粘住》（Made to Stick）中把故事比作大脑的"飞行模拟器"：听故事时，大脑同步预演主角的选择与后果，相当于低成本排练了一遍；被预演过的行为，在现实中更可能被采纳。</span></li><li><span><strong>具象化带来记忆与转述</strong>。带人物、时间、场景的故事同时编码了逻辑与画面，比抽象论点更容易被记住；更重要的是会被听众向他人转述，让说服在你看不见的场合继续发酵。</span></li><li><span><strong>打开情感通路</strong>。神经经济学家保罗·扎克（Paul Zak）2014 年前后的研究表明，观看有人物弧线的叙事会促进催产素（Oxytocin）分泌，提升共情与信任——故事搭起了数据到不了的情感通道，而决策从来不只是逻辑运算。</span></li></ol>
+<p>概念边界辨析：故事化说服不是"编故事"，底线是真实——事件、时间、结果必须可核实，敏感信息脱敏即可。它与类比（Analogy）不同：类比是单点映射（"防火墙就像门卫"），故事有时间轴、有冲突、有转变。它与案例汇报不同：案例平铺事实与参数，故事必须让听众代入"如果是我"。它也不取代数据说服：数据负责让人信服，故事负责让人愿意听、记得住、敢行动，二者是嵌套关系而非替代关系。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🛠️</span>使用方法</h3><div class="sec-body"><ol><li><span><strong>先定目标，再找故事</strong>。动笔前一句话写清：希望对方听完"知道什么、感到什么、做什么"。目标不清的故事必然跑题。</span></li><li><span><strong>选故事类型</strong>。四类常用：客户成功故事（同类客户如何脱困）、失败复盘故事（讲自己的糗事最能建立信任）、危机亲历故事（制造紧迫感）、隐喻故事（给复杂概念降维）。</span></li><li><span><strong>用 SCQA 搭骨架</strong>。情境（Situation）—冲突（Complication）—疑问（Question）—答案（Answer）。售前示例："去年我们服务过一家和贵院规模相近的医院（S），凌晨 PACS 影像系统被勒索病毒加密，第二天还排着 60 多台手术（C）——他们明明有备份，为什么没救回来？（Q）因为备份从没做过恢复验证，这正是今天方案第一阶段要做的事（A）。"</span></li><li><span><strong>填满四要素</strong>。具体主角（"信息科王主任"而非"某客户"）、可感冲突（不解决会怎样）、一次转折、一个可量化结果（恢复时长、拦截量、成本变化）。</span></li><li><span><strong>结尾绑定行动</strong>。故事讲完必须一句点题："所以今天想请各位决策的，就是别让贵司成为下一个故事。"把情节与请求焊死，不留悬空。</span></li><li><span><strong>做 30 秒压缩测试</strong>。把主干删到 30 秒能讲完，先讲给同事听，看对方能否复述——复述不出来的部分就是冗余。</span></li></ol>
+<p><strong>检查清单</strong>：□ 有具体人物和时间 □ 有冲突与代价 □ 有数字结果 □ 听完知道该做什么 □ 内容真实可查 □ 自己愿意转述。</p>
+<p><strong>工具建议</strong>：建立个人"故事库"，项目复盘会、客户回访、安全事件通报都是素材源；用表格记五栏——主角、冲突、转折、结果、适用场景，半年即可沉淀出可检索的素材池。</p></div></div>
+<div class="sec sec-dlg"><h3><span class="sec-ic">🗣️</span>对话实录</h3><div class="sec-body"><p><strong>场景</strong>：60 秒故事实录：把方案卖点包进真实事故叙事。制造业客户预算评审会上，售前要说服王总为备份恢复验证立项。</p>
+<p><strong>❌ 直觉版</strong>（参数自夸 + 说教恐吓，听众没有代入，只有戒备）：</p>
+<ol><li><span>"我们的备份方案采用业界领先架构，全面保障业务连续性。"（参数自夸）</span></li><li><span>"贵司应该重视恢复验证，很多客户都是出了事才想起来。"（说教 + 恐吓）</span></li><li><span>"我们案例多、功能全，选我们肯定没问题。"（空泛背书）</span></li></ol>
+<p><strong>✅ 模型版</strong>（背景—冲突—转折—落点，结论留给对方）：</p>
+<ol><li><span>"上季度一家和贵司产线规模相当的同级工厂，凌晨因为一个交换机配置疏漏，产线停了六个小时。"【背景 + 冲突：主角像听众】</span></li><li><span>"他们其实天天做备份——真要恢复时才发现备份数据和产线配置对不上，只能边抢修边手工核对。"【冲突加深：有备份不等于能恢复】</span></li><li><span>王总摆手："那是他们运维不行，我们管理规范，出不了这种事。"【不配合：撇清与自己的关联】</span></li><li><span>"您说得对，他们复盘的第一条就是管理流程没有问题——漏洞恰恰在'从没演练过恢复'，这一条管理再规范也覆盖不到。"【转折：不争辩，借对方的话完成转向】</span></li><li><span>"复盘结论就三条，第一条是每季度做一次恢复演练。按贵司的业务量，停线一天的损失大约是这套方案年费的五倍——这笔账您比我们清楚。"【落点：损失换算到听众头上】</span></li></ol>
+<p><strong>要点</strong>：接住"我们不会出事"的关键动作是不辩对错——借对方"管理规范"的话把冲突从"人不行"转向"没演练过"，落点再让听众自己算账，心理抗拒就无处生根。</p></div></div>
+<div class="sec sec-tpl"><h3><span class="sec-ic">🃏</span>模板工具卡</h3><div class="sec-body"><p>SCQA 故事速写卡（售前交流、投标叙事线动笔前填，3 分钟）：</p>
+<div class="tbl-wrap"><table><thead><tr><th>要素</th><th>填写提示</th></tr></thead><tbody><tr><td>目标（先写）</td><td>（听完知道__、感到__、做__）</td></tr><tr><td>S 情境</td><td>（一句话让听众觉得"说的是我"：行业/规模/角色）</td></tr><tr><td>C 冲突</td><td>（出了什么事，代价是什么，主角当时最怕什么）</td></tr><tr><td>Q 疑问</td><td>（听众心里冒出的那个问题）</td></tr><tr><td>A 答案</td><td>（方案作为转折工具出现，不抢主角戏）</td></tr><tr><td>落点</td><td>（把损失换算成听众的数字 + 一句行动请求）</td></tr><tr><td>真实性自检</td><td>（时间、事件、结果可核实？脱敏但不虚构）</td></tr></tbody></table></div>
+<p><strong>使用规则</strong>：先写"目标"和"落点"再写故事；任何一格填不出具体人物或数字，就回故事库换素材，绝不硬编。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🎯</span>适用与不适用</h3><div class="sec-body"><ul><li><span>✅ <strong>适合</strong>：售前交流开场与方案叙事线、投标技术建议书的论证主线、安全意识培训（把钓鱼演练复盘讲成故事）、向管理层争取安全预算、团队复盘与经验传承、客户证言包装。</span></li><li><span>❌ <strong>不适合</strong>：技术参数比对与合规条款陈述，对方要的是可核对的清单与数据，改用对比表与条款索引；情绪激烈对抗的现场，故事会显得敷衍，先用 11 情绪与压力管理领域的共情回应降温；纯风险决策汇报，故事会放大个案权重，需与概率数据并列呈现（参考 10 信息甄别与批判性思维领域对轶事谬误的警示）。</span></li></ul></div></div>
+<div class="sec "><h3><span class="sec-ic">📖</span>实例</h3><div class="sec-body"><p><strong>工作场景：三甲医院等保投标的第三轮汇报</strong></p>
+<p>背景：某安全厂商售前工程师两度向一家三甲医院信息科主任汇报等保建设方案，均以产品参数和架构图为主，主任反馈"技术上看不出差别"，项目滑向比价。</p>
+<p>过程：第三轮，工程师把开场换成一段真实脱敏的故事："上个月凌晨两点，一家和贵院规模相近的医院，PACS 影像系统被勒索病毒加密，第二天排着 60 多台手术。他们其实有备份——但从没做过恢复验证，最后靠异地一份手工拷贝撑过了抢救窗口。事后那位信息科主任说，最懊悔的不是病毒多厉害，而是备份隔离这件事在三次预算会上都没排上号。"讲完只问一句："如果是贵院，明早六点，影像能恢复吗？"随后再展开三阶段方案，每一阶段都对应"那家医院若早做这一步，当晚能省下什么"。</p>
+<p>结果：主任当场要求信息科各系统负责人对号入座，核查自家备份验证情况；这段故事后来被院方在预算会上主动转述，项目最终以非最低价中标，备份恢复验证被列为首期验收项。</p>
+<p><strong>生活场景：劝父亲体检</strong></p>
+<p>背景：一位朋友多次劝 60 多岁的父亲做全面体检，得到的永远是"没病找病"，直接劝说彻底失效。</p>
+<p>过程：他改讲身边人的故事："我们单位老张您也认识，去年体检前比您还硬朗，查出一个早期问题，微创手术一周就出院，现在天天遛弯。他自己说，晚发现半年，可能就是另一套治法、另一笔钱。爸，我不是盼您有事，是想让您查完睡个踏实觉。"</p>
+<p>结果：父亲一周内主动约了体检，一项早期可控指标得到及时干预，此后每年主动安排复查。同样的结论，说教多年无效，一个故事三分钟完成——差别不在信息量，在通路。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔗</span>延伸与组合</h3><div class="sec-body"><p><strong>变体与演进</strong>：英雄之旅（坎贝尔，1949）是 12 阶段的长篇结构；日常说服更常用它的简化变体"皮克斯故事脊"（Pixar Story Spine，源自即兴戏剧、经皮克斯推广）——"很久以前……每天……直到有一天……因为这样……直到最后……"，一分钟讲清一个转变；SCQA（明托，金字塔原理）更适配汇报场景；2015 年前后"数据叙事"（Data Storytelling）兴起，主张图表只保留支撑故事的信息，是故事与数据的融合形态。</p>
+<p><strong>组合用法</strong>：与 02 沟通表达的结构化表达组合，SCQA 做开场、金字塔做主体；与 09 领域的社会认同组合，故事正是社会认同的载体，"同类者的遭遇"比"大多数企业都在做"更有说服力；与 03 决策判断领域的损失厌恶组合，故事里的冲突本质上是激活听众对损失的具体想象；与 15 销售沟通领域的客户证言组合，把"客户很满意"改写成带数字的脱困故事；与 10 信息甄别与批判性思维领域的轶事谬误（Anecdotal Fallacy）对照使用——会讲故事，也要警惕被故事操纵。</p>
+<p><strong>延伸阅读</strong>：《故事》罗伯特·麦基；《粘住》奇普·希思、丹·希思；《用故事领导》（Lead with a Story）保罗·史密斯；《用数据讲故事》科尔·努斯鲍默·克纳弗利克。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">⚠️</span>常见误区</h3><div class="sec-body"><ul><li><span><strong>把讲故事当编故事</strong>：虚构案例、夸大结果，一旦被客户核实拆穿，信任归零且不可逆——只用真实可验证的素材，客户名称可脱敏，但事件、时间、结果必须经得起追问。</span></li><li><span><strong>故事淹没结论</strong>：讲了十分钟细节，听众却不知道你要他们做什么——先写行动请求再写故事，结尾用一句话把情节与请求焊死。</span></li><li><span><strong>主角错位</strong>：主角始终是自己的产品和公司，听众在故事里找不到自己——让主角的处境与听众高度相似（同行业、同规模、同角色），产品只作为转折中的工具出现。</span></li><li><span><strong>数据与故事对立</strong>：要么满屏参数、要么满篇情怀，非此即彼——正确做法是嵌套，故事负责让客户愿意听完，数据负责让客户敢于拍板，一段故事接一组支撑数据。</span></li><li><span><strong>只有过程没有冲突</strong>：把故事讲成"我们做了 A、然后 B、最后 C"的流水账——没有"不解决会怎样"的代价感就没有张力，动笔前先回答"主角当时最怕什么"。</span></li></ul></div></div>
+<div class="sec sec-qr"><h3><span class="sec-ic">📌</span>速查卡</h3><div class="sec-body"><p><strong>五步</strong>：定目标 → 选同类主角 → 铺冲突代价 → 转折带出方案 → 落点换算成听众的损失。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"上季度有家和贵司很像的客户……"</span></li><li><span>"事后复盘，结论只有三条……"</span></li><li><span>"按贵司的量，这笔账您比我们清楚。"</span></li></ol>
+<p><strong>开工自检</strong>：主角像听众吗 / 冲突有代价吗 / 结果可量化吗 / 结尾绑定行动了吗 / 事件真实可查吗。</p>
+<p><strong>陷阱提醒</strong>：故事再动人，参数比对与条款核对仍要交给表格——故事负责开门，数据负责拍板。</p></div></div>
+</div></section>
+<section class="tab-panel" id="sc-09"><div class="dsc-intro">按任务场景查用法：每张场景卡给出「何时用 → 动线 → 话术 → 避坑」四要素；动线中的模型名可点击直达对应详解页签。</div><div class="dsc-card"><div class="dsc-head"><span class="dsc-no">1</span><h4>想让领导/客户接受建议</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：方案评审或预算会上，你提的建议技术上全对，对方就是不动——道理讲尽，缺的不是逻辑，是触动。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-9-5">故事化说服</a>（先讲一个行业、规模都相近的真实事故，冲突推到顶、落点换算成对方的损失，结论留给对方自己得出）→ <a class="dsc-chip" href="#m-9-1">西奥迪尼影响力六原则</a>（再诊断对方卡在哪个缺口——不信、不急还是不选你，选 1-2 个对症原则，补上可验证的证据链与真实档期）。</span></li><li><span><strong>话术</strong>："王总，上季度一家和贵司产线相当的同级工厂，凌晨停线六小时——他们天天做备份，真要恢复才发现数据和配置对不上，复盘第一条就是每季度做恢复演练。这件事对应 GB/T 22239 具体条款，同类处置纪要我带来了。这期先做恢复验证，两周出报告，我方下月档期只剩两个窗口，您看哪天安排？"</span></li><li><span><strong>避坑</strong>：① 故事虚构夸大，被追问细节穿帮，信任归零——脱敏可以，虚构不行；② 故事讲完直接要大承诺，对方没有台阶——先争取同意 POC 验证这类小承诺；③ 触发点一次全上反而激活防御——一场沟通主打 1-2 个原则。</span></li></ul></div></div><div class="dsc-card"><div class="dsc-head"><span class="dsc-no">2</span><h4>提预算/报价，怕被一票否决</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：安全预算评审或项目报价，一开口就听到"太贵了"——对方把参照点定死在支出上，再讲参数也只是给"贵"作注。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-9-4">框架效应</a>（还原对方"这是笔成本"的默认框架，开场关键句换成损失框架，把"多少钱"换算成"不做的代价"，数字不动只换重心）→ <a class="dsc-chip" href="#m-9-2">登门槛效应</a>（报价谈不拢就先不谈报价，把合作拆成承诺阶梯，第一级压到 5 分钟、零成本）。</span></li><li><span><strong>话术</strong>："李经理，先不谈报价——按贵司 800 台终端测算，一次勒索事件意味着至少三天停机，这笔账比方案三年的投入还大。我们可以先免费梳理一轮暴露面，您只需花 10 分钟勾一张自查表，结果无论谈不谈都归您。"</span></li><li><span><strong>避坑</strong>：① 留在对方"比价格"的框架里拼折扣，参数一打平只剩降价；② 损失框架从头用到尾成了恐吓营销——开场点一次，随后切回收益与方案；③ 第一级请求要得太大（如半天调研会），被拒后整条阶梯就断了。</span></li></ul></div></div><div class="dsc-card"><div class="dsc-head"><span class="dsc-no">3</span><h4>谈判时想让对方让步</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：投标澄清或合同范围谈判，直接要折扣、要范围，对方立刻防御——正面对峙拿不到让步，只能换顺序。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-9-3">留面子效应</a>（先提大而真实的首请求，被拒是流程的一部分，稳住不降价，再用"内部重排了范围"这类话显式标出让步，退回靶心）→ <a class="dsc-chip" href="#m-9-4">框架效应</a>（第二请求用损失框架描述取舍——先堵住最疼的风险口子，让收缩范围显得是精打细算而非缩水）。</span></li><li><span><strong>话术</strong>："张工，全集团四层纵深防御全案 320 万，这是彻底解决问题的版本——清单留这儿，几位先合计。这样吧，这期只做互联网出口和研发网隔离，148 万，运营放二期：先堵住出口这个最疼的口子，其余按轻重缓急排进二期。这周定下来，排期可以优先。"</span></li><li><span><strong>避坑</strong>：① 首请求虚高到没诚意，对方直接终止沟通——被当场接受你也得愿意交付；② 让步不标价就抛出第二个数，对方感知不到你退了，互惠无从激活；③ 被拒后一步降到底，既显报价有水分又耗尽空间——留两三级台阶、幅度递减，每级换回一点对价。</span></li></ul></div></div><div class="dsc-card"><div class="dsc-head"><span class="dsc-no">4</span><h4>想让客户先小步用起来</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：全量方案谈了几轮都卡住——预算未定、信任未立，客户不可能一口气答应大合作，先换一个小到不好意思拒绝的入口。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-9-2">登门槛效应</a>（把终极大请求拆成 3-5 级承诺阶梯，第一级 5 分钟内可完成、零成本、姿态是请人帮忙；兑现价值、贴身份标签，逐级进阶，被拒就退一级磨小再试）。</span></li><li><span><strong>话术</strong>："王主任，我们在做行业互联网暴露面调研，想请您帮个小忙——确认这份清单上 5 个域名是否还在用，5 分钟就够，结果只发您本人。三个工作日后我把核对结果连同《暴露面速览》一并发您——您亲自核这个，对数据安全是真上心。"</span></li><li><span><strong>避坑</strong>：① 首请求附带礼品抽奖，对方把答应归因于"为了好处"，效应失效——第一级必须自愿、无报酬；② 只索取不兑现，每级只提要求不给价值，对方很快感到被套路；③ 大请求经不起"单独提出是否合理"的检验，登门槛就成了收割工具。</span></li></ul></div></div><div class="dsc-card"><div class="dsc-head"><span class="dsc-no">5</span><h4>感觉自己总被套路，想识破</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：采购谈判中被倒计时、免费评估、同行案例推着走，或事后复盘发现自己又冲动签了单——把六根杠杆反过来用在自己身上。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-9-1">西奥迪尼影响力六原则</a>（对照六条逐一自检：互惠——这份赠品让我欠人情吗；稀缺——"仅剩两个档期"有客观依据吗；社会认同——"同行都在用"报得出具体名字吗；权威——这个头衔和今天卖的东西相关吗；喜好——我是喜欢方案还是喜欢这位销售；承诺一致——上周答应过的事，今天不买就自相矛盾吗）。</span></li><li><span><strong>话术</strong>："李经理，这三样我记一下：档期只剩两个窗口的原因、三个同行案例的客户名称和联系人、条款在标准里的出处——我核对完再定，不影响的话本周五前给您答复。"</span></li><li><span><strong>避坑</strong>：① 只学进攻不学防守——研究怎么说服别人，却意识不到自己的采购决策天天被同样的原则设计；② 把所有热情一概当套路，把真实可验的信息也挡在门外——判断标准始终是触发点可否当场验证；③ 不做书面复盘，同样的招式下次照样中招。</span></li></ul></div></div><div class="dsc-card"><div class="dsc-head"><span class="dsc-no">6</span><h4>数据想讲出冲击力</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：投标述标或方案汇报，参数表齐全却平平无奇——同样的数字，换个讲法，评委记住的完全是两件事。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-9-4">框架效应</a>（先把关键数字换轴：绝对换相对——99.4% 换成每天漏 30 条；即时换长期——一年投入换算成三年总账；收益换损失——能拦多少换成不做的代价）→ <a class="dsc-chip" href="#m-9-5">故事化说服</a>（再给这组数字配一个带人物、时间、停机时长的真实小事故，让数字落到具体的人身上——故事负责开门，数据负责拍板）。</span></li><li><span><strong>话术</strong>："王总，检出率 99.4% 与第一梯队持平——但更该问剩下 0.6% 是什么：按贵司日均 5000 条告警算，等于每天约 30 条漏检。上季度一家同级工厂漏的就是一条高危，产线停了六个小时。这个量级靠人盯盯不住，所以要配高危漏检 15 分钟响应的兜底。"</span></li><li><span><strong>避坑</strong>：① 换轴越过事实边界——夸大损失概率、隐去反面数据，在投标里是合规风险；② 只有框架没有故事，数字有冲击却没画面，听完记不住；③ 对技术评审与监管报送场合用这套——那里要求事实完整中立，框架与故事留给决策层汇报。</span></li></ul></div></div></section>
+<nav class="pager"><div class="pg-side "><a href="08-psychology.html"><small>← 上一领域</small><b>🌱 心理认知</b></a></div><div class="pg-mid"><a href="index.html"><small>目录</small><b>🏠 返回总览</b></a></div><div class="pg-side r"><a href="10-critical.html"><small>下一领域 →</small><b>🔍 信息甄别与批判性思维</b></a></div></nav>
+</main>
+<div class="footer">思维模型百科 · 个人学习速查手册 · 生成于 2026-09-15</div>
+<script>
+(function(){
+  var tabs=document.querySelectorAll('.tab-btn');
+  if(!tabs.length)return;
+  function act(id,scroll){
+    tabs.forEach(function(b){b.classList.toggle('active',b.dataset.tab===id);});
+    var panels=document.querySelectorAll('.tab-panel');
+    panels.forEach(function(p){p.classList.toggle('active',p.id===id);});
+    if(scroll!==false){
+      var t=document.querySelector('.tabs');
+      var y=t.getBoundingClientRect().top+window.pageYOffset-84;
+      window.scrollTo({top:y,behavior:'smooth'});
+    }
+  }
+  tabs.forEach(function(b){
+    b.addEventListener('click',function(){
+      act(b.dataset.tab);
+      history.replaceState(null,'','#'+b.dataset.tab);
+    });
+  });
+  var h=location.hash?location.hash.slice(1):'';
+  if(h&&document.getElementById(h)){act(h);}
+  window.addEventListener('hashchange',function(){
+    var hh=location.hash?location.hash.slice(1):'';
+    if(hh&&document.getElementById(hh)){act(hh);}
+  });
+  var filters=document.querySelectorAll('.dsc-filter');
+  filters.forEach(function(f){
+    f.addEventListener('click',function(e){
+      var b=e.target.closest('button');if(!b)return;
+      f.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});
+      b.classList.add('on');
+      var t=b.getAttribute('data-ftag');
+      var panel=f.closest('.tab-panel')||document;
+      panel.querySelectorAll('.dsc-card').forEach(function(c){
+        c.style.display=(!t||c.getAttribute('data-tag')===t)?'':'none';
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

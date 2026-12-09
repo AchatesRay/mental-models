@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 560" font-family="system-ui,'Segoe UI','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="axe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="940" height="560" fill="#ffffff"/>
+  <text x="470" y="38" text-anchor="middle" font-size="19" font-weight="700" fill="#1e293b">学习金字塔：被动输入 → 主动输出，留存率梯度上升</text>
+  <rect x="565" y="54" width="360" height="96" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.6"/>
+  <text x="583" y="78" font-size="12.5" font-weight="700" fill="#b45309">⚠ 数据溯源警示</text>
+  <text x="583" y="98" font-size="10.5" fill="#92400e">原始百分比出自 1960 年代培训材料，缺乏</text>
+  <text x="583" y="114" font-size="10.5" fill="#92400e">严格实证——取其定性结论：被动 → 主动，</text>
+  <text x="583" y="130" font-size="10.5" fill="#92400e">输出优于输入。讲梯度，不引小数点。</text>
+  <text x="152" y="80" font-size="10.5" fill="#94a3b8">平均留存率（约，学习 30 天后）</text>
+  <line x1="34" y1="92" x2="34" y2="248" stroke="#94a3b8" stroke-width="2"/>
+  <text x="18" y="170" transform="rotate(-90 18 170)" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">被动区</text>
+  <line x1="34" y1="272" x2="34" y2="488" stroke="#059669" stroke-width="2"/>
+  <text x="18" y="380" transform="rotate(-90 18 380)" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">主动区</text>
+  <line x1="150" y1="260" x2="900" y2="260" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <rect x="150" y="92" width="32" height="36" rx="4" fill="#94a3b8"/>
+  <text x="140" y="115" text-anchor="end" font-size="12.5" font-weight="600" fill="#334155">听讲</text>
+  <text x="192" y="115" font-size="13" font-weight="700" fill="#64748b">5%</text>
+  <rect x="150" y="152" width="64" height="36" rx="4" fill="#93aca0"/>
+  <text x="140" y="175" text-anchor="end" font-size="12.5" font-weight="600" fill="#334155">阅读</text>
+  <text x="224" y="175" font-size="13" font-weight="700" fill="#64748b">10%</text>
+  <rect x="150" y="212" width="128" height="36" rx="4" fill="#7fb394"/>
+  <text x="140" y="235" text-anchor="end" font-size="12.5" font-weight="600" fill="#334155">视听</text>
+  <text x="288" y="235" font-size="13" font-weight="700" fill="#64748b">20%</text>
+  <rect x="150" y="272" width="192" height="36" rx="4" fill="#61ac7c"/>
+  <text x="140" y="295" text-anchor="end" font-size="12.5" font-weight="600" fill="#334155">演示</text>
+  <text x="352" y="295" font-size="13" font-weight="700" fill="#047857">30%</text>
+  <rect x="150" y="332" width="320" height="36" rx="4" fill="#3ba26a"/>
+  <text x="140" y="355" text-anchor="end" font-size="12.5" font-weight="600" fill="#334155">讨论</text>
+  <text x="480" y="355" font-size="13" font-weight="700" fill="#047857">50%</text>
+  <rect x="150" y="392" width="480" height="36" rx="4" fill="#059669"/>
+  <text x="140" y="415" text-anchor="end" font-size="12.5" font-weight="600" fill="#334155">实践</text>
+  <text x="640" y="415" font-size="13" font-weight="700" fill="#047857">75%</text>
+  <rect x="150" y="452" width="576" height="36" rx="4" fill="#047857"/>
+  <text x="140" y="475" text-anchor="end" font-size="12.5" font-weight="600" fill="#334155">教授他人</text>
+  <text x="736" y="475" font-size="13" font-weight="700" fill="#047857">90%</text>
+  <line x1="880" y1="96" x2="880" y2="486" stroke="#64748b" stroke-width="1.6" marker-end="url(#axe)"/>
+  <text x="905" y="290" transform="rotate(-90 905 290)" text-anchor="middle" font-size="11" fill="#64748b">参与深度递增</text>
+  <text x="470" y="530" text-anchor="middle" font-size="12.5" fill="#475569">听·读·看是获取信息的效率层，做·讲·教才是固化能力层——每个输入，补一个输出</text>
+</svg>

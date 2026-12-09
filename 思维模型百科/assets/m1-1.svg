@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 548" font-family="system-ui,'Segoe UI','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="mInd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6366f1"/>
+    </marker>
+    <marker id="mGry" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+  <rect width="940" height="548" fill="#ffffff"/>
+  <text x="470" y="36" text-anchor="middle" font-size="19" font-weight="700" fill="#1e293b">第一性原理：从类比层拆到事实层，再向上重构</text>
+
+  <!-- 根节点：类比层结论 -->
+  <rect x="300" y="56" width="360" height="58" rx="10" fill="#6366f1"/>
+  <text x="480" y="82" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">行业惯例结论（类比层）</text>
+  <text x="480" y="103" text-anchor="middle" font-size="11.5" fill="#e0e7ff">驻场 6 人 · 年报价 400 万</text>
+
+  <!-- 左侧灰色对照路径：类比 -->
+  <path d="M300,92 C272,106 254,132 248,162" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#mGry)"/>
+  <rect x="40" y="168" width="240" height="100" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="160" y="194" text-anchor="middle" font-size="11.5" font-weight="700" fill="#64748b">类比路径（认知吝啬鬼默认）</text>
+  <text x="160" y="216" text-anchor="middle" font-size="11" fill="#64748b">别人这么报，我也这么报</text>
+  <text x="160" y="240" text-anchor="middle" font-size="10.5" fill="#94a3b8">结果：同质化 · 高价 · 落标</text>
+
+  <!-- 向下三层追问 -->
+  <line x1="480" y1="114" x2="480" y2="142" stroke="#6366f1" stroke-width="2.5" marker-end="url(#mInd)"/>
+  <rect x="340" y="148" width="320" height="46" rx="10" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1.5"/>
+  <text x="500" y="177" text-anchor="middle" font-size="12.5" font-weight="600" fill="#312e81">追问① 这是事实还是共识？</text>
+  <text x="672" y="172" font-size="10" fill="#94a3b8">共识 → 标「待验证」</text>
+  <line x1="480" y1="194" x2="480" y2="218" stroke="#6366f1" stroke-width="2.5" marker-end="url(#mInd)"/>
+  <rect x="340" y="224" width="320" height="46" rx="10" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1.5"/>
+  <text x="500" y="253" text-anchor="middle" font-size="12.5" font-weight="600" fill="#312e81">追问② 数据在哪里？谁验证过？</text>
+  <text x="672" y="248" font-size="10" fill="#94a3b8">证据要查得到出处</text>
+  <line x1="480" y1="270" x2="480" y2="294" stroke="#6366f1" stroke-width="2.5" marker-end="url(#mInd)"/>
+  <rect x="340" y="300" width="320" height="46" rx="10" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1.5"/>
+  <text x="500" y="329" text-anchor="middle" font-size="12.5" font-weight="600" fill="#312e81">追问③ 拆到不可再分了吗？</text>
+  <text x="672" y="324" font-size="10" fill="#94a3b8">停在「工艺贵」＝仍在类比层</text>
+
+  <!-- 触底：四类事实 -->
+  <path d="M480,346 C400,360 240,368 140,392" fill="none" stroke="#6366f1" stroke-width="2" marker-end="url(#mInd)"/>
+  <path d="M480,346 C450,362 380,370 352,392" fill="none" stroke="#6366f1" stroke-width="2" marker-end="url(#mInd)"/>
+  <path d="M480,346 C510,362 540,370 562,392" fill="none" stroke="#6366f1" stroke-width="2" marker-end="url(#mInd)"/>
+  <path d="M480,346 C560,360 700,368 772,392" fill="none" stroke="#6366f1" stroke-width="2" marker-end="url(#mInd)"/>
+  <text x="40" y="382" font-size="11" font-weight="700" fill="#16a34a">事实层 · 不可再分</text>
+
+  <rect x="40" y="396" width="196" height="88" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <text x="138" y="424" text-anchor="middle" font-size="12.5" font-weight="700" fill="#15803d">物理约束</text>
+  <text x="138" y="446" text-anchor="middle" font-size="10.5" fill="#475569">资产规模 × 告警量级</text>
+  <text x="138" y="464" text-anchor="middle" font-size="10.5" fill="#475569">纯人盯是数学问题</text>
+
+  <rect x="252" y="396" width="196" height="88" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <text x="350" y="424" text-anchor="middle" font-size="12.5" font-weight="700" fill="#15803d">成本数据</text>
+  <text x="350" y="446" text-anchor="middle" font-size="10.5" fill="#475569">人月单价 · 平台许可</text>
+  <text x="350" y="464" text-anchor="middle" font-size="10.5" fill="#475569">真实成本可算出</text>
+
+  <rect x="464" y="396" width="196" height="88" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <text x="562" y="424" text-anchor="middle" font-size="12.5" font-weight="700" fill="#15803d">法规条文</text>
+  <text x="562" y="446" text-anchor="middle" font-size="10.5" fill="#475569">招标只要求 5×8 响应</text>
+  <text x="562" y="464" text-anchor="middle" font-size="10.5" fill="#475569">到场时限才是硬杠杠</text>
+
+  <rect x="676" y="396" width="196" height="88" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <text x="774" y="424" text-anchor="middle" font-size="12.5" font-weight="700" fill="#15803d">行为数据</text>
+  <text x="774" y="446" text-anchor="middle" font-size="10.5" fill="#475569">误报多呈重复模式</text>
+  <text x="774" y="464" text-anchor="middle" font-size="10.5" fill="#475569">机器处置 · 专家研判</text>
+
+  <!-- 从事实层向右上重构 -->
+  <path d="M800,394 C870,335 872,210 814,132" fill="none" stroke="#6366f1" stroke-width="4" marker-end="url(#mInd)"/>
+  <text x="844" y="256" text-anchor="end" font-size="10.5" fill="#6366f1">从事实出发</text>
+  <text x="844" y="272" text-anchor="end" font-size="10.5" fill="#6366f1">向上重构</text>
+  <rect x="696" y="52" width="224" height="70" rx="12" fill="#6366f1"/>
+  <text x="808" y="80" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">重构方案（第一性层）</text>
+  <text x="808" y="101" text-anchor="middle" font-size="11" fill="#e0e7ff">平台 + 专家 · 报价降三成</text>
+
+  <text x="470" y="524" text-anchor="middle" font-size="12" fill="#475569">拆解触底才算数，重构只认事实：新方案的每一块，都要答得上「证据在哪里」</text>
+</svg>

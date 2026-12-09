@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 620" font-family="system-ui,'Segoe UI','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0891b2"/>
+    </marker>
+  </defs>
+  <rect width="940" height="620" fill="#ffffff"/>
+  <text x="470" y="36" text-anchor="middle" font-size="19" font-weight="700" fill="#1e293b">开放式与封闭式提问：两种形态与切换时机</text>
+
+  <rect x="30" y="58" width="335" height="380" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="197" y="90" text-anchor="middle" font-size="16" font-weight="800" fill="#475569">封闭式提问</text>
+  <text x="197" y="107" text-anchor="middle" font-size="10.5" fill="#64748b">先把答案框好，等你勾选</text>
+
+  <rect x="48" y="118" width="299" height="76" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="66" y="140" font-size="11" font-weight="700" fill="#475569">形态</text>
+  <text x="66" y="162" font-size="12.5" font-weight="600" fill="#1e293b">是不是 / 有没有 / 选 A 还是 B</text>
+  <text x="66" y="180" font-size="10.5" fill="#64748b">答案被切成几个格子</text>
+
+  <rect x="48" y="206" width="299" height="76" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="66" y="228" font-size="11" font-weight="700" fill="#475569">产出</text>
+  <text x="66" y="250" font-size="12.5" font-weight="600" fill="#1e293b">确认事实 · 收敛共识</text>
+  <text x="66" y="268" font-size="10.5" fill="#64748b">好答省力，便于逐条记录</text>
+
+  <rect x="48" y="294" width="299" height="76" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="66" y="316" font-size="11" font-weight="700" fill="#dc2626">风险</text>
+  <text x="66" y="338" font-size="12.5" font-weight="600" fill="#dc2626">问出你想听的</text>
+  <text x="66" y="356" font-size="10.5" fill="#64748b">预设了方向，诱导点头</text>
+
+  <text x="197" y="404" text-anchor="middle" font-size="11" fill="#64748b">典型场景：汇报收尾 · 合同沟通 · 紧急定位</text>
+
+  <rect x="575" y="58" width="335" height="380" rx="14" fill="#cffafe" stroke="#a5f3fc" stroke-width="1.5"/>
+  <text x="742" y="90" text-anchor="middle" font-size="16" font-weight="800" fill="#0e7490">开放式提问</text>
+  <text x="742" y="107" text-anchor="middle" font-size="10.5" fill="#475569">不设格子，交给对方展开</text>
+
+  <rect x="593" y="118" width="299" height="76" rx="10" fill="#ffffff" stroke="#a5f3fc"/>
+  <text x="611" y="140" font-size="11" font-weight="700" fill="#0e7490">形态</text>
+  <text x="611" y="162" font-size="12.5" font-weight="600" fill="#1e293b">怎么 / 哪些 / 如果……会怎样</text>
+  <text x="611" y="180" font-size="10.5" fill="#64748b">让对方自由组织表达</text>
+
+  <rect x="593" y="206" width="299" height="76" rx="10" fill="#ffffff" stroke="#a5f3fc"/>
+  <text x="611" y="228" font-size="11" font-weight="700" fill="#0e7490">产出</text>
+  <text x="611" y="250" font-size="12.5" font-weight="600" fill="#1e293b">打开信息 · 激发思考</text>
+  <text x="611" y="268" font-size="10.5" fill="#64748b">带回你没想到的需求点</text>
+
+  <rect x="593" y="294" width="299" height="76" rx="10" fill="#ffffff" stroke="#a5f3fc"/>
+  <text x="611" y="316" font-size="11" font-weight="700" fill="#dc2626">风险</text>
+  <text x="611" y="338" font-size="12.5" font-weight="600" fill="#dc2626">发散难收</text>
+  <text x="611" y="356" font-size="10.5" fill="#64748b">对表达要求高，还可能跑题</text>
+
+  <text x="742" y="404" text-anchor="middle" font-size="11" fill="#475569">典型场景：需求访谈 · 用户调研 · 亲子沟通</text>
+
+  <text x="470" y="90" text-anchor="middle" font-size="13.5" font-weight="800" fill="#334155">改写示例</text>
+  <text x="470" y="107" text-anchor="middle" font-size="10.5" fill="#64748b">封闭 → 开放</text>
+
+  <rect x="380" y="118" width="180" height="76" rx="10" fill="#ffffff" stroke="#a5f3fc" stroke-width="1.5"/>
+  <text x="470" y="141" text-anchor="middle" font-size="11" fill="#64748b">作业写完了吗？</text>
+  <text x="470" y="160" text-anchor="middle" font-size="13" font-weight="700" fill="#0891b2">↓</text>
+  <text x="470" y="179" text-anchor="middle" font-size="11" font-weight="700" fill="#0e7490">今天哪道题最有意思？</text>
+
+  <rect x="380" y="206" width="180" height="76" rx="10" fill="#ffffff" stroke="#a5f3fc" stroke-width="1.5"/>
+  <text x="470" y="229" text-anchor="middle" font-size="11" fill="#64748b">方案您满意吗？</text>
+  <text x="470" y="248" text-anchor="middle" font-size="13" font-weight="700" fill="#0891b2">↓</text>
+  <text x="470" y="267" text-anchor="middle" font-size="11" font-weight="700" fill="#0e7490">方案里哪块您最没底？</text>
+
+  <rect x="380" y="294" width="180" height="76" rx="10" fill="#ffffff" stroke="#a5f3fc" stroke-width="1.5"/>
+  <text x="470" y="317" text-anchor="middle" font-size="11" fill="#64748b">现在告警多吗？</text>
+  <text x="470" y="336" text-anchor="middle" font-size="13" font-weight="700" fill="#0891b2">↓</text>
+  <text x="470" y="355" text-anchor="middle" font-size="11" font-weight="700" fill="#0e7490">哪类告警最让您头疼？</text>
+
+  <rect x="30" y="456" width="880" height="112" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="470" y="482" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">切换时机</text>
+  <rect x="75" y="496" width="350" height="58" rx="10" fill="#cffafe" stroke="#a5f3fc" stroke-width="1.5"/>
+  <text x="250" y="521" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0e7490">探索期 · 开放式广撒</text>
+  <text x="250" y="540" text-anchor="middle" font-size="10.5" fill="#475569">用「怎么 / 哪些」带回想不到的信息</text>
+  <line x1="437" y1="525" x2="503" y2="525" stroke="#0891b2" stroke-width="2.5" marker-end="url(#arw)"/>
+  <rect x="515" y="496" width="350" height="58" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="690" y="521" text-anchor="middle" font-size="13.5" font-weight="700" fill="#475569">收敛期 · 封闭式确认</text>
+  <text x="690" y="540" text-anchor="middle" font-size="10.5" fill="#64748b">用「对吗 / 选哪个」逐条锁定共识</text>
+
+  <text x="470" y="598" text-anchor="middle" font-size="12" fill="#475569">配比先于问题：收集信息开放 7 : 封闭 3，确认共识封闭 7 : 开放 3——形态无高下，目标说了算</text>
+</svg>
