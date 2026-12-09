@@ -1,46 +1,47 @@
 #!/usr/bin/env python3
-"""静态构建：data/ → dist/。只用标准库；Pele（Mermaid 渲染器）/ ECharts 走 CDN，在浏览器里渲染。
+"""静态构建：data/ → dist/。只用标准库；Pele（Mermaid 渲染器）/ ECharts 放在 static/vendor，本地加载。
 
 产出：首页（报头 + 今日模型 + 图谱 + 领域分栏 + 人物）、/m/<slug>/ 条目页、/p/<slug>/ 人物页、/p/ 人物索引、
-graph.json、search.json、todo.json、sitemap。
+404 页、graph.json、robots；设置 MM_SITE 时额外生成 canonical 与 sitemap。
 数据：data/models/*.json（条目）、data/people/*.json（人物，可缺：缺了就只显示名字不链接）、
 data/links/*.json（出处链接，键为 "<slug>#<序号>"，可缺：缺了就给一个搜索链接）。
-引用不存在的条目 → 红链（虚线节点），同时进入 dist/todo.json。
+引用不存在的条目 → 红链（虚线节点），并进入首页待写清单与图谱幽灵节点。
 """
+import hashlib
 import html
 import json
+import os
 import re
 import shutil
 import sys
 from collections import defaultdict
+from datetime import date
 from urllib.parse import quote
 
-from mm import DIST, DOMAINS, ROOT, load_all, validate
+from core import DATA, DIST, DOMAINS, ROOT, load_all, load_links, load_people, load_roster, validate, validate_person
 
 STATIC = ROOT / 'static'
 LEVEL_LABEL = {'verified': '一手核实', 'secondary': '可靠二手', 'draft': '草稿示意'}
-SITE = 'https://mm.qiaomu.ai'
-UMAMI_ID = '07f649b7-1176-4d0b-9a02-63d40e21d193'
-CDN = ('<script src="https://cdn.jsdelivr.net/npm/pele@1.8.0/dist/pele.global.js"></script>'
-       '<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>')
-FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.cn"><link rel="preconnect" href="https://fonts.gstatic.cn" crossorigin>'
-         '<link rel="stylesheet" href="https://fonts.googleapis.cn/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400'
-         '&family=Noto+Serif+SC:wght@400;500;600;700&display=swap">')
+# 站点地址是可选项：设置后生成 canonical / og:url / sitemap；不设置则完全省略这些绝对地址。
+SITE = os.environ.get('MM_SITE', '').strip().rstrip('/')
+CDN = ('<script src="{up}vendor/pele.global.js?v={v}"></script>'
+       '<script src="{up}vendor/echarts.min.js?v={v}"></script>')
+# 字体使用系统衬线回退，不请求外部字体服务。
 
 e = html.escape
 
-MODALS = """<div class="modal" id="reward-modal" hidden><div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="reward-title">
-<button class="modal-close" data-close aria-label="关闭">✕</button>
-<h3 id="reward-title">请作者喝杯咖啡</h3>
-<img class="qr" src="{up}qiaomu_reward_qr.png" alt="打赏二维码" width="220" height="220">
-</div></div>
-<div class="modal" id="follow-modal" hidden><div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="follow-title">
-<button class="modal-close" data-close aria-label="关闭">✕</button>
-<h3 id="follow-title">关注向阳乔木</h3>
-<img class="qr" src="{up}qiaomu_wechat_public_account_qr.jpg" alt="公众号二维码" width="220" height="220">
-<p class="modal-note">公众号：向阳乔木推荐看</p>
-<p class="modal-links"><a href="https://github.com/joeseesun/mental-models" target="_blank" rel="noopener">GitHub</a> · <a href="https://x.com/vista8" target="_blank" rel="noopener">X</a></p>
-</div></div>"""
+
+def asset_version():
+    h = hashlib.sha1()
+    for rel in ('style.css', 'site.js', 'play.js', 'drill.js',
+                'vendor/pele.global.js', 'vendor/echarts.min.js'):
+        p = STATIC / rel
+        if p.exists():
+            h.update(p.read_bytes())
+    return h.hexdigest()[:8]
+
+
+ASSET_V = asset_version()
 
 GLYPHS = {
     'physics': '<ellipse cx="50" cy="50" rx="44" ry="16"/><ellipse cx="50" cy="50" rx="44" ry="16" transform="rotate(60 50 50)"/><ellipse cx="50" cy="50" rx="44" ry="16" transform="rotate(120 50 50)"/><circle class="f" cx="50" cy="50" r="5"/><circle class="f" cx="92" cy="44" r="3"/><circle class="f" cx="22" cy="26" r="3"/>',
@@ -62,15 +63,15 @@ DOMAIN_INTRO = {
 }
 # 钩子和原理图永远排前两位；其余按领域气质排：心理先看反例，物理系统先动手，经济战略先看数据
 ORDERS = {
-    'psychology': ['demo', 'limits', 'evidence', 'howto', 'related', 'sources'],
-    'physics': ['demo', 'evidence', 'howto', 'limits', 'related', 'sources'],
-    'systems': ['demo', 'evidence', 'howto', 'limits', 'related', 'sources'],
-    'economics': ['evidence', 'howto', 'demo', 'limits', 'related', 'sources'],
-    'strategy': ['evidence', 'howto', 'demo', 'limits', 'related', 'sources'],
-    'game': ['demo', 'evidence', 'howto', 'limits', 'related', 'sources'],
-    'biology': ['evidence', 'demo', 'howto', 'limits', 'related', 'sources'],
+    'psychology': ['practice', 'limits', 'evidence', 'howto', 'related', 'sources'],
+    'physics': ['practice', 'evidence', 'howto', 'limits', 'related', 'sources'],
+    'systems': ['practice', 'evidence', 'howto', 'limits', 'related', 'sources'],
+    'economics': ['evidence', 'howto', 'practice', 'limits', 'related', 'sources'],
+    'strategy': ['evidence', 'howto', 'practice', 'limits', 'related', 'sources'],
+    'game': ['practice', 'evidence', 'howto', 'limits', 'related', 'sources'],
+    'biology': ['evidence', 'practice', 'howto', 'limits', 'related', 'sources'],
 }
-LABELS = {'hook': '场景', 'principle': '原理', 'evidence': '证据', 'demo': '动手',
+LABELS = {'hook': '场景', 'principle': '原理', 'evidence': '证据', 'practice': '练习',
           'howto': '用法', 'limits': '边界', 'related': '关联', 'sources': '出处'}
 PLAY_LABEL = {'gamble': '测测你', 'survivors': '跑一千次', 'chain': '活的模拟', 'dilemma': '对战演示', 'commons': '牧场模拟', 'auction': '拍卖演示'}
 
@@ -83,75 +84,57 @@ def badge(level):
     return f'<span class="lv lv-{level}">{LEVEL_LABEL[level]}</span>'
 
 
-def page(title, body, desc='', depth=0, extra='', path='', nav=''):
+def page(title, body, desc='', depth=0, extra='', path='', nav='', noindex=False, with_libs=True):
     up = '../' * depth
-    url = f'{SITE}/{path}' if path else SITE + '/'
+    canonical = ''
+    og_url = ''
+    robots = '<meta name="robots" content="noindex">' if noindex else ''
+    if SITE and not noindex:
+        url = f'{SITE}/{path}' if path else SITE + '/'
+        canonical = f'<link rel="canonical" href="{url}">'
+        og_url = f'<meta property="og:url" content="{url}">'
+    lib_tags = CDN.format(up=up, v=ASSET_V) if with_libs else ''
     return f"""<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}">
-<link rel="canonical" href="{url}">
+{canonical}{robots}
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
-<meta property="og:type" content="website"><meta property="og:url" content="{url}">
+<meta property="og:type" content="website">{og_url}
 <meta name="twitter:card" content="summary">
-{FONTS}<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Ctext x='32' y='46' font-size='38' font-family='serif' font-weight='700' text-anchor='middle' fill='%23fff'%3E思%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="{up}style.css">{CDN}
-<script defer src="https://umami.qiaomu.ai/script.js" data-website-id="{UMAMI_ID}" data-domains="mm.qiaomu.ai"></script></head>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Ctext x='32' y='46' font-size='38' font-family='serif' font-weight='700' text-anchor='middle' fill='%23fff'%3E思%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="{up}style.css?v={ASSET_V}">{lib_tags}</head>
 <body data-root="{up}">
+<a class="skip-link" href="#main">跳到正文</a>
 <header class="site-header"><div class="wrap header-inner">
 <a class="brand" href="{up}index.html">思维模型 Wiki</a>
-<nav><a href="{up}index.html#graph" class="{'on' if nav == 'models' else ''}">模型</a><a href="{up}p/index.html" class="{'on' if nav == 'people' else ''}">人物</a></nav>
-<button class="chrome-btn" type="button" data-modal-open="reward-modal" aria-label="打赏支持" title="打赏支持">♡</button>
-<button class="chrome-btn" type="button" data-modal-open="follow-modal" aria-label="关注向阳乔木" title="关注向阳乔木">✚</button>
+<nav aria-label="主导航"><a href="{up}index.html#graph" class="{'on' if nav == 'models' else ''}" {'aria-current="page"' if nav == 'models' else ''}>模型</a><a href="{up}p/index.html" class="{'on' if nav == 'people' else ''}" {'aria-current="page"' if nav == 'people' else ''}>人物</a></nav>
 <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换明暗主题">◐</button>
 </div></header>
+<a id="main" tabindex="-1"></a>
 {body}
 <footer class="site-footer"><div class="wrap">
-<div>网页、图谱和视频都从同一份数据生成。出处分三级：一手核实、可靠二手、草稿示意。</div>
-<div class="footer-links"><a href="https://github.com/joeseesun/mental-models" target="_blank" rel="noopener">GitHub</a><a href="https://x.com/vista8" target="_blank" rel="noopener">X</a><a href="https://tuijian.qiaomu.ai/" target="_blank" rel="noopener">乔木推荐</a></div>
+<div>网页与图谱都从同一份数据生成。出处分三级：一手核实、可靠二手、草稿示意。</div>
 </div></footer>
-{MODALS.format(up=up)}
-<script src="{up}mm.js"></script>{extra}
+<script src="{up}site.js?v={ASSET_V}"></script>{extra}
 </body></html>"""
+
+
+def not_found_page():
+    body = """<main class="wrap" style="padding:120px 0 140px;text-align:center">
+<p class="label">404</p><h1>页面不存在</h1>
+<p class="sub" style="margin-top:14px">这个地址没有对应的模型或人物，可能是链接过期或拼写有误。</p>
+<p style="margin-top:28px"><a class="btn-line" href="index.html">返回首页</a></p></main>"""
+    return page('页面不存在 · 思维模型 Wiki', body, '页面不存在', path='404.html', noindex=True, with_libs=False)
 
 
 # ---------- 数据加载 ----------
 
 def roster_order(models):
     try:
-        r = json.loads((ROOT / 'data' / 'roster.json').read_text('utf-8'))['models']
-        order = [m['slug'] for m in r if m['slug'] in models]
+        order = [m['slug'] for m in load_roster() if m['slug'] in models]
     except Exception:
         order = []
     return order + [s for s in models if s not in order]
-
-
-def load_people():
-    people, by_name = {}, {}
-    d = ROOT / 'data' / 'people'
-    if d.exists():
-        for p in sorted(d.glob('*.json')):
-            if p.name.startswith('_'):
-                continue
-            x = json.loads(p.read_text('utf-8'))
-            x.setdefault('slug', p.stem)
-            people[x['slug']] = x
-            for n in [x['name']] + x.get('aliases', []):
-                by_name[n] = x['slug']
-    return people, by_name
-
-
-def load_links():
-    links = {}
-    d = ROOT / 'data' / 'links'
-    if d.exists():
-        for p in sorted(d.glob('*.json')):
-            if p.name.startswith('_'):
-                continue
-            for k, v in json.loads(p.read_text('utf-8')).items():
-                url = v if isinstance(v, str) else v.get('url')
-                if url and url.startswith('http'):
-                    links[k] = url
-    return links
 
 
 def source_link(key, title, links):
@@ -166,7 +149,7 @@ def source_link(key, title, links):
 
 
 def surname(name):
-    """人物页水印：取名字最后一段（芒格、塔勒布），最多 3 个字。"""
+    """人物页水印：取名字最后一段（芒格、塔勒布），最多 4 个字。"""
     last = re.split(r'[·・\s]', name.strip())[-1]
     return last[:4] or name[:2]
 
@@ -184,9 +167,9 @@ def model_page(d, all_models, order, people_by_name, links):
     s, dom = d['slug'], d['domain']
     idx = order.index(s)
     no = f'№ {idx + 1:03d}'
-    ev, demo, play = d['evidence'], d['demo'], d.get('play')
+    ev, play = d['evidence'], d.get('play')
     drill = None if play else d.get('drill')
-    labels = dict(LABELS, demo='练习' if drill else LABELS['demo'])
+    labels = dict(LABELS, practice='练习' if drill else '演示')
 
     def expert_chip(x):
         inner = f'<b>{e(x["name"])}</b>{e(x["role"])}'
@@ -195,11 +178,11 @@ def model_page(d, all_models, order, people_by_name, links):
     experts = ''.join(expert_chip(x) for x in d['experts'])
     series_types = {x.get('type') for x in ev['echarts'].get('series', [])}
     single_bar = len(ev['echarts'].get('series', [])) == 1 and series_types == {'bar'}
-    n_rel = sum(1 for r in d['related'] if r['slug'] in all_models)
 
     def sec(key, i, inner):
         cls = ' sources' if key == 'sources' else ''
-        return f'<section class="sec{cls}" id="s-{key}"><p class="sec-label">{i:02d} · {labels[key]}</p>{inner}</section>'
+        anchor = 'demo' if key == 'practice' else key
+        return f'<section class="sec{cls}" id="s-{anchor}"><p class="sec-label">{i:02d} · {labels[key]}</p>{inner}</section>'
 
     def b_hook():
         short = len(d['hook']['story']) < 232
@@ -219,14 +202,11 @@ def model_page(d, all_models, order, people_by_name, links):
                     '</div><div id="chart" class="figure chart"></div></div>')
         return h + f'<p class="takeaway-wide">{e(ev["takeaway"])}</p><div id="chart" class="figure chart"></div><p class="caption">来源：{e(ev["source"])}</p>'
 
-    def b_demo():
+    def b_practice():
         if play:
-            return (f'<h2>{e(play["title"])}</h2><div class="demo-box play-box"><div id="play" class="play"></div>'
+            return (f'<h2>{e(play["title"])}</h2><div class="practice-box play-box"><div id="play" class="play"></div>'
                     f'<p class="takeaway">{e(play["takeaway"])}</p></div>')
-        if drill:
-            return (f'<h2>练一练：{len(drill)} 道题，看你会不会用</h2><div class="demo-box drill-box"><div id="drill" class="drill"></div></div>')
-        return (f'<h2>{e(demo["title"])}</h2><div class="demo-box"><div id="demo-controls" class="controls"></div>'
-                f'<div id="demo" class="figure chart"></div><p class="takeaway">{e(demo["takeaway"])}</p></div>')
+        return (f'<h2>练一练：{len(drill)} 道题，看你会不会用</h2><div class="practice-box drill-box"><div id="drill" class="drill"></div></div>')
 
     def b_howto():
         items = ''.join(f'<li><b>{e(h["step"])}</b><span>{e(h["detail"])}</span></li>' for h in d['howto'])
@@ -265,20 +245,20 @@ def model_page(d, all_models, order, people_by_name, links):
             for i, x in enumerate(d['sources']))
         return f'<h2>出处与延伸阅读</h2><ol>{items}</ol>'
 
-    builders = {'hook': b_hook, 'principle': b_principle, 'evidence': b_evidence, 'demo': b_demo,
+    builders = {'hook': b_hook, 'principle': b_principle, 'evidence': b_evidence, 'practice': b_practice,
                 'howto': b_howto, 'limits': b_limits, 'related': b_related, 'sources': b_sources}
     rest = list(ORDERS[dom])
     if play:  # 可玩演示紧跟原理图
-        rest.remove('demo')
-        rest.insert(0, 'demo')
+        rest.remove('practice')
+        rest.insert(0, 'practice')
     keys = ['hook', 'principle'] + rest
     body_secs = ''.join(sec(k, i + 1, builders[k]()) for i, k in enumerate(keys))
-    toc = ''.join(f'<a href="#s-{k}"><i>{i + 1:02d}</i>{labels[k]}</a>' for i, k in enumerate(keys))
+    toc = ''.join(f'<a href="#s-{"demo" if k == "practice" else k}"><i>{i + 1:02d}</i>{labels[k]}</a>' for i, k in enumerate(keys))
     payload = json.dumps({
         'slug': s, 'title': d['title'], 'domain': dom,
         # 横向流程图在窄栏里会被缩到看不清，一律竖排渲染（源数据不动）
         'mermaid': re.sub(r'^(\s*flowchart\s+)LR', r'\1TD', d['principle']['mermaid'], flags=re.M),
-        'echarts': ev['echarts'], 'demo': demo, 'play': play, 'drill': drill,
+        'echarts': ev['echarts'], 'play': play, 'drill': drill,
         'related': [{'slug': r['slug'], 'title': all_models.get(r['slug'], {}).get('title', r['slug']),
                      'domain': all_models.get(r['slug'], {}).get('domain', dom),
                      'exists': r['slug'] in all_models} for r in d['related']],
@@ -295,7 +275,8 @@ def model_page(d, all_models, order, people_by_name, links):
 <main class="article">{body_secs}</main></div></div>
 <script type="application/json" id="mm-data">{payload}</script>"""
     return page(f'{d["title"]} · 思维模型 Wiki', body, d['tagline'], depth=2, path=f'm/{s}/',
-                extra=('<script src="../../play.js"></script>' if play else '') + ('<script src="../../drill.js"></script>' if drill else ''), nav='models')
+                extra=(f'<script src="../../play.js?v={ASSET_V}"></script>' if play else '')
+                      + (f'<script src="../../drill.js?v={ASSET_V}"></script>' if drill else ''), nav='models')
 
 
 # ---------- 人物页 ----------
@@ -332,7 +313,7 @@ def person_page(p, usage):
 <div class="wrap pbody"><main>{''.join(parts)}</main>
 <aside class="aside"><div class="blk"><h3>他的思维模型</h3>{mods}</div>
 {'<div class="blk"><h3>代表作</h3><ul class="works">' + works + '</ul></div>' if works else ''}</aside></div></div>"""
-    return page(f'{p["name"]} · 思维模型 Wiki', body, p.get('epithet', ''), depth=2, path=f'p/{p["slug"]}/', nav='people')
+    return page(f'{p["name"]} · 思维模型 Wiki', body, p.get('epithet', ''), depth=2, path=f'p/{p["slug"]}/', nav='people', with_libs=False)
 
 
 def people_index(people, usage):
@@ -348,7 +329,7 @@ def people_index(people, usage):
                  f'<span class="n">{len(ps)} 人</span></div><div class="people-strip" style="margin-top:22px">{cards}</div></section>')
     body = f"""<main class="wrap people-index"><header class="masthead"><p class="issue">PEOPLE</p><h1>人物</h1>
 <p class="sub">{len(people)} 位思想的提出者与推动者</p></header><hr class="rule">{secs or '<p class="empty">人物档案正在整理中</p>'}</main>"""
-    return page('人物 · 思维模型 Wiki', body, '思维模型背后的人和他们的故事', depth=1, path='p/', nav='people')
+    return page('人物 · 思维模型 Wiki', body, '思维模型背后的人和他们的故事', depth=1, path='p/', nav='people', with_libs=False)
 
 
 # ---------- 首页 ----------
@@ -386,7 +367,7 @@ def index_page(models, ghosts, order, people, usage):
         people_sec = (f'<section id="people"><div class="sec-head"><h2>背后的人</h2><span>{len(people)} 位</span></div>'
                       f'<div class="people-strip">{pc}</div><a class="more" href="p/index.html">浏览全部人物 →</a></section>')
     body = f"""<main class="wrap" id="all">
-<header class="masthead"><p class="issue">MENTAL MODELS · 向阳乔木</p>
+<header class="masthead"><p class="issue">MENTAL MODELS · WIKI</p>
 <h1>思维模型 <i>Wiki</i></h1>
 <p class="sub">{len(models)} 个模型 · {len(DOMAINS)} 门学科 · {n_links} 条关联</p></header>
 <hr class="rule">
@@ -415,7 +396,13 @@ def main():
             print(f'[校验失败] {s}', *p, sep='\n  - ')
         sys.exit(1)
     order = roster_order(models)
-    people, by_name = load_people()
+    people, by_name, _ = load_people()
+    bad_people = {slug: validate_person(p) for slug, p in people.items()}
+    bad_people = {slug: probs for slug, probs in bad_people.items() if probs}
+    if bad_people:
+        for slug, probs in bad_people.items():
+            print(f'[人物校验失败] {slug}', *probs, sep='\n  - ')
+        sys.exit(1)
     links = load_links()
     usage = defaultdict(list)  # 人物 slug → [(他在该模型里的角色, 模型)]
     for s in order:
@@ -433,9 +420,7 @@ def main():
 
     if DIST.exists():
         shutil.rmtree(DIST)
-    DIST.mkdir()
-    for f in STATIC.iterdir():
-        shutil.copy(f, DIST / f.name)
+    shutil.copytree(STATIC, DIST)
 
     for s, d in models.items():
         out = DIST / 'm' / s
@@ -454,23 +439,34 @@ def main():
         'links': edges,
     }
     (DIST / 'graph.json').write_text(json.dumps(graph, ensure_ascii=False), 'utf-8')
-    (DIST / 'todo.json').write_text(json.dumps(ghosts, ensure_ascii=False, indent=1), 'utf-8')
-    (DIST / 'search.json').write_text(json.dumps(
-        [{'slug': s, 'title': d['title'], 'en': d['en'], 'tagline': d['tagline'],
-          'experts': [x['name'] for x in d['experts']]} for s, d in models.items()], ensure_ascii=False), 'utf-8')
-    today = __import__('datetime').date.today().isoformat()
-    (DIST / 'sitemap.xml').write_text(
-        '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        f'<url><loc>{SITE}/</loc><lastmod>{today}</lastmod><priority>1.0</priority></url>\n'
-        + ''.join(f'<url><loc>{SITE}/m/{s}/</loc><lastmod>{today}</lastmod></url>\n' for s in models)
-        + ''.join(f'<url><loc>{SITE}/p/{s}/</loc><lastmod>{today}</lastmod></url>\n' for s in people)
-        + '</urlset>\n', 'utf-8')
-    (DIST / 'robots.txt').write_text(
-        'User-agent: *\nAllow: /\n'
-        f'Sitemap: {SITE}/sitemap.xml\n', 'utf-8')
+    def file_date(p):
+        try:
+            return date.fromtimestamp(p.stat().st_mtime).isoformat()
+        except OSError:
+            return date.today().isoformat()
+
+    if SITE:
+        model_dates = {s: file_date(DATA / f'{s}.json') for s in models}
+        people_dir = ROOT / 'data' / 'people'
+        people_dates = {slug: file_date(people_dir / f'{slug}.json') for slug in people}
+        home_date = max(model_dates.values(), default=date.today().isoformat())
+        people_index_date = max(people_dates.values(), default=home_date)
+        (DIST / 'sitemap.xml').write_text(
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            f'<url><loc>{SITE}/</loc><lastmod>{home_date}</lastmod><priority>1.0</priority></url>\n'
+            + ''.join(f'<url><loc>{SITE}/m/{s}/</loc><lastmod>{model_dates[s]}</lastmod></url>\n' for s in models)
+            + ''.join(f'<url><loc>{SITE}/p/{s}/</loc><lastmod>{people_dates[s]}</lastmod></url>\n' for s in people)
+            + f'<url><loc>{SITE}/p/</loc><lastmod>{people_index_date}</lastmod></url>\n'
+            + '</urlset>\n', 'utf-8')
+    robots = 'User-agent: *\nAllow: /\n'
+    if SITE:
+        robots += f'Sitemap: {SITE}/sitemap.xml\n'
+    (DIST / 'robots.txt').write_text(robots, 'utf-8')
+    (DIST / '404.html').write_text(not_found_page(), 'utf-8')
     (DIST / 'index.html').write_text(index_page(models, ghosts, order, people, usage), 'utf-8')
-    print(f'构建完成：{len(models)} 个条目，{len(people)} 位人物，{len(links)} 条出处直链，{len(ghosts)} 个待写 -> {DIST}')
+    suffix = f'，站点地址 {SITE}' if SITE else '，未设置 MM_SITE（跳过 canonical / sitemap）'
+    print(f'构建完成：{len(models)} 个条目，{len(people)} 位人物，{len(links)} 条出处直链，{len(ghosts)} 个待写{suffix} -> {DIST}')
 
 
 if __name__ == '__main__':

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mental Models Wiki 公共层：路径、读取全部条目、schema 校验（唯一真实来源的守门人）。"""
+"""Mental Models Wiki 公共层：路径、领域/枚举、数据读取与 schema 校验。"""
 import json
 import re
 from pathlib import Path
@@ -15,17 +15,65 @@ DOMAINS = {
 PLAY_KINDS = ('gamble', 'survivors', 'chain', 'dilemma', 'commons', 'auction')  # 可玩演示的组件类型，对应 static/play.js
 LEVELS = ('verified', 'secondary', 'draft')
 SLUG_RE = re.compile(r'^[a-z0-9]+(-[a-z0-9]+)*$')
-# demo 表达式白名单：只允许 x、参数 id、数字、运算符、括号、Math.xxx
-EXPR_RE = re.compile(r'^[\w\s.+\-*/%(),<>=?:!&|]*$')
 DASH_RE = re.compile('[—–]')
+UNSAFE_HTML_RE = re.compile(r'<\s*(script|img|iframe|svg|object|embed|a)\b|javascript:', re.I)
 
 
 def load_all():
     out = {}
+    seen = {}
     for p in sorted(DATA.glob('*.json')):
         d = json.loads(p.read_text('utf-8'))
-        out[d.get('slug', p.stem)] = d
+        slug = d.get('slug', p.stem)
+        if slug in out:
+            raise ValueError(f'重复 slug「{slug}」：{seen[slug].name} 与 {p.name}')
+        out[slug] = d
+        seen[slug] = p
     return out
+
+
+def load_roster():
+    """读取规划清单；文件缺失时返回空列表。"""
+    p = ROOT / 'data' / 'roster.json'
+    if not p.exists():
+        return []
+    return json.loads(p.read_text('utf-8')).get('models', [])
+
+
+def load_people():
+    """读取人物档案，返回 (people, by_name, duplicates)。"""
+    people, by_name, duplicates = {}, {}, []
+    d = ROOT / 'data' / 'people'
+    if not d.exists():
+        return people, by_name, duplicates
+    for p in sorted(d.glob('*.json')):
+        if p.name.startswith('_'):
+            continue
+        x = json.loads(p.read_text('utf-8'))
+        x.setdefault('slug', p.stem)
+        slug = x['slug']
+        if slug in people:
+            duplicates.append(slug)
+            continue
+        people[slug] = x
+        for n in [x['name']] + x.get('aliases', []):
+            by_name[n] = slug
+    return people, by_name, duplicates
+
+
+def load_links():
+    """读取出处直链；以下划线开头的内部队列文件不参与。"""
+    links = {}
+    d = ROOT / 'data' / 'links'
+    if d.exists():
+        for p in sorted(d.glob('*.json')):
+            if p.name.startswith('_'):
+                continue
+            for k, v in json.loads(p.read_text('utf-8')).items():
+                url = v if isinstance(v, str) else v.get('url')
+                if url and url.startswith('http'):
+                    links[k] = url
+    return links
 
 
 def _strip_colors(o, path, problems):
@@ -106,38 +154,6 @@ def validate(d, known_slugs=()):
                 P.append('evidence.echarts.series 必须是非空数组')
             _strip_colors(opt, 'evidence.echarts', P)
 
-    demo = need(d, 'demo', dict, '')
-    if demo:
-        need(demo, 'title', str, 'demo.')
-        need(demo, 'takeaway', str, 'demo.')
-        params = need(demo, 'params', list, 'demo.')
-        ids = set()
-        for p in params or []:
-            for k in ('id', 'label', 'min', 'max', 'step', 'default'):
-                if k not in p:
-                    P.append(f'demo.params[] 缺少 {k}')
-            if 'id' in p:
-                ids.add(p['id'])
-            if all(k in p for k in ('min', 'max', 'default')) and not (p['min'] <= p['default'] <= p['max']):
-                P.append(f'demo.params[{p.get("id")}] default 不在 min..max 内')
-        if params is not None and not (1 <= len(params) <= 3):
-            P.append('demo.params 需要 1 到 3 个滑块')
-        x = need(demo, 'x', dict, 'demo.')
-        if x:
-            for k in ('label', 'from', 'to', 'step'):
-                if k not in x:
-                    P.append(f'demo.x 缺少 {k}')
-        ser = need(demo, 'series', list, 'demo.')
-        for s in ser or []:
-            need(s, 'name', str, 'demo.series[].')
-            ex = need(s, 'expr', str, 'demo.series[].')
-            if ex is not None:
-                if not EXPR_RE.match(ex):
-                    P.append(f'demo 表达式含非法字符：{ex}')
-                for w in re.findall(r'[A-Za-z_]\w*', ex):
-                    if w not in ids and w not in ('x', 'Math', 'sin', 'cos', 'exp', 'log', 'pow', 'min', 'max', 'sqrt', 'abs', 'PI', 'E', 'log2', 'log10', 'floor', 'ceil', 'round'):
-                        P.append(f'demo 表达式使用了未声明的变量 {w}')
-
     how = need(d, 'howto', list, '')
     if how is not None and not (3 <= len(how) <= 5):
         P.append('howto 需要 3 到 5 步')
@@ -156,6 +172,8 @@ def validate(d, known_slugs=()):
     for r in rel or []:
         need(r, 'slug', str, 'related[].')
         need(r, 'relation', str, 'related[].')
+        if r.get('slug') == slug:
+            P.append('related 不能引用自己')
     if rel is not None and len(rel) < 2:
         P.append('related 至少 2 个')
 
@@ -172,7 +190,13 @@ def validate(d, known_slugs=()):
     blob = json.dumps({k: v for k, v in d.items() if k != 'principle'}, ensure_ascii=False)
     if DASH_RE.search(blob):
         P.append('文本中出现破折号，请改用逗号或句号')
+    if UNSAFE_HTML_RE.search(blob):
+        P.append('文本中不允许出现 HTML 标签或 javascript: 链接')
+
     drill = d.get('drill')
+    play = d.get('play')
+    if (play is None) == (drill is None):
+        P.append('play 与 drill 必须二选一')
     if drill is not None:
         if not isinstance(drill, list) or not 3 <= len(drill) <= 4:
             P.append('drill 需要 3 到 4 道题')
@@ -183,11 +207,62 @@ def validate(d, known_slugs=()):
                 o = q.get('options')
                 if not isinstance(o, list) or not 3 <= len(o) <= 4 or not isinstance(q.get('answer'), int) or not 0 <= q['answer'] < len(o):
                     P.append(f'drill[{i}] options 需 3 到 4 项且 answer 在范围内')
-    play = d.get('play')
     if play is not None:
         if not isinstance(play, dict) or play.get('kind') not in PLAY_KINDS:
             P.append(f'play.kind 必须是 {list(PLAY_KINDS)} 之一')
         else:
             need(play, 'title', str, 'play.')
             need(play, 'takeaway', str, 'play.')
+    return P
+
+
+def validate_person(p):
+    """人物档案的最小 schema 校验；返回问题列表。"""
+    P = []
+    def need(key, typ, path=''):
+        if key not in p:
+            P.append(f'缺少字段 {path}{key}')
+            return None
+        if not isinstance(p[key], typ):
+            P.append(f'{path}{key} 类型应为 {typ.__name__}')
+            return None
+        return p[key]
+
+    slug = need('slug', str)
+    if slug and not SLUG_RE.match(slug):
+        P.append('人物 slug 只能是小写字母数字加连字符')
+    need('name', str)
+    for key in ('en', 'years', 'epithet', 'thinking'):
+        if key in p and not isinstance(p[key], str):
+            P.append(f'{key} 类型应为 str')
+    for key in ('aliases', 'identity', 'story'):
+        val = p.get(key)
+        if val is not None and not (isinstance(val, list) and all(isinstance(x, str) for x in val)):
+            P.append(f'{key} 必须是字符串数组')
+    if not p.get('story'):
+        P.append('story 至少 1 段')
+    for key in ('facts', 'timeline', 'works'):
+        val = p.get(key)
+        if val is None:
+            continue
+        if not isinstance(val, list):
+            P.append(f'{key} 必须是数组')
+            continue
+        for i, item in enumerate(val):
+            if not isinstance(item, dict):
+                P.append(f'{key}[{i}] 必须是对象')
+    for i, f in enumerate(p.get('facts') or []):
+        if isinstance(f, dict) and not isinstance(f.get('text'), str):
+            P.append(f'facts[{i}].text 必须是字符串')
+    for i, t in enumerate(p.get('timeline') or []):
+        if isinstance(t, dict) and not all(isinstance(t.get(k), str) for k in ('year', 'text')):
+            P.append(f'timeline[{i}] 需要 year/text 字符串')
+    for i, w in enumerate(p.get('works') or []):
+        if isinstance(w, dict) and not isinstance(w.get('title'), str):
+            P.append(f'works[{i}].title 必须是字符串')
+    blob = json.dumps(p, ensure_ascii=False)
+    if DASH_RE.search(blob):
+        P.append('人物文本中出现破折号，请改用逗号或句号')
+    if UNSAFE_HTML_RE.search(blob):
+        P.append('人物文本中不允许出现 HTML 标签或 javascript: 链接')
     return P

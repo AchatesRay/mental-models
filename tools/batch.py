@@ -2,26 +2,23 @@
 """批量生成 roster.json 里尚未完成的条目。
 
 用法：
-  python3 tools/batch.py --limit 2     # 冒烟：只跑前 2 个
-  python3 tools/batch.py               # 全量：跳过已有条目，剩余全部
-  python3 tools/batch.py --workers 4   # 并发数（默认 3，太高容易触发限流）
+  python tools/batch.py --limit 2     # 冒烟：只跑前 2 个
+  python tools/batch.py               # 全量：跳过已有条目，剩余全部
+  python tools/batch.py --workers 4   # 并发数（默认 3，太高容易触发限流）
 
 被已有条目 related 引用的幽灵 slug 优先生成。每条失败自动带反馈重试 3 轮
 （复用 gen.run），仍失败写入 data/_failed/ 并继续跑后面的；结束时汇总。
 """
 import argparse
-import json
 import sys
 import threading
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from gen import SYSTEM, context, extract_json, run
-from mm import DATA, ROOT, load_all, validate
+from core import load_all, load_roster
+from gen import SYSTEM, context, persist, run
 
-ROSTER = ROOT / 'data' / 'roster.json'
-FAILED = ROOT / 'data' / '_failed'
 _log_lock = threading.Lock()
 
 
@@ -40,14 +37,7 @@ def generate_one(m):
     msgs = [{'role': 'system', 'content': SYSTEM},
             {'role': 'user', 'content': context(existing) + '\n\n' + ask}]
     d, probs = run(msgs, slug)
-    if probs:
-        FAILED.mkdir(exist_ok=True)
-        (FAILED / f'{slug}.json').write_text(
-            json.dumps(d, ensure_ascii=False, indent=2), 'utf-8')
-        return slug, False, probs
-    (DATA / f'{slug}.json').write_text(
-        json.dumps(d, ensure_ascii=False, indent=2) + '\n', 'utf-8')
-    return slug, True, []
+    return slug, persist(d, probs), probs
 
 
 def main():
@@ -56,7 +46,7 @@ def main():
     ap.add_argument('--limit', type=int, default=0, help='只跑前 N 个（冒烟用）')
     args = ap.parse_args()
 
-    roster = json.loads(ROSTER.read_text('utf-8'))['models']
+    roster = load_roster()
     existing = load_all()
     todo = [m for m in roster if m['slug'] not in existing]
     ghosts = {r['slug'] for d in existing.values() for r in d['related'] if r['slug'] not in existing}

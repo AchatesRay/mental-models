@@ -119,48 +119,6 @@
       ]
     }
   },
-  "demo": {
-    "title": "选出表现最极端的人，然后看下一轮",
-    "takeaway": "运气占的比例越高，被选中的人，下一轮跌得越狠。教练以为是惩罚见了效，其实只是回归。",
-    "params": [
-      {
-        "id": "luck",
-        "label": "运气占比",
-        "min": 0,
-        "max": 0.9,
-        "step": 0.05,
-        "default": 0.5
-      },
-      {
-        "id": "threshold",
-        "label": "入选表现（标准差倍数）",
-        "min": 0.5,
-        "max": 3,
-        "step": 0.25,
-        "default": 2
-      }
-    ],
-    "x": {
-      "label": "后续轮数",
-      "from": 1,
-      "to": 10,
-      "step": 1
-    },
-    "series": [
-      {
-        "name": "被选中者的表现",
-        "expr": "threshold * (1 - luck) + threshold * luck * pow(0.6, x - 1)"
-      },
-      {
-        "name": "其真实水平",
-        "expr": "threshold * (1 - luck)"
-      },
-      {
-        "name": "群体平均",
-        "expr": "0"
-      }
-    ]
-  },
   "howto": [
     {
       "step": "先确认，你手里的是不是“极端组”",
@@ -241,7 +199,6 @@
       "level": "secondary"
     }
   ],
-  "status": "reference",
   "drill": [
     {
       "scene": "一位教练发现，队员打出特别糟的一场比赛后，他大声训斥，下一场就恢复正常了。他说：骂比夸有效。",

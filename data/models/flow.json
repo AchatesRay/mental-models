@@ -60,48 +60,6 @@
       ]
     }
   },
-  "demo": {
-    "title": "拖动技能滑块，看心流通道怎么移动",
-    "takeaway": "心流的峰值，出现在挑战大约等于技能的位置。技能越高，要找的挑战就得越大。无聊和焦虑，是通道两边的警告信号。",
-    "params": [
-      {
-        "id": "skill",
-        "label": "技能水平",
-        "min": 0,
-        "max": 10,
-        "step": 0.5,
-        "default": 5
-      },
-      {
-        "id": "width",
-        "label": "专注程度（通道宽度）",
-        "min": 0.5,
-        "max": 4,
-        "step": 0.1,
-        "default": 1.5
-      }
-    ],
-    "x": {
-      "label": "挑战水平",
-      "from": 0,
-      "to": 10,
-      "step": 0.5
-    },
-    "series": [
-      {
-        "name": "心流",
-        "expr": "exp(-pow(x - skill, 2) / width)"
-      },
-      {
-        "name": "焦虑",
-        "expr": "exp(-pow(x - skill - 2.5, 2) / (width * 1.5))"
-      },
-      {
-        "name": "无聊",
-        "expr": "exp(-pow(x - skill + 2.5, 2) / (width * 1.5))"
-      }
-    ]
-  },
   "howto": [
     {
       "step": "选一件目标清晰、有即时反馈的事",
@@ -182,7 +140,6 @@
       "level": "secondary"
     }
   ],
-  "status": "reference",
   "drill": [
     {
       "scene": "小郑想培养写作习惯，设定「每天写一篇好文章」，结果每次坐下来都发呆，十分钟也进不了状态。",

@@ -70,48 +70,6 @@
       ]
     }
   },
-  "demo": {
-    "title": "好事坏事，多久回到基线",
-    "takeaway": "两条曲线，都会滑回 3.8 附近。幸福感没有永久的档位，能调的，只有回落的斜率：把适应的速度调小，快乐才留得住。",
-    "params": [
-      {
-        "id": "impact",
-        "label": "事件冲击幅度",
-        "min": 0.2,
-        "max": 2,
-        "step": 0.1,
-        "default": 1.2
-      },
-      {
-        "id": "decay",
-        "label": "适应速度（每月）",
-        "min": 0.05,
-        "max": 0.5,
-        "step": 0.01,
-        "default": 0.15
-      }
-    ],
-    "x": {
-      "label": "事件后的月数",
-      "from": 0,
-      "to": 36,
-      "step": 1
-    },
-    "series": [
-      {
-        "name": "幸福基线",
-        "expr": "3.8"
-      },
-      {
-        "name": "好事之后",
-        "expr": "3.8 + impact * exp(-decay * x)"
-      },
-      {
-        "name": "坏事之后",
-        "expr": "3.8 - impact * exp(-decay * x)"
-      }
-    ]
-  },
   "howto": [
     {
       "step": "先测出自己的基线",
@@ -196,7 +154,6 @@
       "level": "secondary"
     }
   ],
-  "status": "reference",
   "drill": [
     {
       "scene": "小马用年终奖买了一台心仪已久的相机，头两个月天天拍，第三个月起它躺在柜子里。他很困惑：我明明那么想要它。",

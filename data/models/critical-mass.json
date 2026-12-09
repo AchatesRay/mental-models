@@ -139,44 +139,6 @@
       ]
     }
   },
-  "demo": {
-    "title": "调中子收支，看反应熄灭还是引爆",
-    "takeaway": "净倍增系数，等于“产生的中子数”乘以“没逃走的比例”，等于 1 就是临界点。块头翻一倍，并不会多产中子，只是让逃走的比例减半，因为体积长得比表面积快。",
-    "params": [
-      {
-        "id": "born",
-        "label": "每次裂变放出的中子数",
-        "min": 1,
-        "max": 3,
-        "step": 0.1,
-        "default": 2.5
-      },
-      {
-        "id": "escape",
-        "label": "中子逃逸或浪费的比例",
-        "min": 0,
-        "max": 0.8,
-        "step": 0.05,
-        "default": 0.5
-      }
-    ],
-    "x": {
-      "label": "裂变代数",
-      "from": 0,
-      "to": 20,
-      "step": 1
-    },
-    "series": [
-      {
-        "name": "当前规模的中子数",
-        "expr": "pow(born * (1 - escape), x)"
-      },
-      {
-        "name": "块头加倍，逃逸减半",
-        "expr": "pow(born * (1 - escape * 0.5), x)"
-      }
-    ]
-  },
   "howto": [
     {
       "step": "先画出你这件事的“链式反应”长什么样",
@@ -257,7 +219,6 @@
       "level": "secondary"
     }
   ],
-  "status": "reference",
   "play": {
     "kind": "chain",
     "title": "点一下，看链式反应能不能烧起来",

@@ -60,52 +60,6 @@
       ]
     }
   },
-  "demo": {
-    "title": "价差、时间、失败概率，三件事决定年化回报",
-    "takeaway": "价差除以收敛的天数，就是速度。失败的概率一上来，看起来稳赚的套利，会变成亏损。",
-    "params": [
-      {
-        "id": "spread",
-        "label": "单次价差（%）",
-        "min": 0.5,
-        "max": 15,
-        "step": 0.5,
-        "default": 3
-      },
-      {
-        "id": "fail",
-        "label": "交易失败概率",
-        "min": 0,
-        "max": 0.4,
-        "step": 0.01,
-        "default": 0.05
-      },
-      {
-        "id": "loss",
-        "label": "失败时损失（%）",
-        "min": 0,
-        "max": 30,
-        "step": 1,
-        "default": 10
-      }
-    ],
-    "x": {
-      "label": "收敛所需天数",
-      "from": 5,
-      "to": 120,
-      "step": 5
-    },
-    "series": [
-      {
-        "name": "年化回报（假设必成）",
-        "expr": "spread * 365 / x"
-      },
-      {
-        "name": "期望年化（含失败风险）",
-        "expr": "(spread * (1 - fail) - loss * fail) * 365 / x"
-      }
-    ]
-  },
   "howto": [
     {
       "step": "同时看两个市场",
@@ -187,7 +141,6 @@
       "level": "secondary"
     }
   ],
-  "status": "reference",
   "drill": [
     {
       "scene": "同一只股票在 A 市场卖 10 元，在 B 市场卖 10.5 元。有人想：买 A 卖 B 就赚了 5 毛。但两边的交易手续费加起来是 4 毛，还要等一天才能结算。",

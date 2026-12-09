@@ -66,44 +66,6 @@
       ]
     }
   },
-  "demo": {
-    "title": "同样的预算，投在瓶颈还是投在别处",
-    "takeaway": "预算投在瓶颈上，产出从 8 往上爬，到下一个瓶颈就停了。投在非瓶颈上，产出永远纹丝不动。",
-    "params": [
-      {
-        "id": "rate",
-        "label": "每元预算换来的产能",
-        "min": 0.05,
-        "max": 0.3,
-        "step": 0.01,
-        "default": 0.1
-      },
-      {
-        "id": "nextCap",
-        "label": "其他环节中最紧的产能",
-        "min": 8,
-        "max": 16,
-        "step": 0.5,
-        "default": 10
-      }
-    ],
-    "x": {
-      "label": "改善预算",
-      "from": 0,
-      "to": 100,
-      "step": 5
-    },
-    "series": [
-      {
-        "name": "投在瓶颈工位",
-        "expr": "Math.min(8 + rate * x, nextCap)"
-      },
-      {
-        "name": "投在非瓶颈工位",
-        "expr": "Math.min(12 + rate * x, 15, 8, nextCap)"
-      }
-    ]
-  },
   "howto": [
     {
       "step": "画出从订单到交付的全流程，标出每个环节的产能",
@@ -184,7 +146,6 @@
       "level": "secondary"
     }
   ],
-  "status": "reference",
   "drill": [
     {
       "scene": "一家工厂有五道工序，最慢的是第三道，每小时只能做 60 件，其他工序都能做 100 件。厂长决定给所有工序加班。",

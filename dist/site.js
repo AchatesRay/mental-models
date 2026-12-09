@@ -1,4 +1,4 @@
-/* 运行时渲染：主题切换、Pele（Mermaid 渲染器）、ECharts（含 demo 滑块）、图谱。
+/* 运行时渲染：主题切换、Pele（Mermaid 渲染器）、ECharts 图表、图谱。
    颜色全部来自 style.css 的 token（pele 走 --pele-* 映射），生成内容里不允许自带颜色。 */
 (function () {
   var root = document.documentElement;
@@ -18,23 +18,6 @@
     try { localStorage.setItem('mm-theme', n); } catch (e) {}
     location.reload();
   };
-
-  // 打赏/关注弹窗：按钮打开，✕、Esc、点击遮罩关闭
-  document.querySelectorAll('[data-modal-open]').forEach(function (b) {
-    b.onclick = function () {
-      var m = document.getElementById(b.getAttribute('data-modal-open'));
-      if (m) { m.hidden = false; var c = m.querySelector('[data-close]'); if (c) c.focus(); }
-    };
-  });
-  document.querySelectorAll('.modal').forEach(function (m) {
-    var close = function () { m.hidden = true; };
-    m.addEventListener('click', function (ev) { if (ev.target === m) close(); });
-    var c = m.querySelector('[data-close]');
-    if (c) c.onclick = close;
-  });
-  document.addEventListener('keydown', function (ev) {
-    if (ev.key === 'Escape') document.querySelectorAll('.modal:not([hidden])').forEach(function (m) { m.hidden = true; });
-  });
 
   function baseOption(extra) {
     var o = {
@@ -91,52 +74,6 @@
     pele.mount(el, src, { zoom: false, onError: function () { el.setAttribute('data-render-error', '1'); } });
   }
 
-  function evalSeries(d, vals) {
-    var xs = [], x = d.x;
-    for (var i = x.from; i <= x.to + 1e-9; i += x.step) xs.push(+i.toFixed(6));
-    var names = ['x'].concat(d.params.map(function (p) { return p.id; }));
-    var ms = ['sin','cos','exp','log','pow','min','max','sqrt','abs','log2','log10','floor','ceil','round'];
-    var fns = d.series.map(function (s) {
-      var body = 'var {' + ms.join(',') + '}=Math,PI=Math.PI,E=Math.E;return (' + s.expr + ');';
-      return new Function(names.join(','), body);
-    });
-    return {
-      xs: xs,
-      ys: fns.map(function (f) {
-        return xs.map(function (xv) {
-          var args = [xv].concat(d.params.map(function (p) { return vals[p.id]; }));
-          var y = f.apply(null, args);
-          return isFinite(y) ? +y.toFixed(4) : null;
-        });
-      })
-    };
-  }
-
-  function renderDemo(d, accent) {
-    var host = document.getElementById('demo'), ctl = document.getElementById('demo-controls');
-    if (!host || !window.echarts) return;
-    var chart = echarts.init(host), vals = {};
-    d.params.forEach(function (p) { vals[p.id] = p.default; });
-    function draw() {
-      var r = evalSeries(d, vals);
-      chart.setOption(themed({
-        xAxis: { type: 'category', name: d.x.label, data: r.xs },
-        yAxis: { type: 'value' },
-        series: d.series.map(function (s, i) { return { name: s.name, type: 'line', smooth: true, showSymbol: false, data: r.ys[i] }; }),
-        legend: { data: d.series.map(function (s) { return s.name; }) }
-      }, accent), true);
-    }
-    d.params.forEach(function (p) {
-      var lab = document.createElement('label');
-      lab.innerHTML = '<span>' + p.label + '</span><input type="range" min="' + p.min + '" max="' + p.max + '" step="' + p.step + '" value="' + p.default + '"><output>' + p.default + '</output>';
-      var inp = lab.querySelector('input'), out = lab.querySelector('output');
-      inp.oninput = function () { vals[p.id] = +inp.value; out.textContent = inp.value; draw(); };
-      ctl.appendChild(lab);
-    });
-    draw();
-    addEventListener('resize', function () { chart.resize(); });
-  }
-
   function graphOption(nodes, links, onlyFocus) {
     var deg = {};
     links.forEach(function (l) { deg[l.source] = (deg[l.source] || 0) + 1; deg[l.target] = (deg[l.target] || 0) + 1; });
@@ -181,7 +118,6 @@
       renderMermaid(d.mermaid);
       var ev = document.getElementById('chart');
       if (ev && window.echarts) { var c = echarts.init(ev); c.setOption(themed(d.echarts, accent)); addEventListener('resize', function () { c.resize(); }); }
-      renderDemo(d.demo, accent);
       var mg = document.getElementById('mini-graph');
       if (mg && window.echarts) {
         var nodes = [{ id: d.slug, name: d.title, domain: d.domain, ghost: false, focus: true }]
@@ -210,8 +146,16 @@
         clearTimeout(hideT);
         var cd = byId[p.data.id], ns = (nb[p.data.id] || []).filter(function (x, i, a) { return a.indexOf(x) === i && title[x]; });
         pv.className = 'preview dom-' + cd.dataset.domain;
-        pv.innerHTML = cd.querySelector('.glyph').outerHTML + '<div class="no">' + cd.querySelector('.no').textContent + '</div><h4>' + cd.dataset.title + '</h4><div class="en">' + cd.dataset.en + '</div><p>' + cd.dataset.tag + '</p>' +
-          '<div class="rel">' + ns.length + ' 个关联：' + ns.slice(0, 5).map(function (x) { return title[x]; }).join('、') + (ns.length > 5 ? ' …' : '') + '</div><span class="go">点击进入 →</span>';
+        pv.textContent = '';
+        pv.appendChild(cd.querySelector('.glyph').cloneNode(true));
+        var no = document.createElement('div'); no.className = 'no'; no.textContent = cd.querySelector('.no').textContent; pv.appendChild(no);
+        var h4 = document.createElement('h4'); h4.textContent = cd.dataset.title; pv.appendChild(h4);
+        var en = document.createElement('div'); en.className = 'en'; en.textContent = cd.dataset.en; pv.appendChild(en);
+        var tag = document.createElement('p'); tag.textContent = cd.dataset.tag; pv.appendChild(tag);
+        var rel = document.createElement('div'); rel.className = 'rel';
+        rel.textContent = ns.length + ' 个关联：' + ns.slice(0, 5).map(function (x) { return title[x]; }).join('、') + (ns.length > 5 ? ' …' : '');
+        pv.appendChild(rel);
+        var go = document.createElement('span'); go.className = 'go'; go.textContent = '点击进入 →'; pv.appendChild(go);
         requestAnimationFrame(function () { pv.className += ' on'; });
       });
       c.on('mouseout', function () { hideT = setTimeout(function () { pv.className = pv.className.replace(' on', ''); }, 120); });

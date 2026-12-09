@@ -1,4 +1,4 @@
-/* 练一练：情境判断题。条目 JSON 的 drill 字段是 3 道题，一次一道，选完给讲解。 */
+/* 练一练：情境判断题。条目 JSON 的 drill 字段是 3 到 4 道题，一次一道，选完给讲解。 */
 (function () {
   var host = document.getElementById('drill'), dataEl = document.getElementById('mm-data');
   if (!host || !dataEl) return;

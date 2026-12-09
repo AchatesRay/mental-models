@@ -1,6 +1,26 @@
-# 生成与运行产物
+# 生成本地运行产物
 logs/
 data/_failed/
 .DS_Store
+Thumbs.db
+desktop.ini
 __pycache__/
 *.pyc
+
+# 本地任务、备份与助手文件（非项目文件）
+Output/
+.qagent/
+AGENTS.md
+CLAUDE.md
+.cursor/
+.vscode/
+.idea/
+*.log
+*.tmp
+*.bak
+*.orig
+*.swp
+node_modules/
+.venv/
+venv/
+.cache/

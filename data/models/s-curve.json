@@ -77,48 +77,6 @@
       ]
     }
   },
-  "demo": {
-    "title": "第二曲线启动得越晚，总表现越容易断档",
-    "takeaway": "延迟小，两条曲线接得上，总的增长平滑。延迟大，第一曲线到顶之后，会出现长期的停滞。",
-    "params": [
-      {
-        "id": "shift",
-        "label": "第二曲线启动延迟",
-        "min": 0,
-        "max": 25,
-        "step": 1,
-        "default": 8
-      },
-      {
-        "id": "k",
-        "label": "增长斜率",
-        "min": 0.1,
-        "max": 0.6,
-        "step": 0.05,
-        "default": 0.35
-      }
-    ],
-    "x": {
-      "label": "时间",
-      "from": 0,
-      "to": 40,
-      "step": 1
-    },
-    "series": [
-      {
-        "name": "第一曲线",
-        "expr": "100 / (1 + Math.exp(-k * (x - 12)))"
-      },
-      {
-        "name": "第二曲线",
-        "expr": "100 / (1 + Math.exp(-k * (x - 12 - shift)))"
-      },
-      {
-        "name": "总表现",
-        "expr": "100 / (1 + Math.exp(-k * (x - 12))) + 100 / (1 + Math.exp(-k * (x - 12 - shift)))"
-      }
-    ]
-  },
   "howto": [
     {
       "step": "画出当前业务的增长曲线，标出现在在哪",
@@ -203,7 +161,6 @@
       "level": "secondary"
     }
   ],
-  "status": "reference",
   "drill": [
     {
       "scene": "一家主营业务还在稳定赚钱的公司，增长率连续两个季度下降，CFO 想：这只是周期波动，不用管。",

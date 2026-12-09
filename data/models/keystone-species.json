@@ -74,44 +74,6 @@
       ]
     }
   },
-  "demo": {
-    "title": "移除关键种后，多样性怎么塌",
-    "takeaway": "影响越大、冗余越少，塌得越快，也塌得越深。冗余，是系统给自己买的保险。",
-    "params": [
-      {
-        "id": "strength",
-        "label": "关键种影响力",
-        "min": 0.1,
-        "max": 1,
-        "step": 0.05,
-        "default": 0.8
-      },
-      {
-        "id": "redundancy",
-        "label": "系统冗余度",
-        "min": 0,
-        "max": 0.8,
-        "step": 0.05,
-        "default": 0.2
-      }
-    ],
-    "x": {
-      "label": "移除后月数",
-      "from": 0,
-      "to": 36,
-      "step": 1
-    },
-    "series": [
-      {
-        "name": "保留关键种",
-        "expr": "15 - 0.02 * x * (1 - redundancy)"
-      },
-      {
-        "name": "移除关键种",
-        "expr": "15 - 7 * strength * (1 - redundancy) * (1 - exp(-0.12 * x))"
-      }
-    ]
-  },
   "howto": [
     {
       "step": "画出连接，别画组织架构图",
@@ -196,7 +158,6 @@
       "level": "secondary"
     }
   ],
-  "status": "reference",
   "drill": [
     {
       "scene": "一个 8 人的小团队里，只有老赵一个人懂核心支付模块，他请假的那周，整个产品线几乎停摆。",

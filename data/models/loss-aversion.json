@@ -63,48 +63,6 @@
       ]
     }
   },
-  "demo": {
-    "title": "拖动 λ 和 α，看痛感如何压过快感",
-    "takeaway": "λ 越大，亏损那一侧陷得越深。α 越小，盈利那一侧越早变平。按默认值，λ 等于 2.25，要赚到大约 225 元的快感，才抵得上亏 100 元的痛。",
-    "params": [
-      {
-        "id": "lam",
-        "label": "损失厌恶系数 λ",
-        "min": 1,
-        "max": 4,
-        "step": 0.05,
-        "default": 2.25
-      },
-      {
-        "id": "alpha",
-        "label": "敏感度递减 α",
-        "min": 0.5,
-        "max": 1,
-        "step": 0.01,
-        "default": 0.88
-      }
-    ],
-    "x": {
-      "label": "结果（元），负数为损失",
-      "from": -100,
-      "to": 100,
-      "step": 1
-    },
-    "series": [
-      {
-        "name": "主观价值（当前 λ）",
-        "expr": "pow(max(x, 0), alpha) - lam * pow(max(-x, 0), alpha)"
-      },
-      {
-        "name": "无损失厌恶参照（λ 等于 1）",
-        "expr": "pow(max(x, 0), alpha) - pow(max(-x, 0), alpha)"
-      },
-      {
-        "name": "客观损益",
-        "expr": "x"
-      }
-    ]
-  },
   "howto": [
     {
       "step": "先写下这个决策的参照点",
@@ -190,7 +148,6 @@
       "level": "secondary"
     }
   ],
-  "status": "reference",
   "play": {
     "kind": "gamble",
     "title": "你敢赌吗？测测你的损失厌恶系数",

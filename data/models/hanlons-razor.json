@@ -81,44 +81,6 @@
       ]
     }
   },
-  "demo": {
-    "title": "感知到的恶意 vs 真实恶意",
-    "takeaway": "误读率是两成的时候，三十次互动里，你几乎必然会把某次无心之失，当成恶意，而真实的恶意，远没有这么多。这是示意模型，参数是估计值。",
-    "params": [
-      {
-        "id": "malice",
-        "label": "每次互动真实恶意概率",
-        "min": 0,
-        "max": 0.2,
-        "step": 0.01,
-        "default": 0.01
-      },
-      {
-        "id": "misread",
-        "label": "每次互动语气被误读概率",
-        "min": 0,
-        "max": 0.5,
-        "step": 0.02,
-        "default": 0.2
-      }
-    ],
-    "x": {
-      "label": "互动次数",
-      "from": 1,
-      "to": 30,
-      "step": 1
-    },
-    "series": [
-      {
-        "name": "至少一次被感知为恶意",
-        "expr": "1 - pow(1 - malice - misread * (1 - malice), x)"
-      },
-      {
-        "name": "至少一次真实恶意",
-        "expr": "1 - pow(1 - malice, x)"
-      }
-    ]
-  },
   "howto": [
     {
       "step": "先写下对方的行为，只写事实",
@@ -208,7 +170,6 @@
       "level": "secondary"
     }
   ],
-  "status": "reference",
   "drill": [
     {
       "scene": "同事没有抄送你一封重要邮件，你的第一反应是：他在故意孤立我。",

@@ -98,48 +98,6 @@
       ]
     }
   },
-  "demo": {
-    "title": "考核压力下，指标和真实目标怎么分家",
-    "takeaway": "压力越大、空子越多，指标涨得越快，真实的目标，反而涨得越慢，两条线之间的缺口，就是被博弈吃掉的部分。",
-    "params": [
-      {
-        "id": "pressure",
-        "label": "考核压力",
-        "min": 0,
-        "max": 1,
-        "step": 0.05,
-        "default": 0.7
-      },
-      {
-        "id": "loophole",
-        "label": "可钻空子空间",
-        "min": 0,
-        "max": 1,
-        "step": 0.05,
-        "default": 0.6
-      }
-    ],
-    "x": {
-      "label": "时间（季度）",
-      "from": 1,
-      "to": 24,
-      "step": 1
-    },
-    "series": [
-      {
-        "name": "考核指标",
-        "expr": "100 + 3 * (1 - pressure * loophole) * x + 6 * pressure * loophole * x"
-      },
-      {
-        "name": "真实目标",
-        "expr": "100 + 3 * (1 - pressure * loophole) * x"
-      },
-      {
-        "name": "博弈水分",
-        "expr": "6 * pressure * loophole * x"
-      }
-    ]
-  },
   "howto": [
     {
       "step": "写下：这个指标，原本要代表什么",
@@ -220,7 +178,6 @@
       "level": "secondary"
     }
   ],
-  "status": "reference",
   "drill": [
     {
       "scene": "一所学校用「升学率」考核老师。几年后，老师们开始劝成绩差的学生转学或者休学，升学率漂亮，教学质量没变好。",

@@ -1,7 +1,7 @@
 /* 思维模型 Wiki · 视觉系统 v3
-   版式沿用 lex 站：纯白纸面、墨黑字、衬线正文（Noto Serif SC）、Libre Caslon 拉丁标题、细线分隔、小号字距标签。
+   版式：纯白纸面、墨黑字、系统衬线正文、细线分隔、小号字距标签；不加载外部字体。
    每个领域一个深色主色（封面整块着色）+ 一个几何符号。
-   规则：不用竖条侧边装饰，强调靠底色、字重、圆点。Pele（--pele-*）与 ECharts 由 mm.js 读同一组 token。 */
+   规则：不用竖条侧边装饰，强调靠底色、字重、圆点。Pele（--pele-*）与 ECharts 由 site.js 读同一组 token。 */
 :root {
   --bg: #fff; --paper: #fff; --card: #f6f6f4; --card-hover: #efefec; --line: #e4e4e1; --line-strong: #c9c9c5;
   --text: #111; --soft: #2e2e2c; --muted: #6b6b67; --faint: #9b9b97; --red: #b3261e; --measure: 680px;
@@ -39,6 +39,11 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.8 var(--sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+.skip-link { position: absolute; left: -9999px; top: 0; z-index: 100; background: var(--paper); color: var(--text); padding: 10px 14px; border: 1px solid var(--line-strong); }
+.skip-link:focus { left: 16px; top: 16px; }
+#main:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
 a { color: inherit; }
 ::selection { background: color-mix(in srgb, var(--dc, var(--d-economics)) 28%, transparent); }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
@@ -59,16 +64,8 @@ h1, h2, h3, h4 { font-family: var(--display); line-height: 1.35; font-weight: 70
 .brand { text-decoration: none; margin-right: auto; font: 700 18px var(--display); letter-spacing: .02em; white-space: nowrap; }
 .header-inner nav { display: flex; gap: 22px; font-size: 13px; letter-spacing: .06em; color: var(--muted); }
 .header-inner nav a { text-decoration: none; padding: 4px 0; border-bottom: 1px solid transparent; } .header-inner nav a:hover, .header-inner nav a.on { color: var(--text); border-color: var(--text); }
-.chrome-btn, .theme-toggle { background: none; border: 1px solid var(--line-strong); color: var(--text); border-radius: 50%; width: 30px; height: 30px; cursor: pointer; font-size: 13px; line-height: 1; transition: background .15s; }
-.chrome-btn:hover, .theme-toggle:hover { background: var(--card); }
-.modal { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: flex; align-items: center; justify-content: center; z-index: 50; padding: 16px; }
-.modal[hidden] { display: none; }
-.modal-box { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 22px 24px 20px; max-width: 320px; width: 100%; text-align: center; position: relative; }
-.modal-box h3 { margin: 0 0 14px; font-size: 18px; }
-.modal-box .qr { width: 220px; max-width: 100%; height: auto; border-radius: 6px; }
-.modal-note { margin: 10px 0 4px; color: var(--muted); font-size: 14px; }
-.modal-links { margin: 4px 0 0; font-size: 14px; }
-.modal-close { position: absolute; top: 8px; right: 10px; background: none; border: none; color: var(--muted); font-size: 15px; cursor: pointer; padding: 4px; }
+.theme-toggle { background: none; border: 1px solid var(--line-strong); color: var(--text); border-radius: 50%; width: 30px; height: 30px; cursor: pointer; font-size: 13px; line-height: 1; transition: background .15s; }
+.theme-toggle:hover { background: var(--card); }
 
 /* 首页：报头 */
 .masthead { text-align: center; padding: 46px 0 22px; }
@@ -203,13 +200,11 @@ a.expert b::after { content: " →"; opacity: .6; }
 .src { margin: 0; }
 
 /* 演示 */
-.demo-box { background: var(--paper); border: 1px solid var(--line-strong); border-radius: 4px; overflow: hidden; }
-.demo-box .controls { background: var(--card); padding: 20px 24px 14px; border-bottom: 1px solid var(--line); display: grid; gap: 12px; }
+.practice-box { background: var(--paper); border: 1px solid var(--line-strong); border-radius: 4px; overflow: hidden; }
 .controls label { display: grid; grid-template-columns: minmax(150px, 240px) 1fr 64px; gap: 14px; align-items: center; font-size: 14px; color: var(--soft); }
 .controls output { font: 600 14px var(--sans); color: var(--dc); text-align: right; font-variant-numeric: tabular-nums; }
 .controls input[type=range] { width: 100%; accent-color: var(--dc, var(--text)); height: 20px; }
-.demo-box .chart { border: 0; border-radius: 0; background: none; padding: 12px; }
-.demo-box .takeaway { margin: 0; padding: 4px 24px 22px; font: 500 17px/1.85 var(--serif); }
+.practice-box .takeaway { margin: 0; padding: 4px 24px 22px; font: 500 17px/1.85 var(--serif); }
 
 /* 怎么用 */
 .steps { list-style: none; padding: 0; margin: 0; counter-reset: s; display: grid; gap: 0; border-top: 2px solid var(--text); }
@@ -284,8 +279,6 @@ a.rel-card:hover b { color: var(--dc); }
 .people-index .grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
 
 .site-footer { border-top: 1px solid var(--line); padding: 30px 0 52px; color: var(--muted); font: 400 13px/1.8 var(--serif); }
-.footer-links { display: flex; gap: 20px; margin-top: 8px; font-family: var(--sans); }
-.footer-links a { color: var(--muted); }
 
 /* 可玩演示 */
 .play { padding: 24px 26px 8px; }

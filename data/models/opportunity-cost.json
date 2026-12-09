@@ -84,56 +84,6 @@
       ]
     }
   },
-  "demo": {
-    "title": "读研两年，放弃的收入什么时候追回来",
-    "takeaway": "前两年的缺口最大，那就是放弃掉的全部工资。读研带来的加薪越少、工资涨得越快，回本越慢。",
-    "params": [
-      {
-        "id": "wage",
-        "label": "直接工作的年薪（万）",
-        "min": 5,
-        "max": 40,
-        "step": 1,
-        "default": 15
-      },
-      {
-        "id": "raise",
-        "label": "工资年涨幅",
-        "min": 0.01,
-        "max": 0.12,
-        "step": 0.01,
-        "default": 0.05
-      },
-      {
-        "id": "boost",
-        "label": "读研带来的加薪比例",
-        "min": 0,
-        "max": 1,
-        "step": 0.05,
-        "default": 0.3
-      }
-    ],
-    "x": {
-      "label": "年",
-      "from": 0,
-      "to": 12,
-      "step": 1
-    },
-    "series": [
-      {
-        "name": "直接工作，累计收入",
-        "expr": "wage * (pow(1 + raise, x) - 1) / raise"
-      },
-      {
-        "name": "读研两年再工作，累计收入",
-        "expr": "wage * (1 + boost) * (pow(1 + raise, max(0, x - 2)) - 1) / raise"
-      },
-      {
-        "name": "读研的机会成本缺口",
-        "expr": "wage * (pow(1 + raise, x) - 1) / raise - wage * (1 + boost) * (pow(1 + raise, max(0, x - 2)) - 1) / raise"
-      }
-    ]
-  },
   "howto": [
     {
       "step": "写下所有互斥的选项",
@@ -214,7 +164,6 @@
       "level": "secondary"
     }
   ],
-  "status": "reference",
   "drill": [
     {
       "scene": "小林在考虑要不要去读一个两年的全日制研究生，学费 8 万。他算账：成本就是 8 万学费。",

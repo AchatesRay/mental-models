@@ -93,48 +93,6 @@
       ]
     }
   },
-  "demo": {
-    "title": "方向偏差吃掉多少速率",
-    "takeaway": "方向偏了 60 度，一半的速率就白费了。先把方向校准，再谈提速。",
-    "params": [
-      {
-        "id": "speed",
-        "label": "速率（单位每周）",
-        "min": 1,
-        "max": 10,
-        "step": 0.5,
-        "default": 5
-      },
-      {
-        "id": "angle",
-        "label": "方向偏差（度）",
-        "min": 0,
-        "max": 80,
-        "step": 5,
-        "default": 30
-      }
-    ],
-    "x": {
-      "label": "时间（周）",
-      "from": 0,
-      "to": 12,
-      "step": 1
-    },
-    "series": [
-      {
-        "name": "总路程",
-        "expr": "speed * x"
-      },
-      {
-        "name": "朝目标的净进展",
-        "expr": "speed * Math.cos(angle * 0.01745) * x"
-      },
-      {
-        "name": "横向白走的偏移",
-        "expr": "speed * Math.sin(angle * 0.01745) * x"
-      }
-    ]
-  },
   "howto": [
     {
       "step": "把目标写成一句能判断的终点",
@@ -211,7 +169,6 @@
       "level": "secondary"
     }
   ],
-  "status": "reference",
   "drill": [
     {
       "scene": "一个团队每周加班到深夜，完成的任务数全公司第一。可半年后复盘发现，做出来的功能里只有两成对年度目标有帮助。",

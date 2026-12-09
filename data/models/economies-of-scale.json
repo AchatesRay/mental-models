@@ -89,48 +89,6 @@
       ]
     }
   },
-  "demo": {
-    "title": "拖滑块，看平均成本曲线怎么变形",
-    "takeaway": "官僚的损耗调到接近零，成本一路下降。调大之后，曲线先降后升，最优的规模在谷底，不在最大的产量。",
-    "params": [
-      {
-        "id": "fixed",
-        "label": "固定成本",
-        "min": 0,
-        "max": 100,
-        "step": 5,
-        "default": 60
-      },
-      {
-        "id": "bureau",
-        "label": "官僚损耗系数",
-        "min": 0,
-        "max": 0.3,
-        "step": 0.01,
-        "default": 0.08
-      }
-    ],
-    "x": {
-      "label": "产量（相对单位）",
-      "from": 1,
-      "to": 100,
-      "step": 1
-    },
-    "series": [
-      {
-        "name": "平均总成本",
-        "expr": "fixed / x + 10 + bureau * x"
-      },
-      {
-        "name": "平均固定成本",
-        "expr": "fixed / x"
-      },
-      {
-        "name": "单位协调损耗",
-        "expr": "bureau * x"
-      }
-    ]
-  },
   "howto": [
     {
       "step": "把成本拆成固定和变动两栏",
@@ -211,7 +169,6 @@
       "level": "secondary"
     }
   ],
-  "status": "reference",
   "drill": [
     {
       "scene": "一家小型工厂想通过扩产来降低单位成本，计划把产能翻到五倍，但订单量只够目前的 1.5 倍。",

@@ -62,44 +62,6 @@
       ]
     }
   },
-  "demo": {
-    "title": "只统计幸存基金，收益会被高估多少",
-    "takeaway": "清盘的比例越高、持有的时间越久，幸存者样本的平均收益，离全体就越远。榜单越好看，越要提防。",
-    "params": [
-      {
-        "id": "death",
-        "label": "每年清盘比例",
-        "min": 0,
-        "max": 0.2,
-        "step": 0.01,
-        "default": 0.08
-      },
-      {
-        "id": "gap",
-        "label": "幸存者最终溢价（百分点）",
-        "min": 0,
-        "max": 8,
-        "step": 0.5,
-        "default": 4
-      }
-    ],
-    "x": {
-      "label": "持有年数",
-      "from": 1,
-      "to": 20,
-      "step": 1
-    },
-    "series": [
-      {
-        "name": "全体基金平均年收益",
-        "expr": "8"
-      },
-      {
-        "name": "幸存基金平均年收益",
-        "expr": "8 + gap * (1 - pow(1 - death, x))"
-      }
-    ]
-  },
   "howto": [
     {
       "step": "先定义完整的样本",
@@ -180,7 +142,6 @@
       "level": "secondary"
     }
   ],
-  "status": "reference",
   "play": {
     "kind": "survivors",
     "title": "1000 个基金经理，每年抛一次硬币",

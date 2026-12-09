@@ -91,44 +91,6 @@
       ]
     }
   },
-  "demo": {
-    "title": "证据一条条来，信念怎么爬坡",
-    "takeaway": "信念按乘法累积。似然比是 6 的证据，三条，就能把 10% 的先验，推到 96%。强度减半，就要五条。先验太低的时候，同样的证据，爬得更慢。",
-    "params": [
-      {
-        "id": "prior",
-        "label": "初始信念（先验概率）",
-        "min": 0.01,
-        "max": 0.99,
-        "step": 0.01,
-        "default": 0.1
-      },
-      {
-        "id": "lr",
-        "label": "单条证据的似然比",
-        "min": 1.5,
-        "max": 20,
-        "step": 0.5,
-        "default": 6
-      }
-    ],
-    "x": {
-      "label": "独立证据条数",
-      "from": 0,
-      "to": 10,
-      "step": 1
-    },
-    "series": [
-      {
-        "name": "当前证据强度",
-        "expr": "prior / (1 - prior) * pow(lr, x) / (1 + prior / (1 - prior) * pow(lr, x))"
-      },
-      {
-        "name": "证据强度减半",
-        "expr": "prior / (1 - prior) * pow(lr / 2, x) / (1 + prior / (1 - prior) * pow(lr / 2, x))"
-      }
-    ]
-  },
   "howto": [
     {
       "step": "把当前的判断，写成数字",
@@ -217,7 +179,6 @@
       "level": "secondary"
     }
   ],
-  "status": "reference",
   "drill": [
     {
       "scene": "一种罕见疾病的发病率是千分之一。一项检测准确率 99%（阳性时有病的概率 99%，没病时检测错的概率 1%）。你检测阳性了。",

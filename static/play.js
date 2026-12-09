@@ -1,10 +1,24 @@
 /* 可玩演示：条目页 JSON 里的 play 字段按 kind 选组件。
-   gamble（测测你）/ survivors（跑一千次）/ chain（活的模拟）。颜色一律读站点 token。 */
+   gamble（测测你）/ survivors（跑一千次）/ chain（活的模拟）/ dilemma（对战演示）/
+   commons（牧场模拟）/ auction（拍卖演示）。颜色一律读站点 token。 */
 (function () {
   var host = document.getElementById('play'), dataEl = document.getElementById('mm-data');
   if (!host || !dataEl) return;
   var spec = JSON.parse(dataEl.textContent).play;
   if (!spec) return;
+
+  function escHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  (function escapeSpec(o) {
+    if (!o || typeof o !== 'object') return;
+    Object.keys(o).forEach(function (k) {
+      if (typeof o[k] === 'string') o[k] = escHtml(o[k]);
+      else escapeSpec(o[k]);
+    });
+  })(spec);
 
   function css(el, n) { return getComputedStyle(el).getPropertyValue(n).trim(); }
   function h(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }

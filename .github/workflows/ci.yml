@@ -1,0 +1,30 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 校验内容
+        run: python tools/check.py
+      - name: 构建静态站
+        run: python tools/build.py
+      - name: 产物自检
+        run: python tools/verify.py
+      - name: JavaScript 语法
+        run: |
+          node --check static/site.js
+          node --check static/play.js
+          node --check static/drill.js
+      - name: dist 必须与源码同步
+        run: |
+          git diff --exit-code -- dist
+          test -z "$(git status --porcelain -- dist)"

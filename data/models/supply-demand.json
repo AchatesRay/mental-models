@@ -93,52 +93,6 @@
       ]
     }
   },
-  "demo": {
-    "title": "拖动供需，看缺口往哪冒",
-    "takeaway": "把价格压到均衡之下，就会短缺，压得越低，缺口越大。抬到均衡之上，就会过剩。缺口不会消失，只会换一种方式来分配。",
-    "params": [
-      {
-        "id": "demand",
-        "label": "需求强度（截距）",
-        "min": 80,
-        "max": 140,
-        "step": 5,
-        "default": 110
-      },
-      {
-        "id": "supply",
-        "label": "供给斜率",
-        "min": 0.4,
-        "max": 1.6,
-        "step": 0.1,
-        "default": 0.8
-      }
-    ],
-    "x": {
-      "label": "管制价格",
-      "from": 0,
-      "to": 100,
-      "step": 1
-    },
-    "series": [
-      {
-        "name": "需求量",
-        "expr": "demand - x"
-      },
-      {
-        "name": "供给量",
-        "expr": "Math.max(supply * x - 20, 0)"
-      },
-      {
-        "name": "短缺",
-        "expr": "Math.max(demand - x - Math.max(supply * x - 20, 0), 0)"
-      },
-      {
-        "name": "过剩",
-        "expr": "Math.max(Math.max(supply * x - 20, 0) - (demand - x), 0)"
-      }
-    ]
-  },
   "howto": [
     {
       "step": "先分清：是需求动了，还是供给动了",
@@ -223,7 +177,6 @@
       "level": "verified"
     }
   ],
-  "status": "reference",
   "drill": [
     {
       "scene": "某城市为了平抑房租，规定房租涨幅不能超过 3%。几年后，出租房源越来越少，很多房东改成了短租或空置。",

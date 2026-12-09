@@ -107,44 +107,6 @@
       ]
     }
   },
-  "demo": {
-    "title": "踩油门与稳着走，谁先到顶，谁摔更狠",
-    "takeaway": "踩油门，会把峰值提前，还压得更低，因为更猛的扩张，会更快耗掉约束本身。把油门松下来，反而走得更远。",
-    "params": [
-      {
-        "id": "effort",
-        "label": "踩油门力度",
-        "min": 0.5,
-        "max": 2,
-        "step": 0.05,
-        "default": 1.5
-      },
-      {
-        "id": "cap",
-        "label": "约束强度",
-        "min": 0.02,
-        "max": 0.08,
-        "step": 0.005,
-        "default": 0.03
-      }
-    ],
-    "x": {
-      "label": "时间（年）",
-      "from": 0,
-      "to": 100,
-      "step": 1
-    },
-    "series": [
-      {
-        "name": "踩油门",
-        "expr": "10 * exp(0.04 * effort * x) * exp(-cap * effort * (exp(0.04 * effort * x) - 1))"
-      },
-      {
-        "name": "稳着走",
-        "expr": "10 * exp(0.04 * x) * exp(-cap * (exp(0.04 * x) - 1))"
-      }
-    ]
-  },
   "howto": [
     {
       "step": "画出推动增长的增强回路",
@@ -233,7 +195,6 @@
       "level": "secondary"
     }
   ],
-  "status": "reference",
   "drill": [
     {
       "scene": "一家快速增长的公司，增速连续三个季度下滑。CEO 说：加大市场投入，把增速拉回来。",

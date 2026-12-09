@@ -64,56 +64,6 @@
       ]
     }
   },
-  "demo": {
-    "title": "拖滑块：层次是硬开关，还是渐变重叠",
-    "takeaway": "需求不是排队开关，各层同时在场，只是注意力的权重不同。间隔越大，越像一座严格的塔，带宽越大，各层越互相重叠。",
-    "params": [
-      {
-        "id": "gap",
-        "label": "层间间隔（满足度）",
-        "min": 10,
-        "max": 30,
-        "step": 1,
-        "default": 20
-      },
-      {
-        "id": "width",
-        "label": "需求带宽（重叠程度）",
-        "min": 5,
-        "max": 25,
-        "step": 1,
-        "default": 12
-      }
-    ],
-    "x": {
-      "label": "生理需求满足度",
-      "from": 0,
-      "to": 100,
-      "step": 1
-    },
-    "series": [
-      {
-        "name": "生理",
-        "expr": "100 * exp(-pow(x / width, 2))"
-      },
-      {
-        "name": "安全",
-        "expr": "100 * exp(-pow((x - gap) / width, 2))"
-      },
-      {
-        "name": "归属",
-        "expr": "100 * exp(-pow((x - 2 * gap) / width, 2))"
-      },
-      {
-        "name": "尊重",
-        "expr": "100 * exp(-pow((x - 3 * gap) / width, 2))"
-      },
-      {
-        "name": "自我实现",
-        "expr": "100 * exp(-pow((x - 4 * gap) / width, 2))"
-      }
-    ]
-  },
   "howto": [
     {
       "step": "先盘点对方卡在哪一层",
@@ -194,7 +144,6 @@
       "level": "secondary"
     }
   ],
-  "status": "reference",
   "drill": [
     {
       "scene": "一家公司的员工士气低落，管理层决定举办一场大型的「使命愿景工作坊」。调查发现，员工最担心的是裁员和拖欠绩效奖金。",

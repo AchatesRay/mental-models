@@ -2,15 +2,16 @@
 """内容生成 Agent：一句指令 → 校验通过的 model.json。
 
 用法：
-  python3 tools/gen.py add "红皇后效应"            # 新增条目
-  python3 tools/gen.py add "红皇后效应" --domain biology --slug red-queen-effect
-  python3 tools/gen.py fix first-principles "加 SpaceX 成本数据图"   # 局部修改，整条回写前再校验
+  python tools/gen.py add "红皇后效应"            # 新增条目
+  python tools/gen.py add "红皇后效应" --domain biology --slug red-queen-effect
+  python tools/gen.py fix first-principles "加 SpaceX 成本数据图"   # 局部修改，整条回写前再校验
 
 模型走 Magpie 的 bigmodel-preview/glm-x-preview-f（思考型路由，必须 16384 预算，否则 reasoning 吃满、正文为空）。
 校验不过就把问题清单喂回模型重试，最多 3 轮；仍失败则写入 data/_failed/ 供人工看。
 """
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -18,10 +19,10 @@ import time
 
 import requests
 
-from mm import DATA, DOMAINS, ROOT, load_all, validate
+from core import DATA, DOMAINS, ROOT, load_all, load_roster, validate
 
-BASE_URL = 'https://magpie.qiaomu.ai/v1'
-MODEL = 'bigmodel-preview/glm-x-preview-f'
+BASE_URL = os.environ.get('MAGPIE_BASE_URL', '').strip().rstrip('/')
+MODEL = os.environ.get('MAGPIE_MODEL', '').strip()
 MAX_TOKENS = 16384
 GOLD = 'first-principles'
 
@@ -37,9 +38,8 @@ SYSTEM = """你是「Mental Models Wiki」的内容生成 Agent。你的产出�
 5. evidence.echarts 是合法的 ECharts option，必须有非空 series；不得出现 color/itemStyle/lineStyle/areaStyle/textStyle/backgroundColor（颜色由站点注入）。
    数据必须来自你确信的公开数据或经典研究；不确定就把 evidence.level 设为 draft，并在 source 里写明是示意数据。
    level 含义：verified=一手来源可核对；secondary=可靠二手来源；draft=示意或未核实。
-6. demo 是「拖滑块看结果」：params 1~3 个滑块（id 为英文标识符，default 在 min..max 内）；x 是横轴范围；
-   series 里每条 expr 是只含 x、滑块 id、数字、+ - * / ( ) 和 Math 函数（pow exp log sin cos min max sqrt abs）的 JS 表达式。
-   不要写任何其他变量。
+6. 每条必须包含 drill 或 play，二选一：drill 是 3~4 道情境判断题，每题含 scene/ask/options/answer/explain；
+   play 仅用于博弈类，kind 只能是 gamble/survivors/chain/dilemma/commons/auction，并含 title/takeaway。
 7. howto 3~5 步；limits 至少 3 行（situation / model_says / reality）反例，要诚实写出模型什么时候会坑人。
 8. related 至少 2 个，slug 优先从「已有条目」和「规划中条目」里选；允许引用尚未写的新 slug（小写英文连字符），站点会把它显示成待写红链。
 9. domain 只能是：physics biology economics game psychology systems strategy。
@@ -48,11 +48,20 @@ SYSTEM = """你是「Mental Models Wiki」的内容生成 Agent。你的产出�
 
 
 def api_key():
-    return subprocess.check_output(
-        ['security', 'find-generic-password', '-s', 'qiaomu-llm', '-a', 'magpie', '-w'], text=True).strip()
+    key = os.environ.get('MAGPIE_API_KEY', '').strip()
+    if key:
+        return key
+    service = os.environ.get('MAGPIE_KEYCHAIN_SERVICE', 'mental-models-llm')
+    try:
+        return subprocess.check_output(
+            ['security', 'find-generic-password', '-s', service, '-a', 'magpie', '-w'], text=True).strip()
+    except (OSError, subprocess.CalledProcessError) as exc:
+        raise RuntimeError('未找到 MAGPIE_API_KEY；macOS 可改用 MAGPIE_KEYCHAIN_SERVICE 读取钥匙串') from exc
 
 
 def chat(messages, timeout=1200):
+    if not BASE_URL or not MODEL:
+        raise RuntimeError('请先设置 MAGPIE_BASE_URL 与 MAGPIE_MODEL')
     last = None
     for attempt in range(4):
         try:
@@ -88,9 +97,8 @@ def context(existing):
     gold = (DATA / f'{GOLD}.json').read_text('utf-8')
     lst = '\n'.join(f'- {s}: {d["title"]}（{d["domain"]}）' for s, d in existing.items()) or '（暂无）'
     planned = ''
-    roster = ROOT / 'data' / 'roster.json'
-    if roster.exists():
-        models = json.loads(roster.read_text('utf-8'))['models']
+    models = load_roster()
+    if models:
         todo = [m for m in models if m['slug'] not in existing]
         if todo:
             plst = '\n'.join(f'- {m["slug"]}: {m["title"]}（{m["domain"]}）' for m in todo)
@@ -121,25 +129,29 @@ def run(messages, slug_hint=None, rounds=3):
     return d, problems
 
 
-def save(d, problems):
+def persist(d, problems):
+    """写入 models 或 _failed，返回是否成功；供 CLI 与批量脚本共用。"""
     if problems:
         fd = ROOT / 'data' / '_failed'
         fd.mkdir(exist_ok=True)
         p = fd / f'{(d or {}).get("slug", "unknown")}.json'
         p.write_text(json.dumps(d, ensure_ascii=False, indent=2), 'utf-8')
-        print('失败，已写入', p)
-        sys.exit(1)
+        return False
     p = DATA / f'{d["slug"]}.json'
     p.write_text(json.dumps(d, ensure_ascii=False, indent=2) + '\n', 'utf-8')
-    print('已写入', p)
+    return True
+
+
+def save(d, problems):
+    if not persist(d, problems):
+        print('失败，已写入', ROOT / 'data' / '_failed' / f'{(d or {}).get("slug", "unknown")}.json')
+        sys.exit(1)
+    print('已写入', DATA / f'{d["slug"]}.json')
 
 
 def roster_lookup(name=None, slug=None):
     """按 slug 或标题在规划清单里找预设条目。"""
-    roster = ROOT / 'data' / 'roster.json'
-    if not roster.exists():
-        return None
-    for m in json.loads(roster.read_text('utf-8'))['models']:
+    for m in load_roster():
         if (slug and m['slug'] == slug) or (name and m['title'] == name):
             return m
     return None

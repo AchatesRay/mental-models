@@ -89,44 +89,6 @@
       ]
     }
   },
-  "demo": {
-    "title": "一直滚存，还是中途只吃利息",
-    "takeaway": "本金 100，年化 8%，滚 40 年，大约是 2172。要是从第 10 年起只吃利息，大约只有 734。中断一次，终点就少了一大截。",
-    "params": [
-      {
-        "id": "rate",
-        "label": "年化收益率",
-        "min": 0.02,
-        "max": 0.25,
-        "step": 0.01,
-        "default": 0.08
-      },
-      {
-        "id": "stop",
-        "label": "第几年停止滚存",
-        "min": 0,
-        "max": 30,
-        "step": 1,
-        "default": 10
-      }
-    ],
-    "x": {
-      "label": "年数",
-      "from": 0,
-      "to": 40,
-      "step": 1
-    },
-    "series": [
-      {
-        "name": "一直滚存",
-        "expr": "100 * pow(1 + rate, x)"
-      },
-      {
-        "name": "停止滚存后只吃利息",
-        "expr": "100 * pow(1 + rate, min(x, stop)) + 100 * pow(1 + rate, stop) * rate * max(x - stop, 0)"
-      }
-    ]
-  },
   "howto": [
     {
       "step": "选一个真的能“滚”起来的资产",
@@ -216,7 +178,6 @@
       "level": "secondary"
     }
   ],
-  "status": "reference",
   "drill": [
     {
       "scene": "小芳每个月定投 1000 元，坚持了三年，账面收益不明显，她觉得「没什么用」，想停掉去做别的。",

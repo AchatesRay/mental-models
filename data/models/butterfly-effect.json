@@ -88,44 +88,6 @@
       ]
     }
   },
-  "demo": {
-    "title": "把初始误差缩小十倍，能换回多少预测时间",
-    "takeaway": "初始误差缩小十倍，只多换来大约 2.5 个模型时间单位，改善是对数级的，预测的极限，永远存在。",
-    "params": [
-      {
-        "id": "init",
-        "label": "初始误差（10 的负 N 次方）",
-        "min": 2,
-        "max": 8,
-        "step": 1,
-        "default": 4
-      },
-      {
-        "id": "rate",
-        "label": "系统敏感度",
-        "min": 0.3,
-        "max": 1.5,
-        "step": 0.05,
-        "default": 0.9
-      }
-    ],
-    "x": {
-      "label": "模型时间",
-      "from": 0,
-      "to": 15,
-      "step": 0.5
-    },
-    "series": [
-      {
-        "name": "两条轨迹的分离度",
-        "expr": "min(pow(10, -init) * exp(rate * x), 20)"
-      },
-      {
-        "name": "初始误差缩小十倍",
-        "expr": "min(pow(10, -(init + 1)) * exp(rate * x), 20)"
-      }
-    ]
-  },
   "howto": [
     {
       "step": "先判断：对象是不是非线性的复杂系统",
@@ -202,7 +164,6 @@
       "level": "secondary"
     }
   ],
-  "status": "reference",
   "drill": [
     {
       "scene": "气象局想把天气预报做到一个月后。有人说：只要把初始数据测得再精确十倍，就能做到。",

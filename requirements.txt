@@ -1,0 +1,2 @@
+# tools/gen.py 与 tools/batch.py 需要；构建与校验只用 Python 标准库
+requests>=2.31

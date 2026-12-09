@@ -78,56 +78,6 @@
       ]
     }
   },
-  "demo": {
-    "title": "边际产出跌破成本线的地方，就是该停手的地方",
-    "takeaway": "边际产出一旦跌破成本线，就该停手。而平均产出往往还在高位，容易让人误以为，还能继续加。",
-    "params": [
-      {
-        "id": "base",
-        "label": "第一份投入的产出",
-        "min": 50,
-        "max": 200,
-        "step": 5,
-        "default": 100
-      },
-      {
-        "id": "decay",
-        "label": "递减速度",
-        "min": 0.02,
-        "max": 0.2,
-        "step": 0.01,
-        "default": 0.08
-      },
-      {
-        "id": "cost",
-        "label": "每份投入的成本",
-        "min": 2,
-        "max": 40,
-        "step": 1,
-        "default": 10
-      }
-    ],
-    "x": {
-      "label": "投入份数",
-      "from": 1,
-      "to": 20,
-      "step": 1
-    },
-    "series": [
-      {
-        "name": "边际产出",
-        "expr": "base * exp(-decay * x)"
-      },
-      {
-        "name": "平均产出",
-        "expr": "base * (1 - exp(-decay * x)) / (decay * x)"
-      },
-      {
-        "name": "单位投入成本",
-        "expr": "cost"
-      }
-    ]
-  },
   "howto": [
     {
       "step": "先找到那个不能随便扩大的“固定要素”",
@@ -204,7 +154,6 @@
       "level": "secondary"
     }
   ],
-  "status": "reference",
   "drill": [
     {
       "scene": "一家餐厅在一间固定大小的厨房里，前几个厨师加进去产量猛增，第六个厨师加进去，产量几乎没变。老板说：再加两个厨师试试。",

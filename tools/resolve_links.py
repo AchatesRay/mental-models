@@ -2,19 +2,18 @@
 """出处链接核实：对 data/links/_queue-*.json 里的每条出处，用 Crossref / Google Books 公开接口查找，
 只有标题词与出处原文高度吻合才采信，写入 data/links/resolved.json（键 "<slug>#<序号>"）。
 查不到的不写，页面会退回到「搜索原文」链接，绝不放猜出来的链接。
-用法：python3 tools/resolve_links.py"""
+用法：python tools/resolve_links.py"""
 import json
 import re
-import sys
 import time
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
-from mm import ROOT
+from core import ROOT
 
 STOP = set('a an the of and in on for to by with from at as its is are into over under between within via'.split())
-UA = 'mental-models-wiki/1.0 (mailto:joe@32kw.com)'
+UA = 'mental-models-wiki/1.0'
 
 
 def get(url, tries=3):

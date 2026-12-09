@@ -56,44 +56,6 @@
       ]
     }
   },
-  "demo": {
-    "title": "循环快一拍，对方的滞后累积多少",
-    "takeaway": "每转一圈，快的一方，就多赚一个周期的时间差。十几个回合之后，慢的一方，是在对着几秒钟之前的你出手。",
-    "params": [
-      {
-        "id": "myLoop",
-        "label": "我方一圈用时（秒）",
-        "min": 0.5,
-        "max": 3,
-        "step": 0.1,
-        "default": 1
-      },
-      {
-        "id": "oppLoop",
-        "label": "对方一圈用时（秒）",
-        "min": 1,
-        "max": 4,
-        "step": 0.1,
-        "default": 2
-      }
-    ],
-    "x": {
-      "label": "交手回合",
-      "from": 1,
-      "to": 20,
-      "step": 1
-    },
-    "series": [
-      {
-        "name": "对方信息滞后（秒）",
-        "expr": "max(0, (oppLoop - myLoop) * x)"
-      },
-      {
-        "name": "我方信息滞后（秒）",
-        "expr": "max(0, (myLoop - oppLoop) * x)"
-      }
-    ]
-  },
   "howto": [
     {
       "step": "先观察，别急着解读",
@@ -178,7 +140,6 @@
       "level": "secondary"
     }
   ],
-  "status": "reference",
   "drill": [
     {
       "scene": "两家公司在同一个市场竞争。一家的决策流程需要两周：观察、开会、审批、执行；另一家只需要三天。",

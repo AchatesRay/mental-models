@@ -165,44 +165,6 @@
       ]
     }
   },
-  "demo": {
-    "title": "凝聚力、压力与异议渠道，翻车风险怎么变",
-    "takeaway": "这是个示意模型：凝聚力本身不致病，配上高压和封闭的流程，才致命。一条被授权的异议渠道，能把风险压掉一大半。",
-    "params": [
-      {
-        "id": "pressure",
-        "label": "情境压力（威胁、时间紧）",
-        "min": 0,
-        "max": 1,
-        "step": 0.05,
-        "default": 0.7
-      },
-      {
-        "id": "channel",
-        "label": "异议渠道强度",
-        "min": 0,
-        "max": 1,
-        "step": 0.05,
-        "default": 0.6
-      }
-    ],
-    "x": {
-      "label": "群体凝聚力",
-      "from": 0.1,
-      "to": 1,
-      "step": 0.05
-    },
-    "series": [
-      {
-        "name": "没有异议渠道",
-        "expr": "100 * pressure * pow(x, 2)"
-      },
-      {
-        "name": "有异议渠道",
-        "expr": "100 * pressure * pow(x, 2) * (1 - channel)"
-      }
-    ]
-  },
   "howto": [
     {
       "step": "领导最后再表态",
@@ -292,7 +254,6 @@
       "level": "secondary"
     }
   ],
-  "status": "reference",
   "drill": [
     {
       "scene": "公司要开一个重大项目的最终决策会。上次开会，大家发现领导一说话，别人就不再反对。这次组织者想改进。",
