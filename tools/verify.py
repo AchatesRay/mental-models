@@ -12,6 +12,7 @@ from html.parser import HTMLParser
 from core import ROOT, load_all, load_people
 
 DIST = ROOT / "dist"
+BAIKE = "baike"  # 思维模型百科子站：独立产物，不参与站点页面结构与品牌规则检查
 MODELS = load_all()
 PEOPLE = load_people()[0]
 SITE = os.environ.get("MM_SITE", "").strip().rstrip("/")
@@ -56,6 +57,10 @@ class Page(HTMLParser):
             self.title += data
 
 
+def in_baike(path):
+    return path.relative_to(DIST).parts[0] == BAIKE
+
+
 def clean(url):
     return url.split("#")[0].split("?")[0]
 
@@ -67,6 +72,8 @@ def main():
 
     pages = {}
     for f in DIST.rglob("*.html"):
+        if in_baike(f):
+            continue
         page = Page()
         page.feed(f.read_text("utf-8", errors="replace"))
         pages[f] = page
@@ -76,6 +83,8 @@ def main():
         issues.append(f"HTML 页面数 {len(pages)}，期望 {expected_pages}")
     if not (DIST / "404.html").exists():
         issues.append("缺少 dist/404.html")
+    if not (DIST / BAIKE / "html" / "index.html").is_file():
+        issues.append("缺少 dist/baike/html/index.html（思维模型百科未打包）")
     if (DIST / "search.json").exists():
         issues.append("search.json 已不再生成，但 dist/ 中仍存在")
 
@@ -105,6 +114,10 @@ def main():
             if not target:
                 continue
             tp = (f.parent / target).resolve()
+            try:
+                tp.relative_to(DIST.resolve())
+            except ValueError:
+                continue  # 指向站点上一级（驾驶舱首页），不在产物内，无法做死链检查
             if tp.is_dir():
                 tp = tp / "index.html"
             if not tp.exists():
@@ -124,7 +137,7 @@ def main():
     if external:
         issues.append(f"存在外部脚本：{external}")
     for f in DIST.rglob("*"):
-        if f.is_file() and f.suffix in {".html", ".js", ".css", ".json", ".xml", ".txt"}:
+        if f.is_file() and f.suffix in {".html", ".js", ".css", ".json", ".xml", ".txt"} and not in_baike(f):
             text = f.read_text("utf-8", errors="replace")
             for match in BAD.finditer(text):
                 issues.append(f"{f.relative_to(DIST).as_posix()} 残留品牌/域名：{match.group(0)}")
@@ -156,7 +169,8 @@ def main():
 
 
 def report():
-    print(f"页面 {len(list(DIST.rglob('*.html')))}，模型 {len(MODELS)}，人物 {len(PEOPLE)}，"
+    page_count = sum(1 for f in DIST.rglob('*.html') if not in_baike(f)) if DIST.exists() else 0
+    print(f"页面 {page_count}，模型 {len(MODELS)}，人物 {len(PEOPLE)}，"
           f"404 {(DIST / '404.html').exists()}，sitemap {(DIST / 'sitemap.xml').exists()}")
     if issues:
         print(f"发现 {len(issues)} 个问题：")

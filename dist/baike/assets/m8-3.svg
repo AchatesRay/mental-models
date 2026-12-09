@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 500" font-family="system-ui,'Segoe UI','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0d9488"/>
+    </marker>
+  </defs>
+  <rect width="940" height="500" fill="#ffffff"/>
+  <text x="470" y="38" text-anchor="middle" font-size="19" font-weight="700" fill="#1e293b">成长型思维：同一句挫败的两种说法</text>
+  <rect x="40" y="64" width="425" height="250" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="475" y="64" width="425" height="250" rx="14" fill="#ccfbf1" stroke="#99f6e4" stroke-width="1.5"/>
+  <text x="252" y="100" text-anchor="middle" font-size="16" font-weight="800" fill="#64748b">左 · 固定型：判决句</text>
+  <text x="687" y="100" text-anchor="middle" font-size="16" font-weight="800" fill="#0f766e">右 · 成长型：改写句</text>
+  <rect x="64" y="124" width="377" height="70" rx="9" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="84" y="153" font-size="12.5" font-weight="600" fill="#334155">「我不擅长售前」</text>
+  <text x="84" y="172" font-size="10.5" fill="#64748b">给能力贴终身标签</text>
+  <text x="84" y="187" font-size="10.5" fill="#64748b">行动通道当场关闭</text>
+  <rect x="64" y="210" width="377" height="70" rx="9" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="84" y="239" font-size="12.5" font-weight="600" fill="#334155">「被问住 = 不适合干这行」</text>
+  <text x="84" y="258" font-size="10.5" fill="#64748b">把一次表现当定性证据</text>
+  <text x="84" y="273" font-size="10.5" fill="#64748b">下次继续躲，错过练习</text>
+  <rect x="499" y="124" width="377" height="70" rx="9" fill="#ffffff" stroke="#99f6e4"/>
+  <text x="519" y="153" font-size="12.5" font-weight="600" fill="#0f766e">「我还没掌握讲标方法」</text>
+  <text x="519" y="172" font-size="10.5" fill="#475569">「还没」把结论改回过程</text>
+  <text x="519" y="187" font-size="10.5" fill="#475569">缺什么？列三块补课清单</text>
+  <rect x="499" y="210" width="377" height="70" rx="9" fill="#ffffff" stroke="#99f6e4"/>
+  <text x="519" y="239" font-size="12.5" font-weight="600" fill="#0f766e">「被问住暴露了三个可补的短板」</text>
+  <text x="519" y="258" font-size="10.5" fill="#475569">失败翻译成信息与待办</text>
+  <text x="519" y="273" font-size="10.5" fill="#475569">带清单上场，一次补一块</text>
+  <text x="470" y="166" text-anchor="middle" font-size="22" font-weight="800" fill="#0d9488">→</text>
+  <text x="470" y="252" text-anchor="middle" font-size="22" font-weight="800" fill="#0d9488">→</text>
+  <rect x="50" y="344" width="260" height="70" rx="10" fill="#ffffff" stroke="#99f6e4" stroke-width="1.8"/>
+  <text x="180" y="373" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f766e">① 被触发</text>
+  <text x="180" y="392" text-anchor="middle" font-size="10.5" fill="#64748b">判决句脱口而出的瞬间</text>
+  <rect x="340" y="344" width="260" height="70" rx="10" fill="#ffffff" stroke="#99f6e4" stroke-width="1.8"/>
+  <text x="470" y="373" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f766e">② 察觉：我在用判决句吗</text>
+  <text x="470" y="392" text-anchor="middle" font-size="10.5" fill="#64748b">停一秒，别顺着说下去</text>
+  <rect x="630" y="344" width="260" height="70" rx="10" fill="#ffffff" stroke="#99f6e4" stroke-width="1.8"/>
+  <text x="760" y="373" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f766e">③ 重述：加「暂时」和「方法」</text>
+  <text x="760" y="392" text-anchor="middle" font-size="10.5" fill="#64748b">把结论改回过程再行动</text>
+  <line x1="314" y1="379" x2="334" y2="379" stroke="#0d9488" stroke-width="2.5" marker-end="url(#arw)"/>
+  <line x1="604" y1="379" x2="624" y2="379" stroke="#0d9488" stroke-width="2.5" marker-end="url(#arw)"/>
+  <text x="470" y="472" text-anchor="middle" font-size="12.5" fill="#475569">判决句给能力定性并关闭行动；改写句把能力放回过程、重启练习——句式一换，路就重新长出来。</text>
+</svg>

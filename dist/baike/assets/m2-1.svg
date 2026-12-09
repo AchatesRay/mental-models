@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" font-family="system-ui,'Segoe UI','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0284c7"/>
+    </marker>
+  </defs>
+  <rect width="960" height="420" fill="#ffffff"/>
+  <text x="480" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#1e293b">SCQA 叙事框架：先开缺口，再给答案</text>
+
+  <rect x="40" y="64" width="205" height="170" rx="12" fill="#ffffff" stroke="#bae6fd" stroke-width="1.8"/>
+  <text x="142" y="94" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0369a1">① S 情境</text>
+  <text x="142" y="113" text-anchor="middle" font-size="10.5" fill="#64748b">铺平地面，让对方点头</text>
+  <rect x="54" y="126" width="177" height="46" rx="8" fill="#f0f9ff" stroke="#bae6fd"/>
+  <text x="142" y="145" text-anchor="middle" font-size="11" fill="#0c4a6e">贵院信息化已覆盖全部科室</text>
+  <text x="142" y="161" text-anchor="middle" font-size="11" fill="#0c4a6e">核心业务都跑在系统上</text>
+  <text x="142" y="202" text-anchor="middle" font-size="10.5" fill="#dc2626">✗ 开场堆公司资质自夸</text>
+
+  <rect x="275" y="64" width="205" height="170" rx="12" fill="#ffffff" stroke="#bae6fd" stroke-width="1.8"/>
+  <text x="377" y="94" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0369a1">② C 冲突</text>
+  <text x="377" y="113" text-anchor="middle" font-size="10.5" fill="#64748b">撕开裂口，制造张力</text>
+  <rect x="289" y="126" width="177" height="46" rx="8" fill="#f0f9ff" stroke="#bae6fd"/>
+  <text x="377" y="145" text-anchor="middle" font-size="11" fill="#0c4a6e">今年多家医院遭勒索攻击</text>
+  <text x="377" y="161" text-anchor="middle" font-size="11" fill="#0c4a6e">而备份恢复从未演练过</text>
+  <text x="377" y="202" text-anchor="middle" font-size="10.5" fill="#dc2626">✗ 痛在我方，不在对方</text>
+
+  <rect x="510" y="64" width="205" height="170" rx="12" fill="#ffffff" stroke="#bae6fd" stroke-width="1.8"/>
+  <text x="612" y="94" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0369a1">③ Q 疑问</text>
+  <text x="612" y="113" text-anchor="middle" font-size="10.5" fill="#64748b">让问题自己浮现</text>
+  <rect x="524" y="126" width="177" height="46" rx="8" fill="#f0f9ff" stroke="#bae6fd"/>
+  <text x="612" y="145" text-anchor="middle" font-size="11" fill="#0c4a6e">现有防线还挡得住吗？</text>
+  <text x="612" y="161" text-anchor="middle" font-size="11" fill="#0c4a6e">——对方正想问的那句</text>
+  <text x="612" y="202" text-anchor="middle" font-size="10.5" fill="#dc2626">✗ 替听众问假问题</text>
+
+  <rect x="745" y="64" width="205" height="170" rx="12" fill="#ffffff" stroke="#bae6fd" stroke-width="1.8"/>
+  <text x="847" y="94" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0369a1">④ A 答案</text>
+  <text x="847" y="113" text-anchor="middle" font-size="10.5" fill="#64748b">合拢，给核心建议</text>
+  <rect x="759" y="126" width="177" height="46" rx="8" fill="#f0f9ff" stroke="#bae6fd"/>
+  <text x="847" y="145" text-anchor="middle" font-size="11" fill="#0c4a6e">以'防勒索'补强纵深防线</text>
+  <text x="847" y="161" text-anchor="middle" font-size="11" fill="#0c4a6e">一季度落地，复用旧设备</text>
+  <text x="847" y="202" text-anchor="middle" font-size="10.5" fill="#dc2626">✗ A 与 Q 不咬合</text>
+
+  <line x1="251" y1="149" x2="269" y2="149" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arw)"/>
+  <line x1="486" y1="149" x2="504" y2="149" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arw)"/>
+  <line x1="721" y1="149" x2="739" y2="149" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arw)"/>
+
+  <rect x="40" y="258" width="880" height="86" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="64" y="283" font-size="12.5" font-weight="700" fill="#0369a1">投标引言 · 四句连读（医院防勒索项目）</text>
+  <text x="64" y="308" font-size="11.5" fill="#334155">贵院信息化已覆盖全部科室，核心业务都跑在系统上（S）；今年多家医院遭勒索攻击停诊，而贵院备份从未演练（C）。</text>
+  <text x="64" y="330" font-size="11.5" fill="#334155">现有防线还挡得住吗（Q）？——以'防勒索'补强纵深防线，一季度落地、复用现有设备（A）。</text>
+
+  <text x="480" y="390" text-anchor="middle" font-size="12" fill="#475569">写作倒着来：先定 A，再倒推 Q 与 C——S 只放对方会点头的事实</text>
+</svg>

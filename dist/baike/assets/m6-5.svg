@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 950 668" font-family="system-ui,'Segoe UI','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="axe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="exa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#e11d48"/>
+    </marker>
+  </defs>
+  <rect width="950" height="668" fill="#ffffff"/>
+  <text x="475" y="36" text-anchor="middle" font-size="19" font-weight="700" fill="#1e293b">情境领导模型：先诊断准备度，再匹配风格</text>
+  <text x="475" y="60" text-anchor="middle" font-size="11" fill="#64748b">赫塞 &amp; 布兰查德：没有最好的风格，只有与任务准备度匹配的风格</text>
+  <line x1="64" y1="448" x2="64" y2="92" stroke="#cbd5e1" stroke-width="1.6" marker-end="url(#axe)"/>
+  <text x="40" y="270" transform="rotate(-90 40 270)" text-anchor="middle" font-size="11.5" fill="#64748b">领导风格：S1 指令 → S4 授权</text>
+  <text x="158" y="140" text-anchor="end" font-size="12" font-weight="700" fill="#334155">S4 授权式</text>
+  <text x="158" y="158" text-anchor="end" font-size="9.5" fill="#94a3b8">低指导·低支持</text>
+  <text x="158" y="228" text-anchor="end" font-size="12" font-weight="700" fill="#334155">S3 支持式</text>
+  <text x="158" y="246" text-anchor="end" font-size="9.5" fill="#94a3b8">低指导·高支持</text>
+  <text x="158" y="316" text-anchor="end" font-size="12" font-weight="700" fill="#334155">S2 教练式</text>
+  <text x="158" y="334" text-anchor="end" font-size="9.5" fill="#94a3b8">高指导·高支持</text>
+  <text x="158" y="404" text-anchor="end" font-size="12" font-weight="700" fill="#334155">S1 指令式</text>
+  <text x="158" y="422" text-anchor="end" font-size="9.5" fill="#94a3b8">高指导·低支持</text>
+  <text x="246" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">R1 没能力没意愿</text>
+  <text x="418" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">R2 没能力有意愿</text>
+  <text x="590" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">R3 有能力没意愿</text>
+  <text x="762" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">R4 有能力有意愿</text>
+  <rect x="160" y="100" width="172" height="88" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="246" y="149" text-anchor="middle" font-size="10" fill="#cbd5e1">错配</text>
+  <rect x="332" y="100" width="172" height="88" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="418" y="149" text-anchor="middle" font-size="10" fill="#cbd5e1">错配</text>
+  <rect x="504" y="100" width="172" height="88" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="590" y="149" text-anchor="middle" font-size="10" fill="#cbd5e1">错配</text>
+  <rect x="160" y="188" width="172" height="88" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="246" y="237" text-anchor="middle" font-size="10" fill="#cbd5e1">错配</text>
+  <rect x="332" y="188" width="172" height="88" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="418" y="237" text-anchor="middle" font-size="10" fill="#cbd5e1">错配</text>
+  <rect x="676" y="188" width="172" height="88" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="762" y="237" text-anchor="middle" font-size="10" fill="#cbd5e1">错配</text>
+  <rect x="160" y="276" width="172" height="88" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="246" y="325" text-anchor="middle" font-size="10" fill="#cbd5e1">错配</text>
+  <rect x="504" y="276" width="172" height="88" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="590" y="325" text-anchor="middle" font-size="10" fill="#cbd5e1">错配</text>
+  <rect x="676" y="276" width="172" height="88" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="762" y="325" text-anchor="middle" font-size="10" fill="#cbd5e1">错配</text>
+  <rect x="332" y="364" width="172" height="88" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="418" y="413" text-anchor="middle" font-size="10" fill="#cbd5e1">错配</text>
+  <rect x="504" y="364" width="172" height="88" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="590" y="413" text-anchor="middle" font-size="10" fill="#cbd5e1">错配</text>
+  <rect x="676" y="364" width="172" height="88" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="762" y="413" text-anchor="middle" font-size="10" fill="#cbd5e1">错配</text>
+  <rect x="676" y="100" width="172" height="88" rx="10" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.8"/>
+  <rect x="686" y="110" width="56" height="20" rx="10" fill="#e11d48"/>
+  <text x="714" y="124" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">匹配区</text>
+  <text x="686" y="148" font-size="11.5" font-weight="700" fill="#9f1239">R4 会干、也想干</text>
+  <text x="686" y="166" font-size="11" fill="#9f1239">S4 授权：只约节点结果</text>
+  <rect x="504" y="188" width="172" height="88" rx="10" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.8"/>
+  <rect x="514" y="198" width="56" height="20" rx="10" fill="#e11d48"/>
+  <text x="542" y="212" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">匹配区</text>
+  <text x="514" y="236" font-size="11.5" font-weight="700" fill="#9f1239">R3 会干了、没心气</text>
+  <text x="514" y="254" font-size="11" fill="#9f1239">S3 支持：多听共担决策</text>
+  <rect x="332" y="276" width="172" height="88" rx="10" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.8"/>
+  <rect x="342" y="286" width="56" height="20" rx="10" fill="#e11d48"/>
+  <text x="370" y="300" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">匹配区</text>
+  <text x="342" y="324" font-size="11.5" font-weight="700" fill="#9f1239">R2 热情高、不会干</text>
+  <text x="342" y="342" font-size="11" fill="#9f1239">S2 教练：边教边讲原因</text>
+  <rect x="160" y="364" width="172" height="88" rx="10" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.8"/>
+  <rect x="170" y="374" width="56" height="20" rx="10" fill="#e11d48"/>
+  <text x="198" y="388" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">匹配区</text>
+  <text x="170" y="412" font-size="11.5" font-weight="700" fill="#9f1239">R1 不会干、还发怵</text>
+  <text x="170" y="430" font-size="11" fill="#9f1239">S1 指令：给步骤盯执行</text>
+  <line x1="160" y1="468" x2="866" y2="468" stroke="#cbd5e1" stroke-width="1.6" marker-end="url(#axe)"/>
+  <text x="513" y="490" text-anchor="middle" font-size="11.5" fill="#64748b">任务准备度：R1 → R4（没能力没意愿 → 有能力有意愿）</text>
+  <rect x="40" y="502" width="870" height="126" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="56" y="524" font-size="12.5" font-weight="700" fill="#1e293b">示例：同一个人的两项任务，两种风格</text>
+  <rect x="56" y="540" width="104" height="44" rx="22" fill="#e11d48"/>
+  <text x="108" y="566" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">同一个人</text>
+  <path d="M164,554 C182,554 180,552 194,552" fill="none" stroke="#e11d48" stroke-width="2.2" marker-end="url(#exa)"/>
+  <path d="M164,570 C182,570 180,592 194,592" fill="none" stroke="#e11d48" stroke-width="2.2" marker-end="url(#exa)"/>
+  <rect x="200" y="536" width="312" height="32" rx="8" fill="#ffffff" stroke="#fecdd3" stroke-width="1.4"/>
+  <text x="212" y="556" font-size="11" fill="#334155">任务A 漏洞复测：R4 → S4 授权</text>
+  <rect x="200" y="576" width="312" height="32" rx="8" fill="#ffffff" stroke="#fecdd3" stroke-width="1.4"/>
+  <text x="212" y="596" font-size="11" fill="#334155">任务B 投标技术应答：R2 → S2 教练</text>
+  <text x="727" y="566" text-anchor="middle" font-size="13.5" font-weight="700" fill="#be123c">按任务诊断，</text>
+  <text x="727" y="588" text-anchor="middle" font-size="13.5" font-weight="700" fill="#be123c">不按人贴标签</text>
+  <text x="475" y="652" text-anchor="middle" font-size="12.5" fill="#475569">对角线是匹配区，其余皆错配；准备度按任务定，换了任务先重新诊断。</text>
+</svg>

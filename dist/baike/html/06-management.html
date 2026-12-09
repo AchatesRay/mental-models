@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>目标与管理 · 思维模型百科</title>
+<style>
+
+:root{--accent:#6366f1;--bg:#f5f6fa;--card:#fff;--text:#1e293b;--muted:#64748b;--border:#e2e8f0;
+--radius:16px;--shadow:0 1px 2px rgba(15,23,42,.05),0 10px 30px rgba(15,23,42,.07)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+background:var(--bg);color:var(--text);line-height:1.75;font-size:15.5px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.topbar{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);
+border-bottom:1px solid var(--border)}
+.topbar-in{max-width:1180px;margin:0 auto;padding:8px 22px;min-height:60px;display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:17px;color:var(--text);white-space:nowrap}
+.brand .b-ic{margin-right:8px}
+.topnav{display:flex;gap:3px;flex-wrap:wrap;flex:1;justify-content:flex-end}
+.topnav a{padding:4px 10px;border-radius:99px;font-size:12.5px;color:var(--muted);white-space:nowrap;transition:.18s;background:#f1f3f9}
+.topnav a:hover{background:color-mix(in srgb,var(--accent) 14%,#fff);color:var(--accent);text-decoration:none}
+.topnav a.active{background:var(--accent);color:#fff;font-weight:600}
+main{max-width:1180px;margin:0 auto;padding:34px 22px 70px}
+.footer{border-top:1px solid var(--border);padding:26px 22px;text-align:center;color:var(--muted);font-size:13px;background:#fff}
+/* ---------- hero ---------- */
+.hero{background:linear-gradient(135deg,#fff,#fbfbff);border:1px solid var(--border);border-radius:18px;
+padding:20px 26px 18px;margin-bottom:20px;position:relative;overflow:hidden;box-shadow:var(--shadow);
+display:grid;grid-template-columns:auto 1fr;column-gap:16px;row-gap:4px;align-items:center}
+.hero::before{content:"";position:absolute;right:-70px;top:-70px;width:260px;height:260px;border-radius:50%;
+background:radial-gradient(circle,color-mix(in srgb,var(--accent) 18%,transparent),transparent 70%)}
+.hero-badge{grid-row:span 2;width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+font-size:26px;background:color-mix(in srgb,var(--accent) 12%,#fff);border:1px solid color-mix(in srgb,var(--accent) 25%,#fff)}
+.hero h1{font-size:24px;letter-spacing:.5px}
+.hero-en{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0}
+.hero-intro{grid-column:1/-1;max-width:900px;color:var(--muted);font-size:14px}
+.hero-meta{grid-column:1/-1;margin-top:6px;display:flex;gap:10px;flex-wrap:wrap}
+.pill{background:color-mix(in srgb,var(--accent) 10%,#fff);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 30%,#fff);
+padding:4px 14px;border-radius:99px;font-size:13px;font-weight:600}
+/* ---------- 首页 ---------- */
+.idx-hero{text-align:center;padding:32px 20px 26px}
+.idx-hero h1{font-size:34px;font-weight:900;letter-spacing:1px;background:linear-gradient(120deg,#4f46e5,#0ea5e9 45%,#10b981);
+-webkit-background-clip:text;background-clip:text;color:transparent}
+.idx-hero .sub{color:var(--muted);font-size:15px;margin:10px 0 18px}
+.idx-hero .sub span{display:block}
+.stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.stat{background:#fff;border:1px solid var(--border);border-radius:14px;padding:8px 20px;box-shadow:var(--shadow);min-width:132px;text-align:center}
+.stat b{display:block;font-size:20px;color:var(--text)}
+.stat span{font-size:12.5px;color:var(--muted)}
+.sec-title{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;margin:32px 0 16px}
+.sec-title .dot{width:10px;height:10px;border-radius:3px;background:linear-gradient(135deg,#6366f1,#0ea5e9)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.d-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;
+box-shadow:var(--shadow);transition:.22s;position:relative;overflow:hidden}
+.d-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--accent) 45%,var(--border))}
+.d-card .dc-top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.d-card .dc-ic{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:23px;
+background:color-mix(in srgb,var(--accent) 12%,#fff);border:1px solid color-mix(in srgb,var(--accent) 24%,#fff)}
+.d-card h3{font-size:18px}
+.d-card h3 a{color:var(--text)}
+.d-card .dc-en{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-weight:700}
+.d-card .dc-intro{font-size:13.5px;color:var(--muted);margin-bottom:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.dc-chips{display:flex;flex-wrap:wrap;gap:6px}
+.dc-chips a{font-size:12px;color:var(--muted);background:#f1f3f9;border:1px solid var(--border);
+padding:3px 10px;border-radius:99px;transition:.15s}
+.dc-chips a:hover{background:color-mix(in srgb,var(--accent) 12%,#fff);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 35%,var(--border));text-decoration:none}
+/* ---------- 速查总表 ---------- */
+.tbl-wrap{overflow-x:auto}
+.qi-table{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--radius);overflow:hidden;
+box-shadow:var(--shadow);font-size:14px}
+.qi-table th{background:#f1f3f9;text-align:left;padding:12px 14px;font-size:13px;color:var(--muted);border-bottom:2px solid var(--border)}
+.qi-table td{padding:11px 14px;border-bottom:1px solid #eef1f6;vertical-align:top}
+.qi-table tr:last-child td{border-bottom:none}
+.qi-table tr:hover td{background:#f8f9fd}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;
+background:color-mix(in srgb,var(--accent) 11%,#fff);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 28%,#fff)}
+/* ---------- 领域页：页签 ---------- */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 10px;margin-bottom:22px;scrollbar-width:thin}
+.tab-btn{border:1px solid var(--border);background:#fff;border-radius:12px;padding:9px 18px;font-size:14px;
+cursor:pointer;white-space:nowrap;color:var(--muted);font-family:inherit;transition:.18s;box-shadow:var(--shadow)}
+.tab-btn b{color:var(--accent);margin-right:7px;font-size:12.5px}
+.tab-btn:hover{border-color:color-mix(in srgb,var(--accent) 40%,var(--border));color:var(--text)}
+.tab-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tab-btn.active b{color:#fff}
+.tab-panel{display:none}
+.tab-panel.active{display:block;animation:fadein .28s}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* ---------- 模型卡 ---------- */
+.m-card{background:var(--card);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);
+margin-bottom:28px;overflow:hidden;scroll-margin-top:96px}
+.m-head{padding:26px 30px 20px;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 6%,#fff),#fff);
+border-bottom:1px solid var(--border)}
+.m-title-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.m-num{display:inline-block;background:var(--accent);color:#fff;font-weight:800;font-size:13px;
+padding:3px 11px;border-radius:9px;letter-spacing:.5px}
+.m-head h2{font-size:25px;display:inline}
+.m-en{color:var(--muted);font-size:13.5px;font-weight:600}
+.m-oneline{margin-top:12px;font-size:15.5px;padding:12px 16px;border-left:4px solid var(--accent);
+background:color-mix(in srgb,var(--accent) 6%,#fff);border-radius:0 12px 12px 0;color:var(--text)}
+.m-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:14px}
+.fact{background:#f8f9fd;border:1px solid var(--border);border-radius:12px;padding:10px 14px}
+.fact .fk{display:block;font-size:11.5px;color:var(--muted);margin-bottom:2px;letter-spacing:.5px}
+.fact .fv{font-size:13.5px;font-weight:600}
+.fact .fv.gold{color:#d97706}
+.m-body{padding:8px 30px 28px}
+.sec{margin-top:22px}
+.sec h3{font-size:17.5px;font-weight:800;display:flex;align-items:center;gap:9px;margin-bottom:12px;
+padding-bottom:8px;border-bottom:2px solid color-mix(in srgb,var(--accent) 22%,transparent)}
+.sec-ic{width:30px;height:30px;border-radius:9px;background:color-mix(in srgb,var(--accent) 12%,#fff);
+display:inline-flex;align-items:center;justify-content:center;font-size:15px;border:1px solid color-mix(in srgb,var(--accent) 22%,#fff)}
+.sec p{margin:10px 0;color:#334155}
+.sec ul,.sec ol{margin:10px 0 10px 4px;list-style:none}
+.sec ul>li{position:relative;padding-left:22px;margin:7px 0}
+.sec ul>li::before{content:"";position:absolute;left:4px;top:11px;width:7px;height:7px;border-radius:50%;
+background:color-mix(in srgb,var(--accent) 60%,#fff)}
+.sec ol{counter-reset:oli}
+.sec ol>li{position:relative;padding-left:34px;margin:9px 0;counter-increment:oli}
+.sec ol>li::before{content:counter(oli);position:absolute;left:0;top:3px;width:22px;height:22px;border-radius:7px;
+background:color-mix(in srgb,var(--accent) 13%,#fff);color:var(--accent);font-weight:800;font-size:12.5px;
+display:flex;align-items:center;justify-content:center;border:1px solid color-mix(in srgb,var(--accent) 25%,#fff)}
+.sec ul ul,.sec ol ul{margin:6px 0 2px}
+.sec ul ul>li::before{background:color-mix(in srgb,var(--accent) 30%,#fff)}
+.sec table{border-collapse:collapse;width:100%;margin:12px 0;background:#fff;font-size:14px;border-radius:12px;overflow:hidden}
+.sec th{background:color-mix(in srgb,var(--accent) 9%,#fff);text-align:left;padding:9px 13px;font-size:13px;
+border-bottom:2px solid color-mix(in srgb,var(--accent) 25%,var(--border))}
+.sec td{padding:9px 13px;border-bottom:1px solid #eef1f6}
+.sec tr:last-child td{border-bottom:none}
+.sec code{background:#eef1f8;border:1px solid var(--border);border-radius:6px;padding:1px 7px;font-size:13px;
+font-family:Consolas,"Microsoft YaHei",monospace;color:#c2410c}
+.sec strong{color:var(--text)}
+/* ---------- pager ---------- */
+.pager{display:flex;gap:12px;margin-top:38px}
+.pager a{display:block;flex:1;background:#fff;border:1px solid var(--border);border-radius:14px;padding:12px 18px;font-size:14px;
+color:var(--text);box-shadow:var(--shadow);transition:.18s;text-align:center}
+.pager a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none;transform:translateY(-2px)}
+.pager small{display:block;color:var(--muted);font-size:11.5px;margin-bottom:2px}
+.pager b{font-size:14.5px}
+@media (max-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:620px){.grid{grid-template-columns:1fr}}
+@media (max-width:900px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  main{padding:22px 14px 50px}
+  .hero{padding:30px 22px}
+  .idx-hero h1{font-size:32px}
+  .m-head,.m-body{padding-left:18px;padding-right:18px}
+  .topbar-in{padding:8px 14px}
+  .topnav{justify-content:flex-start;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
+  .pager{flex-direction:column}
+}
+/* ---------- 增强模块 ---------- */
+.sec figure.fig{margin:14px 0}
+.sec figure.fig img{width:100%;height:auto;border:1px solid var(--border);border-radius:12px;display:block}
+.sec figure.fig figcaption{margin-top:10px;font-size:13px;color:#475569;background:#f8fafc;
+border:1px dashed #cbd5e1;border-radius:10px;padding:11px 15px;line-height:1.7}
+.sec-qr{border:2px solid color-mix(in srgb,var(--accent) 40%,transparent);border-radius:16px;
+padding:6px 20px 12px;background:color-mix(in srgb,var(--accent) 3%,#fff)}
+.sec-dlg .sec-body p:first-of-type{background:#fef2f2;border-radius:10px;padding:10px 14px}
+.scene-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:8px}
+@media (max-width:760px){.scene-grid{grid-template-columns:1fr}}
+.scene{background:#fff;border:1px solid var(--border);border-radius:14px;padding:14px 18px;box-shadow:var(--shadow)}
+.scene b{display:block;margin-bottom:8px;font-size:14.5px}
+.scene .sc-chips{display:flex;flex-wrap:wrap;gap:6px}
+.scene .sc-chips a{font-size:12px;color:var(--muted);background:#f1f3f9;border:1px solid var(--border);
+padding:3px 10px;border-radius:99px;transition:.15s}
+.scene .sc-chips a:hover{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 35%,var(--border));text-decoration:none}
+.map-wrap{background:#fff;border:1px solid var(--border);border-radius:14px;padding:10px;box-shadow:var(--shadow)}
+.map-wrap img{width:100%;height:auto;border-radius:8px;display:block}
+/* ---------- 领域页：使用场景页签 ---------- */
+.dsc-intro{margin:2px 0 18px;color:var(--muted);font-size:14px;line-height:1.75;
+background:color-mix(in srgb,var(--accent) 5%,#fff);border:1px dashed color-mix(in srgb,var(--accent) 30%,var(--border));
+border-radius:12px;padding:12px 18px}
+.dsc-card{background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);
+padding:20px 26px;margin-bottom:16px}
+.dsc-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.dsc-no{flex:none;width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+font-weight:700;font-size:14.5px;color:var(--accent);
+background:color-mix(in srgb,var(--accent) 12%,#fff);border:1px solid color-mix(in srgb,var(--accent) 30%,#fff)}
+.dsc-card h4{margin:0;font-size:17px;color:var(--text)}
+.dsc-card .sec-body ul{list-style:none;margin:4px 0 0;padding:0}
+.dsc-card .sec-body li{position:relative;padding:8px 0 8px 20px;line-height:1.9;color:var(--text);
+border-bottom:1px dashed #eef1f6}
+.dsc-card .sec-body li:last-child{border-bottom:none}
+.dsc-card .sec-body li::before{content:"";position:absolute;left:3px;top:17px;width:7px;height:7px;border-radius:50%;
+background:color-mix(in srgb,var(--accent) 45%,#fff)}
+.dsc-card .sec-body li strong{color:var(--accent);margin-right:5px}
+a.dsc-chip{display:inline-block;padding:1px 9px;margin:0 1px;border-radius:99px;font-size:12.5px;font-weight:600;
+background:color-mix(in srgb,var(--accent) 10%,#fff);color:var(--accent);
+border:1px solid color-mix(in srgb,var(--accent) 30%,#fff);text-decoration:none;white-space:nowrap;cursor:pointer}
+a.dsc-chip:hover{background:color-mix(in srgb,var(--accent) 20%,#fff)}
+.dsc-tag{flex:none;padding:1px 10px;border-radius:99px;font-size:12px;font-weight:600;
+background:color-mix(in srgb,var(--accent) 10%,#fff);color:var(--accent);
+border:1px solid color-mix(in srgb,var(--accent) 30%,#fff)}
+.dsc-filter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.dsc-filter button{border:1px solid var(--border);background:#fff;border-radius:999px;
+padding:4px 14px;font-size:13px;color:var(--muted);cursor:pointer;font-family:inherit;line-height:1.5}
+.dsc-filter button:hover{border-color:color-mix(in srgb,var(--accent) 40%,var(--border));color:var(--accent)}
+.dsc-filter button.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+
+</style>
+</head>
+<body style="--accent:#e11d48">
+<header class="topbar"><div class="topbar-in">
+<a class="brand" href="index.html"><span class="b-ic">🧭</span>思维模型百科</a>
+<nav class="topnav">
+<a href="index.html" class="">🏠 总览</a>
+<a href="01-thinking.html">🧠 思考与思维</a>
+<a href="02-communication.html">💬 沟通表达</a>
+<a href="03-decision.html">⚖️ 决策判断</a>
+<a href="04-learning.html">📚 学习成长</a>
+<a href="05-efficiency.html">⏱️ 时间与效率</a>
+<a href="06-management.html" class="active">🎯 目标与管理</a>
+<a href="07-innovation.html">💡 创新方法</a>
+<a href="08-psychology.html">🌱 心理认知</a>
+<a href="09-persuasion.html">🎭 影响力与说服</a>
+<a href="10-critical.html">🔍 信息甄别与批判性思维</a>
+<a href="11-emotion.html">🧘 情绪与压力管理</a>
+<a href="12-systems.html">🔄 系统思考</a>
+<a href="13-parenting.html">👨‍👩‍👧 育儿理念</a>
+<a href="14-questioning.html">❓ 学会提问</a>
+<a href="15-sales.html">🤝 销售沟通</a>
+</nav>
+</div></header>
+<main>
+<div class="hero" style="--accent:#e11d48">
+<div class="hero-badge">🎯</div>
+<h1>目标与管理</h1>
+<div class="hero-en">MANAGEMENT</div>
+<p class="hero-intro">组织与个人的绩效差距，多数并非执行力不足，而是目标没定对、方向没对齐、改进没闭环、人没带对。本领域的模型依次回答这些问题：目标如何设定（SMART）、方向如何对齐与聚焦（OKR）、过程如何持续改进（PDCA）、环境如何被系统扫描（SWOT）、人怎么带（情境领导）。它与「03 决策判断」的边界在于：决策模型帮你在选项之间做选择，管理模型帮你把选定的方向变成可执行、可追踪、可复制的行动与团队行为。</p>
+<div class="hero-meta"><span class="pill">5 个模型</span><span class="pill">图解 · 模板 · 速查卡</span><span class="pill">页签切换</span></div>
+</div>
+<nav class="tabs"><button class="tab-btn active" data-tab="m-6-1"><b>6.1</b>SMART 原则</button><button class="tab-btn" data-tab="m-6-2"><b>6.2</b>OKR 目标与关键结果法</button><button class="tab-btn" data-tab="m-6-3"><b>6.3</b>PDCA 循环</button><button class="tab-btn" data-tab="m-6-4"><b>6.4</b>SWOT 分析</button><button class="tab-btn" data-tab="m-6-5"><b>6.5</b>情境领导模型</button><button class="tab-btn" data-tab="sc-06"><b>🗺</b>使用场景</button></nav>
+<section class="m-card tab-panel active" id="m-6-1"><div class="m-head">
+  <div class="m-title-row"><span class="m-num">6.1</span><h2>SMART 原则</h2><span class="m-en">SMART Criteria</span></div>
+  <div class="m-oneline">“合格目标必须逐项通过具体、可衡量、可达成、相关、有时限五道检查——把模糊愿望翻译成双方可验收的合同。”</div>
+  <div class="m-facts"><div class="fact"><span class="fk">提出者</span><span class="fv">乔治·多兰，1981 年发表于《Management Review》</span></div><div class="fact"><span class="fk">上手难度</span><span class="fv gold">★☆☆☆☆</span></div><div class="fact"><span class="fk">最佳用途</span><span class="fv">绩效目标制定、任务验收标准定义、个人成长计划、向上承诺管理</span></div></div>
+</div>
+<div class="m-body">
+<div class="sec sec-fig"><h3><span class="sec-ic">📊</span>核心图解</h3><div class="sec-body"><figure class="fig"><img src="../assets/m6-1.svg" alt="SMART 原则：五道关卡纵向通关，愿望逐关升级为合同"><figcaption>SMART 原则：五道关卡纵向通关，愿望逐关升级为合同</figcaption></figure>
+<p><strong>怎么看</strong>：① 看左侧通关道——"愿望"沿线过五道门，五问全部通过，出口才换得"合同"身份；② 看每道门上的否决性自问——五问皆一票否决题，卡在哪道门就退回哪道门重写，不带病放行；③ 看每道门右侧的验收物——过关要留凭据：无歧义的一句话、可取数的指标、基线依据、上级目标编号、日历条目。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔬</span>核心原理</h3><div class="sec-body"><p>1981 年 11 月，乔治·多兰（George T. Doran）在《Management Review》杂志发表短文《There's a S.M.A.R.T. Way to Write Management's Goals and Objectives》，首次提出 SMART。多兰是资深企业规划顾问，他的写作动机来自一线观察：翻开各家公司的年度计划，管理层写下的目标大多"写得像诗"——"显著提升客户满意度""持续优化运营效率"——读起来振奋，却既无法执行也无法验收，没人知道谁该做什么、做到什么程度、什么时候算完成。多兰的药方是给目标立五条硬标准：</p>
+<ul><li><span><strong>S（Specific，具体）</strong>：目标明确到没有歧义。判据是"两个不同的人读完，理解完全一致"。反例："提升安全水平"；正例："将核心系统高危漏洞平均修复时长从 7 天降到 3 天"。</span></li><li><span><strong>M（Measurable，可衡量）</strong>：有可验证的数字或状态。判据是"到截止日，任何人依据同一份数据，能得出同一个'完成/未完成'的结论"。可衡量的不只是数字，还包括状态（通过某项验收）与第三方确认（客户签字认可）。</span></li><li><span><strong>A（Achievable，可达成）</strong>：跳一跳够得着。定得过高（必败目标）摧毁士气，定得过低（躺赢目标）毫无牵引。一般认为，把成功概率设定在七成左右的目标最有牵引力——够难，但不绝望。</span></li><li><span><strong>R（Relevant，相关）</strong>：与上级目标、组织战略、个人职责真实相关，防止"目标完成得很好，但业务不需要"的自嗨式指标。R 是五项中最常被敷衍、也最致命的一项。</span></li><li><span><strong>T（Time-bound，有时限）</strong>：有明确截止时点与里程碑。没有期限的目标不是目标，是愿望。</span></li></ul>
+<p>学理上，SMART 与目标设定理论（Goal-Setting Theory）高度呼应。心理学家埃德温·洛克（Edwin Locke）1968 年提出核心命题，洛克与加里·莱瑟姆（Gary Latham）1990 年出版专著、2002 年在《美国心理学家》发表回顾文章系统总结：明确而具有挑战性的目标，比模糊的"尽力而为"或轻易可达的目标带来更高绩效，其机制是引导注意力聚焦、调动努力强度、延长坚持时间、促使人主动生成达成策略。SMART 的 S 对应"明确"，A 对应"难度校准"，M 与 T 对应"可验证的承诺"。该理论历经数十年实证检验，被公认为组织行为学中复现性最强的结论之一。</p>
+<p>概念边界需分清三件事：其一，SMART 是目标质量的验收标准，不是战略工具——它不回答"目标应该是什么"（那是战略与优先级问题），只回答"目标写得是否合格"。其二，它与 KPI 不在同一层面：KPI（关键绩效指标）是一套度量体系，SMART 是书写标准，两者关系是"用 SMART 把 KPI 写清楚"。其三，它主要适用于承诺型目标（必须达成、达成与否有明确后果）；对探索型目标（允许失败、鼓励突破），A 与 T 两栏需要放宽，硬套会诱导保守或造假。后世作者还提出 SMARTER 变体，在五条之外增加"被评估（Evaluated）"与"被回顾（Reviewed）"，提醒目标不是定完就结束，需要周期性回头校对。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🛠️</span>使用方法</h3><div class="sec-body"><ol><li><span><strong>先写朴素版</strong>：用"动词 + 对象 + 结果状态"把愿望写成一句话，允许粗糙，例如"提升客户服务质量"。这一步的意义是让问题暴露——你会发现这句话里既没有数字也没有主体。</span></li><li><span><strong>过 S 关（具体）</strong>：补齐"谁、在什么范围、做什么、到什么程度"。话术模板："由（谁），在（什么范围）内，把（什么指标）从（现状）做到（目标）。"示例："由服务组，在续约客户范围内，把工单首次响应时长从 45 分钟降到 30 分钟以内。"</span></li><li><span><strong>过 M 关（可衡量）</strong>：从五个度量维度中至少选一个——数量（多少个）、比率（百分之多少）、时长（多少分钟）、状态（通过某项验收）、第三方评价（客户确认）。自检句："到截止日，任何两个人依据同一份数据，会得出同一个结论吗？"</span></li><li><span><strong>过 A 关（可达成）</strong>：三问定基线——现状数据是多少？所需资源是否到位？历史最好成绩多少？写不出基线的，先花一两周测量，再回来定标。</span></li><li><span><strong>过 R 关（相关）</strong>：向上叠图，问自己："这个目标实现后，对上级的哪个目标有什么贡献？"答不上来的目标，要么改写，要么承认聚焦错了。</span></li><li><span><strong>过 T 关（有时限）</strong>：写明截止日与至少一个中期检查点。模板："X 月 X 日前完成，X 月 X 日中期检查。"</span></li><li><span><strong>补验收条款</strong>：好的目标自带验收标准。模板："验收人：__；依据：__；判定时间：__。"</span></li><li><span><strong>发布前总检</strong>：五关全过、验收人确认、中期检查点已进日历，然后把目标写进共享文档或目标工具——只存在于聊天记录里的目标等于没有目标。</span></li></ol></div></div>
+<div class="sec sec-tpl"><h3><span class="sec-ic">🃏</span>模板工具卡</h3><div class="sec-body"><p><strong>愿望→目标翻译卡</strong>（领导口头下达目标、写季度承诺或投标 SLA 条款时，先填这张卡再对外发布）：</p>
+<div class="tbl-wrap"><table><thead><tr><th>步骤</th><th>填写</th></tr></thead><tbody><tr><td>① 模糊原句</td><td>（照抄原始愿望，如"提高投标方案竞争力"）</td></tr><tr><td>② S：谁与范围</td><td>（由__，在__范围内）</td></tr><tr><td>③ S：程度</td><td>（把__，从__改到__）</td></tr><tr><td>④ M：判据</td><td>（指标__，数据出处__；或状态__）</td></tr><tr><td>⑤ A：基线</td><td>（现状__，历史最好__，可用资源__）</td></tr><tr><td>⑥ R：上级目标</td><td>（支撑上级哪条目标，写出编号）</td></tr><tr><td>⑦ T：期限</td><td>（__月__日前达成，__月__日中期检查）</td></tr><tr><td>⑧ 成品句</td><td>（把②③⑦串成一句，念给两位同事听）</td></tr></tbody></table></div>
+<p><strong>使用规则</strong>：从上往下填，任何一格填不出来就停在那一格去补数据，测一两周再回来定标；⑧ 的成品句让两位同事独立复述，两人理解不一致即 S 未过，退回②重译。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🎯</span>适用与不适用</h3><div class="sec-body"><ul><li><span>✅ 适合：绩效目标与考核指标制定、项目交付与验收标准定义、向上汇报的承诺管理（季度承诺、OKR 中的承诺型目标）、个人成长计划（考证、健身、储蓄）、给孩子制定学习目标。</span></li><li><span>❌ 不适合：探索型目标（"找到新产品方向"强行量化会诱导指标造假，改用 OKR 的挑战性框架加里程碑验证）；愿景与价值观表达（那是方向宣言，不是考核项，硬套 SMART 会把诗写成合同）；当天可完成的琐事（套用是纯仪式性开销，直接做）。</span></li></ul></div></div>
+<div class="sec "><h3><span class="sec-ic">📖</span>实例</h3><div class="sec-body"><p><strong>实例一：客户服务质量目标的改造（工作场景）</strong>。某安全服务团队续约率连续两个季度下滑（92%→84%），复盘发现客户抱怨集中在响应速度。经理在季度会上宣布目标："加强客户服务质量"。这句话无法落地，按五关改造：S——范围锁定为"续约客户的工单处理"，动作是缩短响应与提升满意度；M——首次响应时长 ≤30 分钟（现状 45 分钟）、月度满意度 ≥4.5 分（现状 4.1 分）；A——盘点发现夜班值守缺人、常见问题没有自助渠道，申请到 2 名夜间值班并启动知识库建设后，参考同行水平判定可达；R——直接支撑公司"续约率回到 90%"的年度目标；T——三季度末达成，6 月底中期检查。验收条款：客服主管依据工单系统数据与月度调研判定。结果：6 月底中期检查发现满意度只到 4.3 分（中期检查点的价值显现），随即追加 30 篇自助知识库文章并调整值班排班；季度末首次响应 26 分钟、满意度 4.6 分，续约率回升至 89%。改造前后最大的区别不是目标变高了，而是"6 月底发现偏差"取代了"年底才发现失败"。</p>
+<p><strong>实例二：健身计划（生活场景）</strong>。原版目标："今年要多运动"——三个月后依然原地不动。SMART 改写：S——每周跑步 3 次、每次 30 分钟以上；M——运动 App 记录，月跑量 40 公里；A——当前月跑量约 20 公里，按每周增幅不超过 10% 递增，避开伤病风险；R——支撑年度体检中"甘油三酯偏高"的改善诉求；T——每月末核对跑量，6 个月后复查血脂。执行到第 4 个月遇连绵雨季，跑量腰斩——因为有了 M 与 T，中断立刻可见，当事人启用 B 方案（雨天替换为室内跳绳 25 分钟）把节奏接了回去；若没有度量，中断会无声无息地变成放弃。6 个月后跑量稳定在每月 42 公里，复查指标回到正常区间。SMART 在个人场景里的价值与工作中完全一致：让偏差显形，让补救有依据。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔗</span>延伸与组合</h3><div class="sec-body"><p><strong>变体与演进</strong>：SMARTER 变体在五条之后追加"被评估（Evaluated）"与"被回顾（Reviewed）"，把目标从一次性写作变成周期性校对；目标管理实践中还有"承诺型目标与挑战型目标"的双轨分野——前者必须 100% 达成（严格 SMART），后者允许达成六七成（用 OKR 表达更合适），成熟团队往往两轨并行。</p>
+<p><strong>与其他模型的组合</strong>：与「06.2 OKR」配合，用 SMART 校验每条 KR 的书写质量，但把 A 一栏放宽为"有挑战"；与「05 时间与效率」组合，把 SMART 目标拆解为里程碑与日程块；与「12 系统思考」组合，警惕局部最优——各部门子目标全部达成、公司整体目标反而受损（销售为冲签约量透支交付能力是典型病灶）；与「13 育儿理念」组合，把"好好学习"翻译成孩子能理解、能自查的具体目标。</p>
+<p><strong>延伸阅读</strong>：《这就是OKR》约翰·杜尔（理解目标体系在现代组织中的完整用法）；《高效能人士的执行4原则》克里斯·麦切斯尼、肖恩·柯维（从目标制定到落地执行的完整闭环）。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">⚠️</span>常见误区</h3><div class="sec-body"><ul><li><span><strong>把手段当目标</strong>：把"每天开 30 分钟晨会"写成目标——目标描述结果状态（如"周报按期提交率 100%"），手段描述实现路径；晨会若无效就换手段，目标本身不变。</span></li><li><span><strong>可衡量被滥用</strong>：用代码行数度量开发、用页数度量方案质量——度量方便不等于度量正确；指标要贴近真实价值，并警惕古德哈特定律（Goodhart's Law，度量一旦成为目标就不再是好度量）驱动的凑数行为。</span></li><li><span><strong>A 项拍脑袋</strong>：目标高低的依据是历史数据、资源盘点与标杆对比，不是领导意志或乐观情绪——每条 A 都应写出"基线是多少、依据是什么"。</span></li><li><span><strong>R 项自嗨</strong>：目标本身完成得漂亮，却与上级目标、客户价值无关——发布前必须完成"向上叠图"一问，答不出的目标回炉。</span></li><li><span><strong>写完就锁柜</strong>：目标定完不再看，截止日才发现偏航——每条目标自带中期检查点，环境大变时正式修订目标，而不是硬扛或假装没变。</span></li></ul></div></div>
+<div class="sec sec-qr"><h3><span class="sec-ic">📌</span>速查卡</h3><div class="sec-body"><p><strong>五步</strong>：写朴素版 → 补齐谁与程度（S）→ 定数字（M）→ 核基线、对齐上级（R）→ 定期限与检查点（T）。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"由谁、在什么范围内，把什么指标从多少做到多少？"</span></li><li><span>"到截止日，拿哪份数据判定成没成？"</span></li><li><span>"基线是多少？支撑上级哪条目标？"</span></li></ol>
+<p><strong>开工自检</strong>：范围写死了吗 / 数字可取吗 / 基线有据吗 / 能点名上级目标吗 / 检查点进日历了吗。</p>
+<p><strong>陷阱提醒</strong>："每周开对齐会"是手段不是目标——目标写结果状态，手段可换。</p></div></div>
+</div></section>
+<section class="m-card tab-panel" id="m-6-2"><div class="m-head">
+  <div class="m-title-row"><span class="m-num">6.2</span><h2>OKR 目标与关键结果法</h2><span class="m-en">Objectives and Key Results</span></div>
+  <div class="m-oneline">“用少数鼓舞人心的目标加三到五个可量化的关键结果，让组织上下透明对齐方向、公开追踪进展、敢于设定挑战。”</div>
+  <div class="m-facts"><div class="fact"><span class="fk">提出者</span><span class="fv">安迪·格鲁夫创立于英特尔，约翰·杜尔 1999 年引入谷歌，2018 年《这就是OKR》系统化</span></div><div class="fact"><span class="fk">上手难度</span><span class="fv gold">★★★☆☆</span></div><div class="fact"><span class="fk">最佳用途</span><span class="fv">组织方向对齐、团队季度聚焦、激发挑战性目标、跨部门协作拉通</span></div></div>
+</div>
+<div class="m-body">
+<div class="sec sec-fig"><h3><span class="sec-ic">📊</span>核心图解</h3><div class="sec-body"><figure class="fig"><img src="../assets/m6-2.svg" alt="OKR 目标与关键结果法：一个 O 向下拆出 3 条可量化 KR，右侧配每周亮灯与 0-1.0 评分标尺"><figcaption>OKR 目标与关键结果法：一个 O 向下拆出 3 条可量化 KR，右侧配每周亮灯与 0-1.0 评分标尺</figcaption></figure>
+<p><strong>怎么看</strong>：① 看顶部深色 O 卡——动词开头、定性、不含数字，回答"往哪去"，而三条 KR 全部是"指标从多少到多少"的结果状态，回答"怎么知道到了"；② 看每条 KR 右侧的红黄绿灯——周五亮灯同步的是"变了什么、卡在哪、要谁帮"，KR1 绿、KR2 黄、KR3 红即各自当周健康度；③ 看右侧评分标尺——0.6-0.7 才是理想区间，总是拿 1.0 说明目标定低了，且评分只用于复盘方向、不与薪酬挂钩。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔬</span>核心原理</h3><div class="sec-body"><p>思想的源头是彼得·德鲁克（Peter Drucker）1954 年在《管理的实践》中提出的目标管理（Management by Objectives，MBO）：用共同的目标代替指令控制。但 MBO 在大公司实践中逐渐变形——目标越定越多、越定越机械，年年加码却无人敢于挑战。安迪·格鲁夫（Andy Grove）在英特尔把 MBO 改造为精悍的 iMBO：他在 1983 年的《高产出管理》中阐述了三条改造原则——目标要少（聚焦少数关键结果）、频率要高（以季度甚至更短为周期）、评分不挂钩薪酬（解除"定低目标保平安"的博弈）。1975 年，约翰·杜尔（John Doerr）在英特尔工作期间习得这套方法；1999 年，他作为风险投资家把它介绍给当时只有几十人的谷歌，谷歌从几十人时期一路用到超十万人规模，OKR 由此成为硅谷的通用语言，其后被 Adobe、Spotify 等公司及大量中国企业采纳。2018 年杜尔出版《这就是OKR》（Measure What Matters），完成体系化总结。</p>
+<p>结构上 OKR 极简：<strong>O（Objective，目标）</strong>回答"我们要往哪去"，定性、鼓舞人心、有画面感；<strong>KR（Key Results，关键结果）</strong>回答"怎么知道到了"，每个 O 配 3-5 条，全部可量化。O 是方向，KR 是刻度。</p>
+<p>OKR 与传统 KPI 的三处关键差异，也是它全部价值所在：</p>
+<ol><li><span><strong>对齐而非下达</strong>：公司、部门、个人的 OKR 逐层对齐且全员可见，任何人都能查到任何同事的目标。方向一致性由透明保障，而非层层分解的行政命令——跨团队的依赖与期待在同一张网上直接可见。</span></li><li><span><strong>挑战而非达标</strong>：OKR 提倡设定"登月型"目标，完成度 70% 左右是健康状态；若总是 100% 完成，说明目标定低了。KPI 追求稳定达标，两种追求导向两种行为：一个向外突破，一个向内保守。</span></li><li><span><strong>评分不挂钩绩效薪酬</strong>：OKR 评分若直接影响奖金，所有人都会把目标定到 100% 可完成，挑战性当场死亡。OKR 评分用于复盘方向，绩效考核走另外的通道。</span></li></ol>
+<p>学理支撑仍可追溯至洛克与莱瑟姆的目标设定理论：困难目标比容易目标带来更高绩效，前提是目标被承诺、且失败不被惩罚威胁——这也解释了第三条差异为何是生死线：挑战型目标一旦与薪酬挂钩，人对损失的厌恶会压倒目标承诺，组织重新退回保守博弈。</p>
+<p>边界辨析：OKR 不是 KPI 换皮（实践中两者常并存——守底线用 KPI，拉增长用 OKR）；不是任务清单（任务清单写动作，OKR 写结果状态）；不是绩效系统（与它配套的是 CFR——持续对话、反馈、认可）；也不适合所有业务。它管理的是"方向、聚焦与对齐"，不是"稳定运行的度量"。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🛠️</span>使用方法</h3><div class="sec-body"><ol><li><span><strong>定周期与数量</strong>：以季度（或双月）为周期，一个团队一个周期只设 1-3 个 O，每个 O 配 3-5 个 KR。超过这个数量，聚焦度归零——OKR 的价值与条目数量成反比。</span></li><li><span><strong>写 O</strong>：动词开头、定性、有野心、有画面感。模板："把__做到__，让（谁）__。"示例："让客户真正用起来我们的安全运营服务。"自测问题："如果所有 KR 都达成了，我会兴奋吗？会想向别人炫耀吗？"不会就重写。</span></li><li><span><strong>写 KR</strong>：每条必须是可量化的结果而非动作。判别句式："这条达成后，世界的哪个状态变了？"——"拜访 20 家客户"是动作，"与 10 家客户签订试点协议"才是结果。模板："（指标）从__提升/降低到__。"</span></li><li><span><strong>对齐三看</strong>：向上看——我的 OKR 支撑了谁的哪条 KR；向下看——我的哪条 KR 需要谁的 O 来承接；横向看——我依赖的团队能否看到我的期待。三层写不出具体名字，说明这份 OKR 悬在空中。</span></li><li><span><strong>公开透明</strong>：全员 OKR 放入共享工具或全公司可读的文档。透明是对齐的前提，也是无声的监督。</span></li><li><span><strong>每周亮灯</strong>：每周五用 15 分钟，对各 KR 标红黄绿三色（危险/有风险/正常），只同步三件事——变了什么、卡在哪、要谁帮。</span></li><li><span><strong>季度末评分复盘</strong>：按 0-1.0 打分，0.6-0.7 为理想区间。复盘问四个问题："哪条 KR 超预期？哪条最差？学到了什么？下季度改什么？"复盘的产出是认知，不是问责。</span></li></ol></div></div>
+<div class="sec sec-dlg"><h3><span class="sec-ic">🗣️</span>对话实录</h3><div class="sec-body"><p><strong>场景</strong>：季度初对齐会，售前经理与成员校准本季 OKR。</p>
+<p><strong>❌ 直觉版</strong>（下达 + 塞清单 + 评分问责，OKR 沦为换皮 KPI）：</p>
+<ol><li><span>"这季度你背 3 个 O、15 条 KR，签单指标也一并写进去。"（把任务清单塞进 OKR）</span></li><li><span>"O 我已经替你定好了，你照着往下拆就行。"（下达而非对齐）</span></li><li><span>"上季度你才拿 0.4，这次定保守点，别拖部门后腿。"（评分问责，逼出保守博弈）</span></li></ol>
+<p><strong>✅ 模型版</strong>（O 定方向 → KR 写结果 → 对齐三看接住质疑）：</p>
+<ol><li><span>"部门这季度只保一个方向：让客户真正用起来我们的安全运营服务——你觉得自己的位置在这条 O 的哪一段？"【O：动词开头、定性、有野心】</span></li><li><span>"建议你的一条 KR 写成'重点客户平台周活跃使用率从 40% 提到 70%'，而不是'每周拜访客户'——达成后世界的哪个状态变了，才算数。"【KR 是结果而非动作】</span></li><li><span>"我先说难处：客户用不用平台是产品的事，凭什么算我的 KR？"（不配合回合）</span></li><li><span>"这个质疑正好用对齐三看来解——产品团队能看到我们这条 KR，但易用性改造需要你手里的使用数据做输入，你的 KR 不妨写成'输出 3 份客户使用洞察，驱动产品改造进版本'。"【横向对齐：把期待变成互相可见】</span></li><li><span>"完成到 0.6 就算健康，不用硬凑 100%；怕的是周五亮灯你不敢标红——早红早改，比季末才发现强。"【0.6-0.7 理想区间 + 每周亮灯】</span></li></ol>
+<p><strong>要点</strong>：把"你必须做"换成"你支撑哪条结果"——对方一旦能在别人的 OKR 里看到自己的位置与期待，"不归我管"就变成了协作接口。</p></div></div>
+<div class="sec sec-tpl"><h3><span class="sec-ic">🃏</span>模板工具卡</h3><div class="sec-body"><p>季度 OKR 起草卡（季度初花 30 分钟填，对齐会上逐行过）：</p>
+<div class="tbl-wrap"><table><thead><tr><th>要素</th><th>我的填写</th><th>自检</th></tr></thead><tbody><tr><td>O（动词开头）</td><td>（把__做到__，让谁__）</td><td>KR 全达成我会兴奋吗？O 里含数字吗？含则重写</td></tr><tr><td>KR（每 O 配 3-5 条）</td><td>（指标从__提升/降到__）</td><td>是动作还是结果？达成后世界哪个状态变了？</td></tr><tr><td>向上看</td><td>（支撑谁的哪条 KR，写出名字）</td><td>写不出具体的人，说明这份 OKR 悬空</td></tr><tr><td>横向看</td><td>（我依赖谁、谁期待我）</td><td>对方能在我的 OKR 里看到期待吗？</td></tr><tr><td>亮灯与评分</td><td>（每周五红黄绿；季末 0-1.0）</td><td>OKR 分数有没有混进奖金方案？有则删除</td></tr></tbody></table></div>
+<p><strong>使用规则</strong>：一个周期不超过 3 个 O，每 O 不超过 5 条 KR；任何一栏自检不过关，先回炉再上会对齐。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🎯</span>适用与不适用</h3><div class="sec-body"><ul><li><span>✅ 适合：方向快速变化的环境、需要跨团队对齐的组织、探索型与创新型工作、希望从"完成即止"转向突破文化的团队、个人年度的自我牵引与成长规划。</span></li><li><span>❌ 不适合：强合规与安全生产类稳定业务（守底线的工作用 KPI 达标思维更合适）；把 OKR 当绩效考核表用的组织（一旦挂钩奖金即退化为换皮 KPI）；心理安全不足、信息不透明的组织（透明与挑战的前提不存在，先修文化再上工具）。</span></li></ul></div></div>
+<div class="sec "><h3><span class="sec-ic">📖</span>实例</h3><div class="sec-body"><p><strong>实例一：安全服务团队的季度 OKR（工作场景）</strong>。背景：团队从"项目交付"转向"持续服务"，痛点是交付完就走、客户不用。O：让客户真正用起来我们的安全运营服务。KR1：客户平台周活跃使用率从 40% 提升到 70%；KR2：高危告警客户响应及时率 ≥95%；KR3：完成 3 次客户联合攻防演练并输出改进报告；KR4：续约意向率从 60% 提升到 80%。对齐效果立刻显现：产品团队看到 KR1，把"控制台易用性改造"排进版本计划；售前看到 KR4，开始按"使用率"而非"功能清单"讲方案；交付团队认领 KR3 的执行细节。每周五亮灯：第 5 周 KR2 飘红（响应及时率仅 78%），根因是告警分级阈值不合理，当场改派两人修正。季度末评分：KR1 达成 65%（0.65，健康），KR4 达成 75%，总评 0.7。方向被证明，下季度继续加码。整个过程没有一道行政命令，一张透明的 OKR 表让四个团队自己找到了接口。</p>
+<p><strong>实例二：个人年度 OKR（生活场景）</strong>。一位工程师想突破"英语学了很多年但用不了"的困境，制定年度 OKR。O：让英语从应试科目变成趁手的工作工具。KR1：精读 12 本英文原版技术书（每月 1 本，每本写 200 字英文摘要）；KR2：在国际会议或线上社区用英文完成 4 次公开提问或分享；KR3：词汇量测试从 6000 提升到 12000。月度自查、季度亮灯：一季度末发现 KR1 领先、KR2 挂零——读书是舒适区，开口是恐惧区。于是第二季度报名两次线上英文技术分享，强制开口。年底评分 0.75：12 本书读完、公开开口 5 次、词汇量 11000。KR2 从 0 次到 5 次的意义远大于分数本身——OKR 的价值在于把"不敢开口"这个真实问题从模糊的情绪变成可见的数据，从而能被干预、被训练。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔗</span>延伸与组合</h3><div class="sec-body"><p><strong>变体与演进</strong>：杜尔在《这就是OKR》中强调与 OKR 配套的 CFR（Conversations 持续对话、Feedback 反馈、Recognition 认可），用轻量持续的绩效沟通代替一年一度的考核仪式；实践中的主流用法是 OKR 与 KPI 双轨并行——KPI 守住质量、合规、安全等底线，OKR 拉动增长、创新与变革；节奏上也有团队从季度改为双月，以适配更快的业务变化。</p>
+<p><strong>与其他模型的组合</strong>：与「06.1 SMART」组合，用 SMART 检查每条 KR 的书写质量（A 一栏放宽）；与「06.3 PDCA」组合，OKR 提供季度外壳，PDCA 在每周执行与复盘里滚动；与「08 心理认知」相关，挑战型目标依赖心理安全——团队成员敢于亮红灯，改进才会发生；与「02 沟通表达」组合，OKR 对齐会议本质是一场结构化沟通；与「05 时间与效率」组合，OKR 的"少即是多"正是优先级管理的源头。</p>
+<p><strong>延伸阅读</strong>：《这就是OKR》约翰·杜尔（体系源头与企业案例）；《OKR 工作法》克里斯蒂娜·沃特克（创业团队视角的落地操作）；《高产出管理》安迪·格鲁夫（OKR 的思想原点）。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">⚠️</span>常见误区</h3><div class="sec-body"><ul><li><span><strong>OKR 当任务清单</strong>：一个周期写 8 个 O、每个 O 配 8 条 KR——聚焦度归零，每多一条都在稀释注意力。收紧到 3 个 O 以内、每 O 三到五条 KR。</span></li><li><span><strong>KR 是动作不是结果</strong>："拜访 20 家客户""开 10 次需求会"都是动作；判别法是问"达成后世界变在哪"——"签订 10 家试点协议"才是结果。</span></li><li><span><strong>与绩效强挂钩</strong>：一旦 OKR 分数影响奖金，所有人会把目标定到 100% 可完成，OKR 当场退化为换皮 KPI——评分用于复盘方向，薪酬走独立通道。</span></li><li><span><strong>季度初定、季度末见</strong>：没有每周跟进的 OKR 是愿望书；每周 15 分钟亮灯会是最小成本的纠偏机制。</span></li><li><span><strong>把对齐做成照抄</strong>：下级把上级 OKR 一字不差复制——对齐是"我的结果支撑你的结果"，不是复制你的目标当我的目标；照抄说明没有思考自己的独特贡献。</span></li></ul></div></div>
+<div class="sec sec-qr"><h3><span class="sec-ic">📌</span>速查卡</h3><div class="sec-body"><p><strong>四步</strong>：定 O（定性）→ 拆 KR（可量化结果）→ 对齐三看（写出名字）→ 周五亮灯、季末评分 0.6-0.7。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"这条是动作还是结果？"</span></li><li><span>"我的哪条 KR 支撑你的哪条？"</span></li><li><span>"0.7 是健康分，说明敢定挑战。"</span></li></ol>
+<p><strong>开工自检</strong>：O ≤3 个吗 / KR 是结果吗 / 对齐有名字吗 / 周五亮灯了吗 / 评分奖金分开了吗。</p>
+<p><strong>陷阱提醒</strong>：KR 写成待办清单还挂钩考核，聚焦与挑战一起死亡。</p></div></div>
+</div></section>
+<section class="m-card tab-panel" id="m-6-3"><div class="m-head">
+  <div class="m-title-row"><span class="m-num">6.3</span><h2>PDCA 循环</h2><span class="m-en">Plan-Do-Check-Act</span></div>
+  <div class="m-oneline">“计划、执行、检查、处理四步循环往复，每转一圈把标准抬高一格——用循环代替一次性的"干完就翻篇"。”</div>
+  <div class="m-facts"><div class="fact"><span class="fk">提出者</span><span class="fv">休哈特提出雏形，戴明推广普及，故又称"戴明环"</span></div><div class="fact"><span class="fk">上手难度</span><span class="fv gold">★☆☆☆☆</span></div><div class="fact"><span class="fk">最佳用途</span><span class="fv">质量改进、流程优化、投标与项目复盘、个人习惯养成</span></div></div>
+</div>
+<div class="m-body">
+<div class="sec sec-fig"><h3><span class="sec-ic">📊</span>核心图解</h3><div class="sec-body"><figure class="fig"><img src="../assets/m6-3.svg" alt="PDCA 循环：四阶段环形循环，环下三级台阶逐格抬升"><figcaption>PDCA 循环：四阶段环形循环，环下三级台阶逐格抬升</figcaption></figure>
+<p><strong>怎么看</strong>：① 看环形四步的闭合——P 定量目标、D 小范围试点、C 对照数据、A 固化标准，顺时针转满一圈才算一轮，缺一步循环即断；② 看 A 节点左上的红色警示——多数团队只做 C 不做 A，查出偏差却没改模板、没改制度，下一轮只能从原地再来；③ 看环下三级台阶——每转一圈标准抬高一格，台阶高度就是 A 固化下来的新基线，这正是"螺旋上升"的可视化。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔬</span>核心原理</h3><div class="sec-body"><p>PDCA 的源头在质量管理。沃尔特·休哈特（Walter Shewhart），贝尔实验室统计学家、统计过程控制之父，1939 年在《质量控制视角下的统计方法》中提出"规范—生产—检验"三步循环的思想。他的同事与学生威廉·爱德华兹·戴明（W. Edwards Deming）把循环带给了日本人：1950 年戴明应邀赴日讲学，将统计质量控制与循环改进思想传授给日本工程界，直接催化了日本制造业的质量革命——日本科技连联盟于 1951 年设立戴明奖，1962 年发动的 QC 小组活动更把 PDCA 变成一线员工的标准工作法。这个循环在日本被称为"戴明环"。戴明本人晚年更倾向于把 Check 换成 Study（即 PDSA），强调检查的本质是学习，而非简单核对。</p>
+<p>四步机制：</p>
+<ul><li><span><strong>P（Plan，计划）</strong>：分析现状、找出问题、挖到根因、制定对策与预期目标。计划要回答 5W1H：做什么、为什么、谁、何时、在哪、怎么做、做到什么程度。</span></li><li><span><strong>D（Do，执行）</strong>：按计划实施，优先小范围试点（一个客户、一条产线、一周时间），控制试错成本；同时忠实记录执行中的意外——它们是 Check 环节的线索。</span></li><li><span><strong>C（Check，检查）</strong>：对照预期核对实际结果，量化偏差，分辨哪些动作有效、哪些无效、为什么。这是最常被跳过、也最值钱的一步。</span></li><li><span><strong>A（Act，处理）</strong>：做两个动作——有效的做法标准化（固化为制度、模板、SOP），无效的做法分析原因；未解决与新出现的问题带入下一轮 P。没有标准化的 A，等于循环没有锁扣。</span></li></ul>
+<p>三个关键认知：其一，<strong>改进是螺旋上升而非平面打转</strong>——每转一圈，标准被 A 抬高一格，基线随之上移，改进是累积的；其二，<strong>大环套小环</strong>——年度 PDCA 套季度 PDCA、套单项目 PDCA、套周复盘，逐层滚动；其三，<strong>速度优先于完美</strong>——一轮粗糙的完整循环，胜过精心准备却半途而废的半轮，因为循环的价值在转动中兑现。</p>
+<p>概念边界：PDCA 是改进的"过程骨架"，它规定"怎么改"，不回答"改什么"（问题优先级靠数据与二八原则确定），也不内置根因分析工具（5 Why、鱼骨图是 P 阶段的配套）。与军事领域的 OODA 循环（约翰·博伊德提出，观察-判断-决策-行动）相比，OODA 强调对抗情境下的决策速度，PDCA 强调质量改进的闭环沉淀。与日本"改善"（Kaizen）文化的关系是：Kaizen 是哲学——相信一切皆可改进、改进人人有责，PDCA 是它的操作循环。今井正明 1986 年在《改善》一书中将两者系统联系起来，解释了日本制造业从"劣质代名词"到"质量标杆"背后的组织机制。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🛠️</span>使用方法</h3><div class="sec-body"><ol><li><span><strong>P 阶段做三件事</strong>：现状数据化——不写"客户不满意"，写"月均满意度 3.8/5，低于目标 4.2"；根因挖掘——连问五个"为什么"（话术："为什么会这样？还有更深层的原因吗？"），直到对策可落地为止；目标量化——用 SMART 写清"到什么程度算改好"。</span></li><li><span><strong>D 阶段划试点边界</strong>：明确"先在一个客户/一个部门/一周内试"，并指定记录人，把执行中的意外记入问题日志——意外是 Check 环节最值钱的输入。</span></li><li><span><strong>C 阶段过三问清单</strong>：目标达成了吗（数据对比）？哪些动作有效（保留项）？哪些无效、为什么（归因）？检查所用的数据口径必须与 P 阶段的基线一致，否则比较没有意义。</span></li><li><span><strong>A 阶段打标准化三张牌</strong>：有效的做法写入 SOP；可复用的产出做成模板；易错点做成检查表。遗留问题列成清单，作为下一轮 P 的输入。</span></li><li><span><strong>设轮转节奏</strong>：给每轮设定明确周期（周、月或季度），到期必须转下一轮；一轮的周期不要超过你愿意承受"错了这么久"的时间。</span></li><li><span><strong>可视化</strong>：用改进看板（问题—对策—状态—轮次四列）让循环可见，防止改进沦为口头的"我们一向重视质量"。</span></li></ol></div></div>
+<div class="sec sec-tpl"><h3><span class="sec-ic">🃏</span>模板工具卡</h3><div class="sec-body"><p>投标/项目复盘 PDCA 轮转卡（每轮投标结束或项目里程碑后 30 分钟内填一次，一表管一轮）：</p>
+<div class="tbl-wrap"><table><thead><tr><th>步骤</th><th>本轮填写</th></tr></thead><tbody><tr><td>P 目标与根因</td><td>（写失分点及根因，如"技术分落后 12 分，因无逐条响应机制"）</td></tr><tr><td>D 实际执行</td><td>（试点范围＋记录人，如"3 次投标试行响应清单，张某记录"）</td></tr><tr><td>C 偏差与归因</td><td>（目标 vs 实际数据对比；有效动作、无效动作各列一条）</td></tr><tr><td>A 标准化三张牌</td><td>（SOP／模板／检查表，写清本轮改了哪一张、改成什么）</td></tr><tr><td>遗留问题</td><td>（未解决与新出现问题，注明责任人，带入下一轮 P）</td></tr></tbody></table></div>
+<p><strong>使用规则</strong>：C 行没有数据对比不许翻篇；A 行必须落成三张牌之一，否则本轮按未闭环计；表按轮次编号存档，几张表连起来就是团队的改进曲线。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🎯</span>适用与不适用</h3><div class="sec-body"><ul><li><span>✅ 适合：一切有重复性的改进场景——流程优化、质量管理、投标复盘、知识沉淀、制度迭代、个人习惯养成、家庭事务的持续优化。</span></li><li><span>❌ 不适合：一次性无重复的任务（办一场婚礼不需要 PDCA，用项目复盘清单即可）；紧急救火（先止血，事后再用 PDCA 复盘）；方向未定的探索期（先低成本试错定方向，确认后再上 PDCA 精细打磨）。</span></li></ul></div></div>
+<div class="sec "><h3><span class="sec-ic">📖</span>实例</h3><div class="sec-body"><p><strong>实例一：投标通过率的改进（工作场景）</strong>。某安全集成商近一年投标 10 次、中 3 次，团队习惯性归因"运气不好"。P：调出 10 份评标结果分析失分点，发现技术分平均落后对手 12 分，评委书面反馈集中在"方案针对性不足、照搬模板"；追根因，是方案编写没有逐条响应机制。目标：下季度技术分差距缩小到 5 分以内。D：建立"招标文件逐条响应清单"制度，方案必须对每条需求标注"响应方式 + 证据页码"，先在 3 次投标中试行。C：3 次投标技术分差距缩到 4 分，中标 2 次；但新扣分点浮现——业绩证明材料组织混乱被扣分。A：响应清单固化为标准模板与检查表（有效项标准化），业绩材料问题立项进入第二轮 P。第二轮循环后技术分实现反超，季度中标率从 30% 升至 60%。单次失败是事故，循环复盘才是能力。</p>
+<p><strong>实例二：孩子写作业拖拉的家庭改进（生活场景）</strong>。P：连续记录一周，孩子晚间作业平均耗时 70 分钟（同学普遍约 40 分钟）；观察发现两个根因——任务无边界（"写完为止"没有节奏感）与桌面玩具干扰。对策：引入 25 分钟番茄钟、写作业前清空桌面；目标：平均 45 分钟。D：试运行一周。C：平均 52 分钟，有改善但数学作业仍然拖（错题反复订正占时）——说明主因未除尽。A：番茄钟与清桌规则写入家庭的"作业流程表"（标准化），错题问题带入第二轮 P：增加"先订正后作业"环节并配错题本。两轮之后平均耗时稳定在 40 分钟以内。这个案例的要点在于：家长的催促与吼叫解决不了任何一环，PDCA 把"拖拉"这个笼统的抱怨拆成了可验证的假设——边界问题、干扰问题、错题问题各自被定位、被试验、被固化。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔗</span>延伸与组合</h3><div class="sec-body"><p><strong>变体与演进</strong>：戴明晚年的 PDSA（以 Study 替代 Check）强调检查即学习；SDCA 循环（Standardize-Do-Check-Act）先标准化再维持，与 PDCA 交替使用——PDCA 抬高标准，SDCA 稳住新标准；六西格玛方法论中的 DMAIC（定义-测量-分析-改进-控制）可视为统计化、精细化的加强版 PDCA，适用于数据基础好的成熟流程。</p>
+<p><strong>与其他模型的组合</strong>：与「12 系统思考」组合，C 阶段找根因时防止"头痛医头"——表层原因背后常有系统结构；与「06.2 OKR」组合，OKR 定方向，PDCA 在执行周里滚动改进；与「04 学习成长」相关，刻意练习的本质就是个体层面的 PDCA（设定目标—专注练习—即时反馈—修正）；与「05 时间与效率」组合，把周期复盘做成固定模板，降低每次启动成本；与「13 育儿理念」组合，家庭规则同样需要小步试点、定期回看、逐条固化。</p>
+<p><strong>延伸阅读</strong>：《改善：日本企业成功的秘诀》今井正明（Kaizen 文化全景）；《转危为安》W. 爱德华兹·戴明（质量管理的系统思想原点）。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">⚠️</span>常见误区</h3><div class="sec-body"><ul><li><span><strong>跳过 C</strong>：干完就宣布成功（或认输）然后翻篇——没有 Check 的 PDCA 是 PDA，改进无从发生；用数据检查，别用感觉宣布胜利。</span></li><li><span><strong>A 不落地</strong>：复盘会开完没有标准化动作——没改模板、没改制度、没改流程，同样的坑下季度再踩一次。A 的产出必须落成"三张牌"（SOP、模板、检查表）之一。</span></li><li><span><strong>一轮定胜负</strong>：第一轮没效果就放弃——改进曲线常常先持平后陡升，前几轮在排雷和积累数据，至少跑满三轮再评价。</span></li><li><span><strong>只有大环</strong>：把 PDCA 理解为年度工程——它的威力在于高频小循环，周级别的滚动远比年度一次的宏大复盘有效。</span></li><li><span><strong>P 不挖根因</strong>：对策直接对准症状（"加强培训""提高认识"）——用 5 Why 追问到可操作层，否则每一轮都在给错误的原因打补丁。</span></li></ul></div></div>
+<div class="sec sec-qr"><h3><span class="sec-ic">📌</span>速查卡</h3><div class="sec-body"><p><strong>四步</strong>：P 数据化目标 → D 小范围试点 → C 对照找偏差 → A 固化新标准。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"先别翻篇，这轮 C 的偏差数据摆出来。"</span></li><li><span>"有效的今天写进模板，无效的列进下轮 P。"</span></li><li><span>"才转第一轮，跑满三轮再下结论。"</span></li></ol>
+<p><strong>开工自检</strong>：现状有数据吗 / 根因问五次了吗 / 试点边界小吗 / 口径与基线一致吗 / A 落三张牌了吗。</p>
+<p><strong>陷阱提醒</strong>：复盘会开得再热闹，只要没改模板、制度、检查表任何一张，这轮循环就没上锁——锁扣在 A，不在会议纪要里。</p></div></div>
+</div></section>
+<section class="m-card tab-panel" id="m-6-4"><div class="m-head">
+  <div class="m-title-row"><span class="m-num">6.4</span><h2>SWOT 分析</h2><span class="m-en">SWOT Analysis</span></div>
+  <div class="m-oneline">“从内部优劣与外部机会威胁四个维度扫描态势，再通过两两交叉把静态清单变成进攻、补强、防御、回避四类策略。”</div>
+  <div class="m-facts"><div class="fact"><span class="fk">提出者</span><span class="fv">一般归于斯坦福研究院（SRI）1960 年代的企业规划研究（SOFT 模型演变而来）</span></div><div class="fact"><span class="fk">上手难度</span><span class="fv gold">★★☆☆☆</span></div><div class="fact"><span class="fk">最佳用途</span><span class="fv">投标竞争策略、市场进入决策、年度策略研讨、个人职业选择</span></div></div>
+</div>
+<div class="m-body">
+<div class="sec sec-fig"><h3><span class="sec-ic">📊</span>核心图解</h3><div class="sec-body"><figure class="fig"><img src="../assets/m6-4.svg" alt="SWOT 分析：左列四格证据矩阵，右列 TOWS 交叉策略格"><figcaption>SWOT 分析：左列四格证据矩阵，右列 TOWS 交叉策略格</figcaption></figure>
+<p><strong>怎么看</strong>：① 看左侧竖轴——上半格 S/W 是内部可控，下半格 O/T 是外部不可控，每条证据先过"可控性测试"再入格，内外混写在这里就被拦下；② 看中间红色箭头——四格清单只是证据仓，分析发生在右侧 TOWS 交叉：S/W 为行、O/T 为列，每个策略格都标明它由哪两格组合而来；③ 看 SO 格填色最深——优势×机会是进攻主战场，WT 格则提醒双重不利时收缩回避，四类策略各管一段，缺一格策略就少一条路。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔬</span>核心原理</h3><div class="sec-body"><p>SWOT 的出处，一般认为可追溯至美国斯坦福研究院（SRI）1960 年至 1965 年间的一项研究：受托研究"财富 500 强企业为何长期规划屡屡失败"，研究团队（参与者包括阿尔伯特·汉弗莱等人）发现失败的重要原因，是企业对自身条件与外部环境的认知缺乏结构化整理，于是设计了最初的分析框架——据当事人回忆，雏形叫 SOFT（检查 Satisfactory、机会 Opportunity、缺点 Fault、威胁 Threat），后整理为朗朗上口的 SWOT，1970 年代进入商学院教材，成为流传最广的战略分析工具。SWOT 把与决策相关的信息装进四个象限：</p>
+<ul><li><span><strong>S（Strengths，优势）</strong>：内部有利因素——技术、资质、品牌、案例、人才、成本结构。</span></li><li><span><strong>W（Weaknesses，劣势）</strong>：内部不利因素——短板、资源缺口、能力空白。</span></li><li><span><strong>O（Opportunities，机会）</strong>：外部有利因素——政策变化、市场增长、竞争对手失误、技术趋势。</span></li><li><span><strong>T（Threats，威胁）</strong>：外部不利因素——监管收紧、新对手进入、需求萎缩、客户关系变化。</span></li></ul>
+<p>划分内外的判据是<strong>可控性</strong>：能通过自身行动改变的（哪怕缓慢）是内部 S/W，环境给定的、短期内只能应对不能改变的，是外部 O/T。"我们团队很强"是 S，"市场需求上升"是 O——两者混写是 SWOT 最常见的败笔。</p>
+<p>多数人止步于罗列四格清单，但 SWOT 的真正价值在<strong>交叉出策略</strong>（即 TOWS 矩阵，海因茨·韦里希 1982 年在《斯隆管理评论》撰文系统阐述）：</p>
+<ul><li><span><strong>SO（优势×机会）进攻策略</strong>：用优势抓机会，是增长的主战场；</span></li><li><span><strong>WO（劣势×机会）补强策略</strong>：为抓机会先补短板，或借合作补位；</span></li><li><span><strong>ST（优势×威胁）防御策略</strong>：用优势抵御威胁，把威胁变成展示优势的舞台；</span></li><li><span><strong>WT（劣势×威胁）回避策略</strong>：双重不利时收缩战线、规避正面交锋。</span></li></ul>
+<p>学理脉络上，SWOT 属于战略管理中"理性设计"传统的产物，与迈克尔·波特 1980 年《竞争战略》的五力模型形成互补：五力提供产业结构分析的深度，SWOT 提供内部与外部快速综合的广度。边界上要认清：SWOT 是结构化的信息整理与策略生成框架，它不提供策略的优先级排序（那是决策矩阵的任务），不替代量化预测，而且是静态快照——竞争环境一变，快拍即失效。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🛠️</span>使用方法</h3><div class="sec-body"><ol><li><span><strong>先定决策问题</strong>：SWOT 必须围绕具体决策展开——"该不该投这个标""该不该进这个市场""要不要接这个 offer"。无目的的 SWOT 是填字游戏。把问题写在纸的最上方。</span></li><li><span><strong>收集证据</strong>：外部看招标文件与评标办法、公开中标记录、政策文件、客户组织动态；内部看自有案例、资质、人员、成本结构。每条 S/W/O/T 都应能追溯到信息来源。</span></li><li><span><strong>区分内外</strong>：逐条过"可控性测试"——"我们能否通过自身行动改变它？"能，归 S/W；不能，归 O/T。</span></li><li><span><strong>证据化书写</strong>：模板："优势：__（依据：__）。"示例："优势：本地化服务团队（依据：本地常驻工程师 12 人，对手 A 为远程支持）。"写不出依据的那条，删掉。</span></li><li><span><strong>删到每格 3-5 条</strong>：塞满 15 条等于没有重点；删减标准是"是否影响决策"。</span></li><li><span><strong>做 TOWS 交叉</strong>：四象限两两组合，产出 SO/WO/ST/WT 四类策略，每条策略标注它组合了哪两个要素，防止策略与证据脱节。</span></li><li><span><strong>回扣决策</strong>：产出的策略是否回答了最初的问题、是否改变了下一步行动？答不上来，回到第 5 步重删。</span></li><li><span><strong>设保鲜期</strong>：SWOT 是快照，按季度或在重大事件后重做，不直接沿用旧结论。</span></li></ol></div></div>
+<div class="sec sec-tpl"><h3><span class="sec-ic">🃏</span>模板工具卡</h3><div class="sec-body"><p>SWOT 投标竞争速写卡（投标决策会前 30 分钟填一版，会后归档备复盘）：</p>
+<div class="tbl-wrap"><table><thead><tr><th>要素</th><th>填写</th></tr></thead><tbody><tr><td>① 决策问题</td><td>（一句话：该不该投这个标？写在纸最上方）</td></tr><tr><td>② S 优势</td><td>（3-5 条，每条格式：条目（依据：来源））</td></tr><tr><td>③ W 劣势</td><td>（相对这个客户、这批对手而言，不写空话）</td></tr><tr><td>④ O 机会</td><td>（外部给定：招标文件、政策、对手动向）</td></tr><tr><td>⑤ T 威胁</td><td>（有证据才入格，没证据的记"不确定项"）</td></tr><tr><td>⑥ SO 进攻策略</td><td>（哪条 S 抓哪个 O？）</td></tr><tr><td>⑦ WO 补强策略</td><td>（为抓 O，先补哪块 W 或借谁补位？）</td></tr><tr><td>⑧ ST 防御策略</td><td>（哪条 S 顶住哪个 T？）</td></tr><tr><td>⑨ WT 回避策略</td><td>（双重不利处，决定不做什么？）</td></tr><tr><td>⑩ 保鲜期</td><td>（下次重拍时间：开标后或季度末）</td></tr></tbody></table></div>
+<p><strong>使用规则</strong>：顺序不可跳——先有决策问题再有证据，先有交叉再有策略；每格超过 5 条就删，删减标准只有一条：是否影响这个决策。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🎯</span>适用与不适用</h3><div class="sec-body"><ul><li><span>✅ 适合：投标竞争策略分析、市场进入决策、年度策略研讨会、新业务立项评审、供应商与合作伙伴选择、个人职业选择与跳槽决策、竞争性谈判前的准备。</span></li><li><span>❌ 不适合：需要精确量化排序的多选项决策（改用加权决策矩阵）；快速变化的战术层面（快照过期太快）；信息严重不足时的"拍脑袋 SWOT"——错误输入只会导出貌似严谨的错误战略，先调研再用。</span></li></ul></div></div>
+<div class="sec "><h3><span class="sec-ic">📖</span>实例</h3><div class="sec-body"><p><strong>实例一：投标竞争策略（工作场景）</strong>。某政务云安全项目，主要对手 A 是招标方合作五年的老供应商。我方投标前的 SWOT：S——本地服务团队（12 人常驻）+ 同行业案例 20 个；W——产品品牌知名度低于 A、缺少本地高层关系；O——招标方新任 CIO 公开强调"落地服务能力"，且评标办法中服务分占 30%（信息来源：招标文件）；T——A 的历史合作粘性与评委中的潜在老关系。交叉策略：SO 进攻——方案主打"本地化 7×24 服务 + 行业案例对标"，服务响应承诺精确到分钟级；ST 防御——不与 A 拼品牌，用案例对标展示 A 远程支持模式的短板；WO 补强——拉本地运维伙伴联名投标，补服务背书；WT 回避——绝不攻击 A 的历史服务（避免激怒评委中的老关系），只正面展示自己。结果：服务分反超 3.2 分，总分以微弱优势中标。复盘时团队确认：四格清单本身没花多少时间，真正值钱的是"ST 防御：不攻击对手"这一条——它来自交叉分析，而非直觉。</p>
+<p><strong>实例二：跳槽决策（生活场景）</strong>。一位 32 岁的售前工程师面临两个选择：原行业大厂的稳定岗，与新兴行业创业公司的高薪岗。他用 SWOT 辅助决策（分析主体是"我"）：S——5 年行业经验、两张核心认证、客户资源积累；W——英语口语弱、管理经验薄；O——新行业人才需求旺盛、老客户群正在进入该行业（存在"跟着客户走"的窗口）；T——行业存在 35 岁隐性门槛、AI 工具正在替代初级售前工作。交叉：SO——凭经验与认证切入新行业售前岗位；ST——把 5 年经验打包为"行业解决方案"能力叙事，对冲年龄压力；WO——入职前 6 个月补英语口语，抓住新行业国际业务的机会点；WT——回避纯技术初级岗（与替代趋势正面相撞）。最终他选择创业公司售前岗并附带 6 个月口语计划，一年后回看，"跟着客户走"的 SO 策略被验证——新公司三分之一订单来自他熟悉的客户群。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔗</span>延伸与组合</h3><div class="sec-body"><p><strong>变体与演进</strong>：TOWS 矩阵把交叉策略系统化；外部环境深挖可配 PESTLE（政治、经济、社会、技术、法律、环境六维度扫描）或波特五力（供应商、买方、替代品、新进入者、行业内竞争）；内部资源深挖可用 VRIO（杰伊·巴尼 1991 年提出，从价值、稀缺性、难模仿性、组织利用度四问检验资源是否构成持续优势）。SWOT 负责"快速看到全貌"，这些工具负责"往深处钻"。</p>
+<p><strong>与其他模型的组合</strong>：与「03 决策判断」组合，SWOT 生成的策略再用加权决策矩阵排序落地；与「10 信息甄别与批判性思维」组合，逐条核验 S/W/O/T 的证据来源与时效；与「12 系统思考」组合，警惕对手对我方动作的反制——竞争是互动的棋局，不是单方盘点；与「09 影响力与说服」组合，把 SO 策略翻译成投标与售前的故事线。</p>
+<p><strong>延伸阅读</strong>：《竞争战略》迈克尔·波特（产业结构分析的经典）；《战略历程》亨利·明茨伯格等（战略管理学派全图，SWOT 所属设计学派的源流）。</p></div></div>
+<div class="sec sec-cmp"><h3><span class="sec-ic">⚖️</span>易混淆辨析</h3><div class="sec-body"><p>与 <strong>加权决策矩阵（3.1）</strong> 的一句话区分：SWOT 定性看清局面（态势扫描），矩阵定量选出方案（打分比较）。</p>
+<div class="tbl-wrap"><table><thead><tr><th>维度</th><th>本模型（SWOT 分析）</th><th>加权决策矩阵（3.1）</th></tr></thead><tbody><tr><td>性质</td><td>定性的态势扫描与策略生成框架</td><td>定量的多方案打分排序工具</td></tr><tr><td>回答的问题</td><td>局面什么样？该打哪类牌？</td><td>几个候选方案里选哪个？</td></tr><tr><td>典型时机</td><td>投标前理清竞争态势、年度研讨</td><td>方案已列出，要做最终取舍</td></tr><tr><td>使用动作</td><td>列证据，分内外，交叉出策略</td><td>定权重，逐项打分，加总比较</td></tr></tbody></table></div></div></div>
+<div class="sec "><h3><span class="sec-ic">⚠️</span>常见误区</h3><div class="sec-body"><ul><li><span><strong>罗列完就结束</strong>：四格填满就散会——没有交叉策略的 SWOT 只是信息整理，分析发生在两两组合的那一刻。</span></li><li><span><strong>优劣不分对象</strong>："我们技术强"没有意义，"我们的技术在 X 场景比对手 A 强（依据：第三方测试对比）"才有意义——优势与劣势必须相对特定对手、特定客户而言。</span></li><li><span><strong>O/T 一厢情愿</strong>：把愿望当机会（"政策可能会放松"）、把焦虑当威胁（"听说对手要降价"）——机会要有时间窗口与可抓性，威胁要有证据；没有证据的按"不确定项"单独管理，不进象限。</span></li><li><span><strong>内外混淆</strong>：把"团队能干"写成 O（能力是内部 S）、把"预算不足"写成 T（自身资源是内部 W）——逐条过可控性测试。</span></li><li><span><strong>静态思维</strong>：上次投标的 SWOT 直接照抄——对手在动、政策在动、自身能力也在动，快照要重拍。</span></li></ul></div></div>
+<div class="sec sec-qr"><h3><span class="sec-ic">📌</span>速查卡</h3><div class="sec-body"><p><strong>六步</strong>：定决策问题 → 收证据 → 可控性测试分内外 → 证据化书写删到 3-5 条 → TOWS 交叉 → 回扣决策设保鲜期。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"这条靠我们自身行动能改变吗？"</span></li><li><span>"依据是什么？写不出依据的删掉。"</span></li><li><span>"这两格交叉，得出什么策略？"</span></li></ol>
+<p><strong>开工自检</strong>：问题写在纸上方 / 每条有依据 / 内外没混 / 每格不超 5 条 / 策略标了来源。</p>
+<p><strong>陷阱提醒</strong>：填满四格只完成一半——交叉不出策略、回扣不了决策问题的，推倒重删。</p></div></div>
+</div></section>
+<section class="m-card tab-panel" id="m-6-5"><div class="m-head">
+  <div class="m-title-row"><span class="m-num">6.5</span><h2>情境领导模型</h2><span class="m-en">Situational Leadership</span></div>
+  <div class="m-oneline">“不存在最好的领导风格，只有与下属在具体任务上的准备度最匹配的风格——先诊断、再匹配、随发展调整。”</div>
+  <div class="m-facts"><div class="fact"><span class="fk">提出者</span><span class="fv">保罗·赫塞与肯·布兰查德，1969 年《组织行为学的管理》</span></div><div class="fact"><span class="fk">上手难度</span><span class="fv gold">★★★☆☆</span></div><div class="fact"><span class="fk">最佳用途</span><span class="fv">带教新人、团队管理、绩效辅导谈话、向上管理</span></div></div>
+</div>
+<div class="m-body">
+<div class="sec sec-fig"><h3><span class="sec-ic">📊</span>核心图解</h3><div class="sec-body"><figure class="fig"><img src="../assets/m6-5.svg" alt="情境领导模型：风格 × 准备度匹配矩阵，对角线即匹配区"><figcaption>情境领导模型：风格 × 准备度匹配矩阵，对角线即匹配区</figcaption></figure>
+<p><strong>怎么看</strong>：① 看对角线四个红格——S1-R1、S2-R2、S3-R3、S4-R4 是匹配区，同一项任务落在对角线之外的灰格里都是错配；② 看纵横两轴——横轴是下属在这项任务上的准备度（能力 × 意愿），纵轴是领导者可切换的四种风格，错配方向不同代价不同：对 R4 用 S1 会气走人，对 R1 用 S4 会出事故；③ 看底部示例箭头——同一个人的两项任务分别落在 R4（授权）与 R2（教练）两个格子，诊断按任务做，不按人贴标签。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔬</span>核心原理</h3><div class="sec-body"><p>1969 年，保罗·赫塞（Paul Hersey）与肯·布兰查德（Ken Blanchard）在《组织行为学的管理》一书中提出"领导生命周期理论"，后发展为情境领导理论（Situational Leadership）。它的理论地基来自俄亥俄州立大学 1940 至 1950 年代的领导行为研究：领导行为可以用"任务导向（倡导结构，initiating structure）"与"关系导向（关怀，consideration）"两个维度刻画。赫塞与布兰查德的突破性主张是：<strong>领导的有效性不取决于风格本身，而取决于风格与下属状态的匹配</strong>——没有最好的风格，只有最匹配的风格。</p>
+<p><strong>准备度（Readiness）</strong>：下属在<strong>具体任务</strong>上的状态，由能力（会做吗）与意愿（想做、有信心吗）两个维度组合而成——注意是任务级的，同一个人在不同任务上准备度可以完全不同：</p>
+<ul><li><span><strong>R1</strong>：没能力、没意愿或不安——不会干也不愿干，或心里发怵；</span></li><li><span><strong>R2</strong>：没能力、有意愿——热情高但不会干，典型的新人；</span></li><li><span><strong>R3</strong>：有能力、没意愿或没信心——会干但不想干，倦怠的老手、刚受挫的骨干；</span></li><li><span><strong>R4</strong>：有能力、有意愿——会干也想干，可以托付。</span></li></ul>
+<p><strong>四种领导风格</strong>：按指导行为（单向：告知做什么、怎么做）与支持行为（双向：倾听、鼓励、参与决策）组合：</p>
+<ul><li><span><strong>S1 指令式</strong>（高指导低支持）：明确任务、步骤、期限，紧盯执行；</span></li><li><span><strong>S2 教练式</strong>（高指导高支持）：给指令的同时解释原因、回应疑问、"卖"方案；</span></li><li><span><strong>S3 支持式</strong>（低指导高支持）：多听少说，开放式提问，鼓励参与决策；</span></li><li><span><strong>S4 授权式</strong>（低指导低支持）：交出决策与执行权，只约定节点与结果。</span></li></ul>
+<p><strong>匹配原则</strong>：S1 对 R1、S2 对 R2、S3 对 R3、S4 对 R4。错配的代价具体而真实：对 R4 用 S1（微观管理）会气走人才；对 R1 用 S4（放羊）会制造灾难；对 R2 用 S3（只鼓励不教）会烧干热情；对 R3 用 S1（粗暴指令）会加深抗拒。</p>
+<p>两点延伸认识：其一，准备度是动态的——人成长时逐级上移（R2→R3），受挫时可能骤降（R4 掉到 R1），风格必须随诊断调整；其二，理论界后来分家：赫塞体系沿用"准备度"，布兰查德另立 SLII 模型，用"发展水平（D1-D4）"替代，并把四种风格命名为赋能、教练、支持、授权。学术上对情境领导的预测效度存在争议（部分实证研究结论不一），但因其简单直观、可直接操作，它长期是全球管理培训中被教授最广的领导模型之一。</p>
+<p>概念边界：情境领导回答"带人做任务时该用什么风格"，不回答战略方向（领导者仍需定义"做什么"）与组织设计（结构、激励、流程）问题；与费德勒的权变理论（1960 年代）的区别在于：费德勒认为领导风格稳定难改，应改变情境去适配人，情境领导则假设风格可以切换，由领导者主动适配下属。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🛠️</span>使用方法</h3><div class="sec-body"><ol><li><span><strong>任务级诊断</strong>：对具体任务问两组问题。能力三问：受过训练吗？独立做过吗？做得好吗？意愿三问：主动争取过吗？有信心吗？近期情绪状态如何？答案组合出 R1-R4。</span></li><li><span><strong>匹配风格并落实为话术</strong>：</span><ul><li><span>S1："照这个模板做，周三下班前给我，交之前先自查这三项。"</span></li><li><span>S2："这样做的原因是__，你先复述一遍你的理解？做的过程中卡住随时来找我。"</span></li><li><span>S3："你提两个方案，我们聊聊各自的利弊？需要我提供什么支持？"</span></li><li><span>S4："这件事你全权负责，月底和我同步一次进展就行。"</span></li></ul></li><li><span><strong>观察反馈再校准</strong>：执行两周后看行为信号——R4 被管得烦躁（风格回撤），R2 迟迟不敢动手（指导加码），据此微调。</span></li><li><span><strong>随准备度迁移</strong>：下属成长时逐级放手（S2→S3→S4），受挫时临时回撤（R3 掉到 R2 就回到教练式）。每次切换向对方说明原因（"这块你已上手，以后我只看节点"），避免显得喜怒无常。</span></li><li><span><strong>发展优先于匹配</strong>：对有潜力者可以领先半级使用风格（在 R3 尚不稳时适度授权），用风格牵引成长；但一次只领先半级，跳级放权等于弃权。</span></li><li><span><strong>向上也适用</strong>：诊断上级对某事的偏好——紧急事项他需要 S1 式汇报（结论+两个选项+请决策），探索事项他偏好 S3/S4 式（方案+开放讨论）。向上匹配同样是情境领导。</span></li></ol></div></div>
+<div class="sec sec-dlg"><h3><span class="sec-ic">🗣️</span>对话实录</h3><div class="sec-body"><p><strong>场景</strong>：辅导下属：同一人的两项任务用两种风格。</p>
+<p><strong>❌ 直觉版</strong>（用熟练任务上的印象，给新任务放权——一把尺子量到底）：</p>
+<ol><li><span>"复测这块你带了两年，投标方案我相信你也没问题，周五交就行。"（贴标签：把 R4 任务的印象平移到 R2 任务）</span></li><li><span>"放心大胆写，写砸了算我的。"（口号式鼓励，替代方法输入）</span></li><li><span>"有问题随时来找我。"（把求助责任全推给下属——R2 往往不知道自己不知道什么）</span></li></ol>
+<p><strong>✅ 模型版</strong>（先分任务诊断，再分别匹配风格）：</p>
+<ol><li><span>"复测这块你带了两年，质量一直稳——这季度还是你全权负责，每月给我一次汇总就行。"【S4 授权 · 复测 R4】</span></li><li><span>"投标技术应答你是第一次写，意愿我不担心，方法和评分规则得先补——这两小时我带你过一遍上一轮的中标应答和失分点。"【S2 教练 · 应答 R2】</span></li><li><span>"明天你先搭出应答框架，我讲清楚每一节为什么这么写，你再动手。"【S2 给结构、讲原因】</span></li><li><span>（小周推托："要不这节您直接给我个模板，我照着填快一点。"）"模板可以参考，但不照填——评标人会追细节。你先自己写，卡住的地方标黄拿来看，我们逐条过。"【接住退缩：给支持，不给替代】</span></li><li><span>"写完三轮投标，这套打法就是你的了，到时我只看终稿。"【预告风格迁移 S2 → S4】</span></li></ol>
+<p><strong>要点</strong>：接住退缩回合的不是鼓励，是"给支持、不给替代"——R2 缺的是方法不是士气，风格切回教练，退堂鼓自然打不下去。</p></div></div>
+<div class="sec sec-tpl"><h3><span class="sec-ic">🃏</span>模板工具卡</h3><div class="sec-body"><p>任务级诊断卡（每次把重要任务交出去之前，花三分钟按行填写）：</p>
+<div class="tbl-wrap"><table><thead><tr><th>步骤</th><th>填写提示</th></tr></thead><tbody><tr><td>① 锁定任务</td><td>（写到具体动作，如"等保投标技术应答"，不写"投标支持"）</td></tr><tr><td>② 能力三问</td><td>（受过训？独立做过？做得好吗？结论记：强 / 弱）</td></tr><tr><td>③ 意愿三问</td><td>（主动争取过？有信心吗？近期状态如何？结论记：强 / 弱）</td></tr><tr><td>④ 定级</td><td>（两组答案组合出 R1-R4，只对这一项任务有效）</td></tr><tr><td>⑤ 匹配与首句话术</td><td>（S1 定步骤 / S2 讲原因 / S3 提问 / S4 约节点，写下开口第一句）</td></tr><tr><td>⑥ 校准信号</td><td>（两周后看行为：烦躁＝管多了，迟迟不敢动手＝教少了）</td></tr></tbody></table></div>
+<p><strong>使用规则</strong>：一卡只诊断一项任务；换任务必重填，上一次的定级不得平移到新任务。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🎯</span>适用与不适用</h3><div class="sec-body"><ul><li><span>✅ 适合：带教新人与实习生、管理成熟度各异的团队、绩效辅导与员工发展谈话、跨代际管理、向上沟通的策略选择、家庭中教孩子与伴侣学新技能。</span></li><li><span>❌ 不适合：危机与安全场景（着火时不需要 S3 讨论，统一指令压倒一切）；高度标准化的流水线管理（作业标准已规定行为，风格空间有限）；对下属能力意愿一无所知时（先补观察与沟通，否则诊断只是臆断）。</span></li></ul></div></div>
+<div class="sec "><h3><span class="sec-ic">📖</span>实例</h3><div class="sec-body"><p><strong>实例一：同一个人，两种任务（工作场景）</strong>。安全分析师小李入职两年。在"漏扫报告分析"任务上他是 R4——工具熟练、主动优化过报告模板，主管用 S4 授权："每周原始数据给你，节奏自定，周五前出报告即可。"结果报告质量稳定，小李还主动写了自动化脚本。但在"客户现场汇报"任务上他是 R2——积极性高但没经验。主管没做区分，同样授权（S4 用在 R2）：让他独自去讲一次。结果现场被客户问住，汇报失败，小李信心受挫，对汇报任务的状态掉到 R1——见到汇报安排就抵触。主管复盘后切换 S2 教练式：陪他预演、讲清每页的讲法与原因（"这页要让客户看到我们理解他的业务，而不是炫技术"）、讲完复盘。三次之后小李回到 R3，主管再切 S3：让他自己讲，只在他卡壳时用提问引导。半年后小李独立完成了两场大型汇报。反过来的教训同样成立：对报告分析任务若用 S1 微观管理（每天检查进度），小李会感到不被信任，用不了多久就会申请调岗。管理同一个人尚且要分任务切换风格，何况管理一个团队。</p>
+<p><strong>实例二：教孩子骑车（生活场景）</strong>。孩子学自行车，四个阶段恰好对应四种风格。恐惧期（R1，不会骑且害怕）：S1 指令——扶稳车尾、口令指挥"看前方、蹬、我在"，不给讨论空间；兴奋期（R2，摔过几次仍想骑但不会）：S2 教练——讲清"眼睛看远不看轮"的原理，扶一段放一段，摔了先鼓励再纠因；熟练但怕上路期（R3，小区里会骑了但不敢上街）：S3 支持——陪骑上路，听他担心什么，问他"你觉得哪个路口最难？我们怎么过去？"；独立期（R4）：S4 授权——自由骑行，只约定"戴头盔、不上快速路、天黑前回家"三条边界。家长最常见的错误是全程 S1——从扶车到孩子上初中还在"扶"（检查作业、代做选择），孩子的能力与意愿被同时压住。情境领导在家庭里的价值，是提醒家长先诊断"他现在到哪个阶段了"，再决定动作，而不是延续上一个阶段的惯性。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔗</span>延伸与组合</h3><div class="sec-body"><p><strong>变体与演进</strong>：布兰查德的 SLII 是最流行的商业化版本（D1-D4 发展水平 × 赋能、教练、支持、授权四种风格）；同一脉络下还有罗伯特·格林里夫 1970 年代倡导的服务型领导（领导者为团队的成长服务），以及丹尼尔·戈尔曼 2000 年在《哈佛商业评论》提出的六种领导风格（强制性、权威性、亲和性、民主性、领跑性、教练式）——后者同样强调风格是工具箱，须按情境取用。</p>
+<p><strong>与其他模型的组合</strong>：与「02 沟通表达」天然嵌套，每种风格对应一套沟通姿态（S1 结论先行、S3 提问倾听）；与「14 学会提问」组合，S3 支持式提问是核心技能；与「11 情绪与压力管理」相关，R3 的信心流失需要先修复情绪再谈任务；与「13 育儿理念」高度同构——孩子的发展阶段与教养方式的匹配就是家庭版情境领导；与「08 心理认知」相关，班杜拉的自我效能感理论解释了为何"成功体验"是准备度从 R1 走向 R4 的核心燃料。</p>
+<p><strong>延伸阅读</strong>：《领导力与一分钟经理人》肯·布兰查德等（SLII 的通俗完整版）；《情境领导者》保罗·赫塞（原理论体系）；《情商》丹尼尔·戈尔曼（领导风格与情绪能力的底层）。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">⚠️</span>常见误区</h3><div class="sec-body"><ul><li><span><strong>贴人标签</strong>："他就是个 R1"——准备度是任务级的，技术大牛在管理任务上可能是 R2；换任务必须重新诊断，标签一旦贴上就会自我实现。</span></li><li><span><strong>风格单一化</strong>：管理者只擅长一种风格（多数人偏好 S1 或 S3），用同一把锤子敲所有人——情境领导的核心恰恰是风格的可切换性，四种风格都要练到能自然使用。</span></li><li><span><strong>授权等于弃权</strong>：S4 仍需约定节点、提供资源与兜底——授权后消失不是情境领导，是甩锅。</span></li><li><span><strong>横跳无预告</strong>：今天 S1 明天 S3，下属无所适从、觉得上司喜怒无常——风格切换要渐进，并向对方说明"为什么这样调整"。</span></li><li><span><strong>诊断一次定终身</strong>：半年前定的 R2 用到今天——准备度随成长与受挫动态变化，重要任务前重新花三分钟做两组诊断问题。</span></li></ul></div></div>
+<div class="sec sec-qr"><h3><span class="sec-ic">📌</span>速查卡</h3><div class="sec-body"><p><strong>四步</strong>：任务级诊断（能力 × 意愿）→ 定级 R1-R4 → 对角线匹配 S1-S4 → 两周后看信号再校准。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"这件事交给你了，月底前我只看一次节点。"</span></li><li><span>"先说说你打算怎么入手，我看看思路对不对。"</span></li><li><span>"你有什么想法？需要我搭什么手？"</span></li></ol>
+<p><strong>开工自检</strong>：任务写具体了吗 / 能力意愿分开评了吗 / 风格落在对角线吗 / 授权约节点了吗 / 切换说明原因了吗。</p>
+<p><strong>陷阱提醒</strong>：别拿他在熟练任务上的表现给新任务放权——印象会过期，任务一换，诊断重做。</p></div></div>
+</div></section>
+<section class="tab-panel" id="sc-06"><div class="dsc-intro">按任务场景查用法：每张场景卡给出「何时用 → 动线 → 话术 → 避坑」四要素；动线中的模型名可点击直达对应详解页签。</div><div class="dsc-card"><div class="dsc-head"><span class="dsc-no">1</span><h4>年度/季度团队目标怎么定</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：季度初或年底定目标，各组报上来的是"提升服务质量"式的口号——定完没人当真，年底对不上账。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-6-1">SMART 原则</a>（把愿望过五关，翻译成"由谁、在什么范围，把什么指标从多少做到多少"，写明基线、上级目标编号与中期检查点）→ <a class="dsc-chip" href="#m-6-2">OKR 目标与关键结果法</a>（季度只保 1-3 个 O 定方向，每个 O 配 3-5 条可量化 KR，对齐三看写出具体名字，周五亮灯跟踪）。</span></li><li><span><strong>话术</strong>："李经理，这句先过五关再发布：由服务组，在续约客户范围内，把工单首次响应时长从 45 分钟降到 30 分钟以内，6 月底中期检查。这条做 KR，O 我来定——让客户真正用起来我们的安全运营服务。"</span></li><li><span><strong>避坑</strong>：① 目标写完锁柜，没有中期检查点，年底才发现翻车；② KR 写成动作——"拜访 20 家客户"是动作，"签订 10 家试点协议"才是结果；③ 评分一旦挂钩奖金，人人定保守目标，挑战性当场死亡。</span></li></ul></div></div><div class="dsc-card"><div class="dsc-head"><span class="dsc-no">2</span><h4>流程/质量总出问题，怎么改进</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：投标总在同一处丢分、等保测评反复出同类问题——每次都在救火，经验一点没留下。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-6-3">PDCA 循环</a>（P 现状数据化、连问五个为什么挖根因；D 缩到三个投标小范围试点，指定记录人；C 对照基线数据找偏差；A 把有效做法固化成 SOP、模板、检查表三张牌，遗留问题带入下一轮 P）。</span></li><li><span><strong>话术</strong>："张工，先别翻篇，这轮 C 的数据摆出来：响应清单试行三次投标，技术分差距从 12 分缩到 4 分，这条今天写进模板；业绩材料混乱新扣的分列入下一轮 P，你继续做记录人，跑满三轮再评价。"</span></li><li><span><strong>避坑</strong>：① 复盘会开完，三张牌一张没改，这轮循环没上锁，同坑再踩；② 用感觉宣布胜利——C 必须有数据对比，口径与基线一致；③ 第一轮没效果就放弃，改进常先持平后陡升。</span></li></ul></div></div><div class="dsc-card"><div class="dsc-head"><span class="dsc-no">3</span><h4>新官上任/接手新局面，怎么梳理</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：接手新团队、新部门的第一两周——信息满天飞，有人说烧三把火，有人说先稳住，不知从哪下手。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-6-4">SWOT 分析</a>（先定决策问题，逐条收证据、过可控性测试分内外，每格删到 3-5 条，TOWS 交叉出进攻、补强、防御、回避四类策略）→ <a class="dsc-chip" href="#m-6-2">OKR 目标与关键结果法</a>（把 SO 进攻策略转成本季唯一的 O，配 3-5 条可量化 KR，对齐三看写出名字）。</span></li><li><span><strong>话术</strong>："王总，到岗两周我做了态势梳理：S 是本地常驻工程师 12 人（依据：排班表），W 是三个整改遗留未闭环（依据：客户邮件）。主攻方向定为唯一的 O——让客户重新用起来我们的服务，KR1：遗留整改闭环率从 60% 提到 100%。"</span></li><li><span><strong>避坑</strong>：① 四格填满就散会，没有 TOWS 交叉，四格清单只是信息整理；② 内外混写，"团队能干"是 S 不是 O，"预算不足"是 W 不是 T；③ 照抄前任旧结论——对手与政策都在动，先重拍快照。</span></li></ul></div></div><div class="dsc-card"><div class="dsc-head"><span class="dsc-no">4</span><h4>下属能力参差，怎么带</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：团队里既有独当一面的老手，也有刚上手的新人——一刀切管理，强的嫌管得细，弱的跟不上节奏。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-6-5">情境领导模型</a>（对每项任务做能力三问、意愿三问，定出 R1-R4，对角线匹配风格：R1 指令式定步骤、R2 教练式讲原因、R3 支持式提开放问题、R4 授权式只约节点；两周后看信号再校准）。</span></li><li><span><strong>话术</strong>："小周，漏扫报告你带了两年，这季度还是你全权负责，每月给我一次汇总就行。投标技术应答你是第一次写——这两小时我带你过一遍上一轮的中标应答和失分点，明天你先搭框架，卡住的地方标黄拿来看，我们逐条过。"</span></li><li><span><strong>避坑</strong>：① 拿他在熟练任务上的表现给新任务放权——印象会过期，任务一换，诊断重做；② 授权等于弃权——S4 仍要约定节点、提供兜底；③ 风格横跳无预告，下属觉得上司喜怒无常——切换时说明为什么调整。</span></li></ul></div></div><div class="dsc-card"><div class="dsc-head"><span class="dsc-no">5</span><h4>目标执行走样，中期怎么纠偏</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：季度过半，周五亮灯 KR 飘红，进度和目标对不上——再不纠偏，季末评分就是灾难现场。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-6-2">OKR 目标与关键结果法</a>（亮灯定位红项：变了什么、卡在哪、要谁帮；对齐三看找依赖接口）→ <a class="dsc-chip" href="#m-6-3">PDCA 循环</a>（对红项连问五个为什么挖根因，小范围试点改派资源，用同口径数据复查，有效做法落进三张牌）。</span></li><li><span><strong>话术</strong>："李经理，第 5 周亮灯：KR2 高危告警客户响应及时率 78%，标红。我连问五个为什么，根因是告警分级阈值不合理，不是人手不够。这轮 P 就改阈值，派两人两周试点，C 用同一口径取数。KR1 活跃率 0.65 属健康，不动。"</span></li><li><span><strong>避坑</strong>：① 亮灯不敢标红，拖到季末才发现——早红早改，比季末翻车强；② 对策对准症状，"加强培训"式补丁每轮重打；③ 把中期纠偏开成问责会——评分用于复盘方向，不与薪酬挂钩。</span></li></ul></div></div><div class="dsc-card"><div class="dsc-head"><span class="dsc-no">6</span><h4>生活：个人/家庭年度计划</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：岁末年初立 flag，"多运动、多陪家人"——年年立年年倒，年底连立过什么都不记得。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-6-1">SMART 原则</a>（把每面旗翻译成可验收的合同：每周跑 3 次、每次 30 分钟、月跑量 40 公里，App 记录，每月末核对——基线是当前月跑量 20 公里）→ <a class="dsc-chip" href="#m-6-3">PDCA 循环</a>（每月转一轮：C 用 App 数据分辨哪招有效，A 把有效做法固化成规则，中断与遗留问题进下月 P）。</span></li><li><span><strong>话术</strong>："媳妇，"多运动"这面旗我改成能验收的：每周跑 3 次、每次 30 分钟，月跑量 40 公里，App 记录，每月末咱俩看一次数据。雨天有 B 方案——室内跳绳 25 分钟。中断不可怕，看不见中断才可怕。"</span></li><li><span><strong>避坑</strong>：① 愿望没有数字与期限，中断无声无息变成放弃；② 月度自查用"感觉还行"代替 App 数据；③ 一次中断就断定失败——用 B 方案接住偏差，跑满三轮再评价。</span></li></ul></div></div></section>
+<nav class="pager"><div class="pg-side "><a href="05-efficiency.html"><small>← 上一领域</small><b>⏱️ 时间与效率</b></a></div><div class="pg-mid"><a href="index.html"><small>目录</small><b>🏠 返回总览</b></a></div><div class="pg-side r"><a href="07-innovation.html"><small>下一领域 →</small><b>💡 创新方法</b></a></div></nav>
+</main>
+<div class="footer">思维模型百科 · 个人学习速查手册 · 生成于 2026-09-15</div>
+<script>
+(function(){
+  var tabs=document.querySelectorAll('.tab-btn');
+  if(!tabs.length)return;
+  function act(id,scroll){
+    tabs.forEach(function(b){b.classList.toggle('active',b.dataset.tab===id);});
+    var panels=document.querySelectorAll('.tab-panel');
+    panels.forEach(function(p){p.classList.toggle('active',p.id===id);});
+    if(scroll!==false){
+      var t=document.querySelector('.tabs');
+      var y=t.getBoundingClientRect().top+window.pageYOffset-84;
+      window.scrollTo({top:y,behavior:'smooth'});
+    }
+  }
+  tabs.forEach(function(b){
+    b.addEventListener('click',function(){
+      act(b.dataset.tab);
+      history.replaceState(null,'','#'+b.dataset.tab);
+    });
+  });
+  var h=location.hash?location.hash.slice(1):'';
+  if(h&&document.getElementById(h)){act(h);}
+  window.addEventListener('hashchange',function(){
+    var hh=location.hash?location.hash.slice(1):'';
+    if(hh&&document.getElementById(hh)){act(hh);}
+  });
+  var filters=document.querySelectorAll('.dsc-filter');
+  filters.forEach(function(f){
+    f.addEventListener('click',function(e){
+      var b=e.target.closest('button');if(!b)return;
+      f.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});
+      b.classList.add('on');
+      var t=b.getAttribute('data-ftag');
+      var panel=f.closest('.tab-panel')||document;
+      panel.querySelectorAll('.dsc-card').forEach(function(c){
+        c.style.display=(!t||c.getAttribute('data-tag')===t)?'':'none';
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

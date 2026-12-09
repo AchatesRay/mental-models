@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 560" font-family="system-ui,'Segoe UI','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="axg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#e11d48"/>
+    </marker>
+  </defs>
+  <rect width="940" height="560" fill="#ffffff"/>
+  <text x="470" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#1e293b">SWOT 分析：先摆证据，再交叉出策略</text>
+
+  <!-- 左侧：内圈 2×2 证据矩阵 -->
+  <line x1="140" y1="105" x2="140" y2="395" stroke="#cbd5e1" stroke-width="1.6" marker-start="url(#axg)" marker-end="url(#axg)"/>
+  <text x="130" y="190" text-anchor="end" font-size="11.5" font-weight="700" fill="#334155">内部 · 可控</text>
+  <text x="130" y="350" text-anchor="end" font-size="11.5" fill="#64748b">外部 · 不可控</text>
+  <text x="245" y="86" text-anchor="middle" font-size="11" fill="#64748b">有利</text>
+  <text x="425" y="86" text-anchor="middle" font-size="11" fill="#64748b">不利</text>
+
+  <rect x="160" y="95" width="170" height="150" rx="12" fill="#ffe4e6" stroke="#fecdd3" stroke-width="1.5"/>
+  <text x="180" y="121" font-size="13" font-weight="700" fill="#9f1239">S 优势 Strengths</text>
+  <text x="180" y="149" font-size="11" fill="#475569">本地常驻工程师 12 人</text>
+  <text x="180" y="171" font-size="11" fill="#475569">同行业案例 20 个</text>
+
+  <rect x="340" y="95" width="170" height="150" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="360" y="121" font-size="13" font-weight="700" fill="#334155">W 劣势 Weaknesses</text>
+  <text x="360" y="149" font-size="11" fill="#475569">品牌弱于对手 A</text>
+  <text x="360" y="171" font-size="11" fill="#475569">缺本地高层关系</text>
+
+  <rect x="160" y="255" width="170" height="150" rx="12" fill="#ffe4e6" stroke="#fecdd3" stroke-width="1.5"/>
+  <text x="180" y="281" font-size="13" font-weight="700" fill="#9f1239">O 机会 Opportunity</text>
+  <text x="180" y="309" font-size="11" fill="#475569">新任 CIO 重服务</text>
+  <text x="180" y="331" font-size="11" fill="#475569">评标服务分占 30%</text>
+
+  <rect x="340" y="255" width="170" height="150" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="360" y="281" font-size="13" font-weight="700" fill="#334155">T 威胁 Threats</text>
+  <text x="360" y="309" font-size="11" fill="#475569">对手 A 合作满 5 年</text>
+  <text x="360" y="331" font-size="11" fill="#475569">评委或存老关系</text>
+
+  <text x="335" y="428" text-anchor="middle" font-size="10.5" fill="#64748b">可控性测试：这条能靠自身行动改变吗？</text>
+
+  <!-- 中间：证据→策略推导箭头 -->
+  <text x="553" y="230" text-anchor="middle" font-size="12" font-weight="700" fill="#e11d48">TOWS 交叉</text>
+  <line x1="516" y1="248" x2="590" y2="248" stroke="#e11d48" stroke-width="3" marker-end="url(#arw)"/>
+  <text x="553" y="274" text-anchor="middle" font-size="10.5" fill="#64748b">证据 → 策略</text>
+
+  <!-- 右侧：外圈 TOWS 交叉策略格 -->
+  <text x="680" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">× 机会 O</text>
+  <text x="840" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">× 威胁 T</text>
+  <text x="598" y="197" text-anchor="end" font-size="12" font-weight="700" fill="#334155">优势 S</text>
+  <text x="598" y="337" text-anchor="end" font-size="12" font-weight="700" fill="#334155">劣势 W</text>
+
+  <rect x="605" y="125" width="150" height="130" rx="10" fill="#e11d48"/>
+  <text x="680" y="152" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">SO 进攻</text>
+  <text x="680" y="172" text-anchor="middle" font-size="10.5" fill="#fecdd3">用优势抓机会</text>
+  <text x="680" y="196" text-anchor="middle" font-size="11" fill="#ffe4e6">主打本地服务+案例</text>
+  <text x="680" y="216" text-anchor="middle" font-size="11" fill="#ffe4e6">响应承诺到分钟</text>
+
+  <rect x="765" y="125" width="150" height="130" rx="10" fill="#ffffff" stroke="#fecdd3" stroke-width="1.6"/>
+  <text x="840" y="152" text-anchor="middle" font-size="13.5" font-weight="700" fill="#9f1239">ST 防御</text>
+  <text x="840" y="172" text-anchor="middle" font-size="10.5" fill="#64748b">以优势挡威胁</text>
+  <text x="840" y="196" text-anchor="middle" font-size="11" fill="#475569">不拼品牌拼案例</text>
+  <text x="840" y="216" text-anchor="middle" font-size="11" fill="#475569">对标打远程短板</text>
+
+  <rect x="605" y="265" width="150" height="130" rx="10" fill="#ffffff" stroke="#fecdd3" stroke-width="1.6"/>
+  <text x="680" y="292" text-anchor="middle" font-size="13.5" font-weight="700" fill="#9f1239">WO 补强</text>
+  <text x="680" y="312" text-anchor="middle" font-size="10.5" fill="#64748b">为抓机会补短板</text>
+  <text x="680" y="336" text-anchor="middle" font-size="11" fill="#475569">拉本地伙伴联名</text>
+  <text x="680" y="356" text-anchor="middle" font-size="11" fill="#475569">补服务背书</text>
+
+  <rect x="765" y="265" width="150" height="130" rx="10" fill="#ffffff" stroke="#fecdd3" stroke-width="1.6"/>
+  <text x="840" y="292" text-anchor="middle" font-size="13.5" font-weight="700" fill="#9f1239">WT 回避</text>
+  <text x="840" y="312" text-anchor="middle" font-size="10.5" fill="#64748b">双重不利时收缩</text>
+  <text x="840" y="336" text-anchor="middle" font-size="11" fill="#475569">不攻击老供应商</text>
+  <text x="840" y="356" text-anchor="middle" font-size="11" fill="#475569">避开正面交锋</text>
+
+  <text x="760" y="418" text-anchor="middle" font-size="10.5" fill="#64748b">每条策略标注组合来源，防止与证据脱节</text>
+
+  <!-- 底部：证据化书写示例 -->
+  <rect x="140" y="448" width="660" height="54" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="162" y="471" font-size="11" fill="#475569">证据化书写：优势 / 劣势 / 机会 / 威胁：____（依据：____）</text>
+  <text x="162" y="492" font-size="11" fill="#64748b">例：S 本地服务团队（依据：常驻工程师 12 人，对手 A 远程支持）</text>
+
+  <text x="470" y="535" text-anchor="middle" font-size="12.5" fill="#475569">心法：清单只是证据仓，策略长在两两交叉处；没有依据的条目，不配进矩阵。</text>
+</svg>

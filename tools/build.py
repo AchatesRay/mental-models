@@ -2,7 +2,7 @@
 """静态构建入口：data/ → dist/。页面骨架见 layout.py，页面视图见 views.py。
 
 产出：首页（报头 + 今日模型 + 图谱 + 领域分栏 + 人物）、/m/<slug>/ 条目页、/p/<slug>/ 人物页、/p/ 人物索引、
-404 页、graph.json、robots；设置 MM_SITE 时额外生成 canonical 与 sitemap。
+404 页、graph.json、robots；另把 思维模型百科 的 html 与 assets 复制到 dist/baike/；设置 MM_SITE 时额外生成 canonical 与 sitemap。
 数据：data/models/*.json（条目）、data/people/*.json（人物，可缺：缺了就只显示名字不链接）、
 data/links/*.json（出处链接，键为 "<slug>#<序号>"，可缺：缺了就给一个搜索链接）。
 引用不存在的条目 → 红链（虚线节点），并进入首页待写清单与图谱幽灵节点。
@@ -60,6 +60,13 @@ def main():
     if DIST.exists():
         shutil.rmtree(DIST)
     shutil.copytree(STATIC, DIST)
+
+    baike = ROOT / '思维模型百科'
+    if not (baike / 'html' / 'index.html').is_file():
+        sys.exit('缺少 思维模型百科/html/index.html，无法构建百科子站入口')
+    (DIST / 'baike').mkdir()
+    shutil.copytree(baike / 'html', DIST / 'baike' / 'html')
+    shutil.copytree(baike / 'assets', DIST / 'baike' / 'assets')
 
     for s, d in models.items():
         out = DIST / 'm' / s

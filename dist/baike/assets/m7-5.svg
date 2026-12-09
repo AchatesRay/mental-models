@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" font-family="system-ui,'Segoe UI','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c026d3"/>
+    </marker>
+  </defs>
+  <rect width="960" height="500" fill="#ffffff"/>
+  <text x="480" y="32" text-anchor="middle" font-size="18" font-weight="700" fill="#1e293b">TRIZ 矛盾消解流程：先定矛盾类型，再选工具</text>
+  <text x="40" y="58" font-size="13" font-weight="700" fill="#c026d3">分支一 · 技术矛盾（两个参数打架）</text>
+  <rect x="40" y="70" width="270" height="162" rx="12" fill="#ffffff" stroke="#f5d0fe" stroke-width="1.8"/>
+  <text x="175" y="100" text-anchor="middle" font-size="15.5" font-weight="700" fill="#86198f">① 形式化技术矛盾</text>
+  <text x="175" y="120" text-anchor="middle" font-size="10.5" fill="#64748b">改善参数 A，恶化参数 B</text>
+  <rect x="54" y="134" width="242" height="62" rx="8" fill="#fae8ff" stroke="#f5d0fe"/>
+  <text x="175" y="156" text-anchor="middle" font-size="11" fill="#701a75">例：检测更全（A 改善）</text>
+  <text x="175" y="174" text-anchor="middle" font-size="11" fill="#701a75">告警更多（B 恶化）</text>
+  <line x1="316" y1="151" x2="340" y2="151" stroke="#c026d3" stroke-width="2.5" marker-end="url(#arw)"/>
+  <rect x="345" y="70" width="270" height="162" rx="12" fill="#ffffff" stroke="#f5d0fe" stroke-width="1.8"/>
+  <text x="480" y="100" text-anchor="middle" font-size="15.5" font-weight="700" fill="#86198f">② 查矛盾矩阵</text>
+  <text x="480" y="120" text-anchor="middle" font-size="10.5" fill="#64748b">39 参数交叉定位查格</text>
+  <rect x="359" y="134" width="242" height="62" rx="8" fill="#fae8ff" stroke="#f5d0fe"/>
+  <text x="480" y="156" text-anchor="middle" font-size="11" fill="#701a75">交叉格给出 3—5 条</text>
+  <text x="480" y="174" text-anchor="middle" font-size="11" fill="#701a75">候选发明原理（导航）</text>
+  <line x1="621" y1="151" x2="645" y2="151" stroke="#c026d3" stroke-width="2.5" marker-end="url(#arw)"/>
+  <rect x="650" y="70" width="270" height="162" rx="12" fill="#ffffff" stroke="#f5d0fe" stroke-width="1.8"/>
+  <text x="785" y="100" text-anchor="middle" font-size="15.5" font-weight="700" fill="#86198f">③ 选原理并翻译</text>
+  <text x="785" y="120" text-anchor="middle" font-size="10.5" fill="#64748b">优先消化高频原理</text>
+  <rect x="664" y="134" width="242" height="62" rx="8" fill="#fae8ff" stroke="#f5d0fe"/>
+  <text x="785" y="156" text-anchor="middle" font-size="11" fill="#701a75">中介物 · 预先作用 · 动态化</text>
+  <text x="785" y="174" text-anchor="middle" font-size="11" fill="#701a75">翻译回方案语言，不讲编号</text>
+  <text x="40" y="262" font-size="13" font-weight="700" fill="#c026d3">分支二 · 物理矛盾（同一对象既要又要）</text>
+  <rect x="40" y="274" width="270" height="162" rx="12" fill="#ffffff" stroke="#f5d0fe" stroke-width="1.8"/>
+  <text x="175" y="304" text-anchor="middle" font-size="15.5" font-weight="700" fill="#86198f">④ 形式化物理矛盾</text>
+  <text x="175" y="324" text-anchor="middle" font-size="10.5" fill="#64748b">同一对象既要 X 又要非 X</text>
+  <rect x="54" y="338" width="242" height="62" rx="8" fill="#fae8ff" stroke="#f5d0fe"/>
+  <text x="175" y="360" text-anchor="middle" font-size="11" fill="#701a75">例：方案既要全面（全）</text>
+  <text x="175" y="378" text-anchor="middle" font-size="11" fill="#701a75">又要薄（一册控页数）</text>
+  <line x1="316" y1="355" x2="340" y2="355" stroke="#c026d3" stroke-width="2.5" marker-end="url(#arw)"/>
+  <rect x="345" y="274" width="270" height="162" rx="12" fill="#ffffff" stroke="#f5d0fe" stroke-width="1.8"/>
+  <text x="480" y="304" text-anchor="middle" font-size="15.5" font-weight="700" fill="#86198f">⑤ 选分离原理</text>
+  <text x="480" y="324" text-anchor="middle" font-size="10.5" fill="#64748b">三问：同时？同地？同条件？</text>
+  <rect x="359" y="338" width="242" height="62" rx="8" fill="#fae8ff" stroke="#f5d0fe"/>
+  <text x="480" y="360" text-anchor="middle" font-size="11" fill="#701a75">时间分离 / 空间分离</text>
+  <text x="480" y="378" text-anchor="middle" font-size="11" fill="#701a75">条件分离 / 系统级分离</text>
+  <line x1="621" y1="355" x2="645" y2="355" stroke="#c026d3" stroke-width="2.5" marker-end="url(#arw)"/>
+  <rect x="650" y="274" width="270" height="162" rx="12" fill="#ffffff" stroke="#f5d0fe" stroke-width="1.8"/>
+  <text x="785" y="304" text-anchor="middle" font-size="15.5" font-weight="700" fill="#86198f">⑥ 翻译回方案</text>
+  <text x="785" y="324" text-anchor="middle" font-size="10.5" fill="#64748b">让对立要求不再互斥</text>
+  <rect x="664" y="338" width="242" height="62" rx="8" fill="#fae8ff" stroke="#f5d0fe"/>
+  <text x="785" y="360" text-anchor="middle" font-size="11" fill="#701a75">正文薄、附件全</text>
+  <text x="785" y="378" text-anchor="middle" font-size="11" fill="#701a75">＝ 空间分离（消解）</text>
+  <text x="480" y="470" text-anchor="middle" font-size="12" fill="#475569">参数打架查矩阵，同物相反用分离；折衷是穷尽分离后的最后手段，不是默认动作。</text>
+</svg>

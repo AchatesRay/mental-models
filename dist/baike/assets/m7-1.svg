@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 560" font-family="system-ui,'Segoe UI','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c026d3"/>
+    </marker>
+  </defs>
+  <rect width="940" height="560" fill="#ffffff"/>
+  <text x="470" y="36" text-anchor="middle" font-size="19" font-weight="700" fill="#1e293b">设计思维：双钻模型</text>
+  <text x="470" y="60" text-anchor="middle" font-size="12" fill="#64748b">先发散、后收敛：问题空间与方案空间各钻一颗</text>
+  <text x="270" y="108" text-anchor="middle" font-size="15" font-weight="700" fill="#86198f">第一颗钻 · 发现问题</text>
+  <text x="270" y="128" text-anchor="middle" font-size="11" fill="#64748b">问题空间：真实需求到底是什么</text>
+  <text x="700" y="108" text-anchor="middle" font-size="15" font-weight="700" fill="#86198f">第二颗钻 · 解决创意</text>
+  <text x="700" y="128" text-anchor="middle" font-size="11" fill="#64748b">方案空间：哪种做法真正有效</text>
+  <polygon points="120,310 270,180 270,440" fill="#fae8ff" stroke="#f5d0fe" stroke-width="1.5"/>
+  <polygon points="270,180 420,310 270,440" fill="#f5d0fe" stroke="#c026d3" stroke-width="1.5"/>
+  <polygon points="550,310 700,180 700,440" fill="#fae8ff" stroke="#f5d0fe" stroke-width="1.5"/>
+  <polygon points="700,180 850,310 700,440" fill="#f5d0fe" stroke="#c026d3" stroke-width="1.5"/>
+  <line x1="434" y1="310" x2="536" y2="310" stroke="#c026d3" stroke-width="2.5" marker-end="url(#arw)"/>
+  <text x="485" y="296" text-anchor="middle" font-size="11" font-weight="600" fill="#86198f">问题定义 POV</text>
+  <text x="220" y="306" text-anchor="middle" font-size="13" font-weight="700" fill="#701a75">① 共情</text>
+  <text x="220" y="326" text-anchor="middle" font-size="10.5" fill="#64748b">发散 · 走进现场</text>
+  <text x="320" y="306" text-anchor="middle" font-size="13" font-weight="700" fill="#701a75">② 定义</text>
+  <text x="320" y="326" text-anchor="middle" font-size="10.5" fill="#64748b">收敛 · 写好 POV</text>
+  <text x="650" y="306" text-anchor="middle" font-size="13" font-weight="700" fill="#701a75">③ 构思</text>
+  <text x="650" y="326" text-anchor="middle" font-size="10.5" fill="#64748b">发散 · HMW 问句</text>
+  <text x="750" y="298" text-anchor="middle" font-size="13" font-weight="700" fill="#701a75">④ 原型</text>
+  <text x="750" y="318" text-anchor="middle" font-size="13" font-weight="700" fill="#701a75">⑤ 测试</text>
+  <text x="750" y="338" text-anchor="middle" font-size="10.5" fill="#64748b">收敛 · 聚焦最优</text>
+  <rect x="170" y="480" width="600" height="54" rx="12" fill="#fae8ff" stroke="#f5d0fe" stroke-width="1.5"/>
+  <text x="470" y="504" text-anchor="middle" font-size="13.5" font-weight="700" fill="#86198f">用手思考：早失败快失败</text>
+  <text x="470" y="524" text-anchor="middle" font-size="11.5" fill="#86198f">失败在图纸上，而不是工地上</text>
+</svg>

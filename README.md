@@ -36,13 +36,14 @@ tools/layout.py      页面骨架、资源哈希、领域常量与共享渲染�
 tools/views.py       首页、条目页、人物页、人物索引与 404 视图
 static/              style.css、site.js、play.js、drill.js
 static/vendor/       Pele 与 ECharts 本地副本
+思维模型百科/        另一套 15 领域 76 模型手册；html 与 assets 构建时整体打包到 dist/baike/
 deploy/              Nginx 安全头与缓存示例
 requirements.txt     仅生成器需要的第三方依赖
 docs/STYLE.md        文案风格守则
 docs/PEOPLE.md       人物档案 schema 与事实边界
 docs/ARCHITECTURE.md 当前架构、数据流与维护边界
 docs/DEPLOY.md       线上部署、白名单、验收与回滚
-dist/                构建产物（可直接静态托管）
+dist/                构建产物（含百科子站 baike/，可直接静态托管）
 ```
 
 条目页的版式由数据决定：钩子和原理图固定排前两位，其余区块按领域气质排序（心理先看反例，物理与系统先动手，经济与战略先看数据）；有 `play` 字段的条目，可玩演示紧跟原理图。

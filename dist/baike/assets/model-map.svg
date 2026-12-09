@@ -1,0 +1,251 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 1330" font-family="system-ui,'Segoe UI','Microsoft YaHei',sans-serif">
+<rect width="1480" height="1330" fill="#ffffff"/>
+<text x="740" y="46" text-anchor="middle" font-size="24" font-weight="900" fill="#1e293b">思维模型地图 · 15 领域 · 76 模型</text>
+<text x="740" y="74" text-anchor="middle" font-size="13" fill="#64748b">每个模型：七段式详解 + 核心图解 / 对话实录 / 模板工具卡 / 易混淆辨析 / 一页速查卡</text>
+<rect x="30" y="108" width="340" height="210" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="30" y="108" width="340" height="46" rx="14" fill="#6366f1"/>
+<rect x="30" y="131" width="340" height="23" fill="#6366f1"/>
+<text x="46" y="138" font-size="15.5" font-weight="800" fill="#ffffff">🧠 思考与思维</text>
+<text x="356" y="137" font-size="11" fill="#ffffff" opacity=".9" text-anchor="end">5 模型</text>
+<rect x="42" y="166" width="152" height="40" rx="9" fill="#ffffff" stroke="#6366f1" stroke-width="1.3"/>
+<text x="52" y="191" font-size="11" font-weight="600" fill="#334155">1.1 第一性原理</text>
+<rect x="204" y="166" width="152" height="40" rx="9" fill="#ffffff" stroke="#6366f1" stroke-width="1.3"/>
+<text x="214" y="191" font-size="11" font-weight="600" fill="#334155">1.2 六顶思考帽</text>
+<rect x="42" y="214" width="152" height="40" rx="9" fill="#ffffff" stroke="#6366f1" stroke-width="1.3"/>
+<text x="52" y="239" font-size="11" font-weight="600" fill="#334155">1.3 金字塔原理</text>
+<rect x="204" y="214" width="152" height="40" rx="9" fill="#ffffff" stroke="#6366f1" stroke-width="1.3"/>
+<text x="214" y="239" font-size="11" font-weight="600" fill="#334155">1.4 5W2H 分析法</text>
+<rect x="42" y="262" width="152" height="40" rx="9" fill="#ffffff" stroke="#6366f1" stroke-width="1.3"/>
+<text x="52" y="287" font-size="11" font-weight="600" fill="#334155">1.5 第二序思维</text>
+<rect x="396" y="108" width="340" height="210" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="396" y="108" width="340" height="46" rx="14" fill="#0284c7"/>
+<rect x="396" y="131" width="340" height="23" fill="#0284c7"/>
+<text x="412" y="138" font-size="15.5" font-weight="800" fill="#ffffff">💬 沟通表达</text>
+<text x="722" y="137" font-size="11" fill="#ffffff" opacity=".9" text-anchor="end">5 模型</text>
+<rect x="408" y="166" width="152" height="40" rx="9" fill="#ffffff" stroke="#0284c7" stroke-width="1.3"/>
+<text x="418" y="191" font-size="11" font-weight="600" fill="#334155">2.1 SCQA 叙事框架</text>
+<rect x="570" y="166" width="152" height="40" rx="9" fill="#ffffff" stroke="#0284c7" stroke-width="1.3"/>
+<text x="580" y="191" font-size="11" font-weight="600" fill="#334155">2.2 乔哈里视窗</text>
+<rect x="408" y="214" width="152" height="40" rx="9" fill="#ffffff" stroke="#0284c7" stroke-width="1.3"/>
+<text x="418" y="239" font-size="11" font-weight="600" fill="#334155">2.3 非暴力沟通</text>
+<rect x="570" y="214" width="152" height="40" rx="9" fill="#ffffff" stroke="#0284c7" stroke-width="1.3"/>
+<text x="580" y="239" font-size="11" font-weight="600" fill="#334155">2.4 3F 倾听法</text>
+<rect x="408" y="262" width="152" height="40" rx="9" fill="#ffffff" stroke="#0284c7" stroke-width="1.3"/>
+<text x="418" y="287" font-size="11" font-weight="600" fill="#334155">2.5 PREP 结构化…</text>
+<rect x="762" y="108" width="340" height="210" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="762" y="108" width="340" height="46" rx="14" fill="#7c3aed"/>
+<rect x="762" y="131" width="340" height="23" fill="#7c3aed"/>
+<text x="778" y="138" font-size="15.5" font-weight="800" fill="#ffffff">⚖️ 决策判断</text>
+<text x="1088" y="137" font-size="11" fill="#ffffff" opacity=".9" text-anchor="end">5 模型</text>
+<rect x="774" y="166" width="152" height="40" rx="9" fill="#ffffff" stroke="#7c3aed" stroke-width="1.3"/>
+<text x="784" y="191" font-size="11" font-weight="600" fill="#334155">3.1 加权决策矩阵</text>
+<rect x="936" y="166" width="152" height="40" rx="9" fill="#ffffff" stroke="#7c3aed" stroke-width="1.3"/>
+<text x="946" y="191" font-size="11" font-weight="600" fill="#334155">3.2 10/10/10…</text>
+<rect x="774" y="214" width="152" height="40" rx="9" fill="#ffffff" stroke="#7c3aed" stroke-width="1.3"/>
+<text x="784" y="239" font-size="11" font-weight="600" fill="#334155">3.3 事前验尸法</text>
+<rect x="936" y="214" width="152" height="40" rx="9" fill="#ffffff" stroke="#7c3aed" stroke-width="1.3"/>
+<text x="946" y="239" font-size="11" font-weight="600" fill="#334155">3.4 双向门决策</text>
+<rect x="774" y="262" width="152" height="40" rx="9" fill="#ffffff" stroke="#7c3aed" stroke-width="1.3"/>
+<text x="784" y="287" font-size="11" font-weight="600" fill="#334155">3.5 决策树与期望值</text>
+<rect x="1128" y="108" width="340" height="210" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="1128" y="108" width="340" height="46" rx="14" fill="#059669"/>
+<rect x="1128" y="131" width="340" height="23" fill="#059669"/>
+<text x="1144" y="138" font-size="15.5" font-weight="800" fill="#ffffff">📚 学习成长</text>
+<text x="1454" y="137" font-size="11" fill="#ffffff" opacity=".9" text-anchor="end">5 模型</text>
+<rect x="1140" y="166" width="152" height="40" rx="9" fill="#ffffff" stroke="#059669" stroke-width="1.3"/>
+<text x="1150" y="191" font-size="11" font-weight="600" fill="#334155">4.1 费曼技巧</text>
+<rect x="1302" y="166" width="152" height="40" rx="9" fill="#ffffff" stroke="#059669" stroke-width="1.3"/>
+<text x="1312" y="191" font-size="11" font-weight="600" fill="#334155">4.2 刻意练习</text>
+<rect x="1140" y="214" width="152" height="40" rx="9" fill="#ffffff" stroke="#059669" stroke-width="1.3"/>
+<text x="1150" y="239" font-size="11" font-weight="600" fill="#334155">4.3 间隔重复</text>
+<rect x="1302" y="214" width="152" height="40" rx="9" fill="#ffffff" stroke="#059669" stroke-width="1.3"/>
+<text x="1312" y="239" font-size="11" font-weight="600" fill="#334155">4.4 学习金字塔</text>
+<rect x="1140" y="262" width="152" height="40" rx="9" fill="#ffffff" stroke="#059669" stroke-width="1.3"/>
+<text x="1150" y="287" font-size="11" font-weight="600" fill="#334155">4.5 库伯经验学习圈</text>
+<rect x="30" y="344" width="340" height="210" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="30" y="344" width="340" height="46" rx="14" fill="#d97706"/>
+<rect x="30" y="367" width="340" height="23" fill="#d97706"/>
+<text x="46" y="374" font-size="15.5" font-weight="800" fill="#ffffff">⏱️ 时间与效率</text>
+<text x="356" y="373" font-size="11" fill="#ffffff" opacity=".9" text-anchor="end">5 模型</text>
+<rect x="42" y="402" width="152" height="40" rx="9" fill="#ffffff" stroke="#d97706" stroke-width="1.3"/>
+<text x="52" y="427" font-size="11" font-weight="600" fill="#334155">5.1 艾森豪威尔矩阵</text>
+<rect x="204" y="402" width="152" height="40" rx="9" fill="#ffffff" stroke="#d97706" stroke-width="1.3"/>
+<text x="214" y="427" font-size="11" font-weight="600" fill="#334155">5.2 番茄工作法</text>
+<rect x="42" y="450" width="152" height="40" rx="9" fill="#ffffff" stroke="#d97706" stroke-width="1.3"/>
+<text x="52" y="475" font-size="11" font-weight="600" fill="#334155">5.3 时间块工作法</text>
+<rect x="204" y="450" width="152" height="40" rx="9" fill="#ffffff" stroke="#d97706" stroke-width="1.3"/>
+<text x="214" y="475" font-size="11" font-weight="600" fill="#334155">5.4 深度工作</text>
+<rect x="42" y="498" width="152" height="40" rx="9" fill="#ffffff" stroke="#d97706" stroke-width="1.3"/>
+<text x="52" y="523" font-size="11" font-weight="600" fill="#334155">5.5 GTD 工作法</text>
+<rect x="396" y="344" width="340" height="210" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="396" y="344" width="340" height="46" rx="14" fill="#e11d48"/>
+<rect x="396" y="367" width="340" height="23" fill="#e11d48"/>
+<text x="412" y="374" font-size="15.5" font-weight="800" fill="#ffffff">🎯 目标与管理</text>
+<text x="722" y="373" font-size="11" fill="#ffffff" opacity=".9" text-anchor="end">5 模型</text>
+<rect x="408" y="402" width="152" height="40" rx="9" fill="#ffffff" stroke="#e11d48" stroke-width="1.3"/>
+<text x="418" y="427" font-size="11" font-weight="600" fill="#334155">6.1 SMART 原则</text>
+<rect x="570" y="402" width="152" height="40" rx="9" fill="#ffffff" stroke="#e11d48" stroke-width="1.3"/>
+<text x="580" y="427" font-size="11" font-weight="600" fill="#334155">6.2 OKR 目标与关…</text>
+<rect x="408" y="450" width="152" height="40" rx="9" fill="#ffffff" stroke="#e11d48" stroke-width="1.3"/>
+<text x="418" y="475" font-size="11" font-weight="600" fill="#334155">6.3 PDCA 循环</text>
+<rect x="570" y="450" width="152" height="40" rx="9" fill="#ffffff" stroke="#e11d48" stroke-width="1.3"/>
+<text x="580" y="475" font-size="11" font-weight="600" fill="#334155">6.4 SWOT 分析</text>
+<rect x="408" y="498" width="152" height="40" rx="9" fill="#ffffff" stroke="#e11d48" stroke-width="1.3"/>
+<text x="418" y="523" font-size="11" font-weight="600" fill="#334155">6.5 情境领导模型</text>
+<rect x="762" y="344" width="340" height="210" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="762" y="344" width="340" height="46" rx="14" fill="#c026d3"/>
+<rect x="762" y="367" width="340" height="23" fill="#c026d3"/>
+<text x="778" y="374" font-size="15.5" font-weight="800" fill="#ffffff">💡 创新方法</text>
+<text x="1088" y="373" font-size="11" fill="#ffffff" opacity=".9" text-anchor="end">5 模型</text>
+<rect x="774" y="402" width="152" height="40" rx="9" fill="#ffffff" stroke="#c026d3" stroke-width="1.3"/>
+<text x="784" y="427" font-size="11" font-weight="600" fill="#334155">7.1 设计思维</text>
+<rect x="936" y="402" width="152" height="40" rx="9" fill="#ffffff" stroke="#c026d3" stroke-width="1.3"/>
+<text x="946" y="427" font-size="11" font-weight="600" fill="#334155">7.2 SCAMPER …</text>
+<rect x="774" y="450" width="152" height="40" rx="9" fill="#ffffff" stroke="#c026d3" stroke-width="1.3"/>
+<text x="784" y="475" font-size="11" font-weight="600" fill="#334155">7.3 头脑风暴法</text>
+<rect x="936" y="450" width="152" height="40" rx="9" fill="#ffffff" stroke="#c026d3" stroke-width="1.3"/>
+<text x="946" y="475" font-size="11" font-weight="600" fill="#334155">7.4 逆向思维</text>
+<rect x="774" y="498" width="152" height="40" rx="9" fill="#ffffff" stroke="#c026d3" stroke-width="1.3"/>
+<text x="784" y="523" font-size="11" font-weight="600" fill="#334155">7.5 TRIZ 发明问…</text>
+<rect x="1128" y="344" width="340" height="210" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="1128" y="344" width="340" height="46" rx="14" fill="#0d9488"/>
+<rect x="1128" y="367" width="340" height="23" fill="#0d9488"/>
+<text x="1144" y="374" font-size="15.5" font-weight="800" fill="#ffffff">🌱 心理认知</text>
+<text x="1454" y="373" font-size="11" fill="#ffffff" opacity=".9" text-anchor="end">5 模型</text>
+<rect x="1140" y="402" width="152" height="40" rx="9" fill="#ffffff" stroke="#0d9488" stroke-width="1.3"/>
+<text x="1150" y="427" font-size="11" font-weight="600" fill="#334155">8.1 马斯洛需求层次</text>
+<rect x="1302" y="402" width="152" height="40" rx="9" fill="#ffffff" stroke="#0d9488" stroke-width="1.3"/>
+<text x="1312" y="427" font-size="11" font-weight="600" fill="#334155">8.2 核心认知偏差</text>
+<rect x="1140" y="450" width="152" height="40" rx="9" fill="#ffffff" stroke="#0d9488" stroke-width="1.3"/>
+<text x="1150" y="475" font-size="11" font-weight="600" fill="#334155">8.3 成长型思维</text>
+<rect x="1302" y="450" width="152" height="40" rx="9" fill="#ffffff" stroke="#0d9488" stroke-width="1.3"/>
+<text x="1312" y="475" font-size="11" font-weight="600" fill="#334155">8.4 心流理论</text>
+<rect x="1140" y="498" width="152" height="40" rx="9" fill="#ffffff" stroke="#0d9488" stroke-width="1.3"/>
+<text x="1150" y="523" font-size="11" font-weight="600" fill="#334155">8.5 峰终定律</text>
+<rect x="30" y="580" width="340" height="210" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="30" y="580" width="340" height="46" rx="14" fill="#dc2626"/>
+<rect x="30" y="603" width="340" height="23" fill="#dc2626"/>
+<text x="46" y="610" font-size="15.5" font-weight="800" fill="#ffffff">🎭 影响力与说服</text>
+<text x="356" y="609" font-size="11" fill="#ffffff" opacity=".9" text-anchor="end">5 模型</text>
+<rect x="42" y="638" width="152" height="40" rx="9" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/>
+<text x="52" y="663" font-size="11" font-weight="600" fill="#334155">9.1 西奥迪尼影响力六…</text>
+<rect x="204" y="638" width="152" height="40" rx="9" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/>
+<text x="214" y="663" font-size="11" font-weight="600" fill="#334155">9.2 登门槛效应</text>
+<rect x="42" y="686" width="152" height="40" rx="9" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/>
+<text x="52" y="711" font-size="11" font-weight="600" fill="#334155">9.3 留面子效应</text>
+<rect x="204" y="686" width="152" height="40" rx="9" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/>
+<text x="214" y="711" font-size="11" font-weight="600" fill="#334155">9.4 框架效应</text>
+<rect x="42" y="734" width="152" height="40" rx="9" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/>
+<text x="52" y="759" font-size="11" font-weight="600" fill="#334155">9.5 故事化说服</text>
+<rect x="396" y="580" width="340" height="210" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="396" y="580" width="340" height="46" rx="14" fill="#475569"/>
+<rect x="396" y="603" width="340" height="23" fill="#475569"/>
+<text x="412" y="610" font-size="15.5" font-weight="800" fill="#ffffff">🔍 信息甄别与批判性思维</text>
+<text x="722" y="609" font-size="11" fill="#ffffff" opacity=".9" text-anchor="end">5 模型</text>
+<rect x="408" y="638" width="152" height="40" rx="9" fill="#ffffff" stroke="#475569" stroke-width="1.3"/>
+<text x="418" y="663" font-size="11" font-weight="600" fill="#334155">10.1 图尔敏论证模型</text>
+<rect x="570" y="638" width="152" height="40" rx="9" fill="#ffffff" stroke="#475569" stroke-width="1.3"/>
+<text x="580" y="663" font-size="11" font-weight="600" fill="#334155">10.2 常见逻辑谬误</text>
+<rect x="408" y="686" width="152" height="40" rx="9" fill="#ffffff" stroke="#475569" stroke-width="1.3"/>
+<text x="418" y="711" font-size="11" font-weight="600" fill="#334155">10.3 证据金字塔</text>
+<rect x="570" y="686" width="152" height="40" rx="9" fill="#ffffff" stroke="#475569" stroke-width="1.3"/>
+<text x="580" y="711" font-size="11" font-weight="600" fill="#334155">10.4 横向阅读法</text>
+<rect x="408" y="734" width="152" height="40" rx="9" fill="#ffffff" stroke="#475569" stroke-width="1.3"/>
+<text x="418" y="759" font-size="11" font-weight="600" fill="#334155">10.5 CRAAP 信…</text>
+<rect x="762" y="580" width="340" height="210" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="762" y="580" width="340" height="46" rx="14" fill="#db2777"/>
+<rect x="762" y="603" width="340" height="23" fill="#db2777"/>
+<text x="778" y="610" font-size="15.5" font-weight="800" fill="#ffffff">🧘 情绪与压力管理</text>
+<text x="1088" y="609" font-size="11" fill="#ffffff" opacity=".9" text-anchor="end">5 模型</text>
+<rect x="774" y="638" width="152" height="40" rx="9" fill="#ffffff" stroke="#db2777" stroke-width="1.3"/>
+<text x="784" y="663" font-size="11" font-weight="600" fill="#334155">11.1 情绪 ABC …</text>
+<rect x="936" y="638" width="152" height="40" rx="9" fill="#ffffff" stroke="#db2777" stroke-width="1.3"/>
+<text x="946" y="663" font-size="11" font-weight="600" fill="#334155">11.2 认知重评</text>
+<rect x="774" y="686" width="152" height="40" rx="9" fill="#ffffff" stroke="#db2777" stroke-width="1.3"/>
+<text x="784" y="711" font-size="11" font-weight="600" fill="#334155">11.3 应对双路径模型</text>
+<rect x="936" y="686" width="152" height="40" rx="9" fill="#ffffff" stroke="#db2777" stroke-width="1.3"/>
+<text x="946" y="711" font-size="11" font-weight="600" fill="#334155">11.4 心理韧性 4C…</text>
+<rect x="774" y="734" width="152" height="40" rx="9" fill="#ffffff" stroke="#db2777" stroke-width="1.3"/>
+<text x="784" y="759" font-size="11" font-weight="600" fill="#334155">11.5 自我关怀</text>
+<rect x="1128" y="580" width="340" height="210" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="1128" y="580" width="340" height="46" rx="14" fill="#2563eb"/>
+<rect x="1128" y="603" width="340" height="23" fill="#2563eb"/>
+<text x="1144" y="610" font-size="15.5" font-weight="800" fill="#ffffff">🔄 系统思考</text>
+<text x="1454" y="609" font-size="11" fill="#ffffff" opacity=".9" text-anchor="end">5 模型</text>
+<rect x="1140" y="638" width="152" height="40" rx="9" fill="#ffffff" stroke="#2563eb" stroke-width="1.3"/>
+<text x="1150" y="663" font-size="11" font-weight="600" fill="#334155">12.1 增强回路与调节…</text>
+<rect x="1302" y="638" width="152" height="40" rx="9" fill="#ffffff" stroke="#2563eb" stroke-width="1.3"/>
+<text x="1312" y="663" font-size="11" font-weight="600" fill="#334155">12.2 存量与流量</text>
+<rect x="1140" y="686" width="152" height="40" rx="9" fill="#ffffff" stroke="#2563eb" stroke-width="1.3"/>
+<text x="1150" y="711" font-size="11" font-weight="600" fill="#334155">12.3 时间滞延</text>
+<rect x="1302" y="686" width="152" height="40" rx="9" fill="#ffffff" stroke="#2563eb" stroke-width="1.3"/>
+<text x="1312" y="711" font-size="11" font-weight="600" fill="#334155">12.4 系统基模</text>
+<rect x="1140" y="734" width="152" height="40" rx="9" fill="#ffffff" stroke="#2563eb" stroke-width="1.3"/>
+<text x="1150" y="759" font-size="11" font-weight="600" fill="#334155">12.5 杠杆点</text>
+<rect x="30" y="816" width="340" height="210" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="30" y="816" width="340" height="46" rx="14" fill="#ea580c"/>
+<rect x="30" y="839" width="340" height="23" fill="#ea580c"/>
+<text x="46" y="846" font-size="15.5" font-weight="800" fill="#ffffff">👨‍👩‍👧 育儿理念</text>
+<text x="356" y="845" font-size="11" fill="#ffffff" opacity=".9" text-anchor="end">6 模型</text>
+<rect x="42" y="874" width="152" height="40" rx="9" fill="#ffffff" stroke="#ea580c" stroke-width="1.3"/>
+<text x="52" y="899" font-size="11" font-weight="600" fill="#334155">13.1 依恋理论</text>
+<rect x="204" y="874" width="152" height="40" rx="9" fill="#ffffff" stroke="#ea580c" stroke-width="1.3"/>
+<text x="214" y="899" font-size="11" font-weight="600" fill="#334155">13.2 教养方式四类型</text>
+<rect x="42" y="922" width="152" height="40" rx="9" fill="#ffffff" stroke="#ea580c" stroke-width="1.3"/>
+<text x="52" y="947" font-size="11" font-weight="600" fill="#334155">13.3 正面管教</text>
+<rect x="204" y="922" width="152" height="40" rx="9" fill="#ffffff" stroke="#ea580c" stroke-width="1.3"/>
+<text x="214" y="947" font-size="11" font-weight="600" fill="#334155">13.4 PET 父母效…</text>
+<rect x="42" y="970" width="152" height="40" rx="9" fill="#ffffff" stroke="#ea580c" stroke-width="1.3"/>
+<text x="52" y="995" font-size="11" font-weight="600" fill="#334155">13.5 自我决定理论</text>
+<rect x="204" y="970" width="152" height="40" rx="9" fill="#ffffff" stroke="#ea580c" stroke-width="1.3"/>
+<text x="214" y="995" font-size="11" font-weight="600" fill="#334155">13.6 蒙台梭利教育法</text>
+<rect x="396" y="816" width="340" height="210" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="396" y="816" width="340" height="46" rx="14" fill="#0891b2"/>
+<rect x="396" y="839" width="340" height="23" fill="#0891b2"/>
+<text x="412" y="846" font-size="15.5" font-weight="800" fill="#ffffff">❓ 学会提问</text>
+<text x="722" y="845" font-size="11" fill="#ffffff" opacity=".9" text-anchor="end">5 模型</text>
+<rect x="408" y="874" width="152" height="40" rx="9" fill="#ffffff" stroke="#0891b2" stroke-width="1.3"/>
+<text x="418" y="899" font-size="11" font-weight="600" fill="#334155">14.1 苏格拉底提问法</text>
+<rect x="570" y="874" width="152" height="40" rx="9" fill="#ffffff" stroke="#0891b2" stroke-width="1.3"/>
+<text x="580" y="899" font-size="11" font-weight="600" fill="#334155">14.2 批判性提问清单</text>
+<rect x="408" y="922" width="152" height="40" rx="9" fill="#ffffff" stroke="#0891b2" stroke-width="1.3"/>
+<text x="418" y="947" font-size="11" font-weight="600" fill="#334155">14.3 开放式与封闭式…</text>
+<rect x="570" y="922" width="152" height="40" rx="9" fill="#ffffff" stroke="#0891b2" stroke-width="1.3"/>
+<text x="580" y="947" font-size="11" font-weight="600" fill="#334155">14.4 GROW 教练…</text>
+<rect x="408" y="970" width="152" height="40" rx="9" fill="#ffffff" stroke="#0891b2" stroke-width="1.3"/>
+<text x="418" y="995" font-size="11" font-weight="600" fill="#334155">14.5 提问漏斗</text>
+<rect x="762" y="816" width="340" height="210" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="762" y="816" width="340" height="46" rx="14" fill="#65a30d"/>
+<rect x="762" y="839" width="340" height="23" fill="#65a30d"/>
+<text x="778" y="846" font-size="15.5" font-weight="800" fill="#ffffff">🤝 销售沟通</text>
+<text x="1088" y="845" font-size="11" fill="#ffffff" opacity=".9" text-anchor="end">5 模型</text>
+<rect x="774" y="874" width="152" height="40" rx="9" fill="#ffffff" stroke="#65a30d" stroke-width="1.3"/>
+<text x="784" y="899" font-size="11" font-weight="600" fill="#334155">15.1 SPIN 销售法</text>
+<rect x="936" y="874" width="152" height="40" rx="9" fill="#ffffff" stroke="#65a30d" stroke-width="1.3"/>
+<text x="946" y="899" font-size="11" font-weight="600" fill="#334155">15.2 FABE 话术</text>
+<rect x="774" y="922" width="152" height="40" rx="9" fill="#ffffff" stroke="#65a30d" stroke-width="1.3"/>
+<text x="784" y="947" font-size="11" font-weight="600" fill="#334155">15.3 AIDA 模型</text>
+<rect x="936" y="922" width="152" height="40" rx="9" fill="#ffffff" stroke="#65a30d" stroke-width="1.3"/>
+<text x="946" y="947" font-size="11" font-weight="600" fill="#334155">15.4 信任方程式</text>
+<rect x="774" y="970" width="152" height="40" rx="9" fill="#ffffff" stroke="#65a30d" stroke-width="1.3"/>
+<text x="784" y="995" font-size="11" font-weight="600" fill="#334155">15.5 LAER 异议…</text>
+<rect x="1128" y="816" width="340" height="472" rx="14" fill="#f8fafc" stroke="#c7d2fe" stroke-width="1.5"/>
+<text x="1144" y="846" font-size="15.5" font-weight="800" fill="#312e81">🧭 高频组合路径</text>
+<text x="1144" y="864" font-size="10.5" fill="#64748b">遇到场景，按序取用（编号见各领域卡片）</text>
+<text x="1144" y="892" font-size="12" font-weight="700" fill="#1e293b">🎯 重大决策</text>
+<text x="1154" y="911" font-size="10.5" fill="#475569">3.4 双向门 → 3.1 矩阵 → 1.5 二阶 → 3.3 验尸</text>
+<text x="1144" y="940" font-size="12" font-weight="700" fill="#1e293b">📄 写方案 / 标书</text>
+<text x="1154" y="959" font-size="10.5" fill="#475569">1.4 5W2H → 1.3 金字塔 → 2.1 SCQA → 8.5 峰终</text>
+<text x="1144" y="988" font-size="12" font-weight="700" fill="#1e293b">🗣️ 艰难对话</text>
+<text x="1154" y="1007" font-size="10.5" fill="#475569">2.4 3F 倾听 → 2.3 非暴力沟通 → 11.3 双路径</text>
+<text x="1144" y="1036" font-size="12" font-weight="700" fill="#1e293b">📉 业绩长期低迷</text>
+<text x="1154" y="1055" font-size="10.5" fill="#475569">12.4 基模 → 12.1 回路 → 12.5 杠杆点 → 6.3 PDCA</text>
+<text x="1144" y="1084" font-size="12" font-weight="700" fill="#1e293b">📚 学新技能</text>
+<text x="1154" y="1103" font-size="10.5" fill="#475569">4.2 刻意练习 → 4.1 费曼 → 4.3 间隔重复</text>
+<text x="1144" y="1132" font-size="12" font-weight="700" fill="#1e293b">⏰ 天天救火</text>
+<text x="1154" y="1151" font-size="10.5" fill="#475569">5.1 四象限 → 5.3 时间块 → 5.5 GTD</text>
+<text x="1144" y="1180" font-size="12" font-weight="700" fill="#1e293b">🤝 说服客户</text>
+<text x="1154" y="1199" font-size="10.5" fill="#475569">9.1 六原则 → 9.4 框架 → 9.5 故事 → 15.3 AIDA</text>
+<text x="1144" y="1228" font-size="12" font-weight="700" fill="#1e293b">🔍 信息甄别</text>
+<text x="1154" y="1247" font-size="10.5" fill="#475569">10.4 横向阅读 → 10.1 图尔敏 → 10.2 谬误</text>
+</svg>

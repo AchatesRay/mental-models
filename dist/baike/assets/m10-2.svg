@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 580" font-family="system-ui,'Segoe UI','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="tre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="940" height="580" fill="#ffffff"/>
+  <text x="470" y="38" text-anchor="middle" font-size="19" font-weight="700" fill="#1e293b">常见逻辑谬误族谱：论证断在哪一环？</text>
+  <rect x="370" y="60" width="200" height="46" rx="10" fill="#475569"/>
+  <text x="470" y="89" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">论证的三个薄弱处</text>
+  <path d="M470,106 C470,140 155,132 155,162" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#tre)"/>
+  <path d="M470,106 C470,125 470,145 470,162" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#tre)"/>
+  <path d="M470,106 C470,140 785,132 785,162" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#tre)"/>
+  <rect x="25" y="166" width="260" height="46" rx="9" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="155" y="188" text-anchor="middle" font-size="15" font-weight="700" fill="#334155">前提有问题</text>
+  <text x="155" y="204" text-anchor="middle" font-size="10.5" fill="#64748b">理由站不住脚</text>
+  <rect x="340" y="166" width="260" height="46" rx="9" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="470" y="188" text-anchor="middle" font-size="15" font-weight="700" fill="#334155">推理有问题</text>
+  <text x="470" y="204" text-anchor="middle" font-size="10.5" fill="#64748b">从理由跳不到结论</text>
+  <rect x="655" y="166" width="260" height="46" rx="9" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="785" y="188" text-anchor="middle" font-size="15" font-weight="700" fill="#334155">结论有问题</text>
+  <text x="785" y="204" text-anchor="middle" font-size="10.5" fill="#64748b">情绪替代论证</text>
+  <path d="M155,212 L155,232" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#tre)"/>
+  <path d="M470,212 L470,232" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#tre)"/>
+  <path d="M785,212 L785,232" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#tre)"/>
+  <rect x="25" y="236" width="260" height="78" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="155" y="260" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">① 诉诸权威</text>
+  <text x="155" y="281" text-anchor="middle" font-size="11" fill="#64748b">『头部厂商都在用』</text>
+  <text x="155" y="301" text-anchor="middle" font-size="10.5" fill="#475569">病灶：权威是否领域对口</text>
+  <path d="M155,316 L155,327" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#tre)"/>
+  <rect x="25" y="330" width="260" height="78" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="155" y="354" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">② 轶事证据</text>
+  <text x="155" y="375" text-anchor="middle" font-size="11" fill="#64748b">『某客户上线三年零事故』</text>
+  <text x="155" y="395" text-anchor="middle" font-size="10.5" fill="#475569">病灶：个案无对照基线</text>
+  <rect x="340" y="236" width="260" height="78" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="470" y="260" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">③ 滑坡谬误</text>
+  <text x="470" y="281" text-anchor="middle" font-size="11" fill="#64748b">『不上这套迟早出事』</text>
+  <text x="470" y="301" text-anchor="middle" font-size="10.5" fill="#475569">病灶：因果链默认每步必然</text>
+  <path d="M470,316 L470,327" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#tre)"/>
+  <rect x="340" y="330" width="260" height="78" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="470" y="354" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">④ 虚假两难</text>
+  <text x="470" y="375" text-anchor="middle" font-size="11" fill="#64748b">『要安全还是要效率』</text>
+  <text x="470" y="395" text-anchor="middle" font-size="10.5" fill="#475569">病灶：连续谱压成二选一</text>
+  <path d="M470,410 L470,421" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#tre)"/>
+  <rect x="340" y="424" width="260" height="78" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="470" y="448" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">⑤ 稻草人</text>
+  <text x="470" y="469" text-anchor="middle" font-size="11" fill="#64748b">『建议分期就是反对建设』</text>
+  <text x="470" y="489" text-anchor="middle" font-size="10.5" fill="#475569">病灶：改写对方观点再攻击</text>
+  <rect x="655" y="236" width="260" height="78" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="785" y="260" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">⑥ 诉诸恐惧</text>
+  <text x="785" y="281" text-anchor="middle" font-size="11" fill="#64748b">『攻击者一天打穿全网』</text>
+  <text x="785" y="301" text-anchor="middle" font-size="10.5" fill="#475569">病灶：恐惧替代权衡</text>
+  <text x="470" y="548" text-anchor="middle" font-size="12.5" fill="#475569">先定位断在哪一环，再请对方补上那一环——指出缺口，而非宣判谬误名词</text>
+</svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 660" font-family="system-ui,'Segoe UI','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="axe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/>
+    </marker>
+  </defs>
+  <rect width="940" height="660" fill="#ffffff"/>
+  <text x="470" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#1e293b">正面管教：和善 ‖ 坚定四象限 × 错误目标四级干预</text>
+  <line x1="470" y1="398" x2="470" y2="66" stroke="#cbd5e1" stroke-width="1.6" marker-end="url(#axe)"/>
+  <line x1="170" y1="238" x2="812" y2="238" stroke="#cbd5e1" stroke-width="1.6" marker-end="url(#axe)"/>
+  <text x="470" y="56" text-anchor="middle" font-size="12.5" font-weight="700" fill="#64748b">和善：对情绪 ↑</text>
+  <text x="820" y="243" font-size="12.5" font-weight="700" fill="#64748b">坚定：对规则 →</text>
+  <rect x="155" y="84" width="300" height="138" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="305" y="112" text-anchor="middle" font-size="11.5" fill="#64748b">只有和善 · 坚定不足</text>
+  <text x="305" y="140" text-anchor="middle" font-size="16.5" font-weight="700" fill="#475569">娇纵型（放任）</text>
+  <text x="305" y="164" text-anchor="middle" font-size="11" fill="#64748b">有爱无界：一哭就破例</text>
+  <text x="305" y="182" text-anchor="middle" font-size="11" fill="#64748b">怕冲突、不敢说"不"</text>
+  <rect x="485" y="84" width="300" height="138" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.2"/>
+  <text x="635" y="112" text-anchor="middle" font-size="11.5" font-weight="600" fill="#15803d">和善 ‖ 坚定 · 并行</text>
+  <text x="635" y="142" text-anchor="middle" font-size="17.5" font-weight="800" fill="#166534">正面管教（权威型）</text>
+  <text x="635" y="166" text-anchor="middle" font-size="11" fill="#166534">接得住情绪，也守得住规则</text>
+  <text x="635" y="184" text-anchor="middle" font-size="11" fill="#166534">目标：赢得孩子，不是赢了孩子</text>
+  <rect x="155" y="258" width="300" height="138" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="305" y="286" text-anchor="middle" font-size="11.5" fill="#64748b">既无和善 · 也无坚定</text>
+  <text x="305" y="314" text-anchor="middle" font-size="16.5" font-weight="700" fill="#475569">忽视型</text>
+  <text x="305" y="338" text-anchor="middle" font-size="11" fill="#64748b">人在心不在：日常缺席</text>
+  <text x="305" y="356" text-anchor="middle" font-size="11" fill="#64748b">出事才管，或只剩惩罚</text>
+  <rect x="485" y="258" width="300" height="138" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="635" y="286" text-anchor="middle" font-size="11.5" fill="#64748b">只有坚定 · 和善不足</text>
+  <text x="635" y="314" text-anchor="middle" font-size="16.5" font-weight="700" fill="#475569">专制型（惩罚）</text>
+  <text x="635" y="338" text-anchor="middle" font-size="11" fill="#64748b">吼叫、命令、当众批评</text>
+  <text x="635" y="356" text-anchor="middle" font-size="11" fill="#64748b">后遗症 4R：怨恨·报复·反叛·退缩</text>
+  <line x1="40" y1="424" x2="900" y2="424" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="470" y="450" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">四个错误目标 → 对应干预（不当行为沿此阶梯升级）</text>
+  <rect x="60" y="462" width="150" height="34" rx="8" fill="#ea580c"/>
+  <text x="135" y="484" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">① 求关注</text>
+  <line x1="218" y1="479" x2="238" y2="479" stroke="#ea580c" stroke-width="2.5" marker-end="url(#arw)"/>
+  <rect x="246" y="462" width="644" height="34" rx="8" fill="#ffedd5" stroke="#fed7aa" stroke-width="1.5"/>
+  <text x="264" y="484" font-size="12" fill="#7c2d12">分配真实任务，让他被需要：例会轮值、章节自查清单</text>
+  <rect x="60" y="504" width="150" height="34" rx="8" fill="#ea580c"/>
+  <text x="135" y="526" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">② 争权力</text>
+  <line x1="218" y1="521" x2="238" y2="521" stroke="#ea580c" stroke-width="2.5" marker-end="url(#arw)"/>
+  <rect x="246" y="504" width="644" height="34" rx="8" fill="#ffedd5" stroke="#fed7aa" stroke-width="1.5"/>
+  <text x="264" y="526" font-size="12" fill="#7c2d12">退出争斗，只给有限选择："现在做，还是十分钟后？"</text>
+  <rect x="60" y="546" width="150" height="34" rx="8" fill="#ea580c"/>
+  <text x="135" y="568" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">③ 报复</text>
+  <line x1="218" y1="563" x2="238" y2="563" stroke="#ea580c" stroke-width="2.5" marker-end="url(#arw)"/>
+  <rect x="246" y="546" width="644" height="34" rx="8" fill="#ffedd5" stroke="#fed7aa" stroke-width="1.5"/>
+  <text x="264" y="568" font-size="12" fill="#7c2d12">先修关系再谈事：连接感受、真诚道歉，事情放一放</text>
+  <rect x="60" y="588" width="150" height="34" rx="8" fill="#ea580c"/>
+  <text x="135" y="610" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">④ 自弃</text>
+  <line x1="218" y1="605" x2="238" y2="605" stroke="#ea580c" stroke-width="2.5" marker-end="url(#arw)"/>
+  <rect x="246" y="588" width="644" height="34" rx="8" fill="#ffedd5" stroke="#fed7aa" stroke-width="1.5"/>
+  <text x="264" y="610" font-size="12" fill="#7c2d12">拆小任务并做示范：拆到一小时一块，陪跑第一块</text>
+  <text x="470" y="650" text-anchor="middle" font-size="12" fill="#475569">心法：先连接，再纠正——和善与坚定同句出现："我尊重你的感受，而规则不变。"</text>
+</svg>

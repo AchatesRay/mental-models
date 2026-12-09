@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" font-family="system-ui,'Segoe UI','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="dpar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect width="960" height="600" fill="#ffffff"/>
+  <text x="480" y="36" text-anchor="middle" font-size="19" font-weight="700" fill="#1e293b">刻意练习：把训练钉在学习区边缘</text>
+  <circle cx="300" cy="322" r="180" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <circle cx="300" cy="322" r="124" fill="#d1fae5" stroke="#059669" stroke-width="2.5"/>
+  <circle cx="300" cy="322" r="70" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.8"/>
+  <text x="300" y="170" text-anchor="middle" font-size="13" font-weight="700" fill="#b91c1c">恐慌区</text>
+  <text x="300" y="187" text-anchor="middle" font-size="10.5" fill="#b91c1c">难度过高 · 硬上会崩</text>
+  <text x="300" y="224" text-anchor="middle" font-size="13" font-weight="700" fill="#065f46">学习区</text>
+  <text x="300" y="242" text-anchor="middle" font-size="11" font-weight="600" fill="#065f46">成功率 70-80%：踮脚可及</text>
+  <text x="300" y="316" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">舒适区</text>
+  <text x="300" y="334" text-anchor="middle" font-size="10" fill="#64748b">自动化 · 无增益</text>
+  <line x1="349" y1="371" x2="399" y2="421" stroke="#059669" stroke-width="3.5" marker-end="url(#dpar)"/>
+  <rect x="406" y="389" width="140" height="52" rx="9" fill="#ffffff" stroke="#059669" stroke-width="1.6"/>
+  <text x="418" y="409" font-size="12.5" font-weight="700" fill="#047857">边缘外移</text>
+  <text x="418" y="427" font-size="10.5" fill="#475569">学习区随能力增长外扩</text>
+  <rect x="556" y="84" width="390" height="406" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="751" y="112" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">刻意练习四要素</text>
+  <text x="751" y="130" text-anchor="middle" font-size="10.5" fill="#64748b">有结构地练，而不是更久地练</text>
+  <rect x="572" y="146" width="358" height="74" rx="10" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.5"/>
+  <text x="588" y="170" font-size="13" font-weight="700" fill="#065f46">① 子技能拆解</text>
+  <text x="588" y="189" font-size="10.5" fill="#64748b">大技能拆到可单独训练、单独反馈</text>
+  <text x="588" y="207" font-size="10.5" fill="#64748b">如“讲标”拆为开场、讲方案、答客户问</text>
+  <rect x="572" y="232" width="358" height="74" rx="10" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.5"/>
+  <text x="588" y="256" font-size="13" font-weight="700" fill="#065f46">② 微目标</text>
+  <text x="588" y="275" font-size="10.5" fill="#64748b">每轮只攻一个子技能的一个短板</text>
+  <text x="588" y="293" font-size="10.5" fill="#64748b">“这周只练开场三分钟，其他先不碰”</text>
+  <rect x="572" y="318" width="358" height="74" rx="10" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.5"/>
+  <text x="588" y="342" font-size="13" font-weight="700" fill="#065f46">③ 即时反馈</text>
+  <text x="588" y="361" font-size="10.5" fill="#64748b">四类反馈源：人 / 标杆 / 录像 / 数据</text>
+  <text x="588" y="379" font-size="10.5" fill="#64748b">至少占一样——缺反馈的练习在固化错误</text>
+  <rect x="572" y="404" width="358" height="74" rx="10" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.5"/>
+  <text x="588" y="428" font-size="13" font-weight="700" fill="#065f46">④ 高频短时段</text>
+  <text x="588" y="447" font-size="10.5" fill="#64748b">每天或隔天 45-60 分钟高度专注</text>
+  <text x="588" y="465" font-size="10.5" fill="#64748b">优于周末五小时疲劳战，练完即复盘</text>
+  <text x="480" y="568" text-anchor="middle" font-size="12" fill="#475569">难度标尺：全对说明太简单，全错说明该降级——有效训练落在踮脚可及处</text>
+</svg>

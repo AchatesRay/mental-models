@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>总览 · 思维模型百科</title>
+<style>
+
+:root{--accent:#6366f1;--bg:#f5f6fa;--card:#fff;--text:#1e293b;--muted:#64748b;--border:#e2e8f0;
+--radius:16px;--shadow:0 1px 2px rgba(15,23,42,.05),0 10px 30px rgba(15,23,42,.07)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+background:var(--bg);color:var(--text);line-height:1.75;font-size:15.5px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.topbar{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);
+border-bottom:1px solid var(--border)}
+.topbar-in{max-width:1180px;margin:0 auto;padding:8px 22px;min-height:60px;display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:17px;color:var(--text);white-space:nowrap}
+.brand .b-ic{margin-right:8px}
+.topnav{display:flex;gap:3px;flex-wrap:wrap;flex:1;justify-content:flex-end}
+.topnav a{padding:4px 10px;border-radius:99px;font-size:12.5px;color:var(--muted);white-space:nowrap;transition:.18s;background:#f1f3f9}
+.topnav a:hover{background:color-mix(in srgb,var(--accent) 14%,#fff);color:var(--accent);text-decoration:none}
+.topnav a.active{background:var(--accent);color:#fff;font-weight:600}
+main{max-width:1180px;margin:0 auto;padding:34px 22px 70px}
+.footer{border-top:1px solid var(--border);padding:26px 22px;text-align:center;color:var(--muted);font-size:13px;background:#fff}
+/* ---------- hero ---------- */
+.hero{background:linear-gradient(135deg,#fff,#fbfbff);border:1px solid var(--border);border-radius:18px;
+padding:20px 26px 18px;margin-bottom:20px;position:relative;overflow:hidden;box-shadow:var(--shadow);
+display:grid;grid-template-columns:auto 1fr;column-gap:16px;row-gap:4px;align-items:center}
+.hero::before{content:"";position:absolute;right:-70px;top:-70px;width:260px;height:260px;border-radius:50%;
+background:radial-gradient(circle,color-mix(in srgb,var(--accent) 18%,transparent),transparent 70%)}
+.hero-badge{grid-row:span 2;width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+font-size:26px;background:color-mix(in srgb,var(--accent) 12%,#fff);border:1px solid color-mix(in srgb,var(--accent) 25%,#fff)}
+.hero h1{font-size:24px;letter-spacing:.5px}
+.hero-en{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0}
+.hero-intro{grid-column:1/-1;max-width:900px;color:var(--muted);font-size:14px}
+.hero-meta{grid-column:1/-1;margin-top:6px;display:flex;gap:10px;flex-wrap:wrap}
+.pill{background:color-mix(in srgb,var(--accent) 10%,#fff);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 30%,#fff);
+padding:4px 14px;border-radius:99px;font-size:13px;font-weight:600}
+/* ---------- 首页 ---------- */
+.idx-hero{text-align:center;padding:32px 20px 26px}
+.idx-hero h1{font-size:34px;font-weight:900;letter-spacing:1px;background:linear-gradient(120deg,#4f46e5,#0ea5e9 45%,#10b981);
+-webkit-background-clip:text;background-clip:text;color:transparent}
+.idx-hero .sub{color:var(--muted);font-size:15px;margin:10px 0 18px}
+.idx-hero .sub span{display:block}
+.stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.stat{background:#fff;border:1px solid var(--border);border-radius:14px;padding:8px 20px;box-shadow:var(--shadow);min-width:132px;text-align:center}
+.stat b{display:block;font-size:20px;color:var(--text)}
+.stat span{font-size:12.5px;color:var(--muted)}
+.sec-title{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;margin:32px 0 16px}
+.sec-title .dot{width:10px;height:10px;border-radius:3px;background:linear-gradient(135deg,#6366f1,#0ea5e9)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.d-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;
+box-shadow:var(--shadow);transition:.22s;position:relative;overflow:hidden}
+.d-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--accent) 45%,var(--border))}
+.d-card .dc-top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.d-card .dc-ic{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:23px;
+background:color-mix(in srgb,var(--accent) 12%,#fff);border:1px solid color-mix(in srgb,var(--accent) 24%,#fff)}
+.d-card h3{font-size:18px}
+.d-card h3 a{color:var(--text)}
+.d-card .dc-en{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-weight:700}
+.d-card .dc-intro{font-size:13.5px;color:var(--muted);margin-bottom:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.dc-chips{display:flex;flex-wrap:wrap;gap:6px}
+.dc-chips a{font-size:12px;color:var(--muted);background:#f1f3f9;border:1px solid var(--border);
+padding:3px 10px;border-radius:99px;transition:.15s}
+.dc-chips a:hover{background:color-mix(in srgb,var(--accent) 12%,#fff);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 35%,var(--border));text-decoration:none}
+/* ---------- 速查总表 ---------- */
+.tbl-wrap{overflow-x:auto}
+.qi-table{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--radius);overflow:hidden;
+box-shadow:var(--shadow);font-size:14px}
+.qi-table th{background:#f1f3f9;text-align:left;padding:12px 14px;font-size:13px;color:var(--muted);border-bottom:2px solid var(--border)}
+.qi-table td{padding:11px 14px;border-bottom:1px solid #eef1f6;vertical-align:top}
+.qi-table tr:last-child td{border-bottom:none}
+.qi-table tr:hover td{background:#f8f9fd}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;
+background:color-mix(in srgb,var(--accent) 11%,#fff);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 28%,#fff)}
+/* ---------- 领域页：页签 ---------- */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 10px;margin-bottom:22px;scrollbar-width:thin}
+.tab-btn{border:1px solid var(--border);background:#fff;border-radius:12px;padding:9px 18px;font-size:14px;
+cursor:pointer;white-space:nowrap;color:var(--muted);font-family:inherit;transition:.18s;box-shadow:var(--shadow)}
+.tab-btn b{color:var(--accent);margin-right:7px;font-size:12.5px}
+.tab-btn:hover{border-color:color-mix(in srgb,var(--accent) 40%,var(--border));color:var(--text)}
+.tab-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tab-btn.active b{color:#fff}
+.tab-panel{display:none}
+.tab-panel.active{display:block;animation:fadein .28s}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* ---------- 模型卡 ---------- */
+.m-card{background:var(--card);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);
+margin-bottom:28px;overflow:hidden;scroll-margin-top:96px}
+.m-head{padding:26px 30px 20px;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 6%,#fff),#fff);
+border-bottom:1px solid var(--border)}
+.m-title-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.m-num{display:inline-block;background:var(--accent);color:#fff;font-weight:800;font-size:13px;
+padding:3px 11px;border-radius:9px;letter-spacing:.5px}
+.m-head h2{font-size:25px;display:inline}
+.m-en{color:var(--muted);font-size:13.5px;font-weight:600}
+.m-oneline{margin-top:12px;font-size:15.5px;padding:12px 16px;border-left:4px solid var(--accent);
+background:color-mix(in srgb,var(--accent) 6%,#fff);border-radius:0 12px 12px 0;color:var(--text)}
+.m-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:14px}
+.fact{background:#f8f9fd;border:1px solid var(--border);border-radius:12px;padding:10px 14px}
+.fact .fk{display:block;font-size:11.5px;color:var(--muted);margin-bottom:2px;letter-spacing:.5px}
+.fact .fv{font-size:13.5px;font-weight:600}
+.fact .fv.gold{color:#d97706}
+.m-body{padding:8px 30px 28px}
+.sec{margin-top:22px}
+.sec h3{font-size:17.5px;font-weight:800;display:flex;align-items:center;gap:9px;margin-bottom:12px;
+padding-bottom:8px;border-bottom:2px solid color-mix(in srgb,var(--accent) 22%,transparent)}
+.sec-ic{width:30px;height:30px;border-radius:9px;background:color-mix(in srgb,var(--accent) 12%,#fff);
+display:inline-flex;align-items:center;justify-content:center;font-size:15px;border:1px solid color-mix(in srgb,var(--accent) 22%,#fff)}
+.sec p{margin:10px 0;color:#334155}
+.sec ul,.sec ol{margin:10px 0 10px 4px;list-style:none}
+.sec ul>li{position:relative;padding-left:22px;margin:7px 0}
+.sec ul>li::before{content:"";position:absolute;left:4px;top:11px;width:7px;height:7px;border-radius:50%;
+background:color-mix(in srgb,var(--accent) 60%,#fff)}
+.sec ol{counter-reset:oli}
+.sec ol>li{position:relative;padding-left:34px;margin:9px 0;counter-increment:oli}
+.sec ol>li::before{content:counter(oli);position:absolute;left:0;top:3px;width:22px;height:22px;border-radius:7px;
+background:color-mix(in srgb,var(--accent) 13%,#fff);color:var(--accent);font-weight:800;font-size:12.5px;
+display:flex;align-items:center;justify-content:center;border:1px solid color-mix(in srgb,var(--accent) 25%,#fff)}
+.sec ul ul,.sec ol ul{margin:6px 0 2px}
+.sec ul ul>li::before{background:color-mix(in srgb,var(--accent) 30%,#fff)}
+.sec table{border-collapse:collapse;width:100%;margin:12px 0;background:#fff;font-size:14px;border-radius:12px;overflow:hidden}
+.sec th{background:color-mix(in srgb,var(--accent) 9%,#fff);text-align:left;padding:9px 13px;font-size:13px;
+border-bottom:2px solid color-mix(in srgb,var(--accent) 25%,var(--border))}
+.sec td{padding:9px 13px;border-bottom:1px solid #eef1f6}
+.sec tr:last-child td{border-bottom:none}
+.sec code{background:#eef1f8;border:1px solid var(--border);border-radius:6px;padding:1px 7px;font-size:13px;
+font-family:Consolas,"Microsoft YaHei",monospace;color:#c2410c}
+.sec strong{color:var(--text)}
+/* ---------- pager ---------- */
+.pager{display:flex;gap:12px;margin-top:38px}
+.pager a{display:block;flex:1;background:#fff;border:1px solid var(--border);border-radius:14px;padding:12px 18px;font-size:14px;
+color:var(--text);box-shadow:var(--shadow);transition:.18s;text-align:center}
+.pager a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none;transform:translateY(-2px)}
+.pager small{display:block;color:var(--muted);font-size:11.5px;margin-bottom:2px}
+.pager b{font-size:14.5px}
+@media (max-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:620px){.grid{grid-template-columns:1fr}}
+@media (max-width:900px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  main{padding:22px 14px 50px}
+  .hero{padding:30px 22px}
+  .idx-hero h1{font-size:32px}
+  .m-head,.m-body{padding-left:18px;padding-right:18px}
+  .topbar-in{padding:8px 14px}
+  .topnav{justify-content:flex-start;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
+  .pager{flex-direction:column}
+}
+/* ---------- 增强模块 ---------- */
+.sec figure.fig{margin:14px 0}
+.sec figure.fig img{width:100%;height:auto;border:1px solid var(--border);border-radius:12px;display:block}
+.sec figure.fig figcaption{margin-top:10px;font-size:13px;color:#475569;background:#f8fafc;
+border:1px dashed #cbd5e1;border-radius:10px;padding:11px 15px;line-height:1.7}
+.sec-qr{border:2px solid color-mix(in srgb,var(--accent) 40%,transparent);border-radius:16px;
+padding:6px 20px 12px;background:color-mix(in srgb,var(--accent) 3%,#fff)}
+.sec-dlg .sec-body p:first-of-type{background:#fef2f2;border-radius:10px;padding:10px 14px}
+.scene-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:8px}
+@media (max-width:760px){.scene-grid{grid-template-columns:1fr}}
+.scene{background:#fff;border:1px solid var(--border);border-radius:14px;padding:14px 18px;box-shadow:var(--shadow)}
+.scene b{display:block;margin-bottom:8px;font-size:14.5px}
+.scene .sc-chips{display:flex;flex-wrap:wrap;gap:6px}
+.scene .sc-chips a{font-size:12px;color:var(--muted);background:#f1f3f9;border:1px solid var(--border);
+padding:3px 10px;border-radius:99px;transition:.15s}
+.scene .sc-chips a:hover{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 35%,var(--border));text-decoration:none}
+.map-wrap{background:#fff;border:1px solid var(--border);border-radius:14px;padding:10px;box-shadow:var(--shadow)}
+.map-wrap img{width:100%;height:auto;border-radius:8px;display:block}
+/* ---------- 领域页：使用场景页签 ---------- */
+.dsc-intro{margin:2px 0 18px;color:var(--muted);font-size:14px;line-height:1.75;
+background:color-mix(in srgb,var(--accent) 5%,#fff);border:1px dashed color-mix(in srgb,var(--accent) 30%,var(--border));
+border-radius:12px;padding:12px 18px}
+.dsc-card{background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);
+padding:20px 26px;margin-bottom:16px}
+.dsc-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.dsc-no{flex:none;width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+font-weight:700;font-size:14.5px;color:var(--accent);
+background:color-mix(in srgb,var(--accent) 12%,#fff);border:1px solid color-mix(in srgb,var(--accent) 30%,#fff)}
+.dsc-card h4{margin:0;font-size:17px;color:var(--text)}
+.dsc-card .sec-body ul{list-style:none;margin:4px 0 0;padding:0}
+.dsc-card .sec-body li{position:relative;padding:8px 0 8px 20px;line-height:1.9;color:var(--text);
+border-bottom:1px dashed #eef1f6}
+.dsc-card .sec-body li:last-child{border-bottom:none}
+.dsc-card .sec-body li::before{content:"";position:absolute;left:3px;top:17px;width:7px;height:7px;border-radius:50%;
+background:color-mix(in srgb,var(--accent) 45%,#fff)}
+.dsc-card .sec-body li strong{color:var(--accent);margin-right:5px}
+a.dsc-chip{display:inline-block;padding:1px 9px;margin:0 1px;border-radius:99px;font-size:12.5px;font-weight:600;
+background:color-mix(in srgb,var(--accent) 10%,#fff);color:var(--accent);
+border:1px solid color-mix(in srgb,var(--accent) 30%,#fff);text-decoration:none;white-space:nowrap;cursor:pointer}
+a.dsc-chip:hover{background:color-mix(in srgb,var(--accent) 20%,#fff)}
+.dsc-tag{flex:none;padding:1px 10px;border-radius:99px;font-size:12px;font-weight:600;
+background:color-mix(in srgb,var(--accent) 10%,#fff);color:var(--accent);
+border:1px solid color-mix(in srgb,var(--accent) 30%,#fff)}
+.dsc-filter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.dsc-filter button{border:1px solid var(--border);background:#fff;border-radius:999px;
+padding:4px 14px;font-size:13px;color:var(--muted);cursor:pointer;font-family:inherit;line-height:1.5}
+.dsc-filter button:hover{border-color:color-mix(in srgb,var(--accent) 40%,var(--border));color:var(--accent)}
+.dsc-filter button.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+
+</style>
+</head>
+<body style="--accent:#6366f1">
+<header class="topbar"><div class="topbar-in">
+<a class="brand" href="index.html"><span class="b-ic">🧭</span>思维模型百科</a>
+<nav class="topnav">
+<a href="index.html" class="active">🏠 总览</a>
+<a href="01-thinking.html">🧠 思考与思维</a>
+<a href="02-communication.html">💬 沟通表达</a>
+<a href="03-decision.html">⚖️ 决策判断</a>
+<a href="04-learning.html">📚 学习成长</a>
+<a href="05-efficiency.html">⏱️ 时间与效率</a>
+<a href="06-management.html">🎯 目标与管理</a>
+<a href="07-innovation.html">💡 创新方法</a>
+<a href="08-psychology.html">🌱 心理认知</a>
+<a href="09-persuasion.html">🎭 影响力与说服</a>
+<a href="10-critical.html">🔍 信息甄别与批判性思维</a>
+<a href="11-emotion.html">🧘 情绪与压力管理</a>
+<a href="12-systems.html">🔄 系统思考</a>
+<a href="13-parenting.html">👨‍👩‍👧 育儿理念</a>
+<a href="14-questioning.html">❓ 学会提问</a>
+<a href="15-sales.html">🤝 销售沟通</a>
+</nav>
+</div></header>
+<main>
+<div class="idx-hero">
+<h1>思维模型百科</h1>
+<p class="sub"><span>15 大领域 · 76 个最主流模型 · 个人学习速查手册</span><span>七段式详解 + 五类增强模块：核心图解 · 对话实录 · 模板工具卡 · 易混淆辨析 · 一页速查卡</span></p>
+<div class="stats">
+<div class="stat"><b>15</b><span>大领域</span></div>
+<div class="stat"><b>76</b><span>个主流模型</span></div>
+<div class="stat"><b>76</b><span>张核心图解</span></div>
+<div class="stat"><b>100%</b><span>可离线浏览</span></div>
+</div>
+<p style="margin-top:16px"><a href="速查卡合集.html" style="display:inline-block;background:#fff;border:1px solid var(--border);
+border-radius:99px;padding:7px 20px;font-size:13.5px;font-weight:700;color:var(--accent);box-shadow:var(--shadow)">🖨 速查卡合集 · 打印版（76 张）</a></p>
+</div>
+<div class="sec-title"><span class="dot"></span>十五大领域</div>
+<div class="grid">
+<div class="d-card" style="--accent:#6366f1">
+<div class="dc-top"><div class="dc-ic">🧠</div><div><h3><a href="01-thinking.html">思考与思维</a></h3><div class="dc-en">THINKING</div></div></div>
+<p class="dc-intro">思考模型是「思考的脚手架」：面对复杂、模糊、无先例可循的问题时，它们提供结构化的思考路径，防止你被直觉带偏或陷入信息海洋。本领域与「决策判断」的边界在于：这里管的是如何把问题想透，而非在方案之间抉择。</p>
+<div class="dc-chips"><a href="01-thinking.html#m-1-1">1.1 第一性原理</a><a href="01-thinking.html#m-1-2">1.2 六顶思考帽</a><a href="01-thinking.html#m-1-3">1.3 金字塔原理</a><a href="01-thinking.html#m-1-4">1.4 5W2H 分析法</a><a href="01-thinking.html#m-1-5">1.5 第二序思维</a></div>
+</div>
+<div class="d-card" style="--accent:#0284c7">
+<div class="dc-top"><div class="dc-ic">💬</div><div><h3><a href="02-communication.html">沟通表达</a></h3><div class="dc-en">COMMUNICATION</div></div></div>
+<p class="dc-intro">沟通模型解决「信息如何无损传递」的问题：怎么说对方才听得进，怎么听才听得到真话。本领域聚焦单次交互的信息质量，与「影响力与说服」（改变态度）和「销售沟通」（成交流程）相区分，覆盖说、听、问三个环节。</p>
+<div class="dc-chips"><a href="02-communication.html#m-2-1">2.1 SCQA 叙事框架</a><a href="02-communication.html#m-2-2">2.2 乔哈里视窗</a><a href="02-communication.html#m-2-3">2.3 非暴力沟通</a><a href="02-communication.html#m-2-4">2.4 3F 倾听法</a><a href="02-communication.html#m-2-5">2.5 PREP 结构化表达</a></div>
+</div>
+<div class="d-card" style="--accent:#7c3aed">
+<div class="dc-top"><div class="dc-ic">⚖️</div><div><h3><a href="03-decision.html">决策判断</a></h3><div class="dc-en">DECISION</div></div></div>
+<p class="dc-intro">决策模型对抗两个天敌：选择困难（信息过载不敢拍板）和直觉偏差（拍得太快）。本领域覆盖从多方案比较、时间权衡、风险预演到不可逆性分类、期望值计算的完整决策工具箱，让每个决定透明、可审计、可复盘。</p>
+<div class="dc-chips"><a href="03-decision.html#m-3-1">3.1 加权决策矩阵</a><a href="03-decision.html#m-3-2">3.2 10/10/10 法则</a><a href="03-decision.html#m-3-3">3.3 事前验尸法</a><a href="03-decision.html#m-3-4">3.4 双向门决策</a><a href="03-decision.html#m-3-5">3.5 决策树与期望值</a></div>
+</div>
+<div class="d-card" style="--accent:#059669">
+<div class="dc-top"><div class="dc-ic">📚</div><div><h3><a href="04-learning.html">学习成长</a></h3><div class="dc-en">LEARNING</div></div></div>
+<p class="dc-intro">学习成长模型回答「如何让知识真正进入大脑、并能被随时调用」：对抗学了就忘、一看就会一做就废、懂了很多道理依然用不上。它与 01 思考与思维的分工在于——那边管“如何想清楚”，这边管“如何装得进、记得住、取得出”；与 08 心理认知的边界在于——那边解释心智为何这样运作，这边只提供获取、精进、巩固与转化的方法本身，覆盖从认知输入到经验变能力的全过程。</p>
+<div class="dc-chips"><a href="04-learning.html#m-4-1">4.1 费曼技巧</a><a href="04-learning.html#m-4-2">4.2 刻意练习</a><a href="04-learning.html#m-4-3">4.3 间隔重复</a><a href="04-learning.html#m-4-4">4.4 学习金字塔</a><a href="04-learning.html#m-4-5">4.5 库伯经验学习圈</a></div>
+</div>
+<div class="d-card" style="--accent:#d97706">
+<div class="dc-top"><div class="dc-ic">⏱️</div><div><h3><a href="05-efficiency.html">时间与效率</a></h3><div class="dc-en">EFFICIENCY</div></div></div>
+<p class="dc-intro">时间与效率领域的模型解决「忙而无果」的困境：问题从来不是把时间填得更满，而是让单位时间的产出更高。这一领域沿一条完整链路展开——决定做什么（四象限）、怎么启动（番茄）、怎么安排（时间块）、怎么提浓度（深度工作）、怎么闭环（GTD）。与「06 目标与管理」的边界在于：那边回答"为什么做、做到什么程度"，这边回答"今天这几个小时怎么过"。</p>
+<div class="dc-chips"><a href="05-efficiency.html#m-5-1">5.1 艾森豪威尔矩阵</a><a href="05-efficiency.html#m-5-2">5.2 番茄工作法</a><a href="05-efficiency.html#m-5-3">5.3 时间块工作法</a><a href="05-efficiency.html#m-5-4">5.4 深度工作</a><a href="05-efficiency.html#m-5-5">5.5 GTD 工作法</a></div>
+</div>
+<div class="d-card" style="--accent:#e11d48">
+<div class="dc-top"><div class="dc-ic">🎯</div><div><h3><a href="06-management.html">目标与管理</a></h3><div class="dc-en">MANAGEMENT</div></div></div>
+<p class="dc-intro">组织与个人的绩效差距，多数并非执行力不足，而是目标没定对、方向没对齐、改进没闭环、人没带对。本领域的模型依次回答这些问题：目标如何设定（SMART）、方向如何对齐与聚焦（OKR）、过程如何持续改进（PDCA）、环境如何被系统扫描（SWOT）、人怎么带（情境领导）。它与「03 决策判断」的边界在于：决策模型帮你在选项之间做选择，管理模型帮你把选定的方向变成可执行、可追踪、可复制的行动与团队行为。</p>
+<div class="dc-chips"><a href="06-management.html#m-6-1">6.1 SMART 原则</a><a href="06-management.html#m-6-2">6.2 OKR 目标与关键结果法</a><a href="06-management.html#m-6-3">6.3 PDCA 循环</a><a href="06-management.html#m-6-4">6.4 SWOT 分析</a><a href="06-management.html#m-6-5">6.5 情境领导模型</a></div>
+</div>
+<div class="d-card" style="--accent:#c026d3">
+<div class="dc-top"><div class="dc-ic">💡</div><div><h3><a href="07-innovation.html">创新方法</a></h3><div class="dc-en">INNOVATION</div></div></div>
+<p class="dc-intro">创新不是等灵感，而是有结构的思考程序：按流程创新（设计思维）、按清单创新（SCAMPER）、按群体创新（头脑风暴）、按反向创新（逆向思维）、按矛盾消解创新（TRIZ）。五个框架互补，覆盖从模糊需求到落地方案的完整创新链路。</p>
+<div class="dc-chips"><a href="07-innovation.html#m-7-1">7.1 设计思维</a><a href="07-innovation.html#m-7-2">7.2 SCAMPER 奔驰法</a><a href="07-innovation.html#m-7-3">7.3 头脑风暴法</a><a href="07-innovation.html#m-7-4">7.4 逆向思维</a><a href="07-innovation.html#m-7-5">7.5 TRIZ 发明问题解决理论</a></div>
+</div>
+<div class="d-card" style="--accent:#0d9488">
+<div class="dc-top"><div class="dc-ic">🌱</div><div><h3><a href="08-psychology.html">心理认知</a></h3><div class="dc-en">PSYCHOLOGY</div></div></div>
+<p class="dc-intro">心理模型帮你理解「人为什么会这样」——包括你自己。认识动机、偏差、信念、体验状态与记忆规律，是其他一切模型生效的底层操作系统：不懂人，就用不好任何面向人的方法。</p>
+<div class="dc-chips"><a href="08-psychology.html#m-8-1">8.1 马斯洛需求层次</a><a href="08-psychology.html#m-8-2">8.2 核心认知偏差</a><a href="08-psychology.html#m-8-3">8.3 成长型思维</a><a href="08-psychology.html#m-8-4">8.4 心流理论</a><a href="08-psychology.html#m-8-5">8.5 峰终定律</a></div>
+</div>
+<div class="d-card" style="--accent:#dc2626">
+<div class="dc-top"><div class="dc-ic">🎭</div><div><h3><a href="09-persuasion.html">影响力与说服</a></h3><div class="dc-en">PERSUASION</div></div></div>
+<p class="dc-intro">说服模型研究「如何改变他人的态度与行为」。与「沟通表达」（信息无损传递）的边界在于：说服解决的是心理阻力，用的是心理杠杆——互惠、承诺、社会认同、框架与故事。这些杠杆既能帮你推动共识，也能帮你识别被推动的自己。</p>
+<div class="dc-chips"><a href="09-persuasion.html#m-9-1">9.1 西奥迪尼影响力六原则</a><a href="09-persuasion.html#m-9-2">9.2 登门槛效应</a><a href="09-persuasion.html#m-9-3">9.3 留面子效应</a><a href="09-persuasion.html#m-9-4">9.4 框架效应</a><a href="09-persuasion.html#m-9-5">9.5 故事化说服</a></div>
+</div>
+<div class="d-card" style="--accent:#475569">
+<div class="dc-top"><div class="dc-ic">🔍</div><div><h3><a href="10-critical.html">信息甄别与批判性思维</a></h3><div class="dc-en">CRITICAL THINKING</div></div></div>
+<p class="dc-intro">信息模型回答「这条信息该不该信」：论证如何拆解、谬误长什么样、证据如何分级、信源如何核查。在 AI 生成内容泛滥、真假难辨的时代，这套工具是知识工作者的护城河——输入的质量决定了你全部思考的质量。</p>
+<div class="dc-chips"><a href="10-critical.html#m-10-1">10.1 图尔敏论证模型</a><a href="10-critical.html#m-10-2">10.2 常见逻辑谬误</a><a href="10-critical.html#m-10-3">10.3 证据金字塔</a><a href="10-critical.html#m-10-4">10.4 横向阅读法</a><a href="10-critical.html#m-10-5">10.5 CRAAP 信息检验法</a></div>
+</div>
+<div class="d-card" style="--accent:#db2777">
+<div class="dc-top"><div class="dc-ic">🧘</div><div><h3><a href="11-emotion.html">情绪与压力管理</a></h3><div class="dc-en">EMOTION</div></div></div>
+<p class="dc-intro">情绪模型解决「如何与自己的情绪共处」：理解情绪的产生机制（ABC）、改写解读方式（认知重评）、选择应对路径（问题/情绪聚焦）、锻造韧性（4C）、在挫败时善待自己（自我关怀）。管理情绪不是压抑它，而是学会与它协作。</p>
+<div class="dc-chips"><a href="11-emotion.html#m-11-1">11.1 情绪 ABC 理论</a><a href="11-emotion.html#m-11-2">11.2 认知重评</a><a href="11-emotion.html#m-11-3">11.3 应对双路径模型</a><a href="11-emotion.html#m-11-4">11.4 心理韧性 4C 模型</a><a href="11-emotion.html#m-11-5">11.5 自我关怀</a></div>
+</div>
+<div class="d-card" style="--accent:#2563eb">
+<div class="dc-top"><div class="dc-ic">🔄</div><div><h3><a href="12-systems.html">系统思考</a></h3><div class="dc-en">SYSTEMS</div></div></div>
+<p class="dc-intro">系统思考帮你看见「结构如何决定行为」：个体层面的道德劝说无法改变的顽疾，往往是系统结构的产物。回路、存量、滞延、基模与杠杆点，是分析复杂因果、找到真正下手处的五件工具。</p>
+<div class="dc-chips"><a href="12-systems.html#m-12-1">12.1 增强回路与调节回路</a><a href="12-systems.html#m-12-2">12.2 存量与流量</a><a href="12-systems.html#m-12-3">12.3 时间滞延</a><a href="12-systems.html#m-12-4">12.4 系统基模</a><a href="12-systems.html#m-12-5">12.5 杠杆点</a></div>
+</div>
+<div class="d-card" style="--accent:#ea580c">
+<div class="dc-top"><div class="dc-ic">👨‍👩‍👧</div><div><h3><a href="13-parenting.html">育儿理念</a></h3><div class="dc-en">PARENTING</div></div></div>
+<p class="dc-intro">育儿模型回答「如何做有依据的父母」：依恋关系是地基（依恋理论）、教养风格是战略（四类型）、日常互动是战术（正面管教、PET），而自主、胜任、归属三大心理营养（自我决定理论）是贯穿始终的底层燃料。</p>
+<div class="dc-chips"><a href="13-parenting.html#m-13-1">13.1 依恋理论</a><a href="13-parenting.html#m-13-2">13.2 教养方式四类型</a><a href="13-parenting.html#m-13-3">13.3 正面管教</a><a href="13-parenting.html#m-13-4">13.4 PET 父母效能训练</a><a href="13-parenting.html#m-13-5">13.5 自我决定理论</a><a href="13-parenting.html#m-13-6">13.6 蒙台梭利教育法</a></div>
+</div>
+<div class="d-card" style="--accent:#0891b2">
+<div class="dc-top"><div class="dc-ic">❓</div><div><h3><a href="14-questioning.html">学会提问</a></h3><div class="dc-en">QUESTIONING</div></div></div>
+<p class="dc-intro">好答案终止一次思考，好问题打开一片思考。提问模型解决「如何用问题打开思考」：从类型学（开放式与封闭式）、结构学（提问漏斗）、批判性（苏格拉底提问法、批判性提问清单）到赋能性（GROW 教练提问），覆盖质疑、澄清、引导与激发四类场景。它与 02 沟通表达的分界在于：那门学问研究「如何把观点陈述清楚」，本领域研究「如何用问题撬动对方与自己的思考」；与 10 信息甄别与批判性思维的分界在于：后者评估信息本身的真伪与质量，本领域关注把质疑转化为「提问」这一具体动作。</p>
+<div class="dc-chips"><a href="14-questioning.html#m-14-1">14.1 苏格拉底提问法</a><a href="14-questioning.html#m-14-2">14.2 批判性提问清单</a><a href="14-questioning.html#m-14-3">14.3 开放式与封闭式提问</a><a href="14-questioning.html#m-14-4">14.4 GROW 教练提问模型</a><a href="14-questioning.html#m-14-5">14.5 提问漏斗</a></div>
+</div>
+<div class="d-card" style="--accent:#65a30d">
+<div class="dc-top"><div class="dc-ic">🤝</div><div><h3><a href="15-sales.html">销售沟通</a></h3><div class="dc-en">SALES</div></div></div>
+<p class="dc-intro">销售模型回答「如何以客户为中心完成价值交换」：用提问挖需求（SPIN）、按结构呈现价值（FABE）、牵引注意力旅程（AIDA）、经营长期信任（信任方程式）、化解异议（LAER）。销售不是话术攻防，而是帮客户完成决策的专业服务。</p>
+<div class="dc-chips"><a href="15-sales.html#m-15-1">15.1 SPIN 销售法</a><a href="15-sales.html#m-15-2">15.2 FABE 话术</a><a href="15-sales.html#m-15-3">15.3 AIDA 模型</a><a href="15-sales.html#m-15-4">15.4 信任方程式</a><a href="15-sales.html#m-15-5">15.5 LAER 异议处理</a></div>
+</div>
+</div>
+<div class="sec-title"><span class="dot"></span>全模型速查索引</div>
+<div class="tbl-wrap"><table class="qi-table">
+<thead><tr><th style="width:64px">#</th><th style="width:200px">模型</th><th style="width:150px">领域</th><th>一句话定义</th></tr></thead>
+<tbody>
+<tr><td><b>1.1</b></td><td><a href="01-thinking.html#m-1-1">第一性原理</a></td><td><span class="tag" style="--accent:#6366f1">思考与思维</span></td><td>拒绝类比与惯例，把问题拆解到不可再分的基本事实，再从事实出发向上重构解决方案。</td></tr>
+<tr><td><b>1.2</b></td><td><a href="01-thinking.html#m-1-2">六顶思考帽</a></td><td><span class="tag" style="--accent:#6366f1">思考与思维</span></td><td>用六顶帽子把事实、情感、风险、价值、创意、流程六种视角分时切换，让全员同一时刻朝同一方向思考，避免观点混战。</td></tr>
+<tr><td><b>1.3</b></td><td><a href="01-thinking.html#m-1-3">金字塔原理</a></td><td><span class="tag" style="--accent:#6366f1">思考与思维</span></td><td>用"结论先行、以上统下、归类分组、逻辑递进"四原则组织表达，先给答案再给理由，让观点如金字塔般层层支撑。</td></tr>
+<tr><td><b>1.4</b></td><td><a href="01-thinking.html#m-1-4">5W2H 分析法</a></td><td><span class="tag" style="--accent:#6366f1">思考与思维</span></td><td>用 What/Why/Who/When/Where/How/How much 七问扫描一件事，暴露盲区，把模糊任务变成可执行、可验收的描述。</td></tr>
+<tr><td><b>1.5</b></td><td><a href="01-thinking.html#m-1-5">第二序思维</a></td><td><span class="tag" style="--accent:#6366f1">思考与思维</span></td><td>不满足于看清行动的直接结果，持续追问"然后呢"，把选择的连锁后果一并算进决策总账。</td></tr>
+<tr><td><b>2.1</b></td><td><a href="02-communication.html#m-2-1">SCQA 叙事框架</a></td><td><span class="tag" style="--accent:#0284c7">沟通表达</span></td><td>用"情境—冲突—疑问—答案"四步开场，先让听众自己走到问题面前，再听你的答案。</td></tr>
+<tr><td><b>2.2</b></td><td><a href="02-communication.html#m-2-2">乔哈里视窗</a></td><td><span class="tag" style="--accent:#0284c7">沟通表达</span></td><td>用"自己知道与否 × 他人知道与否"两条轴把人际信息切成四格，靠主动披露与主动求反馈持续扩大公开区。</td></tr>
+<tr><td><b>2.3</b></td><td><a href="02-communication.html#m-2-3">非暴力沟通</a></td><td><span class="tag" style="--accent:#0284c7">沟通表达</span></td><td>不评判、不指责，把话组织成"观察、感受、需要、请求"四要素，让对话从对抗走向合作。</td></tr>
+<tr><td><b>2.4</b></td><td><a href="02-communication.html#m-2-4">3F 倾听法</a></td><td><span class="tag" style="--accent:#0284c7">沟通表达</span></td><td>把听到的话拆成事实、情绪、意图三层分别接住，三层都对齐了才算真正"听见"。</td></tr>
+<tr><td><b>2.5</b></td><td><a href="02-communication.html#m-2-5">PREP 结构化表达</a></td><td><span class="tag" style="--accent:#0284c7">沟通表达</span></td><td>先抛观点，再给理由，配一个实例，末尾重申观点——四步把即席表达钉成首尾闭合、有理有据的最小说服单元。</td></tr>
+<tr><td><b>3.1</b></td><td><a href="03-decision.html#m-3-1">加权决策矩阵</a></td><td><span class="tag" style="--accent:#7c3aed">决策判断</span></td><td>把"我觉得 A 更好"翻译成"定维度、赋权重、逐项打分、加权求和"，让多方案比较透明、可审计、可复盘。</td></tr>
+<tr><td><b>3.2</b></td><td><a href="03-decision.html#m-3-2">10/10/10 法则</a></td><td><span class="tag" style="--accent:#7c3aed">决策判断</span></td><td>做决定前强迫自己回答——10 分钟后、10 个月后、10 年后我会如何评价这个选择，用三个时间镜头把情绪权重挤出决策。</td></tr>
+<tr><td><b>3.3</b></td><td><a href="03-decision.html#m-3-3">事前验尸法</a></td><td><span class="tag" style="--accent:#7c3aed">决策判断</span></td><td>假设项目已经彻底失败，全员回头找死因——把复盘提前到还来得及干预的开工之前。</td></tr>
+<tr><td><b>3.4</b></td><td><a href="03-decision.html#m-3-4">双向门决策</a></td><td><span class="tag" style="--accent:#7c3aed">决策判断</span></td><td>先判断一个决定是可逆的双向门还是不可逆的单向门——双向门提速试错，单向门减速论证，用对决策节奏本身就是最大的效率。</td></tr>
+<tr><td><b>3.5</b></td><td><a href="03-decision.html#m-3-5">决策树与期望值</a></td><td><span class="tag" style="--accent:#7c3aed">决策判断</span></td><td>把选择拆成"决策—概率—结果"的树，从末梢逐层折叠算出各选项的期望值，让不确定性下的取舍可量化、可审计。</td></tr>
+<tr><td><b>4.1</b></td><td><a href="04-learning.html#m-4-1">费曼技巧</a></td><td><span class="tag" style="--accent:#059669">学习成长</span></td><td>把概念讲给一个完全的外行听，讲不通的地方，就是你没真正学会的地方。</td></tr>
+<tr><td><b>4.2</b></td><td><a href="04-learning.html#m-4-2">刻意练习</a></td><td><span class="tag" style="--accent:#059669">学习成长</span></td><td>在能力边缘的特定子技能上，带着即时反馈重复练习——进步取决于练习的结构，而非时长。</td></tr>
+<tr><td><b>4.3</b></td><td><a href="04-learning.html#m-4-3">间隔重复</a></td><td><span class="tag" style="--accent:#059669">学习成长</span></td><td>在快要忘记的节点安排复习，用最少的复习次数换取最长的记忆保留。</td></tr>
+<tr><td><b>4.4</b></td><td><a href="04-learning.html#m-4-4">学习金字塔</a></td><td><span class="tag" style="--accent:#059669">学习成长</span></td><td>学习方式由被动到主动，留存率约从 5% 到 90% 梯度上升——应把输入改造为输出。</td></tr>
+<tr><td><b>4.5</b></td><td><a href="04-learning.html#m-4-5">库伯经验学习圈</a></td><td><span class="tag" style="--accent:#059669">学习成长</span></td><td>经验本身不是学习——经历必须经过反思、提炼与再实验的完整循环，才能变成可迁移的能力。</td></tr>
+<tr><td><b>5.1</b></td><td><a href="05-efficiency.html#m-5-1">艾森豪威尔矩阵</a></td><td><span class="tag" style="--accent:#d97706">时间与效率</span></td><td>用「重要 × 紧急」两个维度把任务分入四象限，强制区分"别人的急"与"自己的要"，把资源持续投向第二象限。</td></tr>
+<tr><td><b>5.2</b></td><td><a href="05-efficiency.html#m-5-2">番茄工作法</a></td><td><span class="tag" style="--accent:#d97706">时间与效率</span></td><td>以 25 分钟为单位做"单任务冲刺 + 强制休息"的循环，把专注变成可计数的单位，专治启动难与分心。</td></tr>
+<tr><td><b>5.3</b></td><td><a href="05-efficiency.html#m-5-3">时间块工作法</a></td><td><span class="tag" style="--accent:#d97706">时间与效率</span></td><td>预先把一天划成"任务 + 时段"的预约块，给时间派任务而非让任务找时间，日历即个人资源配置地图。</td></tr>
+<tr><td><b>5.4</b></td><td><a href="05-efficiency.html#m-5-4">深度工作</a></td><td><span class="tag" style="--accent:#d97706">时间与效率</span></td><td>在无干扰状态下专注进行的高认知强度工作——知识经济中最稀缺、也最能转化为职业壁垒的能力资产。</td></tr>
+<tr><td><b>5.5</b></td><td><a href="05-efficiency.html#m-5-5">GTD 工作法</a></td><td><span class="tag" style="--accent:#d97706">时间与效率</span></td><td>把一切承诺从大脑移入可信的外部系统，用"收集—厘清—组织—回顾—执行"五步闭环，让大脑只做事、不记事。</td></tr>
+<tr><td><b>6.1</b></td><td><a href="06-management.html#m-6-1">SMART 原则</a></td><td><span class="tag" style="--accent:#e11d48">目标与管理</span></td><td>合格目标必须逐项通过具体、可衡量、可达成、相关、有时限五道检查——把模糊愿望翻译成双方可验收的合同。</td></tr>
+<tr><td><b>6.2</b></td><td><a href="06-management.html#m-6-2">OKR 目标与关键结果法</a></td><td><span class="tag" style="--accent:#e11d48">目标与管理</span></td><td>用少数鼓舞人心的目标加三到五个可量化的关键结果，让组织上下透明对齐方向、公开追踪进展、敢于设定挑战。</td></tr>
+<tr><td><b>6.3</b></td><td><a href="06-management.html#m-6-3">PDCA 循环</a></td><td><span class="tag" style="--accent:#e11d48">目标与管理</span></td><td>计划、执行、检查、处理四步循环往复，每转一圈把标准抬高一格——用循环代替一次性的"干完就翻篇"。</td></tr>
+<tr><td><b>6.4</b></td><td><a href="06-management.html#m-6-4">SWOT 分析</a></td><td><span class="tag" style="--accent:#e11d48">目标与管理</span></td><td>从内部优劣与外部机会威胁四个维度扫描态势，再通过两两交叉把静态清单变成进攻、补强、防御、回避四类策略。</td></tr>
+<tr><td><b>6.5</b></td><td><a href="06-management.html#m-6-5">情境领导模型</a></td><td><span class="tag" style="--accent:#e11d48">目标与管理</span></td><td>不存在最好的领导风格，只有与下属在具体任务上的准备度最匹配的风格——先诊断、再匹配、随发展调整。</td></tr>
+<tr><td><b>7.1</b></td><td><a href="07-innovation.html#m-7-1">设计思维</a></td><td><span class="tag" style="--accent:#c026d3">创新方法</span></td><td>以用户为中心，按"共情—定义—构思—原型—测试"循环，用手思考、快速试错，把模糊问题变成被验证的方案。</td></tr>
+<tr><td><b>7.2</b></td><td><a href="07-innovation.html#m-7-2">SCAMPER 奔驰法</a></td><td><span class="tag" style="--accent:#c026d3">创新方法</span></td><td>对现有事物依次用替代、合并、借用、放大、他用、消除、重排七个动词强制扫描，把创新从等灵感变成走程序。</td></tr>
+<tr><td><b>7.3</b></td><td><a href="07-innovation.html#m-7-3">头脑风暴法</a></td><td><span class="tag" style="--accent:#c026d3">创新方法</span></td><td>一群人围绕明确议题限时发散，靠“延迟评判、以量求质、欢迎狂野、搭便车”四条规则，把群体变成创意生产线的结构化思考程序。</td></tr>
+<tr><td><b>7.4</b></td><td><a href="07-innovation.html#m-7-4">逆向思维</a></td><td><span class="tag" style="--accent:#c026d3">创新方法</span></td><td>与其问"如何成功"，先问"怎样必然失败"——穷举致败路径并逐一堵死，成功是少犯错的副产品。</td></tr>
+<tr><td><b>7.5</b></td><td><a href="07-innovation.html#m-7-5">TRIZ 发明问题解决理论</a></td><td><span class="tag" style="--accent:#c026d3">创新方法</span></td><td>基于对海量专利规律的归纳，把“既要又要”式矛盾形式化，再用发明原理消解而非折衷，让创新成为可复制的程序。</td></tr>
+<tr><td><b>8.1</b></td><td><a href="08-psychology.html#m-8-1">马斯洛需求层次</a></td><td><span class="tag" style="--accent:#0d9488">心理认知</span></td><td>人的动机从生理、安全、社交、尊重到自我实现逐级向上，低层需求相对满足后，高层需求才成为主导行为的引擎。</td></tr>
+<tr><td><b>8.2</b></td><td><a href="08-psychology.html#m-8-2">核心认知偏差</a></td><td><span class="tag" style="--accent:#0d9488">心理认知</span></td><td>大脑为省力走捷径，捷径在概率与数字世界里系统性跑偏——认出偏差的样子，是防自己出错、也防被操纵的第一步。</td></tr>
+<tr><td><b>8.3</b></td><td><a href="08-psychology.html#m-8-3">成长型思维</a></td><td><span class="tag" style="--accent:#0d9488">心理认知</span></td><td>能力不是刻好的石碑，而是可增长的肌肉——你对"能力本质"的信念，深刻影响你面对挑战、失败与批评的方式。</td></tr>
+<tr><td><b>8.4</b></td><td><a href="08-psychology.html#m-8-4">心流理论</a></td><td><span class="tag" style="--accent:#0d9488">心理认知</span></td><td>当挑战与技能匹配、目标明确、反馈即时，人会进入全神贯注、忘我高效的最佳体验状态——心流是深度产出的心理引擎。</td></tr>
+<tr><td><b>8.5</b></td><td><a href="08-psychology.html#m-8-5">峰终定律</a></td><td><span class="tag" style="--accent:#0d9488">心理认知</span></td><td>人对一段经历的记忆，主要由最强烈的峰值时刻与结尾时刻决定，而非全程平均——管好这两点，就管好了记忆。</td></tr>
+<tr><td><b>9.1</b></td><td><a href="09-persuasion.html#m-9-1">西奥迪尼影响力六原则</a></td><td><span class="tag" style="--accent:#dc2626">影响力与说服</span></td><td>人靠心理捷径快速决策，互惠、承诺一致、社会认同、喜好、权威、稀缺正是触发捷径、让人自愿说"是"的六个杠杆。</td></tr>
+<tr><td><b>9.2</b></td><td><a href="09-persuasion.html#m-9-2">登门槛效应</a></td><td><span class="tag" style="--accent:#dc2626">影响力与说服</span></td><td>先用一个低成本的小请求赢得对方的第一步承诺，再顺势提出更大请求，使其为保持自我形象一致而持续答应。</td></tr>
+<tr><td><b>9.3</b></td><td><a href="09-persuasion.html#m-9-3">留面子效应</a></td><td><span class="tag" style="--accent:#dc2626">影响力与说服</span></td><td>先提出一个大概率被拒的大请求，再退让到真实目标，借互惠让步与对比效应提高对方接受率的说服技术。</td></tr>
+<tr><td><b>9.4</b></td><td><a href="09-persuasion.html#m-9-4">框架效应</a></td><td><span class="tag" style="--accent:#dc2626">影响力与说服</span></td><td>同一组事实换个说法，人的判断与选择就会随之改变——呈现方式本身就是说服力。</td></tr>
+<tr><td><b>9.5</b></td><td><a href="09-persuasion.html#m-9-5">故事化说服</a></td><td><span class="tag" style="--accent:#dc2626">影响力与说服</span></td><td>以真实叙事包裹观点，让听众在情感代入与心理模拟中自行得出结论，从而绕过说教式说服必然触发的心理抗拒。</td></tr>
+<tr><td><b>10.1</b></td><td><a href="10-critical.html#m-10-1">图尔敏论证模型</a></td><td><span class="tag" style="--accent:#475569">信息甄别与批判性思维</span></td><td>把任何论证拆成主张、数据、正当理由、支援、限定词、反驳六个部件，看清"结论凭什么成立"。</td></tr>
+<tr><td><b>10.2</b></td><td><a href="10-critical.html#m-10-2">常见逻辑谬误</a></td><td><span class="tag" style="--accent:#475569">信息甄别与批判性思维</span></td><td>一套系统识别论证中"理由撑不起结论"的推理漏洞清单，用于诊断他人与自己的论证质量，是信息甄别的基础功。</td></tr>
+<tr><td><b>10.3</b></td><td><a href="10-critical.html#m-10-3">证据金字塔</a></td><td><span class="tag" style="--accent:#475569">信息甄别与批判性思维</span></td><td>按研究方法对偏倚的控制强度给证据分级，回答"该信谁、信多少"，是循证决策的排序工具。</td></tr>
+<tr><td><b>10.4</b></td><td><a href="10-critical.html#m-10-4">横向阅读法</a></td><td><span class="tag" style="--accent:#475569">信息甄别与批判性思维</span></td><td>评估一个网页的可信度时，不要垂直细读页面本身，而是先离开它——开新标签查"别人怎么说这个信源"，三分钟确认信源质量再回来。</td></tr>
+<tr><td><b>10.5</b></td><td><a href="10-critical.html#m-10-5">CRAAP 信息检验法</a></td><td><span class="tag" style="--accent:#475569">信息甄别与批判性思维</span></td><td>用时效性、相关性、权威性、准确性、目的性五个维度逐项检验信息源可信度的清单式工具。</td></tr>
+<tr><td><b>11.1</b></td><td><a href="11-emotion.html#m-11-1">情绪 ABC 理论</a></td><td><span class="tag" style="--accent:#db2777">情绪与压力管理</span></td><td>引发情绪的不是事件本身，而是你对事件的信念；识别并辩驳其中的非理性信念，情绪与行为后果随之改变。</td></tr>
+<tr><td><b>11.2</b></td><td><a href="11-emotion.html#m-11-2">认知重评</a></td><td><span class="tag" style="--accent:#db2777">情绪与压力管理</span></td><td>情绪不由事件直接决定，而由你对事件的解释决定——换一种被验证过的方式重新解读事件，情绪就会随之改变。</td></tr>
+<tr><td><b>11.3</b></td><td><a href="11-emotion.html#m-11-3">应对双路径模型</a></td><td><span class="tag" style="--accent:#db2777">情绪与压力管理</span></td><td>压力应对只有两条基本路径——动手改变压力源本身，或调节压力引发的情绪，选择依据是压力源的可控性。</td></tr>
+<tr><td><b>11.4</b></td><td><a href="11-emotion.html#m-11-4">心理韧性 4C 模型</a></td><td><span class="tag" style="--accent:#db2777">情绪与压力管理</span></td><td>把心理韧性拆解为控制、承诺、挑战、自信四个可测量、可训练的维度，帮助人在压力与逆境中保持稳定表现。</td></tr>
+<tr><td><b>11.5</b></td><td><a href="11-emotion.html#m-11-5">自我关怀</a></td><td><span class="tag" style="--accent:#db2777">情绪与压力管理</span></td><td>在挫折与失败面前，像对待受困的朋友那样对待自己，以友善、共通人性和正念替代苛责，更快恢复行动力。</td></tr>
+<tr><td><b>12.1</b></td><td><a href="12-systems.html#m-12-1">增强回路与调节回路</a></td><td><span class="tag" style="--accent:#2563eb">系统思考</span></td><td>增强回路放大变化，制造增长或崩溃；调节回路修正偏差，守住目标——两者左右系统的长期命运。</td></tr>
+<tr><td><b>12.2</b></td><td><a href="12-systems.html#m-12-2">存量与流量</a></td><td><span class="tag" style="--accent:#2563eb">系统思考</span></td><td>用"存量"（积累量）与"流量"（变化率）刻画系统，存量随净流量缓慢增减，由此产生惯性与滞延。</td></tr>
+<tr><td><b>12.3</b></td><td><a href="12-systems.html#m-12-3">时间滞延</a></td><td><span class="tag" style="--accent:#2563eb">系统思考</span></td><td>系统里行动与效果显现之间的时间差，它拉长因果链，让人在等待中过度加码、制造震荡。</td></tr>
+<tr><td><b>12.4</b></td><td><a href="12-systems.html#m-12-4">系统基模</a></td><td><span class="tag" style="--accent:#2563eb">系统思考</span></td><td>一组在组织中反复出现的系统结构模板，由增强回路、调节回路与时间滞延组合而成，用来诊断"老问题为何反复发作"。</td></tr>
+<tr><td><b>12.5</b></td><td><a href="12-systems.html#m-12-5">杠杆点</a></td><td><span class="tag" style="--accent:#2563eb">系统思考</span></td><td>在系统结构中寻找以小博大的干预位置——调参数收效最微，改变信息流、规则与目标才是深层杠杆。</td></tr>
+<tr><td><b>13.1</b></td><td><a href="13-parenting.html#m-13-1">依恋理论</a></td><td><span class="tag" style="--accent:#ea580c">育儿理念</span></td><td>婴儿与主要照顾者的情感联结，会内化为"我值得被爱吗、他人可靠吗"的底层假设，影响一生的关系模式。</td></tr>
+<tr><td><b>13.2</b></td><td><a href="13-parenting.html#m-13-2">教养方式四类型</a></td><td><span class="tag" style="--accent:#ea580c">育儿理念</span></td><td>以"要求性"与"回应性"两个维度划分出权威、专制、放任、忽视四种教养方式，权威型最利于儿童发展。</td></tr>
+<tr><td><b>13.3</b></td><td><a href="13-parenting.html#m-13-3">正面管教</a></td><td><span class="tag" style="--accent:#ea580c">育儿理念</span></td><td>以"和善而坚定"并行的态度教养孩子——不惩罚也不娇纵，用鼓励与界限培养孩子的归属感与价值感。</td></tr>
+<tr><td><b>13.4</b></td><td><a href="13-parenting.html#m-13-4">PET 父母效能训练</a></td><td><span class="tag" style="--accent:#ea580c">育儿理念</span></td><td>以「问题归属」为核心的亲子沟通训练体系：先分清谁的需求未被满足，再用积极倾听、我-信息与双赢协商替代命令与奖惩。</td></tr>
+<tr><td><b>13.5</b></td><td><a href="13-parenting.html#m-13-5">自我决定理论</a></td><td><span class="tag" style="--accent:#ea580c">育儿理念</span></td><td>人有三块心理电池——自主、胜任、归属；内在动机不是被激发出来的，而是这三块电池同时有电时自然产生的。</td></tr>
+<tr><td><b>13.6</b></td><td><a href="13-parenting.html#m-13-6">蒙台梭利教育法</a></td><td><span class="tag" style="--accent:#ea580c">育儿理念</span></td><td>儿童在精心准备的环境中，借助可自主操作的真实教具自由工作，成人退居观察者与引导者——教育是激发内在生命力，而非灌输。</td></tr>
+<tr><td><b>14.1</b></td><td><a href="14-questioning.html#m-14-1">苏格拉底提问法</a></td><td><span class="tag" style="--accent:#0891b2">学会提问</span></td><td>用系统化的澄清式追问，让对方自己暴露并检验结论背后的假设与证据，从而自行逼近更可靠的答案。</td></tr>
+<tr><td><b>14.2</b></td><td><a href="14-questioning.html#m-14-2">批判性提问清单</a></td><td><span class="tag" style="--accent:#0891b2">学会提问</span></td><td>按论证结构（结论、理由、假设、证据、歧义、省略）逐项过一遍固定问题，系统化检查任何一段说服性文本的可信度。</td></tr>
+<tr><td><b>14.3</b></td><td><a href="14-questioning.html#m-14-3">开放式与封闭式提问</a></td><td><span class="tag" style="--accent:#0891b2">学会提问</span></td><td>封闭式问题收敛事实、确认共识，开放式问题打开信息、激发思考，高手按对话目标在两类问题之间有意识地切换。</td></tr>
+<tr><td><b>14.4</b></td><td><a href="14-questioning.html#m-14-4">GROW 教练提问模型</a></td><td><span class="tag" style="--accent:#0891b2">学会提问</span></td><td>按目标（Goal）、现状（Reality）、方案（Options）、意愿（Will）四步结构化提问，引导对方自己生成行动方案并做出承诺。</td></tr>
+<tr><td><b>14.5</b></td><td><a href="14-questioning.html#m-14-5">提问漏斗</a></td><td><span class="tag" style="--accent:#0891b2">学会提问</span></td><td>以「先开放广撒、再聚焦深挖、后封闭确认」的三层漏斗结构组织问题序列，让信息与共识在对话中逐层收敛。</td></tr>
+<tr><td><b>15.1</b></td><td><a href="15-sales.html#m-15-1">SPIN 销售法</a></td><td><span class="tag" style="--accent:#65a30d">销售沟通</span></td><td>用背景、难点、暗示、需求-效益四类递进提问，让客户自己意识到问题代价并说出方案价值的大订单销售方法。</td></tr>
+<tr><td><b>15.2</b></td><td><a href="15-sales.html#m-15-2">FABE 话术</a></td><td><span class="tag" style="--accent:#65a30d">销售沟通</span></td><td>把产品特征逐层翻译为客户可感知的利益，再用证据支撑的结构化价值表达框架。</td></tr>
+<tr><td><b>15.3</b></td><td><a href="15-sales.html#m-15-3">AIDA 模型</a></td><td><span class="tag" style="--accent:#65a30d">销售沟通</span></td><td>将说服过程拆解为注意、兴趣、欲望、行动四个递进阶段，用于规划从吸引关注到促成行动的沟通顺序。</td></tr>
+<tr><td><b>15.4</b></td><td><a href="15-sales.html#m-15-4">信任方程式</a></td><td><span class="tag" style="--accent:#65a30d">销售沟通</span></td><td>把抽象的"信任"拆成可诊断的四要素：分子是可信度、可靠度、亲密度，分母是自我导向。</td></tr>
+<tr><td><b>15.5</b></td><td><a href="15-sales.html#m-15-5">LAER 异议处理</a></td><td><span class="tag" style="--accent:#65a30d">销售沟通</span></td><td>异议处理四步法：先完整倾听、承认对方感受，再探究异议背后的真实原因，最后只针对澄清后的问题精准回应。</td></tr>
+</tbody></table></div>
+<div class="sec-title"><span class="dot"></span>🗺 场景反查：遇到 X，用什么</div><div class="scene-grid"><div class="scene"><b>要做一个重大决定</b><div class="sc-chips"><a href="03-decision.html#m-3-4">3.4 双向门决策</a><a href="03-decision.html#m-3-2">3.2 10/10/10 法则</a><a href="03-decision.html#m-3-1">3.1 加权决策矩阵</a><a href="01-thinking.html#m-1-5">1.5 第二序思维</a><a href="03-decision.html#m-3-3">3.3 事前验尸法</a></div></div><div class="scene"><b>要写一份方案 / 标书</b><div class="sc-chips"><a href="01-thinking.html#m-1-4">1.4 5W2H 分析法</a><a href="01-thinking.html#m-1-3">1.3 金字塔原理</a><a href="02-communication.html#m-2-1">2.1 SCQA 叙事框架</a><a href="10-critical.html#m-10-3">10.3 证据金字塔</a><a href="08-psychology.html#m-8-5">8.5 峰终定律</a></div></div><div class="scene"><b>要谈一场艰难的对话</b><div class="sc-chips"><a href="02-communication.html#m-2-4">2.4 3F 倾听法</a><a href="02-communication.html#m-2-3">2.3 非暴力沟通</a><a href="02-communication.html#m-2-2">2.2 乔哈里视窗</a><a href="11-emotion.html#m-11-3">11.3 应对双路径模型</a></div></div><div class="scene"><b>团队业绩 / 流程长期低迷</b><div class="sc-chips"><a href="12-systems.html#m-12-4">12.4 系统基模</a><a href="12-systems.html#m-12-1">12.1 增强回路与调节回路</a><a href="12-systems.html#m-12-5">12.5 杠杆点</a><a href="06-management.html#m-6-3">6.3 PDCA 循环</a></div></div><div class="scene"><b>想学一门新技能</b><div class="sc-chips"><a href="04-learning.html#m-4-2">4.2 刻意练习</a><a href="04-learning.html#m-4-1">4.1 费曼技巧</a><a href="04-learning.html#m-4-3">4.3 间隔重复</a><a href="08-psychology.html#m-8-4">8.4 心流理论</a></div></div><div class="scene"><b>时间不够用、天天救火</b><div class="sc-chips"><a href="05-efficiency.html#m-5-1">5.1 艾森豪威尔矩阵</a><a href="05-efficiency.html#m-5-3">5.3 时间块工作法</a><a href="05-efficiency.html#m-5-5">5.5 GTD 工作法</a><a href="05-efficiency.html#m-5-4">5.4 深度工作</a></div></div><div class="scene"><b>要说服客户 / 领导</b><div class="sc-chips"><a href="09-persuasion.html#m-9-1">9.1 影响力六原则</a><a href="09-persuasion.html#m-9-4">9.4 框架效应</a><a href="09-persuasion.html#m-9-5">9.5 故事化说服</a><a href="15-sales.html#m-15-3">15.3 AIDA 模型</a></div></div><div class="scene"><b>需要创新方案</b><div class="sc-chips"><a href="07-innovation.html#m-7-1">7.1 设计思维</a><a href="07-innovation.html#m-7-2">7.2 SCAMPER 奔驰法</a><a href="07-innovation.html#m-7-3">7.3 头脑风暴法</a><a href="07-innovation.html#m-7-4">7.4 逆向思维</a></div></div><div class="scene"><b>情绪压力大、内耗</b><div class="sc-chips"><a href="11-emotion.html#m-11-1">11.1 情绪 ABC 理论</a><a href="11-emotion.html#m-11-2">11.2 认知重评</a><a href="11-emotion.html#m-11-3">11.3 应对双路径模型</a><a href="11-emotion.html#m-11-5">11.5 自我关怀</a></div></div><div class="scene"><b>信息不知道该不该信</b><div class="sc-chips"><a href="10-critical.html#m-10-4">10.4 横向阅读法</a><a href="10-critical.html#m-10-1">10.1 图尔敏论证模型</a><a href="10-critical.html#m-10-2">10.2 常见逻辑谬误</a><a href="10-critical.html#m-10-5">10.5 CRAAP 检验法</a></div></div><div class="scene"><b>带团队 / 定目标</b><div class="sc-chips"><a href="06-management.html#m-6-1">6.1 SMART 原则</a><a href="06-management.html#m-6-2">6.2 OKR</a><a href="06-management.html#m-6-5">6.5 情境领导模型</a><a href="02-communication.html#m-2-5">2.5 PREP 结构化表达</a></div></div><div class="scene"><b>育儿冲突 / 辅导作业</b><div class="sc-chips"><a href="13-parenting.html#m-13-3">13.3 正面管教</a><a href="13-parenting.html#m-13-4">13.4 PET 父母效能训练</a><a href="13-parenting.html#m-13-2">13.2 教养方式四类型</a><a href="13-parenting.html#m-13-5">13.5 自我决定理论</a></div></div></div><div class="sec-title"><span class="dot"></span>🧩 模型地图：15 领域 76 模型全景</div><div class="map-wrap"><img src="../assets/model-map.svg" alt="思维模型地图：15 个领域的 76 个模型及其组合路径"></div>
+<p style="color:#94a3b8;font-size:13px;margin-top:26px">💡 每个领域页以页签呈现模型；每个模型：速览卡 → 核心图解 → 核心原理 → 使用方法 →（对话实录 → 模板工具卡）→ 适用与不适用 → 实例 → 延伸与组合 →（易混淆辨析）→ 常见误区 → 速查卡。括号内为按模型类型启用的增强模块；部分领域页签末尾附「使用场景」——按高频任务给出模型组合动线、话术与避坑。</p>
+</main>
+<div class="footer">思维模型百科 · 个人学习速查手册 · 生成于 2026-09-15</div>
+</body>
+</html>

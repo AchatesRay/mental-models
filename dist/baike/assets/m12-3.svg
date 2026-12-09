@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 520" font-family="system-ui,'Segoe UI','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="axe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+  <rect width="940" height="520" fill="#ffffff"/>
+  <text x="470" y="34" text-anchor="middle" font-size="19" font-weight="700" fill="#1e293b">时间滞延：淋浴调温，几秒后才知道拧对了没有</text>
+  <line x1="90" y1="440" x2="90" y2="60" stroke="#cbd5e1" stroke-width="1.6" marker-end="url(#axe)"/>
+  <line x1="90" y1="440" x2="880" y2="440" stroke="#cbd5e1" stroke-width="1.6" marker-end="url(#axe)"/>
+  <text x="80" y="64" text-anchor="end" font-size="11" fill="#94a3b8">水温</text>
+  <line x1="100" y1="280" x2="868" y2="280" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="6 5"/>
+  <text x="866" y="270" text-anchor="end" font-size="11" fill="#64748b">舒适水温（目标）</text>
+  <rect x="185" y="72" width="165" height="368" fill="#fde68a" fill-opacity="0.45"/>
+  <text x="267" y="94" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400e">滞延窗口</text>
+  <text x="267" y="112" text-anchor="middle" font-size="10.5" fill="#92400e">动作已发出，效果未到</text>
+  <text x="267" y="432" text-anchor="middle" font-size="10.5" fill="#92400e">水温迟迟没变</text>
+  <path d="M120,422 C140,420 165,418 185,416 C230,412 275,385 310,330 C350,268 410,148 465,148 C520,148 545,225 585,300 C630,380 675,415 725,412 C790,408 835,355 860,318" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="185" cy="416" r="5.5" fill="#ffffff" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="175" y="398" text-anchor="end" font-size="11.5" font-weight="600" fill="#2563eb">① 手调热阀</text>
+  <circle cx="310" cy="330" r="5.5" fill="#ffffff" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="322" y="322" font-size="11.5" font-weight="600" fill="#2563eb">② 再拧大</text>
+  <circle cx="465" cy="148" r="5.5" fill="#ffffff" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="465" y="126" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2563eb">③ 水过烫</text>
+  <circle cx="585" cy="300" r="5.5" fill="#ffffff" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="600" y="288" font-size="11.5" font-weight="600" fill="#2563eb">④ 猛回冷水</text>
+  <text x="740" y="394" font-size="10.5" fill="#64748b">又过冷</text>
+  <rect x="560" y="78" width="310" height="70" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="576" y="101" font-size="11.5" fill="#475569">• 效果是上一轮动作的回音</text>
+  <text x="576" y="119" font-size="11.5" fill="#475569">• 读数未变，不等于动作无效</text>
+  <text x="576" y="137" font-size="11.5" fill="#475569">• 等一个窗口，再决定加不加码</text>
+  <text x="485" y="480" text-anchor="middle" font-size="12.5" fill="#64748b">时间（动作到见效，隔着时间差）</text>
+  <text x="470" y="505" text-anchor="middle" font-size="12" fill="#475569">感知不到滞延，就会过度加码：加班加人加投放，全是拧过头的热水阀</text>
+</svg>

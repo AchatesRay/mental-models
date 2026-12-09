@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>创新方法 · 思维模型百科</title>
+<style>
+
+:root{--accent:#6366f1;--bg:#f5f6fa;--card:#fff;--text:#1e293b;--muted:#64748b;--border:#e2e8f0;
+--radius:16px;--shadow:0 1px 2px rgba(15,23,42,.05),0 10px 30px rgba(15,23,42,.07)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+background:var(--bg);color:var(--text);line-height:1.75;font-size:15.5px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.topbar{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);
+border-bottom:1px solid var(--border)}
+.topbar-in{max-width:1180px;margin:0 auto;padding:8px 22px;min-height:60px;display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:17px;color:var(--text);white-space:nowrap}
+.brand .b-ic{margin-right:8px}
+.topnav{display:flex;gap:3px;flex-wrap:wrap;flex:1;justify-content:flex-end}
+.topnav a{padding:4px 10px;border-radius:99px;font-size:12.5px;color:var(--muted);white-space:nowrap;transition:.18s;background:#f1f3f9}
+.topnav a:hover{background:color-mix(in srgb,var(--accent) 14%,#fff);color:var(--accent);text-decoration:none}
+.topnav a.active{background:var(--accent);color:#fff;font-weight:600}
+main{max-width:1180px;margin:0 auto;padding:34px 22px 70px}
+.footer{border-top:1px solid var(--border);padding:26px 22px;text-align:center;color:var(--muted);font-size:13px;background:#fff}
+/* ---------- hero ---------- */
+.hero{background:linear-gradient(135deg,#fff,#fbfbff);border:1px solid var(--border);border-radius:18px;
+padding:20px 26px 18px;margin-bottom:20px;position:relative;overflow:hidden;box-shadow:var(--shadow);
+display:grid;grid-template-columns:auto 1fr;column-gap:16px;row-gap:4px;align-items:center}
+.hero::before{content:"";position:absolute;right:-70px;top:-70px;width:260px;height:260px;border-radius:50%;
+background:radial-gradient(circle,color-mix(in srgb,var(--accent) 18%,transparent),transparent 70%)}
+.hero-badge{grid-row:span 2;width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+font-size:26px;background:color-mix(in srgb,var(--accent) 12%,#fff);border:1px solid color-mix(in srgb,var(--accent) 25%,#fff)}
+.hero h1{font-size:24px;letter-spacing:.5px}
+.hero-en{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0}
+.hero-intro{grid-column:1/-1;max-width:900px;color:var(--muted);font-size:14px}
+.hero-meta{grid-column:1/-1;margin-top:6px;display:flex;gap:10px;flex-wrap:wrap}
+.pill{background:color-mix(in srgb,var(--accent) 10%,#fff);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 30%,#fff);
+padding:4px 14px;border-radius:99px;font-size:13px;font-weight:600}
+/* ---------- 首页 ---------- */
+.idx-hero{text-align:center;padding:32px 20px 26px}
+.idx-hero h1{font-size:34px;font-weight:900;letter-spacing:1px;background:linear-gradient(120deg,#4f46e5,#0ea5e9 45%,#10b981);
+-webkit-background-clip:text;background-clip:text;color:transparent}
+.idx-hero .sub{color:var(--muted);font-size:15px;margin:10px 0 18px}
+.idx-hero .sub span{display:block}
+.stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.stat{background:#fff;border:1px solid var(--border);border-radius:14px;padding:8px 20px;box-shadow:var(--shadow);min-width:132px;text-align:center}
+.stat b{display:block;font-size:20px;color:var(--text)}
+.stat span{font-size:12.5px;color:var(--muted)}
+.sec-title{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;margin:32px 0 16px}
+.sec-title .dot{width:10px;height:10px;border-radius:3px;background:linear-gradient(135deg,#6366f1,#0ea5e9)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.d-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;
+box-shadow:var(--shadow);transition:.22s;position:relative;overflow:hidden}
+.d-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--accent) 45%,var(--border))}
+.d-card .dc-top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.d-card .dc-ic{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:23px;
+background:color-mix(in srgb,var(--accent) 12%,#fff);border:1px solid color-mix(in srgb,var(--accent) 24%,#fff)}
+.d-card h3{font-size:18px}
+.d-card h3 a{color:var(--text)}
+.d-card .dc-en{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-weight:700}
+.d-card .dc-intro{font-size:13.5px;color:var(--muted);margin-bottom:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.dc-chips{display:flex;flex-wrap:wrap;gap:6px}
+.dc-chips a{font-size:12px;color:var(--muted);background:#f1f3f9;border:1px solid var(--border);
+padding:3px 10px;border-radius:99px;transition:.15s}
+.dc-chips a:hover{background:color-mix(in srgb,var(--accent) 12%,#fff);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 35%,var(--border));text-decoration:none}
+/* ---------- 速查总表 ---------- */
+.tbl-wrap{overflow-x:auto}
+.qi-table{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--radius);overflow:hidden;
+box-shadow:var(--shadow);font-size:14px}
+.qi-table th{background:#f1f3f9;text-align:left;padding:12px 14px;font-size:13px;color:var(--muted);border-bottom:2px solid var(--border)}
+.qi-table td{padding:11px 14px;border-bottom:1px solid #eef1f6;vertical-align:top}
+.qi-table tr:last-child td{border-bottom:none}
+.qi-table tr:hover td{background:#f8f9fd}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;
+background:color-mix(in srgb,var(--accent) 11%,#fff);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 28%,#fff)}
+/* ---------- 领域页：页签 ---------- */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 10px;margin-bottom:22px;scrollbar-width:thin}
+.tab-btn{border:1px solid var(--border);background:#fff;border-radius:12px;padding:9px 18px;font-size:14px;
+cursor:pointer;white-space:nowrap;color:var(--muted);font-family:inherit;transition:.18s;box-shadow:var(--shadow)}
+.tab-btn b{color:var(--accent);margin-right:7px;font-size:12.5px}
+.tab-btn:hover{border-color:color-mix(in srgb,var(--accent) 40%,var(--border));color:var(--text)}
+.tab-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tab-btn.active b{color:#fff}
+.tab-panel{display:none}
+.tab-panel.active{display:block;animation:fadein .28s}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* ---------- 模型卡 ---------- */
+.m-card{background:var(--card);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);
+margin-bottom:28px;overflow:hidden;scroll-margin-top:96px}
+.m-head{padding:26px 30px 20px;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 6%,#fff),#fff);
+border-bottom:1px solid var(--border)}
+.m-title-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.m-num{display:inline-block;background:var(--accent);color:#fff;font-weight:800;font-size:13px;
+padding:3px 11px;border-radius:9px;letter-spacing:.5px}
+.m-head h2{font-size:25px;display:inline}
+.m-en{color:var(--muted);font-size:13.5px;font-weight:600}
+.m-oneline{margin-top:12px;font-size:15.5px;padding:12px 16px;border-left:4px solid var(--accent);
+background:color-mix(in srgb,var(--accent) 6%,#fff);border-radius:0 12px 12px 0;color:var(--text)}
+.m-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:14px}
+.fact{background:#f8f9fd;border:1px solid var(--border);border-radius:12px;padding:10px 14px}
+.fact .fk{display:block;font-size:11.5px;color:var(--muted);margin-bottom:2px;letter-spacing:.5px}
+.fact .fv{font-size:13.5px;font-weight:600}
+.fact .fv.gold{color:#d97706}
+.m-body{padding:8px 30px 28px}
+.sec{margin-top:22px}
+.sec h3{font-size:17.5px;font-weight:800;display:flex;align-items:center;gap:9px;margin-bottom:12px;
+padding-bottom:8px;border-bottom:2px solid color-mix(in srgb,var(--accent) 22%,transparent)}
+.sec-ic{width:30px;height:30px;border-radius:9px;background:color-mix(in srgb,var(--accent) 12%,#fff);
+display:inline-flex;align-items:center;justify-content:center;font-size:15px;border:1px solid color-mix(in srgb,var(--accent) 22%,#fff)}
+.sec p{margin:10px 0;color:#334155}
+.sec ul,.sec ol{margin:10px 0 10px 4px;list-style:none}
+.sec ul>li{position:relative;padding-left:22px;margin:7px 0}
+.sec ul>li::before{content:"";position:absolute;left:4px;top:11px;width:7px;height:7px;border-radius:50%;
+background:color-mix(in srgb,var(--accent) 60%,#fff)}
+.sec ol{counter-reset:oli}
+.sec ol>li{position:relative;padding-left:34px;margin:9px 0;counter-increment:oli}
+.sec ol>li::before{content:counter(oli);position:absolute;left:0;top:3px;width:22px;height:22px;border-radius:7px;
+background:color-mix(in srgb,var(--accent) 13%,#fff);color:var(--accent);font-weight:800;font-size:12.5px;
+display:flex;align-items:center;justify-content:center;border:1px solid color-mix(in srgb,var(--accent) 25%,#fff)}
+.sec ul ul,.sec ol ul{margin:6px 0 2px}
+.sec ul ul>li::before{background:color-mix(in srgb,var(--accent) 30%,#fff)}
+.sec table{border-collapse:collapse;width:100%;margin:12px 0;background:#fff;font-size:14px;border-radius:12px;overflow:hidden}
+.sec th{background:color-mix(in srgb,var(--accent) 9%,#fff);text-align:left;padding:9px 13px;font-size:13px;
+border-bottom:2px solid color-mix(in srgb,var(--accent) 25%,var(--border))}
+.sec td{padding:9px 13px;border-bottom:1px solid #eef1f6}
+.sec tr:last-child td{border-bottom:none}
+.sec code{background:#eef1f8;border:1px solid var(--border);border-radius:6px;padding:1px 7px;font-size:13px;
+font-family:Consolas,"Microsoft YaHei",monospace;color:#c2410c}
+.sec strong{color:var(--text)}
+/* ---------- pager ---------- */
+.pager{display:flex;gap:12px;margin-top:38px}
+.pager a{display:block;flex:1;background:#fff;border:1px solid var(--border);border-radius:14px;padding:12px 18px;font-size:14px;
+color:var(--text);box-shadow:var(--shadow);transition:.18s;text-align:center}
+.pager a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none;transform:translateY(-2px)}
+.pager small{display:block;color:var(--muted);font-size:11.5px;margin-bottom:2px}
+.pager b{font-size:14.5px}
+@media (max-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:620px){.grid{grid-template-columns:1fr}}
+@media (max-width:900px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  main{padding:22px 14px 50px}
+  .hero{padding:30px 22px}
+  .idx-hero h1{font-size:32px}
+  .m-head,.m-body{padding-left:18px;padding-right:18px}
+  .topbar-in{padding:8px 14px}
+  .topnav{justify-content:flex-start;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
+  .pager{flex-direction:column}
+}
+/* ---------- 增强模块 ---------- */
+.sec figure.fig{margin:14px 0}
+.sec figure.fig img{width:100%;height:auto;border:1px solid var(--border);border-radius:12px;display:block}
+.sec figure.fig figcaption{margin-top:10px;font-size:13px;color:#475569;background:#f8fafc;
+border:1px dashed #cbd5e1;border-radius:10px;padding:11px 15px;line-height:1.7}
+.sec-qr{border:2px solid color-mix(in srgb,var(--accent) 40%,transparent);border-radius:16px;
+padding:6px 20px 12px;background:color-mix(in srgb,var(--accent) 3%,#fff)}
+.sec-dlg .sec-body p:first-of-type{background:#fef2f2;border-radius:10px;padding:10px 14px}
+.scene-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:8px}
+@media (max-width:760px){.scene-grid{grid-template-columns:1fr}}
+.scene{background:#fff;border:1px solid var(--border);border-radius:14px;padding:14px 18px;box-shadow:var(--shadow)}
+.scene b{display:block;margin-bottom:8px;font-size:14.5px}
+.scene .sc-chips{display:flex;flex-wrap:wrap;gap:6px}
+.scene .sc-chips a{font-size:12px;color:var(--muted);background:#f1f3f9;border:1px solid var(--border);
+padding:3px 10px;border-radius:99px;transition:.15s}
+.scene .sc-chips a:hover{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 35%,var(--border));text-decoration:none}
+.map-wrap{background:#fff;border:1px solid var(--border);border-radius:14px;padding:10px;box-shadow:var(--shadow)}
+.map-wrap img{width:100%;height:auto;border-radius:8px;display:block}
+/* ---------- 领域页：使用场景页签 ---------- */
+.dsc-intro{margin:2px 0 18px;color:var(--muted);font-size:14px;line-height:1.75;
+background:color-mix(in srgb,var(--accent) 5%,#fff);border:1px dashed color-mix(in srgb,var(--accent) 30%,var(--border));
+border-radius:12px;padding:12px 18px}
+.dsc-card{background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);
+padding:20px 26px;margin-bottom:16px}
+.dsc-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.dsc-no{flex:none;width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+font-weight:700;font-size:14.5px;color:var(--accent);
+background:color-mix(in srgb,var(--accent) 12%,#fff);border:1px solid color-mix(in srgb,var(--accent) 30%,#fff)}
+.dsc-card h4{margin:0;font-size:17px;color:var(--text)}
+.dsc-card .sec-body ul{list-style:none;margin:4px 0 0;padding:0}
+.dsc-card .sec-body li{position:relative;padding:8px 0 8px 20px;line-height:1.9;color:var(--text);
+border-bottom:1px dashed #eef1f6}
+.dsc-card .sec-body li:last-child{border-bottom:none}
+.dsc-card .sec-body li::before{content:"";position:absolute;left:3px;top:17px;width:7px;height:7px;border-radius:50%;
+background:color-mix(in srgb,var(--accent) 45%,#fff)}
+.dsc-card .sec-body li strong{color:var(--accent);margin-right:5px}
+a.dsc-chip{display:inline-block;padding:1px 9px;margin:0 1px;border-radius:99px;font-size:12.5px;font-weight:600;
+background:color-mix(in srgb,var(--accent) 10%,#fff);color:var(--accent);
+border:1px solid color-mix(in srgb,var(--accent) 30%,#fff);text-decoration:none;white-space:nowrap;cursor:pointer}
+a.dsc-chip:hover{background:color-mix(in srgb,var(--accent) 20%,#fff)}
+.dsc-tag{flex:none;padding:1px 10px;border-radius:99px;font-size:12px;font-weight:600;
+background:color-mix(in srgb,var(--accent) 10%,#fff);color:var(--accent);
+border:1px solid color-mix(in srgb,var(--accent) 30%,#fff)}
+.dsc-filter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.dsc-filter button{border:1px solid var(--border);background:#fff;border-radius:999px;
+padding:4px 14px;font-size:13px;color:var(--muted);cursor:pointer;font-family:inherit;line-height:1.5}
+.dsc-filter button:hover{border-color:color-mix(in srgb,var(--accent) 40%,var(--border));color:var(--accent)}
+.dsc-filter button.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+
+</style>
+</head>
+<body style="--accent:#c026d3">
+<header class="topbar"><div class="topbar-in">
+<a class="brand" href="index.html"><span class="b-ic">🧭</span>思维模型百科</a>
+<nav class="topnav">
+<a href="index.html" class="">🏠 总览</a>
+<a href="01-thinking.html">🧠 思考与思维</a>
+<a href="02-communication.html">💬 沟通表达</a>
+<a href="03-decision.html">⚖️ 决策判断</a>
+<a href="04-learning.html">📚 学习成长</a>
+<a href="05-efficiency.html">⏱️ 时间与效率</a>
+<a href="06-management.html">🎯 目标与管理</a>
+<a href="07-innovation.html" class="active">💡 创新方法</a>
+<a href="08-psychology.html">🌱 心理认知</a>
+<a href="09-persuasion.html">🎭 影响力与说服</a>
+<a href="10-critical.html">🔍 信息甄别与批判性思维</a>
+<a href="11-emotion.html">🧘 情绪与压力管理</a>
+<a href="12-systems.html">🔄 系统思考</a>
+<a href="13-parenting.html">👨‍👩‍👧 育儿理念</a>
+<a href="14-questioning.html">❓ 学会提问</a>
+<a href="15-sales.html">🤝 销售沟通</a>
+</nav>
+</div></header>
+<main>
+<div class="hero" style="--accent:#c026d3">
+<div class="hero-badge">💡</div>
+<h1>创新方法</h1>
+<div class="hero-en">INNOVATION</div>
+<p class="hero-intro">创新不是等灵感，而是有结构的思考程序：按流程创新（设计思维）、按清单创新（SCAMPER）、按群体创新（头脑风暴）、按反向创新（逆向思维）、按矛盾消解创新（TRIZ）。五个框架互补，覆盖从模糊需求到落地方案的完整创新链路。</p>
+<div class="hero-meta"><span class="pill">5 个模型</span><span class="pill">图解 · 模板 · 速查卡</span><span class="pill">页签切换</span></div>
+</div>
+<nav class="tabs"><button class="tab-btn active" data-tab="m-7-1"><b>7.1</b>设计思维</button><button class="tab-btn" data-tab="m-7-2"><b>7.2</b>SCAMPER 奔驰法</button><button class="tab-btn" data-tab="m-7-3"><b>7.3</b>头脑风暴法</button><button class="tab-btn" data-tab="m-7-4"><b>7.4</b>逆向思维</button><button class="tab-btn" data-tab="m-7-5"><b>7.5</b>TRIZ 发明问题解决理论</button><button class="tab-btn" data-tab="sc-07"><b>🗺</b>使用场景</button></nav>
+<section class="m-card tab-panel active" id="m-7-1"><div class="m-head">
+  <div class="m-title-row"><span class="m-num">7.1</span><h2>设计思维</h2><span class="m-en">Design Thinking</span></div>
+  <div class="m-oneline">“以用户为中心，按"共情—定义—构思—原型—测试"循环，用手思考、快速试错，把模糊问题变成被验证的方案。”</div>
+  <div class="m-facts"><div class="fact"><span class="fk">提出者</span><span class="fv">IDEO（大卫·凯利、蒂姆·布朗）体系化，斯坦福 d.school（2005）推广</span></div><div class="fact"><span class="fk">上手难度</span><span class="fv gold">★★★☆☆</span></div><div class="fact"><span class="fk">最佳用途</span><span class="fv">需求模糊的创新项目、产品与服务体验改版、售前需求洞察、流程再造</span></div></div>
+</div>
+<div class="m-body">
+<div class="sec sec-fig"><h3><span class="sec-ic">📊</span>核心图解</h3><div class="sec-body"><figure class="fig"><img src="../assets/m7-1.svg" alt="设计思维：双钻模型——问题与方案各钻一颗"><figcaption>设计思维：双钻模型——问题与方案各钻一颗</figcaption></figure>
+<p><strong>怎么看</strong>：① 看两颗钻的分工——第一颗钻收敛出"真正该解决的问题"，第二颗钻收敛出"真正有效的做法"，多数项目输在第一颗钻没钻完就冲进方案；② 看五阶段的落位——①③在浅色发散半区（共情穷尽可能、构思只求数量），②④⑤在深色收敛半区（定义、原型、测试都在做聚焦取舍）；③ 看中间那支箭头与底部注解——POV 是两颗钻之间唯一的通行证，原型越廉价、失败越早，把不确定性消耗在图纸上，代价最小。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔬</span>核心原理</h3><div class="sec-body"><p><strong>提出背景</strong>：源头可追溯至 1960 年代的"设计方法运动"（Design Methods Movement）。1969 年，赫伯特·西蒙（Herbert Simon）在《人工科学》中给出奠基命题：凡将现状改变为更优状态的行为，都是设计行为——设计不是画图师的专利，而是一种通用认知方式。产业体系化由 IDEO 完成：1991 年，大卫·凯利（David Kelley）联合另两家设计公司组建 IDEO；1999 年美国 ABC 电视台播出 IDEO 五天重造购物车的"深潜"（Deep Dive）纪录片，令这套方法出圈；2005 年凯利在斯坦福大学创办 d.school，把五阶段固化为教学模型；2008 年蒂姆·布朗（Tim Brown）在《哈佛商业评论》发表《Design Thinking》一文，将其正式推向商业界。</p>
+<p><strong>机制详解</strong>：其一，<strong>以人为中心</strong>——创新起点不是技术或竞品，而是对真实用户的共情。用户说得出口的只是显性需求，真正驱动行为的是潜在需求，莱维特（Theodore Levitt）有句名言："人们要的不是 1/4 英寸的钻头，而是 1/4 英寸的洞。"共情的任务，是把"用户说了什么"还原成"他在什么处境下想完成什么任务"。其二，<strong>用手思考</strong>——想法要尽早变成可看、可摸、可操作的原型；一个粗糙纸模引出的反馈，比十页需求文档更真实。其三，<strong>发散与收敛交替</strong>——问题空间（需求究竟是什么）与方案空间（有哪些做法）各自先发散、再收敛；许多项目不是死于没有方案，而是死于在错误的问题上高效做功。其四，<strong>廉价失败</strong>——原型阶段推翻一个假设的代价是一周，上线后推翻的代价是半年；迭代不是拖延，而是分期购买确定性。</p>
+<p><strong>支撑研究</strong>：1973 年，里特尔（Horst Rittel）与韦伯（Melvin Webber）提出"棘手问题"（Wicked Problems）概念——社会与商业问题没有明确边界、没有唯一正解，且每次尝试都在改变问题本身；1992 年，设计学者布坎南（Richard Buchanan）发文论证设计思维正是应对棘手问题的一般能力。这成为设计思维被商学院广泛接纳的学理依据。</p>
+<p><strong>概念边界</strong>：它是一套面向模糊问题的创新程序，不是设计师的专属技能；不等于"把界面做好看"（那是视觉设计），不等于头脑风暴（那只是构思阶段的发散工具），更不是走一遍就自动出创新的单行道（五阶段随时回环）。与科学方法相比：科学回答"世界是什么"，设计回答"世界可以是什么"；与精益创业（Lean Startup）相比：后者用最小可行产品在市场验证增长假设，设计思维长于前端共情与问题定义，两者常被前后拼接使用。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🛠️</span>使用方法</h3><div class="sec-body"><ol><li><span><strong>共情——走进现场，问事不问观点</strong>：访谈配合观察，话术锚定具体经历："上一次遇到这个问题是什么时候？当时您是怎么处理的？"重点捕捉用户绕过流程的"违规动作"（例如把告警截图发进群里求同事帮忙），那往往才是真实工作流。</span></li><li><span><strong>定义——写 POV 三段句</strong>："【某类用户】需要【某种方式】，因为【深层洞察】。"示例："企业安全工程师需要在 10 秒内判断告警真伪，因为漏报一次高危事件的代价是灾难性的。"检验标准：聚焦到能指导构思，宽到不预设唯一解法。</span></li><li><span><strong>构思——先求数量</strong>：把 POV 改写成"我们可以如何（How might we）……"的问句，配合头脑风暴、SCAMPER 强制产出至少 20 条；延迟评判，再用"用户价值×可行性"筛选出 2-3 条。</span></li><li><span><strong>原型——限时做实验装置</strong>：先问自己"一天内能做到什么程度"。纸面原型、PPT 演示、角色扮演皆可；原型是用来回答问题的，不是产品雏形。</span></li><li><span><strong>测试——看行为，别听恭维</strong>：把原型交给真实用户，只给任务、不给讲解："请判断这条告警要不要处理。"闭嘴观察他卡在哪，把卡顿点记为下一轮输入。</span></li><li><span><strong>控制回环</strong>：小项目 1-2 轮收敛，避免无限迭代。</span></li></ol>
+<p><strong>阶段出口检查清单</strong>：共情是否留下第一手素材（照片、用户原话）？POV 是否引用了用户原话？构思是否超过 20 条？原型是否当天可弃？测试是否观察到至少一次真实卡顿？<strong>工具建议</strong>：便签与白板（亲和图归类）、用户旅程图（User Journey Map）、Figma 或墨刀（可交互原型）、d.school 免费公开的《设计思维过程指南》。</p></div></div>
+<div class="sec sec-tpl"><h3><span class="sec-ic">🃏</span>模板工具卡</h3><div class="sec-body"><p>POV 定义陈述模板（共情素材到手后、开头脑风暴前填，10 分钟拼成一句话）：</p>
+<div class="tbl-wrap"><table><thead><tr><th>要素</th><th>填写提示</th></tr></thead><tbody><tr><td>① 用户（谁）</td><td>（写到角色级，如"一线安全工程师"，不写"客户"这类大词）</td></tr><tr><td>② 需求（要完成什么任务）</td><td>（动词开头写任务而非功能名，如"10 秒内判断告警真伪"）</td></tr><tr><td>③ 洞察（因为）</td><td>（必须引用共情阶段的用户原话或观察到的"违规动作"）</td></tr><tr><td>④ 宽窄自检</td><td>（窄到能指导构思，宽到不预设唯一解法）</td></tr></tbody></table></div>
+<p><strong>使用规则</strong>：整句控制在 40 字内；写完念给没去过现场的同事听，他能复述出场景才算通过；测试推翻假设时回到这张卡重写 POV，而不是在旧方案上直接堆新功能。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🎯</span>适用与不适用</h3><div class="sec-body"><ul><li><span>✅ 适合：需求模糊、问题本身尚未定义清楚的创新项目（新产品、新服务、平台改版）；体验类与流程类改造（安全运营工作台、客户报修流程）；投标前的客户需求洞察与方案定位；跨部门共创、需要建立共同语言的场合。</span></li><li><span>❌ 不适合：需求明确的技术实现（直接用工程方法推进）；强合规场景（等保整改项由法规决定而非用户偏好，改用合规清单）；时间与预算不允许试错的交付型项目（先保交付，改进留到下一期）；纯技术难题攻坚（改用第一性原理或专家分析）。</span></li></ul></div></div>
+<div class="sec "><h3><span class="sec-ic">📖</span>实例</h3><div class="sec-body"><p><strong>实例一（工作场景：一次"答非所问"的投标）</strong>：某制造业集团安全运营平台招标，需求清单列了几十项功能，多数投标人照单逐项响应。我方售前团队改用设计思维：共情——技术交流时访谈 2 名一线安全工程师与 1 名主管，申请参观 7×24 值班室，发现工程师的日常竟是在 IM 群里贴告警截图互相@（平台月登录率仅 38%）；定义——POV："一线安全工程师需要在 10 秒内判断告警真伪与处置动作，因为每多花一分钟排查，真实攻击就多推进一分钟"；构思——从 30 个点子中筛出"告警卡片直答式改造"作为方案主线；原型——用一页可点击的低保真 Demo 替代功能清单罗列；测试——第二轮交流会上演示，观察到值班工程师反复试用"同类告警自动聚合"、没人碰路径太深的"一键研判"，交付方案据此调整主打功能。结果：技术评分第一中标，交付半年后客户侧月登录率从 38% 升至 71%。复盘结论：赢在帮客户重新定义了问题，而不是功能数量。</p>
+<p><strong>实例二（生活场景：独居父亲的药盒）</strong>：一位安全售前顾问担心独居父亲漏服降压药，先后买过三种带闹钟提醒的智能药盒都被闲置。改用设计思维：共情——回家观察一周，发现父亲并非忘记吃药，而是药盒卡扣太紧、关节炎的手拧不开，又不愿向子女承认"打不开"；定义——POV："父亲需要不借助巧劲就能取药的包装，因为向他示弱比少吃一次药更难"；构思——十个点子里选"按顿分装+免旋盖"；原型——用小药袋手工分装一周用量；测试——一周内全部按时服药，父亲还主动要求"下个月照旧"。从"提醒他吃药"到"让他打得开"，问题被重新定义后，解法便宜到几乎零成本。两个实例共同指向：设计思维最值钱的产出不是方案，而是"被验证过的问题定义"。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔗</span>延伸与组合</h3><div class="sec-body"><p><strong>变体与演进</strong>：英国设计委员会 2005 年提炼"双钻模型"（Double Diamond：发现—定义—发展—交付），把发散与收敛的节奏显性化；谷歌风投的杰克·纳普（Jake Knapp）把流程压缩为五天"设计冲刺"（Design Sprint，2016），适配时间紧张的团队；IBM 改造出"企业设计思维"（观察—反思—制作的小循环），验证了其在万人规模组织的可用性；服务设计（Service Design）则把"用户"扩展为旅程中的全部触点与人。</p>
+<p><strong>组合用法</strong>：构思阶段叠加 07.2 SCAMPER 与 07.3 头脑风暴做强制发散；共情阶段借用 14「学会提问」的具体事例式提问（问经历不问观点）；定义阶段用 12「系统思考」的冰山模型区分症状与结构，防止把表象当问题；方案收敛时用 03「决策判断」的加权评分矩阵比大小；售前呈现时用 09「影响力与说服」把 POV 讲成客户自己的故事，再用 02「沟通表达」的金字塔结构组织方案叙事。</p>
+<p><strong>延伸阅读</strong>：蒂姆·布朗《设计改变一切》（Change by Design）；杰克·纳普《设计冲刺》（Sprint）；赫伯特·西蒙《人工科学》。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">⚠️</span>常见误区</h3><div class="sec-body"><ul><li><span><strong>共情变成问需求</strong>：拿着功能清单问用户"你想要什么"——用户不是设计师，答案只会围着现有产品打转，也问不出潜在需求。正确做法：问具体经历、看现场行为，"上一次……您当时是怎么处理的？"</span></li><li><span><strong>跳过定义直接发散</strong>：POV 还没写清楚就开头脑风暴，产出一堆漂亮但无关的创意。正确做法：先用用户原话把 POV 写成一句话，能落笔再进入构思。</span></li><li><span><strong>原型过度精美</strong>：花两周打磨视觉再测试，沉没成本会让团队抗拒推翻它。正确做法：给原型设"一天上限"，它的美德是廉价可弃。</span></li><li><span><strong>把五阶段当单行道</strong>：线性走一遍、每阶段只过一次就宣布完成。正确做法：把回环当常态——测试推翻假设就退回定义，共情发现新线索就重新构思。</span></li><li><span><strong>测试变成果汇报</strong>：给领导演示式的测试只收获掌声和"挺好"，用满意度问卷代替行为观察同样无效。正确做法：真实用户、真实任务、闭嘴观察，记录卡顿点而非满意度评分。</span></li></ul></div></div>
+<div class="sec sec-qr"><h3><span class="sec-ic">📌</span>速查卡</h3><div class="sec-body"><p><strong>五步</strong>：共情问经历 → 定义写 POV → 构思先求数量 → 原型一天可弃 → 测试看行为。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"上一次遇到这个问题是什么时候？当时您怎么处理的？"</span></li><li><span>"【用户】需要【方式】，因为【洞察】。"</span></li><li><span>"我们可以如何（HMW）……？"</span></li></ol>
+<p><strong>开工自检</strong>：有第一手素材吗 / POV 引用原话了吗 / 点子过 20 条了吗 / 原型当天可弃吗 / 测试看到卡顿了吗。</p>
+<p><strong>陷阱提醒</strong>：共情访谈最忌问"您想要什么"——那只会收获一张功能清单；要问上一次的经历，看绕过流程的动作。</p></div></div>
+</div></section>
+<section class="m-card tab-panel" id="m-7-2"><div class="m-head">
+  <div class="m-title-row"><span class="m-num">7.2</span><h2>SCAMPER 奔驰法</h2><span class="m-en">SCAMPER Technique</span></div>
+  <div class="m-oneline">“对现有事物依次用替代、合并、借用、放大、他用、消除、重排七个动词强制扫描，把创新从等灵感变成走程序。”</div>
+  <div class="m-facts"><div class="fact"><span class="fk">提出者</span><span class="fv">鲍勃·伯尔勒（Bob Eberle）整理自奥斯本创意检查清单，1971 年</span></div><div class="fact"><span class="fk">上手难度</span><span class="fv gold">★★☆☆☆</span></div><div class="fact"><span class="fk">最佳用途</span><span class="fv">产品与服务迭代、流程改造、方案与文案翻新、红海差异化</span></div></div>
+</div>
+<div class="m-body">
+<div class="sec sec-fig"><h3><span class="sec-ic">📊</span>核心图解</h3><div class="sec-body"><figure class="fig"><img src="../assets/m7-2.svg" alt="SCAMPER 奔驰法：七面透镜环绕改良对象的顺时针轮巡环"><figcaption>SCAMPER 奔驰法：七面透镜环绕改良对象的顺时针轮巡环</figcaption></figure>
+<p><strong>怎么看</strong>：① 看七格透镜的排布与箭头走向——S 到 R 顺时针绕改良对象一整圈，就是一次强制扫描的完整动线，把"想个创新点子"这道开放题拆成七个填空题；② 看每格的提问句式——透镜不是抽象概念，是可以照着读的问句，对着要素清单逐项发问即可，荒诞答案也先记满三条；③ 看环心定位——本方法锚定现有物做结构化改良，天花板是"更好的现有物"，需要从零重构时换第一性原理（01.1）。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔬</span>核心原理</h3><div class="sec-body"><p>SCAMPER 的前身，是奥斯本（Alex Osborn）1953 年在《应用想象学》（Applied Imagination）中为头脑风暴配套的创意检查清单（Checklist）。这位"头脑风暴之父"兼广告公司高管主张：创造力不是天赋表演，而可以通过定向提问被系统激发。1971 年，美国教育学者、创造力顾问鲍勃·伯尔勒（Bob Eberle）把"能否他用、能否替代、能否组合"等九问整理为七个首字母恰好拼成 SCAMPER 的动词，先用于课堂想象力训练，后经米哈尔科《Thinkertoys》（1991）进入企业界。"奔驰法"为中文音意合译，与汽车公司无关。</p>
+<p>它的底层假设是：绝大多数创新不是无中生有，而是既有要素的重新组合。经济学家熊彼特 1912 年把创新定义为"生产要素的新组合"；技术经济学家布莱恩·阿瑟（Brian Arthur）2009 年亦论证，新技术几乎全部由已有技术组合而来。既然创新的本体是重组，方法的关键就不在等灵感，而在保证重组候选的覆盖面——七个动词就是七条预先规划好的重组路径：</p>
+<ul><li><span><strong>S 替代（Substitute）</strong>：换掉某个要素——材料、组件、步骤、角色、渠道；</span></li><li><span><strong>C 合并（Combine）</strong>：把两个本不相邻的东西拼在一起——功能、流程、数据；</span></li><li><span><strong>A 借用（Adapt）</strong>：从别的领域搬现成解法，如把航空检查清单搬进手术室；</span></li><li><span><strong>M 修改/放大（Modify/Magnify）</strong>：加倍、减半、换形状，在量与形态上变异；</span></li><li><span><strong>P 他用（Put to other uses）</strong>：现有之物换个场景再用，资产与能力跨界复用；</span></li><li><span><strong>E 消除（Eliminate）</strong>：删掉某个部件、步骤、环节——最被低估的一条；</span></li><li><span><strong>R 重排/颠倒（Reverse/Rearrange）</strong>：顺序倒置、角色对调，如先收款后生产。</span></li></ul>
+<p>七问为何有效，一般认为有三重机制。其一，把开放题变成填空题："想个创新点子"是无方向搜索，"这个流程哪一步可以消除"是有方向搜索，搜索空间大幅收窄。其二，强制轮巡对抗思维定势：心理学家卢钦斯（Abraham Luchins）1942 年的水罐实验证明，人一旦熟悉某条解法就会沿旧路径走到底；多数人改造事物时只会加功能（M 透镜），七透镜强制你在从不使用的维度上各出几条候选。其三，约束催生创意：研究趋势表明，适度约束（如"每镜至少产出三条"）比自由发散产出更多可用想法——清单是发散的脚手架，不是枷锁。</p>
+<p>概念边界：SCAMPER 是面向既有物的改良工具、发散阶段的提问脚手架；它不是从零原创的引擎，也不含用户洞察与验证环节，因此不是完整创新流程。与相近概念的区别：头脑风暴（07.3）管群体发言规则，本方法提供内容提示词，风暴冷场时七问就是续力词；第一性原理（01.1）拆掉现状、从事实重构，天花板高但成本高，本方法锚定现状做重组，天花板是"更好的现有物"，胜在便宜快速；设计思维（07.1）管全程，本方法可嵌入其构思阶段当发散引擎。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🛠️</span>使用方法</h3><div class="sec-body"><ol><li><span><strong>锁定对象，列要素清单</strong>。对象越具体越好："渗透测试报告"优于"测试服务"。先把现状拆成要素清单——交付物、步骤、角色、渠道、成本结构；透镜是对着要素扫的，不是对着口号扫的。</span></li><li><span><strong>逐镜扫描，每镜设最低产出数</strong>。按 S-C-A-M-P-E-R 顺序对要素逐项提问，每镜至少产出三条候选，哪怕荒诞也先记录。常用话术："换成什么会怎样？""它能和什么合在一起？""哪个行业解决过类似的苦？""放大三倍或缩到十分之一呢？""必须删掉一个环节，删哪个最痛快？"</span></li><li><span><strong>悬挂评判</strong>。生成阶段禁说"这不现实""客户不会同意"——判断与生成混在一起，产出量立刻腰斩。</span></li><li><span><strong>两道过滤</strong>。先问价值："这对客户意味着什么？"答不上直接淘汰，为改而改不算创新；再问可行性：按"价值 × 成本 × 风险"打分，二十条候选通常只剩两三条值得做。</span></li><li><span><strong>小成本验证</strong>。给筛出的候选设计最便宜的验证：给老客户看新版样张、在单个项目试点一周，通过后再正式改造。</span></li><li><span><strong>留档复扫</strong>。候选表（含被否项）归档，在改版、续约、投标前重扫——上一轮的"不可能"可能是这一轮的机会。</span></li></ol>
+<p>检查清单：对象拆到要素级了吗？七面透镜都轮到了吗？每条候选答得出客户价值吗？被否项归档了吗？工具建议：一张七行表格（透镜 × 候选 × 价值 × 成本）就是全部装备；团队共创配白板便签，一面透镜一种颜色；个人在文档里跑，一小时可完成一轮扫描。</p></div></div>
+<div class="sec sec-tpl"><h3><span class="sec-ic">🃏</span>模板工具卡</h3><div class="sec-body"><p>七镜扫描表（投标或改版前，对既有交付物跑一轮，示例对象：月度安全周报）：</p>
+<div class="tbl-wrap"><table><thead><tr><th>透镜</th><th>填写区</th></tr></thead><tbody><tr><td>扫描对象</td><td>（写到交付物级，如"月度安全周报"，不写"我们的服务"）</td></tr><tr><td>要素清单</td><td>（交付物、步骤、角色、渠道、成本结构，逐项列出）</td></tr><tr><td>S 替代</td><td>（哪个要素换成什么？至少三条，荒诞也记）</td></tr><tr><td>C 合并</td><td>（它能和什么拼在一起？功能、流程、数据）</td></tr><tr><td>A 调整</td><td>（别的行业怎么解过类似的苦？把现成解法搬过来）</td></tr><tr><td>M 放大</td><td>（哪个价值放大三倍？哪个缩到十分之一？）</td></tr><tr><td>P 他用</td><td>（换个场景、换个客户群，它还能服务谁？）</td></tr><tr><td>E 消除</td><td>（必须删掉一个环节，删哪个最痛快？）</td></tr><tr><td>R 重排</td><td>（顺序倒置、角色对调之后会怎样？）</td></tr><tr><td>两道过滤</td><td>（每条先答"客户意味着什么"，再按价值×成本×风险打分）</td></tr></tbody></table></div>
+<p><strong>使用规则</strong>：生成阶段禁说"不现实"，每镜记满三条再进下一镜；筛出的候选设计最便宜的验证（老客户看样张、单项目试点一周），被否项随表归档，改版、续约、投标前复扫。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🎯</span>适用与不适用</h3><div class="sec-body"><ul><li><span>✅ 适合：成熟产品与服务的迭代和差异化（在红海里找溢价点）、流程与交付物改造（报告、标书、方案的翻新提效）、竞品分析后的追赶式改进、个人技能与知识产品的再包装。</span></li><li><span>❌ 不适合：需要范式突破的从零创新——本方法锚定现状，天花板是"更好的现有物"，先改用第一性原理（01.1）拆到事实层重构；用户需求尚不清晰的探索期——扫得再勤也可能优化出没人要的东西，先做设计思维（07.1）的共情与定义。</span></li></ul></div></div>
+<div class="sec "><h3><span class="sec-ic">📖</span>实例</h3><div class="sec-body"><p><strong>实例一：渗透测试服务的差异化（工作场景）</strong></p>
+<p>背景：某安全公司的渗透测试业务深陷红海——同行都以一份 PDF 报告交付，价格战打到 5 万元一单，售前手里只剩降价一张牌。</p>
+<p>过程：投标复盘会上，售前总监带团队对这项服务整体跑七问。S 替代——用可交互的漏洞知识库替代两百页 PDF 报告；C 合并——把测试与整改验证合并为"测—修—复测"闭环；A 借用——借鉴医院"体检报告+复查建议"的结构重排章节，正文只讲风险与后果；M 放大——高危漏洞从"写在报告里"放大为电话预警直达责任人；E 消除——删掉客户从不看的原始扫描输出，只留结论与证据链；R 重排——把"测完给报告"倒置为"测前给自查清单"，开工前先消掉一批低级漏洞。筛选后组合 S+C+M 打包成新服务。</p>
+<p>结果：省属客户投标中，新方案报价 12 万元仍以技术分领先中标，客户评价"第一次有服务商管修复落地"；次年复制到三个行业，溢价稳定在竞品一倍以上。启示：创新未必是发明新东西——把既有价值重新组合并让客户感知到，就能脱离价格战。</p>
+<p><strong>实例二：周末大扫除流程改造（生活场景）</strong></p>
+<p>背景：双职工家庭，周日上午固定三小时全家大扫除，疲惫低效，还常为"谁干多了"拌嘴。</p>
+<p>过程：对"周日上午集中大扫除"跑七问。E 消除——发现"每周深度清洁"是习惯而非必要，改成"随用随擦 30 秒"规则（洗完澡顺手刷浴缸）；R 重排——"周日集中"重排为"每天晚饭后 15 分钟分散做"，避免疲劳累积；S 替代——不擅长的深度项目外包给两周一次的钟点工；C 合并——清洁时间与播客绑定，边听边干；P 他用——闲置的旧吸尘器改做车内清洁，省下洗车开支；M 缩小——清洁剂从六种精简到两用型两种。</p>
+<p>结果：周末彻底空出来，每周总耗时从三小时降到约两小时，分工争吵消失。生活改造与投标案同构：先看清现状由哪些要素构成，再让七个动词轮流碰它一遍。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔗</span>延伸与组合</h3><div class="sec-body"><p><strong>演进脉络</strong>：奥斯本九问检查清单（1953）→ 伯尔勒提炼 SCAMPER 助记符（1971，面向教育）→ 米哈尔科《Thinkertoys》（1991）带入商业咨询 → 如今普遍用作设计思维构思阶段的发散工具。同族方法：属性列举法（Attribute Listing，克劳福德，1930 年代）把对象拆成属性逐项改良，是本方法的细颗粒版；TRIZ（阿奇舒勒，1946 年起）用四十条发明原则消解技术矛盾，是工程领域的重型表亲。</p>
+<p><strong>组合用法</strong>：与 07.1 设计思维——作构思阶段的发散引擎，候选交给原型与测试；与 07.3 头脑风暴——七问当冷场续力词，把自由发散变成定向冲刺；与 01.1 第一性原理——先拆到事实层定方向，再用七透镜出改造项，一个管方向、一个管方案；与 02 沟通表达——对方案与汇报材料跑 E（删自嗨段落）与 M（放大客户关切），性价比最高；与 12 系统思考——E 透镜找的"可删环节"，往往正是系统里的冗余回路。</p>
+<p><strong>推荐延伸阅读</strong>：亚历克斯·奥斯本《应用想象学》（1953）；迈克尔·米哈尔科《Thinkertoys》（1991）；布莱恩·阿瑟《技术的本质》（2009）。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">⚠️</span>常见误区</h3><div class="sec-body"><ul><li><span><strong>只磨一把透镜</strong>：错误表现——脑子里只有"加功能"（M 透镜），方案越堆越重——正确做法：七面透镜强制轮巡、各设最低产出数；E（消除）与 R（重排）常常是更优雅也更便宜的答案。</span></li><li><span><strong>过早否定</strong>：错误表现——扫描阶段就驳回"不现实"，生成与评判混在一起，候选量腰斩——正确做法：先跑完七问再筛选；本轮不成立的候选归档而非删除，商业模式一变它们可能复活。</span></li><li><span><strong>为改而改</strong>：错误表现——产出的是"不同"而非"更好"，改完客户毫无感知——正确做法：每条候选必须答出"这对用户意味着什么"，答不出的直接淘汰——变化只有被感知才有意义。</span></li><li><span><strong>对象太空泛</strong>：错误表现——对"我们的服务"整体发问，扫半天什么也出不来——正确做法：先拆到具体要素（交付物、步骤、角色、报价结构），对要素逐项扫描再谈组合。</span></li><li><span><strong>一锤子买卖</strong>：错误表现——投标或改版前临时用一次就束之高阁——正确做法：把候选表沉淀为团队资产，在改版、续约、复购节点复扫；市场一变，同一面透镜会照出新东西。</span></li></ul></div></div>
+<div class="sec sec-qr"><h3><span class="sec-ic">📌</span>速查卡</h3><div class="sec-body"><p><strong>七镜</strong>：S 替代 → C 合并 → A 调整 → M 放大 → P 他用 → E 消除 → R 重排。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"换成什么会怎样？"</span></li><li><span>"必须删掉一步，删哪个最痛快？"</span></li><li><span>"顺序倒过来做会怎样？"</span></li></ol>
+<p><strong>开工自检</strong>：对象拆到要素级了吗 / 七镜都轮到了吗 / 每镜满三条了吗 / 评判推迟了吗 / 候选答得出客户价值吗。</p>
+<p><strong>陷阱提醒</strong>：方案越改越重时，多半是只拧了 M（加功能）一面透镜——E 删一步、R 倒顺序，常常是更便宜也更优雅的答案。</p></div></div>
+</div></section>
+<section class="m-card tab-panel" id="m-7-3"><div class="m-head">
+  <div class="m-title-row"><span class="m-num">7.3</span><h2>头脑风暴法</h2><span class="m-en">Brainstorming</span></div>
+  <div class="m-oneline">“一群人围绕明确议题限时发散，靠“延迟评判、以量求质、欢迎狂野、搭便车”四条规则，把群体变成创意生产线的结构化思考程序。”</div>
+  <div class="m-facts"><div class="fact"><span class="fk">提出者</span><span class="fv">亚历克斯·奥斯本（BBDO 广告公司合伙人），1942 年提出、1953 年《应用想象学》体系化</span></div><div class="fact"><span class="fk">上手难度</span><span class="fv gold">★★☆☆☆</span></div><div class="fact"><span class="fk">最佳用途</span><span class="fv">方案亮点挖掘、投标差异化共创、流程改进、打破团队思维定势</span></div></div>
+</div>
+<div class="m-body">
+<div class="sec sec-fig"><h3><span class="sec-ic">📊</span>核心图解</h3><div class="sec-body"><figure class="fig"><img src="../assets/m7-3.svg" alt="头脑风暴法：先发散后收敛的沙漏"><figcaption>头脑风暴法：先发散后收敛的沙漏</figcaption></figure>
+<p><strong>怎么看</strong>：① 看上半场四张规则卡——延迟评判、以量求质、欢迎狂野、搭便车须同时上墙，缺一条发散就会提前熄火；② 看中间闸门——那道粗线是全场唯一铁律：反对意见只记录、不评价，一切评判被强行推迟到下半场；③ 看上下宽度对比——上半场宽口进（数量优先），下半场窄口出（分类、投票、组合收成 3-5 条），发散与收敛是两场比赛，中间必须换挡。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔬</span>核心原理</h3><div class="sec-body"><p><strong>提出背景与提出者身份</strong>：头脑风暴的发明人不是学者，而是一线商人——亚历克斯·奥斯本（Alex F. Osborn），美国 BBDO 广告公司合伙人。他 1942 年在《如何想出点子》中首创 brainstorming 一词，1953 年在《应用想象学》中发展为完整方法。出发点来自对会议的观察：普通会议上，一个新想法冒头几秒内就会被质疑、纠正乃至嘲笑，几次之后，所有人都学会只说安全稳妥的话——组织为这种沉默支付着巨额隐性成本。头脑风暴的本质，是用一套明文规则为发散阶段“撑伞”。</p>
+<p><strong>四条规则的机制</strong>：①<strong>延迟评判（铁律）</strong>——批评是创意的第一杀手，哪怕“这个太贵了”这类善意反对，也会让发言者退回安全区，生成与评判必须分离；②<strong>以量求质</strong>——前十几条多是“库存答案”，脑力逼尽后才开始真正创造，数量是把深层想法逼出来的手段；③<strong>欢迎狂野想法</strong>——把标准推到极端再往回拉，比从安全区向外够容易，夸张点子是催化剂，常被组合修剪成可行方案；④<strong>搭便车与组合</strong>——他人的想法是联想刺激物，“对，而且（Yes, and）”式地在别人基础上改进，比从零开始更高效。</p>
+<p><strong>支撑研究</strong>：奥斯本宣称，群体按规则风暴的产出远超成员各自思考之和；但迈克尔·迪尔与沃尔夫冈·斯特罗布自 1987 年起的系列实验与元分析发现，“名义群体”（各人独立写、最后汇总）的产出普遍高于当面互动的风暴群体，损耗来自三处：<strong>评价顾虑</strong>（怕被评头论足）、<strong>产出阻塞</strong>（听别人说时自己的想法会蒸发）、<strong>社会性懈怠</strong>（人多则偷懒）。这组研究并未否定头脑风暴，而是澄清其边界：群体的价值在于<strong>认知刺激</strong>——他人的想法触发新联想，而非简单加总；研究趋势表明，书面轮流书写或匿名电子形式可缓解阻塞与顾虑，让群体产出反超个人。</p>
+<p><strong>概念边界辨析</strong>：它是一套保护“想法生成阶段”的群体规则程序；不是验证工具（不判断想法对错），也不是普通开会讨论（无规则保护，边发散边评判）。与<strong>群体思维</strong>（groupthink，贾尼斯，1972）的区别：后者是凝聚力群体为求一致而压垮异见、判断劣化，风暴规则恰是结构性保护异见；与<strong>六顶思考帽</strong>（德博诺）的区别：思考帽要求全组同时做同一类思考，风暴只专注发散一个阶段；与<strong>名义群体法</strong>（NGT）则是被改进的关系——NGT 把“先独立写”嵌入流程，正是对产出阻塞的修复。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🛠️</span>使用方法</h3><div class="sec-body"><ol><li><span><strong>会前准备</strong>（成败的一半）：议题具体到一句话——“如何让客户愿意读完我们的月度安全报告”✓，“安全问题怎么办”✗；用 HMW 句式改写为“我们可以如何（How might we）……”；提前 1-2 天通知，要求每人自带 3 条想法入场（既预热又防搭便车）；5-8 人为佳，混搭背景（技术+业务+交付+新人）；备好白板、便签、计时器。</span></li><li><span><strong>开场 5 分钟，立规则</strong>：宣读并张贴四条规则，话术：“接下来 30 分钟只有一条铁律——任何想法都不被评价，包括‘这个太贵了’这种好心的反驳，请留到筛选环节再提。”</span></li><li><span><strong>发散 20-30 分钟</strong>：先轮流每人 1 条预热，再自由发言；记录员一字不漏上墙；主持人续力话术：“在刚才这条上还能加什么？”“如果预算不受限呢？”“客户最夸张的愿望是什么？”；严格计时，疲劳即止。</span></li><li><span><strong>酝酿中断（可选）</strong>：复杂议题中断 24 小时让潜意识继续加工（酝酿效应），次日补开一轮，常有惊喜。</span></li><li><span><strong>收敛与分工</strong>：话术：“现在换身份：从想法的生产者变成投资人。”先用亲和图法分类归组，再用“价值×可行性”二维矩阵筛出 3-5 条，每条指定负责人与下一步（论证/试点/原型）。</span></li><li><span><strong>会后 48 小时内</strong>发出记录与行动项——产出不落地，第二次就没人认真来了。</span></li></ol>
+<p><strong>检查清单</strong>：议题一句话说清？提前通知？背景混搭？规则上墙？有记录员？收敛与行动项都安排了？——六问有一个“否”，效果减半。<strong>工具建议</strong>：线下用便签墙（可移动归组），线上用匿名协作文档；超过 10 人改用书写式轮流传递（见“延伸与组合”）。</p></div></div>
+<div class="sec sec-dlg"><h3><span class="sec-ic">🗣️</span>对话实录</h3><div class="sec-body"><p><strong>场景</strong>：微型风暴主持实录：冷场时/跑题时/被否定时主持人各说什么。（30 分钟投标差异化共创会）</p>
+<p><strong>❌ 直觉版</strong>（主持人先泄气、再锚定、后评判，替全场示范了沉默）：</p>
+<ol><li><span>"没人说是吧？那我先抛个方向，大家补充。"（冷场即自己先发言，全场被锚定）</span></li><li><span>"扯远了扯远了，说回正题！"（呵斥式拉回，发言热情被当场掐断）</span></li><li><span>"这个点子太贵了，先 pass。"（当场评判，铁律失守）</span></li></ol>
+<p><strong>✅ 模型版</strong>（规则上墙 + 续力话术 + 铁律执行）：</p>
+<ol><li><span>"冷场很正常，前十来条都是库存答案，我们等它流完。换个问法——如果预算完全不受限，客户最夸张的愿望是什么？"【以量求质 · 续力】</span></li><li><span>有同事嘟囔："这不就是瞎想吗，纯耽误下班。"【不配合回合】</span></li><li><span>"这条意见本身也上墙，编号 17——评价留到下半场，现在它只是燃料。"【延迟评判 · 吹哨】</span></li><li><span>"顺着 17 号搭一层：把'告警太多'反转成'看得住'的证据，能编出什么故事？"【搭便车 · 组合】</span></li><li><span>"最后一轮，每人一句话：在现有编号上再加一个'而且'。"【收口 · 结构化】</span></li></ol>
+<p><strong>要点</strong>：主持人不辩解、不评判，只做两个动作——把反对意见变成编号（延迟评判），再把编号变成下一轮的跳板（搭便车），冲突就被接成了燃料。</p></div></div>
+<div class="sec sec-tpl"><h3><span class="sec-ic">🃏</span>模板工具卡</h3><div class="sec-body"><p>头脑风暴主持卡（会前 5 分钟填完，贴在白板旁）：</p>
+<div class="tbl-wrap"><table><thead><tr><th>要素</th><th>填写提示</th></tr></thead><tbody><tr><td>议题（一句话）</td><td>（我们可以如何……，具体到能画图）</td></tr><tr><td>人与物料</td><td>（5-8 人、背景混搭；便签 / 白板 / 计时器）</td></tr><tr><td>上墙规则</td><td>（四条规则写全句，开场宣读张贴）</td></tr><tr><td>续力三问</td><td>（还能加什么 / 预算不限呢 / 最夸张的愿望是什么）</td></tr><tr><td>收敛三步</td><td>（分类归组 → 矩阵投票 → 组合定案）</td></tr><tr><td>行动项</td><td>（每条入选想法：负责人 + 下一步 + 时限）</td></tr></tbody></table></div>
+<p><strong>使用规则</strong>：发散不满 20 分钟不开闸；一切评判记入"停车场清单"稍后再议；散会前每条入选想法必须落到负责人，48 小时内发出纪要。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🎯</span>适用与不适用</h3><div class="sec-body"><ul><li><span>✅ 适合：无标准答案的开放式创意征集（方案亮点、营销点子、命名、流程改进）；需要跨专业视角碰撞的议题；需要参与感与共识基础的战略共创；团队陷入路径依赖、需要外部视角“冲一冲”的场合。</span></li><li><span>❌ 不适合：有明确答案的技术问题（直接用逻辑树或根因分析更快）；需严谨论证的重大决策（风暴只管发散不管验证，改用决策矩阵加事前验尸）；互信缺失或层级森严的团队（规则压不住沉默，先过渡为匿名书面征集）；争分夺秒的应急处置（直接走预案）。</span></li></ul></div></div>
+<div class="sec "><h3><span class="sec-ic">📖</span>实例</h3><div class="sec-body"><p><strong>实例一（工作：投标方案的差异化风暴）</strong>：背景——某安全厂商连续两次在运营商态势感知项目投标中技术分屈居第二，评审反馈“方案能力相当、缺乏记忆点”。下一轮投标前，售前经理没有照例让一人闭门改标书，而是先开一场风暴会。过程：7 人参会（售前、研发、交付、客服各出 1 人），议题改写为“我们可以如何让评审专家在 20 分钟翻阅中记住我们”。30 分钟产出 41 条，其间一次“评判未遂”被主持人当场拦下。分类归组后聚成三簇：表达簇（“一页方案总览图”“目录从技术章节改为客户价值章节”）、证据簇（“把‘7×24 值守’改写成三个真实事件处置时间线”）、服务簇（“免费三个月健康度回访”）。“时间线”源自客服同事半开玩笑的狂野想法——“把报告写成破案故事”，被大家搭便车修剪成可落地的形式。经矩阵筛选，3 条写入标书。结果：当轮投标技术分第一并中标，评审意见两次提到“处置案例时间线印象深刻”——差异化不是憋出来的，是被 41 条想法托举出来的。</p>
+<p><strong>实例二（生活：家庭旅行的共创会）</strong>：背景——一家四口每年旅行都由父亲单方面定行程，孩子在车上问“到了吗”成了保留节目。这次改为全家共创。过程：议题是“我们如何让这次旅行每个人至少有一段‘还想再来’的体验”，规则照搬企业版——不许笑话任何想法；每人先写后说，40 分钟产出 32 条。9 岁妹妹提出“给旅行画漫画日记”，爸爸刚想脱口“那多累”，被妈妈按规则拦下，这条随后被组合成“白天分头体验、晚上全家漫画复盘 20 分钟”。结果：行程由妹妹选的沙滩捡贝壳、妈妈选的老街小吃、哥哥选的科技馆、爸爸选的“一天不带娃”拼成；旅行结束孩子主动画完 14 页漫画日记，次年出发前主动问“什么时候开脑暴会”——被规则保护下来的“狂野想法”，往往是家庭里最先被习惯性否定掉的好东西。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔗</span>延伸与组合</h3><div class="sec-body"><p><strong>变体与演进</strong>：针对前述三种群体损耗，头脑风暴演化出一族变体。<strong>6-3-5 书写式头脑风暴</strong>（罗尔巴赫，1968）：6 人每轮 5 分钟各写 3 条传给下一位补充，用“动笔”强制输出，绕开产出阻塞；<strong>名义群体法</strong>（NGT，德尔贝克与范德文，1971）：独立书写、轮流陈述、澄清讨论、加权投票，把发散与收敛做成闭环；<strong>电子头脑风暴</strong>：匿名同步输入，研究趋势表明其在较大群体中产出反超口头形式；<strong>逆向头脑风暴</strong>：把议题反转（“怎样让客户永远不读我们的报告”）制造张力。</p>
+<p><strong>与其他模型的组合</strong>：头脑风暴是典型的“流程中段引擎”——作为 07.1 设计思维“构思”阶段的标准引擎；以 07.2 SCAMPER 七问充当冷场续力透镜；收敛时接入 03 决策判断的决策矩阵，并用 12 系统思考的循环图检验想法的二阶效应；会前用 14 学会提问的 HMW 句式打磨议题；产出靠 02 沟通表达转译为方案语言，售前场景再接 15 销售沟通的异议预演。单独用它是工具，嵌进流程才是方法。</p>
+<p><strong>延伸阅读</strong>：奥斯本《应用想象学》（方法原典）、汤姆·凯利《创新的艺术》（IDEO 群体创新实操）、基思·索耶《群体天才》（Group Genius，协作创造力研究综述）。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">⚠️</span>常见误区</h3><div class="sec-body"><ul><li><span><strong>边发散边评判</strong>：想法刚出就被“这不行”“太贵了”当场击落，随后全场转入保守——主持人应像裁判一样果断“吹哨”，把一切评价（包括善意的）推迟到收敛环节，临时反驳记入“停车场清单”稍后再议。</span></li><li><span><strong>领导先发言</strong>：老板的第一个观点成为全场锚点，此后所有想法都是它的变体，资历浅的同事会自动退回沉默——让领导最后发言，或改用匿名书面形式。</span></li><li><span><strong>风暴完就散</strong>：没有分类、筛选与负责人，风暴沦为一场带便签的团建——收敛比发散更不能省，会后 48 小时内必须发出行动项。</span></li><li><span><strong>人越多越好</strong>：超过 10 人时大量成员沦为沉默的搭便车者，人数红利被沉默成本吞掉——拆成小组轮换产出，或改用书写式让每个人都必须动笔。</span></li><li><span><strong>当成万能会议工具</strong>：把有标准答案的技术问题、需严谨论证的决策也拉去风暴，用发散工具干收敛的活——先问“这个问题需要更多想法，还是需要更对的答案”，前者用风暴，后者用分析与验证。</span></li></ul></div></div>
+<div class="sec sec-qr"><h3><span class="sec-ic">📌</span>速查卡</h3><div class="sec-body"><p><strong>五步</strong>：议题 HMW → 规则上墙 → 限时发散 → 亲和归组 → 矩阵定案。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"这条先上墙，评价留到下半场。"</span></li><li><span>"如果预算不受限呢？"</span></li><li><span>"在这条上还能加什么？"</span></li></ol>
+<p><strong>开工自检</strong>：议题一句话吗 / 5-8 人混背景吗 / 规则上墙了吗 / 有记录员吗 / 每条想法有负责人吗。</p>
+<p><strong>陷阱提醒</strong>：主持人一句"太贵了"就能让全场退回安全区——评判的手，只能同时是记录的手。</p></div></div>
+</div></section>
+<section class="m-card tab-panel" id="m-7-4"><div class="m-head">
+  <div class="m-title-row"><span class="m-num">7.4</span><h2>逆向思维</h2><span class="m-en">Inversion Thinking</span></div>
+  <div class="m-oneline">“与其问"如何成功"，先问"怎样必然失败"——穷举致败路径并逐一堵死，成功是少犯错的副产品。”</div>
+  <div class="m-facts"><div class="fact"><span class="fk">提出者</span><span class="fv">卡尔·雅各比（19 世纪）箴言奠基，查理·芒格体系化为决策方法论</span></div><div class="fact"><span class="fk">上手难度</span><span class="fv gold">★★★☆☆</span></div><div class="fact"><span class="fk">最佳用途</span><span class="fv">风险防控、投标与方案质检、项目规划、重大决策自查</span></div></div>
+</div>
+<div class="m-body">
+<div class="sec sec-fig"><h3><span class="sec-ic">📊</span>核心图解</h3><div class="sec-body"><figure class="fig"><img src="../assets/m7-4.svg" alt="逆向思维：正向反向两问对照"><figcaption>逆向思维：正向反向两问对照</figcaption></figure>
+<p><strong>怎么看</strong>：① 看两栏的反差——左栏正向问"怎么把项目做成功"，回答发散、条条都对却没有一条具体可查；反转成"怎么保证这次投标必然落标"后，失败路径立即收敛、条条可枚举，评委的打分视角随之现形；② 看每个致败卡的左向箭头——每条"必死之路"都连着一张对应的防御动作卡，反向穷举只算做了一半，没落到消除、预警、预案三选一就不算完；③ 看中间的转换箭头——反转问题不是推翻正向目标，把失败路径逐条堵死之后，中标只是自然结果：成功是少犯错的副产品。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔬</span>核心原理</h3><div class="sec-body"><p>19 世纪的普鲁士数学家卡尔·古斯塔夫·雅各比（Carl Gustav Jacob Jacobi）解难题时有一句口头禅："man muß immer umkehren"——反过来想，总是反过来想。许多正向无解的推导，把等式反转便豁然开朗。把这句话从数学搬进决策领域的，是伯克希尔·哈撒韦副主席查理·芒格（Charlie Munger）：他在 1986 年哈佛学校的毕业演讲上不谈"如何幸福"，反而逐条开出"保证过上悲惨人生"的处方——嫉妒、怨恨、报复、自怜、不可靠；他的名言"如果知道我会死在哪里，我就永远不去那儿"，把逆向从解题技巧升格为避坑哲学。思想源头更早：斯多葛学派的塞涅卡倡导"恶事预演"（premeditatio malorum），在事前预想厄运，真正来临时才不慌。</p>
+<p>机制上，它的力量来自四点：</p>
+<ol><li><span><strong>失败路径与成功路径不对称</strong>。成功依赖天时地利人和，路径发散、无法穷举；让一件事失败的条件却收敛得多、可枚举得多。芒格举例：想帮助印度，最有用的问题不是"如何帮助印度"，而是"什么最能伤害印度"，然后不做那些事。</span></li><li><span><strong>对抗乐观偏差</strong>。卡尼曼与特沃斯基（1979）命名的规划谬误（planning fallacy）表明，人脑为计划补细节时天然偏向顺利场景；而想象失败比"许愿成功"在心理上更安全——反向提问恰好绕开这种防御。</span></li><li><span><strong>让隐性假设现形</strong>。正向方案里藏着"客户一定配合""数据一定拿得到"式的默认假设；一旦被问"这个方案会怎么死"，它们会率先暴露。</span></li><li><span><strong>化开放题为清单题</strong>。"如何做好讲标"是开放题，见仁见智；"怎样把讲标搞砸"是清单题——不排练、超时、照念 PPT、不懂评分细则——倒过来就是避坑指南。</span></li></ol>
+<p>支撑研究：心理学家米切尔、拉索与彭宁顿（1989）提出"前瞻后见"（prospective hindsight）——把未来事件当作已经发生来解释，人们能想出显著更多的原因，后续文献常引用其提升幅度约三成。这一发现成为加里·克莱因（Gary Klein）2007 年"事前验尸"（premortem）方法的依据：假设"项目已经失败"，让团队成员各自默写死因再汇总比对。</p>
+<p>概念边界：逆向思维是一个提问方向的转换器，不是性格，更不是悲观主义。它与三个近亲要分清——<strong>事前验尸</strong>是它的团队仪式化版本，流程固定、有主持人；<strong>魔鬼代言人</strong>（devil's advocate）是角色分工，指定专人唱反调，而逆向思维是任何人随时可发起的问句；<strong>风险分析</strong>关注"不确定事件的发生概率与影响"，逆向思维问的是"我们自己怎么做会保证搞砸"——前者测天灾，后者照人祸。安全从业者最熟悉的<strong>红队测试</strong>（red teaming）正是机构化的逆向思维：不问"系统够安全吗"，而问"怎么把它打穿"。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🛠️</span>使用方法</h3><div class="sec-body"><ol><li><span><strong>写下正向目标</strong>：具体、可验证——"通过 X 项目验收"优于"把项目做好"。</span></li><li><span><strong>反转提问</strong>：把目标改写成致败问句。话术模板："假如一年后这个项目出现在复盘会的反面案例里，它是怎么死的？""要保证这次投标必然落标，我们应该做哪十件事？"</span></li><li><span><strong>静默穷举（10 分钟计时）</strong>：每人先独立写，再汇总去重，避免相互锚定。分类提示五个维度：客户、流程、技术、商务、外部环境。</span></li><li><span><strong>分级标记</strong>：逐条过三问——"它是否正在发生？""概率是否不低？""我们是否在赌运气？"命中即标红。</span></li><li><span><strong>倒推防御</strong>：每条标红项三选一——消除（改变做法）、预警（设触发信号）、预案（出事后的动作），并当场指定责任人。话术："针对'客户高层不知情'，对策是启动会必须拉上业务分管领导，责任人：项目经理。"</span></li><li><span><strong>并入计划、里程碑重跑</strong>：避坑清单写进项目计划；方案定稿、上线前、验收前各重跑一轮——失败的形态会随阶段变化。</span></li></ol>
+<p>检查清单：每条失败路径是否具体到行为级（"整改建议只写'建议加强'"✓，"管理不善"✗）？每条标红项是否都有对策和责任人？是否存在只剩"祈祷"的项？上一次重跑是什么时候？</p>
+<p>工具建议：三栏表格（致败路径／状态／对策与责任人）最省事；团队场景用便利贴贴墙分组；给里程碑设日历提醒"逆向复查"。</p></div></div>
+<div class="sec sec-tpl"><h3><span class="sec-ic">🃏</span>模板工具卡</h3><div class="sec-body"><p>必败清单卡（投标应答或方案初稿完成后、定稿前用一轮；项目启动会亦可照此跑）：</p>
+<div class="tbl-wrap"><table><thead><tr><th>步骤</th><th>待填内容</th></tr></thead><tbody><tr><td>① 写正向目标</td><td>（写具体、可验证，如"技术标拿到 85 分以上"，不写"把项目做好"）</td></tr><tr><td>② 反转成致败问句</td><td>（把目标改写成必败问句——"我们怎么做才能保证这次必然落标"）</td></tr><tr><td>③ 静默穷举</td><td>（每人先默写 10 分钟再汇总去重，按客户/流程/技术/商务/外部五个维度过一遍）</td></tr><tr><td>④ 三问标红</td><td>（逐条问：现在正在发生吗？概率不低吧？我们是不是在赌运气？命中即标红）</td></tr><tr><td>⑤ 倒推防御</td><td>（标红项逐一匹配：消除（改做法）/ 预警（设触发信号）/ 预案（出事后的动作），并指定责任人）</td></tr><tr><td>⑥ 里程碑重跑</td><td>（写进项目计划，方案定稿、上线前、验收前各重跑一轮标红）</td></tr></tbody></table></div>
+<p><strong>使用规则</strong>：会前人人先静默独立写、不得抢先开口；失败路径必须压到行为级才准入表（"应答不对照评分细则"算数，"管理不善"不算）；散会前每条标红项都配上动作与责任人，只列不堵视为没开完。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🎯</span>适用与不适用</h3><div class="sec-body"><ul><li><span>✅ 适合：投标与方案定稿前的最后一道质检；项目启动阶段的风险自查；投资、跳槽等高风险个人决策；习惯改进（先列"怎样保证戒不掉"）；复盘——用失败清单反向核对"哪条坑这次差点踩"。</span></li><li><span>❌ 不适合：需要原创突破的从零创新（产出是"避免错误"而非"创造新颖"，改用设计思维、头脑风暴）；互信不足、共识脆弱的场合（当场唱反调易变成相互攻击，改用书面静默或魔鬼代言人角色制）；争分夺秒的即兴应答（反向枚举需要时间，现场直接用风险清单）。</span></li></ul></div></div>
+<div class="sec "><h3><span class="sec-ic">📖</span>实例</h3><div class="sec-body"><p><strong>实例一（工作场景）：一次安全运营服务投标的"必落标清单"</strong> 背景：某省级政务云安全运营服务招标，公司此前三次同类投标两败，均以 3 分以内差距落选。售前经理在标书定稿前组织一场 90 分钟的逆向会。 过程：先写正向目标"技术标拿高分"，随即反转："怎样保证技术标必然拿低分？"三人先各自默写 15 分钟，汇总出 23 条致败项，标红 7 条：应答不逐条对照评分细则，评审专家 5 分钟看一份标书根本找不到得分点；方案通篇产品参数，不见政务云业务场景；讲标人照念 PPT 且严重超时；报价凭感觉高出历史中标价 30%；业绩证明材料排列混乱；响应 SLA 前后矛盾；售后人员社保材料不齐。倒推防御：制作"评分细则—应答页码"对照矩阵放在标书正文首页；方案第二章全部改写为该客户三个业务系统的场景故事；讲标排练三遍并录像自审；报价对标近两年同类中标价并下浮 5%；商务文件专人三查。 结果：技术标 91 分（历史均值约 78 分），以 0.8 分优势中标。复盘共识：七条对策没有一条称得上"创新"，中标只是把七条必死之路全部堵死后的自然结果。</p>
+<p><strong>实例二（生活场景）：让孩子讨厌阅读的"完美方案"</strong> 背景：一位家长想让 8 岁的孩子养成阅读习惯，定下"每天 30 分钟、读完写读后感"的规矩，两周后孩子开始躲着书。 过程：他改用逆向提问："怎样确保孩子彻底讨厌读书？"很快列出五条：书目全由家长定，只选"有用的"；每天强制 30 分钟并打卡；读完必须复述大意、写读后感；把读书当惩罚，"不听话就去读书"；读得慢就纠错催促。对照现状，五条踩中四条。 结果：全部反转——书由孩子自选，漫画也行；取消一切检查任务；起步每天 15 分钟；读完只聊"哪里最好玩"；读书永远不与游戏对立。三周后孩子主动要求"再看十分钟"。正面劝一百遍"要多读书"，不如先拆掉那四堵墙。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔗</span>延伸与组合</h3><div class="sec-body"><p>演进脉络：斯多葛"恶事预演"（塞涅卡）→ 雅各比的数学箴言（19 世纪）→ 芒格的决策方法论（20 世纪末）→ 克莱因的"事前验尸"（2007，团队仪式化）→ 安全行业红队测试（机构化形态）。形态从个人思维习惯一路演进为组织流程，内核未变：反着问。</p>
+<p>组合用法：</p>
+<ul><li><span>与 03 决策判断的"事前验尸"：逆向思维生成失败清单，事前验尸提供团队执行仪式——个人想、团队演。</span></li><li><span>与 12 系统思考：把致败路径画上因果回路图，多条失败路径常汇聚到少数脆弱节点——那正是优先加固的杠杆点。</span></li><li><span>与 07.1 设计思维：共情阶段反向提问"怎样的设计会让用户立刻流失"，往往比"用户想要什么"更快逼出真实需求。</span></li><li><span>与 08 心理认知：配"过度自信偏差"阅读，理解为什么反向思考必须外化成清单——人脑不会自动想象失败。</span></li><li><span>与 15 销售沟通：售前先问"客户为什么一定不选我"，把异议提前写进方案，而不是留到讲标现场被问倒。</span></li></ul>
+<p>推荐阅读：《穷查理宝典》（彼得·考夫曼编）、《思考，快与慢》（丹尼尔·卡尼曼）、《力量的源泉》（加里·克莱因）。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">⚠️</span>常见误区</h3><div class="sec-body"><ul><li><span><strong>变成悲观仪式</strong>：只列失败不设计对策，越开越丧，下次没人愿意参加——逆向是手段，带责任人的防御清单才是产出，每条标红项必须当场配对策。</span></li><li><span><strong>失败路径太抽象</strong>："管理不善导致失败""沟通不到位"没有信息量——压到行为级再写（"变更单不经审批直接上线""整改建议只写'建议加强'"）。</span></li><li><span><strong>把逆向当否决权</strong>：用一句"这一定会失败"枪毙新想法，逆向沦为保守派的武器——立个规矩：每提一条失败路径，必须同时提一条对策，只许建设性唱反调。</span></li><li><span><strong>当成抬杠技巧</strong>：别人正向表达时张口就"反过来说"，把讨论拖入对抗——把逆向固定为流程中的独立环节，用静默书写代替口头开炮。</span></li><li><span><strong>只做一次</strong>：开工时列过清单便束之高阁——失败形态随阶段变化，方案定稿、上线前、验收前各重跑一轮，旧清单重新标红。</span></li></ul></div></div>
+<div class="sec sec-qr"><h3><span class="sec-ic">📌</span>速查卡</h3><div class="sec-body"><p><strong>五步</strong>：写正向目标 → 反转致败问句 → 静默穷举 → 三问标红 → 倒推防御。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"假如这单成了反面案例，怎么死的？"</span></li><li><span>"要保证必然落标，要做哪几件事？"</span></li><li><span>"哪条失败路径在赌运气？"</span></li></ol>
+<p><strong>开工自检</strong>：目标可验证 / 问句到行为级 / 先默写再汇总 / 标红对策到人 / 里程碑重跑。</p>
+<p><strong>陷阱提醒</strong>：只列不堵，逆向会就开成唱衰会——每条失败路径须当场配上对策。</p></div></div>
+</div></section>
+<section class="m-card tab-panel" id="m-7-5"><div class="m-head">
+  <div class="m-title-row"><span class="m-num">7.5</span><h2>TRIZ 发明问题解决理论</h2><span class="m-en">TRIZ</span></div>
+  <div class="m-oneline">“基于对海量专利规律的归纳，把“既要又要”式矛盾形式化，再用发明原理消解而非折衷，让创新成为可复制的程序。”</div>
+  <div class="m-facts"><div class="fact"><span class="fk">提出者</span><span class="fv">根里奇·阿奇舒勒（Genrich Altshuller），1946 年起，苏联</span></div><div class="fact"><span class="fk">上手难度</span><span class="fv gold">★★★★☆</span></div><div class="fact"><span class="fk">最佳用途</span><span class="fv">技术矛盾攻坚、投标中冲突指标重构、架构与专利概念创新、售前差异化叙事</span></div></div>
+</div>
+<div class="m-body">
+<div class="sec sec-fig"><h3><span class="sec-ic">📊</span>核心图解</h3><div class="sec-body"><figure class="fig"><img src="../assets/m7-5.svg" alt="TRIZ 发明问题解决理论：矛盾分类处置流程图"><figcaption>TRIZ 发明问题解决理论：矛盾分类处置流程图</figcaption></figure>
+<p><strong>怎么看</strong>：① 看两条支路的分岔口——动手前先判类型：两个参数打架走技术矛盾，同一对象既要又要走物理矛盾，类型定错工具全错；② 看上半支三步——矛盾句（改善 A 恶化 B）→ 查矩阵得候选原理 → 翻译回方案语言，矩阵是导航仪不是抽奖机；③ 看下半支落点——"正文薄、附件全"证明对立要求分处两地即可互斥自解，TRIZ 求的是消解，不是折衷。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔬</span>核心原理</h3><div class="sec-body"><p><strong>提出背景</strong>：TRIZ 是俄语“发明问题解决理论”（ТРИЗ）的缩写，由苏联工程师、专利审查员根里奇·阿奇舒勒（Genrich Altshuller，1926—1998）创立。1946 年，20 岁的阿奇舒勒在苏联海军里海舰队专利部门工作，发现专利评审全凭个人“感觉”，而发明活动本身可能有规律可循。他与同事夏皮罗（Raphael Shapiro）从数万件专利起步归纳（其学派后来扩到数十万件），1956 年在《心理学问题》联名发表《论发明创造心理学》，公开体系雏形；1969 年出版《发明算法》并给出矛盾矩阵，1979 年出版《创造是精确的科学》完成体系化。其间他因上书批评创新管理体制入狱四年（1950—1954），出狱后继续推广该方法论。</p>
+<p><strong>机制详解</strong>：其一，<strong>发明有模式且高度重复</strong>。阿奇舒勒按创造性把专利分为五级：绝大多数只是常规改型，突破性发明凤毛麟角；而突破级发明在相隔遥远的行业里反复使用少数解题模式——模式跨行业重复，正是规律存在的证据。其二，<strong>矛盾是发明问题的核</strong>。矛盾分两类：技术矛盾，即改善参数 A 导致参数 B 恶化（提高检测覆盖率导致时延上升）；物理矛盾，即同一对象被要求相反特性（认证既要强到挡住攻击者，又要轻到用户无感）。常规工程思路是折衷（trade-off），TRIZ 的信条是消解——通过重构问题，让对立要求不再互斥。其三，<strong>理想度与最终理想解（IFR）</strong>。理想度＝有用功能÷（成本＋有害功能），进化方向是理想度上升，极限是“系统不存在却完成了功能”；先定义 IFR 再倒推，可避免在错误方向上做精致的优化。其四，<strong>工具库是规律的沉淀</strong>：40 条发明原理、39 个工程参数与矛盾矩阵（对应技术矛盾），时间、空间、条件、系统级四大分离原理（对应物理矛盾），物场分析与 76 个标准解，以及把全流程固化的发明问题解决算法（ARIZ）。</p>
+<p><strong>支撑研究</strong>：阿奇舒勒学派自 1946 年起的大样本专利归纳是整个体系的地基；TRIZ 于 1980 年代末传入西方，三星等公司 2000 年前后将其纳入研发体系、大规模培训工程师，成为“规律可跨行业迁移”的商用佐证。一般认为，其原始样本以机械类专利为主，外推到管理、软件领域需要业务化改造。</p>
+<p><strong>概念边界</strong>：TRIZ 是基于专利规律的程序化发明求解理论，不是灵感玄学，也不是“查表自动出答案”——难点恰恰在把模糊问题形式化为矛盾。它不等于折衷优化：六西格玛、田口方法在既有方案内调参数求平衡，TRIZ 主张更换方案概念本身；它也不同于 SCAMPER（07.2）式的通用联想清单——TRIZ 的原理源自统计规律且有矩阵导航；与设计思维（07.1）相比，后者从用户出发定义问题，TRIZ 从矛盾出发突破方案，两者是天然前后手。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🛠️</span>使用方法</h3><div class="sec-body"><ol><li><span><strong>把问题形式化为矛盾（最关键的一步）</strong>。技术矛盾话术：“改善【参数 A】，但导致【参数 B】恶化”；物理矛盾话术：“【同一对象】既要【特性 X】，又要【相反特性】”。示例：“日志既要全量留存，又要存储减半。”</span></li><li><span><strong>写出最终理想解（IFR）</strong>。话术：“不引入新系统、不增加成本，【现有系统】自己就能……”（如“业务流量自己把自己检测了”）。用理想度公式审视：方案是否在增加有用功能的同时降低成本与有害功能？</span></li><li><span><strong>查矛盾矩阵选原理</strong>（技术矛盾）：在 39 个工程参数中定位“改善参数”与“恶化参数”，交叉格给出 3—5 个原理，优先消化分割、预先作用、动态化、中介物、自服务。</span></li><li><span><strong>用分离原理拆物理矛盾</strong>：依次追问——“两个相反要求必须同时成立吗（时间分离）？同地（空间分离）？同条件（条件分离）？同层级（系统级分离：把矛盾下放给子系统或上交给超系统）？”</span></li><li><span><strong>清点资源</strong>：列出系统内外现成的物质、能量、信息、时间、空间与功能资源，追问“哪个资源可以免费捎带完成功能”——这是自服务原理的落点。</span></li><li><span><strong>概念验证与输出</strong>：把原理翻译回具体方案，过三道检查：矛盾是被消解了，还是被折衷掩盖了？是否引入新矛盾？现有资源能否低成本落地？</span></li></ol>
+<p><strong>检查清单</strong>：矛盾句里 A 与 B 写清楚了吗？IFR 是否避开了“再上一套系统”的诱惑？四个分离维度是否都问过？<strong>工具建议</strong>：先背熟 10 个高频原理；在线矩阵与原理卡片够用；最难的题再上完整 ARIZ-85C 流程。</p></div></div>
+<div class="sec sec-tpl"><h3><span class="sec-ic">🃏</span>模板工具卡</h3><div class="sec-body"><p>『既要又要』矛盾对翻译卡——接到互相冲突的需求或评分办法时，动笔前先用 5 分钟把每对冲突翻译成标准矛盾句：</p>
+<div class="tbl-wrap"><table><thead><tr><th>要素</th><th>填写</th></tr></thead><tbody><tr><td>冲突原话</td><td>（照抄客户或招标原文，如"全量深度检测且零时延影响"）</td></tr><tr><td>矛盾类型</td><td>（技术矛盾：A 好则 B 坏 / 物理矛盾：同一对象既要又要）</td></tr><tr><td>标准矛盾句</td><td>（改善【A】，导致【B】恶化 / 【对象】既要【X】，又要【非X】）</td></tr><tr><td>最终理想解 IFR</td><td>（不引入新系统、不加成本，现有系统自己……）</td></tr><tr><td>技术矛盾 → 矩阵原理</td><td>（交叉格 3—5 条中圈定 1—2 条高频原理）</td></tr><tr><td>物理矛盾 → 分离维度</td><td>（不同时？时间 / 不同地？空间 / 不同条件？条件 / 不同层级？系统级）</td></tr><tr><td>消解后方案话术</td><td>（用客户语言重述，如"让它们不再互斥"）</td></tr><tr><td>三道自检</td><td>（消解还是掩盖？引入新矛盾？现成资源能否落地？）</td></tr></tbody></table></div>
+<p><strong>使用规则</strong>：先写矛盾句再翻工具，哪一行填不出来，说明问题还没形式化，退回上一行重写；折衷只许在四问分离全部穷尽后出现一次。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🎯</span>适用与不适用</h3><div class="sec-body"><ul><li><span>✅ 适合：方案与产品中“既要又要”的矛盾型攻坚（安全 vs 性能、成本 vs 质量、管控 vs 体验）；投标中面对互相冲突的苛刻技术指标，重构为差异化叙事；架构概念创新与专利规避；管理流程类矛盾（业务 TRIZ 改编）。</span></li><li><span>❌ 不适合：问题本身尚未定义的开放探索（先用 07.1 设计思维做共情与定义）；需求明确、路径清晰的常规开发（直接用工程方法，不必绕路）；纯人际与情绪冲突（改用 02 沟通表达、11 情绪与压力管理）；临时快速发散的场合（SCAMPER、头脑风暴上手更快）。</span></li></ul></div></div>
+<div class="sec "><h3><span class="sec-ic">📖</span>实例</h3><div class="sec-body"><p><strong>实例一（工作场景：一次“既要又要”的投标）</strong>：某政务云安全运营项目招标，评分办法同时要求“全流量深度检测”与“业务零时延影响”，且预算受限。多数投标人按惯例承诺“高性能硬件、串接部署、时延小于 5 毫秒”，本质仍是折衷。我方售前团队用 TRIZ 走了一遍：矛盾形式化——改善参数是“信息获取量（检测覆盖率）”，恶化参数是“时间损失（时延）”；IFR——“不串接任何设备，业务流量自己把自己检测了”；查矩阵——指向中介物、预先作用、动态化等原理；翻译成方案——分光器旁路镜像采集（中介物＋空间分离，零串接），分层检测：在线只做特征粗筛，全流量留存、离线深度回溯（时间分离），未知样本自动进沙箱回放（自服务）。讲标时点题：“我们没有在检测深度与时延之间折衷，而是让它们不再互斥。”结果：技术评分 92.5 分居首（第二名 86 分），中标；“零串接”后来沉淀为公司级售前话术与标准架构。</p>
+<p><strong>实例二（生活场景：孩子与手机）</strong>：10 岁孩子上网课要手机，刷起短视频又停不下来；没收手机，课就上不了。限时长（上课也用不了）与直接没收都失败后，改用 TRIZ：先写成物理矛盾——“手机既要在孩子手里（上课、查资料），又不要在孩子手里（游戏、短视频）”。再逐个过分离原理：时间分离——时段化授权，上课时段自动解锁教育白名单，21:30 后全部锁定；空间分离——学习用书房台式机（装不了短视频），娱乐用客厅平板（公共区域、可视）；系统级分离——周末娱乐需求上交给超系统，变成“和爸爸下棋、全家户外”。最后用 IFR 校方向：“理想解是孩子自己管自己”，于是把规则交给孩子参与制定、自己确认。一个月后，日均短视频从约 2 小时降到 30 分钟以内，亲子冲突从每周 3 次降到接近零。没收是折衷，分离才是消解——这是 TRIZ 在客厅里的一次完整演示。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔗</span>延伸与组合</h3><div class="sec-body"><p><strong>变体与演进</strong>：阿奇舒勒晚年的 ARIZ-85C 是最完整版本；传入西方后分化出两路——达雷尔·曼恩（Darrell Mann）2000 年前后把工程参数扩展到 48 个，推出面向管理与流程的“业务 TRIZ”；俄国学派（兹洛金、祖斯曼等）发展出技术系统进化法则与“定向进化”，用于预测技术路线。企业侧出现了 TRIZ 与六西格玛/DFSS 的融合及软件化创新工作台；教育界另有中小学简化版。</p>
+<p><strong>组合用法</strong>：与 07.1 设计思维组成前后手——共情与定义问题用设计思维，矛盾突破用 TRIZ；与 07.2 SCAMPER 串联——TRIZ 出概念后用 SCAMPER 做变体细化；与 12「系统思考」组合——先用冰山模型确认矛盾是结构性还是症状性，防止在表象上调参；与 03「决策判断」组合——多个概念方案用加权矩阵比选；与 02「沟通表达」、09「影响力与说服」组合——把“矛盾被消解”讲成客户听得懂的故事，是讲标与售前的差异化叙事；与 06「目标与管理」组合——检验“既要又要”式的目标是真要求还是伪两难。</p>
+<p><strong>延伸阅读</strong>：阿奇舒勒《创造是精确的科学》；阿奇舒勒《创新算法》；达雷尔·曼恩《系统性创新》（Hands-On Systematic Innovation）。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">⚠️</span>常见误区</h3><div class="sec-body"><ul><li><span><strong>把折衷当解题</strong>：错误表现——“安全性和性能都重要，我们取个平衡”写进方案，随后陷入参数比拼。正确做法——先形式化矛盾，过一遍四个分离维度；折衷是穷尽分离后的最后手段，不是默认动作。</span></li><li><span><strong>不写矛盾直接翻矩阵</strong>：错误表现——问题还没说清就翻 40 原理找灵感，把规律库用成随机清单。正确做法——先写出矛盾句与 IFR，矩阵是导航仪，不是抽奖机。</span></li><li><span><strong>拿原理编号当卖点</strong>：错误表现——方案里硬塞“本方案运用了原理 15 动态化”之类术语，评委只觉得是黑话。正确做法——把原理翻译回客户语言（“把固定的改成按需的”）；原理是脚手架，验收后拆除。</span></li><li><span><strong>以为只属于工程师</strong>：错误表现——成本与体验、管控与效率之争一律折衷了事。正确做法——用同样的话术形式化业务矛盾，管理矛盾同样可分离、可消解。</span></li><li><span><strong>浅尝辄止就否定</strong>：错误表现——听一次分享觉得晦涩，断言“TRIZ 没用”。正确做法——从 10 个高频原理加一道真实难题起步，完整走 3—5 次再评价；最难的留给 ARIZ。</span></li></ul></div></div>
+<div class="sec sec-qr"><h3><span class="sec-ic">📌</span>速查卡</h3><div class="sec-body"><p><strong>四步</strong>：形式化矛盾 → 定类型 → 查矩阵或过分离四问 → 翻译回客户语言。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"改善的是……，恶化的是……"</span></li><li><span>"这个既要又要，能不同时、不同地成立吗？"</span></li><li><span>"我们没有折衷，而是让它们不再互斥。"</span></li></ol>
+<p><strong>开工自检</strong>：矛盾句 A B 写清 / 类型判断对 / IFR 避开新系统 / 分离四问都问过 / 原理译成客户语言。</p>
+<p><strong>陷阱提醒</strong>：矛盾句还没写就先翻 40 条原理找灵感，规律库会被用成随机清单。</p></div></div>
+</div></section>
+<section class="tab-panel" id="sc-07"><div class="dsc-intro">按任务场景查用法：每张场景卡给出「何时用 → 动线 → 话术 → 避坑」四要素；动线中的模型名可点击直达对应详解页签。</div><div class="dsc-card"><div class="dsc-head"><span class="dsc-no">1</span><h4>方案需要差异化亮点打动评委</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：连续几轮投标技术分屈居第二，评审反馈"方案能力相当、缺乏记忆点"——同行方案趋同、评委审美疲劳，下一轮要靠差异化亮点破局。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-7-1">设计思维</a>（共情评委：一份标书只翻 20 分钟，扫的只是得分点；把 POV 写成"评审专家需要 5 分钟内找到全部得分点，因为一份标书只够他扫一遍"）→ <a class="dsc-chip" href="#m-7-2">SCAMPER 奔驰法</a>（对既有标书跑七镜：R 重排让目录从技术章节改为客户价值章节、M 放大三个真实事件处置时间线、E 消除没人看的参数罗列；每镜记满 3 条再过两道过滤）。</span></li><li><span><strong>话术</strong>："张工，这轮标书不拼参数拼记忆点。评委一份标书只翻 20 分钟，主线就一句：让他 5 分钟找到所有得分点。今晚对标书跑一遍七面镜子，每面至少 3 条，'这不现实'留到明天再说。"</span></li><li><span><strong>避坑</strong>：① 只会加内容把标书越改越厚——E 删掉参数罗列、R 重排目录，常常更便宜也更出彩；② 候选答不出"这对评委意味着什么"就淘汰，为改而改评委毫无感知；③ 扫描阶段就说"太贵了"，候选量当场腰斩。</span></li></ul></div></div><div class="dsc-card"><div class="dsc-head"><span class="dsc-no">2</span><h4>创意会总冷场或跑题</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：方案共创会开两小时，要么冷场要么跑题，便签墙一片空白，散会时谁也说不出定了什么——产出为零，还得再开一次。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-7-3">头脑风暴法</a>（议题压成一句"我们可以如何让评审专家在 20 分钟翻阅中记住我们"，提前 1-2 天通知、每人自带 3 条入场；开场 5 分钟把延迟评判、以量求质、欢迎狂野、搭便车上墙，冷场续力"如果预算不受限呢"；散会前亲和归组，"价值×可行性"矩阵筛出 3-5 条、每条定负责人）→ <a class="dsc-chip" href="#m-7-4">逆向思维</a>（会前自查"要保证这场会必然开砸，该做哪十件事"：领导先发言、边发散边评判、没有记录员、风暴完就散，逐条倒推消除、预警或预案）。</span></li><li><span><strong>话术</strong>："李经理，今天议题就一句：我们可以如何让评审专家在 20 分钟翻阅中记住我们？规矩先立：30 分钟内任何想法不被评价，'太贵了'这种好心的反驳也留到下半场。冷场正常，前十来条都是库存答案。"</span></li><li><span><strong>避坑</strong>：① 领导先发言，全场都成了他观点的变体——让他最后发言，或改先写后说；② 一句"这个太贵了"就能让全场退回安全区，评判的手只能同时是记录的手；③ 风暴完就散，48 小时内没发出行动项，下次没人认真来。</span></li></ul></div></div><div class="dsc-card"><div class="dsc-head"><span class="dsc-no">3</span><h4>产品/服务被吐槽，怎么改进</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：客户回访收上来十几条吐槽，条条像都该改，人手只够动两三条——不知道先改哪个。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-7-2">SCAMPER 奔驰法</a>（把被吐槽的服务拆成要素清单——交付物、步骤、角色、渠道，七镜各记 3 条，荒诞也先记；先过"这对客户意味着什么"这道过滤，答不出淘汰，再按"价值×成本×风险"打分收窄）→ <a class="dsc-chip" href="#m-7-1">设计思维</a>（对入围的 2-3 条做验证：问吐槽最多的客户"上一次遇到这个问题是什么时候？当时您是怎么处理的"；把改版做成当天可弃的原型交给他，只给任务不给讲解，看他实际卡在哪）。</span></li><li><span><strong>话术</strong>："王总，您提的 12 条我们不全改。先内部筛出最要紧的 3 条，做成一页 Demo，下周借您 5 分钟——您直接上手点一遍，哪一步别扭我们记下来，您怎么用我们就怎么改。"</span></li><li><span><strong>避坑</strong>：① 把吐槽清单当需求清单逐条照改——为改而改，客户毫无感知；② 只会加功能把服务越改越重，E 删掉一个环节、R 调一次顺序，常常是更便宜的答案；③ 用满意度问卷代替上手实测——恭维不算数，卡顿点才算数。</span></li></ul></div></div><div class="dsc-card"><div class="dsc-head"><span class="dsc-no">4</span><h4>老问题反复出现，想斩草除根</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：同类问题第 N 次复发——标书又出低级错误、客户又投诉同一个环节，"加强管理"整改了三版，下季度照旧。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-7-4">逆向思维</a>（正向目标写具体："下季度同类投诉归零"；反转成致败问句"要保证它必然复发，我们该继续做哪十件事"，每人先静默写 10 分钟，再按客户、流程、技术、商务、外部五个维度汇总去重；逐条过三问——正在发生吗、概率不低吧、是不是在赌运气——命中标红，当场配消除、预警或预案并指定责任人）。</span></li><li><span><strong>话术</strong>："张工，别再写'加强管理'了。换个问法：要保证下季度同类投诉必然再发生，我们只要坚持做哪十件事？每条压到行为级——'整改建议只写建议加强'算数，'管理不善'不算。标红的现在就定消除还是预案，责任人到人。"</span></li><li><span><strong>避坑</strong>：① 失败路径写成"沟通不到位"没有信息量——压到行为级才准入表；② 只列失败不配对策，会越开越丧，每条标红项必须当场配动作和责任人；③ 列过一次就束之高阁——失败形态随阶段变化，定稿、上线、验收前各重跑一轮。</span></li></ul></div></div><div class="dsc-card"><div class="dsc-head"><span class="dsc-no">5</span><h4>"既要又要"的硬矛盾怎么破</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：招标文件一边要求全流量深度检测、一边要求业务零时延影响，或客户既要强管控又要好体验——同行都在"各让一步"，你要给出不折衷的解法。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-7-5">TRIZ 发明问题解决理论</a>（先把冲突写成标准矛盾句：技术矛盾"改善检测覆盖率，导致时延恶化"，或物理矛盾"同一对象既要 X 又要非 X"；再写最终理想解"不引入新系统，现有系统自己就能完成检测"；技术矛盾查矛盾矩阵圈定 1-2 条原理，物理矛盾依次过时间、空间、条件、系统级四个分离维度，最后把原理翻译回客户语言）。</span></li><li><span><strong>话术</strong>："李经理，这两条指标别急着各让一步，先花 5 分钟写成矛盾句：改善检测覆盖率，导致时延恶化。再问一句——它们必须同时成立吗？在线只做特征粗筛，全量留存离线深度回溯，深度和时延就不再互斥。讲标就一句话：我们没有折衷，而是让它们不再互斥。"</span></li><li><span><strong>避坑</strong>：① "两个都重要，取个平衡"写进方案就是折衷——先穷尽四个分离维度，折衷是最后手段；② 矛盾句还没写就翻 40 条原理找灵感，规律库会被用成随机清单；③ 把"原理 15 动态化"这类编号写进标书，评委只当黑话——翻译回客户语言再交付。</span></li></ul></div></div><div class="dsc-card"><div class="dsc-head"><span class="dsc-no">6</span><h4>生活：策划家庭活动/纪念日</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：生日、结婚纪念日、家庭旅行临近，自己憋的惊喜翻来覆去都是吃饭看电影老三样，想给家人惊喜，又怕想出来的很俗。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-7-1">设计思维</a>（共情问经历不问喜好："上一次玩得特别开心是什么时候？当时干了什么？"再把 POV 写成"孩子需要一段自己说了算的环节，因为全程被安排等于全程没参与"）→ <a class="dsc-chip" href="#m-7-3">头脑风暴法</a>（把 POV 改写成议题"我们可以如何让每个人都有一段还想再来的体验"，开家庭会，规则照搬企业版：谁的想法都不许笑话、每人先写后说、在别人想法上搭一层再修，最后归组挑 3 条排进日历）。</span></li><li><span><strong>话术</strong>："闺女，这次不爸爸一个人定。你先说说，上次出去玩哪一段你最开心？……好，周六家庭会议题就一句：我们可以如何让每个人都有一段还想再来的体验？规矩一条：谁的想法都不许笑话，爸爸的也不许。"</span></li><li><span><strong>避坑</strong>：① 问"你想要什么"，答案只会围着老三样打转——问上一次的具体经历；② 一句"这多累"当场否掉孩子的狂野想法——被规则保护下来的想法，往往是家里最先被习惯性否掉的好东西；③ 共创完不排日子，活动没落进日历，下次谁也不肯再开会。</span></li></ul></div></div></section>
+<nav class="pager"><div class="pg-side "><a href="06-management.html"><small>← 上一领域</small><b>🎯 目标与管理</b></a></div><div class="pg-mid"><a href="index.html"><small>目录</small><b>🏠 返回总览</b></a></div><div class="pg-side r"><a href="08-psychology.html"><small>下一领域 →</small><b>🌱 心理认知</b></a></div></nav>
+</main>
+<div class="footer">思维模型百科 · 个人学习速查手册 · 生成于 2026-09-15</div>
+<script>
+(function(){
+  var tabs=document.querySelectorAll('.tab-btn');
+  if(!tabs.length)return;
+  function act(id,scroll){
+    tabs.forEach(function(b){b.classList.toggle('active',b.dataset.tab===id);});
+    var panels=document.querySelectorAll('.tab-panel');
+    panels.forEach(function(p){p.classList.toggle('active',p.id===id);});
+    if(scroll!==false){
+      var t=document.querySelector('.tabs');
+      var y=t.getBoundingClientRect().top+window.pageYOffset-84;
+      window.scrollTo({top:y,behavior:'smooth'});
+    }
+  }
+  tabs.forEach(function(b){
+    b.addEventListener('click',function(){
+      act(b.dataset.tab);
+      history.replaceState(null,'','#'+b.dataset.tab);
+    });
+  });
+  var h=location.hash?location.hash.slice(1):'';
+  if(h&&document.getElementById(h)){act(h);}
+  window.addEventListener('hashchange',function(){
+    var hh=location.hash?location.hash.slice(1):'';
+    if(hh&&document.getElementById(hh)){act(hh);}
+  });
+  var filters=document.querySelectorAll('.dsc-filter');
+  filters.forEach(function(f){
+    f.addEventListener('click',function(e){
+      var b=e.target.closest('button');if(!b)return;
+      f.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});
+      b.classList.add('on');
+      var t=b.getAttribute('data-ftag');
+      var panel=f.closest('.tab-panel')||document;
+      panel.querySelectorAll('.dsc-card').forEach(function(c){
+        c.style.display=(!t||c.getAttribute('data-tag')===t)?'':'none';
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

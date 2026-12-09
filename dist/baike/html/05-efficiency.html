@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>时间与效率 · 思维模型百科</title>
+<style>
+
+:root{--accent:#6366f1;--bg:#f5f6fa;--card:#fff;--text:#1e293b;--muted:#64748b;--border:#e2e8f0;
+--radius:16px;--shadow:0 1px 2px rgba(15,23,42,.05),0 10px 30px rgba(15,23,42,.07)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+background:var(--bg);color:var(--text);line-height:1.75;font-size:15.5px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.topbar{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);
+border-bottom:1px solid var(--border)}
+.topbar-in{max-width:1180px;margin:0 auto;padding:8px 22px;min-height:60px;display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:17px;color:var(--text);white-space:nowrap}
+.brand .b-ic{margin-right:8px}
+.topnav{display:flex;gap:3px;flex-wrap:wrap;flex:1;justify-content:flex-end}
+.topnav a{padding:4px 10px;border-radius:99px;font-size:12.5px;color:var(--muted);white-space:nowrap;transition:.18s;background:#f1f3f9}
+.topnav a:hover{background:color-mix(in srgb,var(--accent) 14%,#fff);color:var(--accent);text-decoration:none}
+.topnav a.active{background:var(--accent);color:#fff;font-weight:600}
+main{max-width:1180px;margin:0 auto;padding:34px 22px 70px}
+.footer{border-top:1px solid var(--border);padding:26px 22px;text-align:center;color:var(--muted);font-size:13px;background:#fff}
+/* ---------- hero ---------- */
+.hero{background:linear-gradient(135deg,#fff,#fbfbff);border:1px solid var(--border);border-radius:18px;
+padding:20px 26px 18px;margin-bottom:20px;position:relative;overflow:hidden;box-shadow:var(--shadow);
+display:grid;grid-template-columns:auto 1fr;column-gap:16px;row-gap:4px;align-items:center}
+.hero::before{content:"";position:absolute;right:-70px;top:-70px;width:260px;height:260px;border-radius:50%;
+background:radial-gradient(circle,color-mix(in srgb,var(--accent) 18%,transparent),transparent 70%)}
+.hero-badge{grid-row:span 2;width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+font-size:26px;background:color-mix(in srgb,var(--accent) 12%,#fff);border:1px solid color-mix(in srgb,var(--accent) 25%,#fff)}
+.hero h1{font-size:24px;letter-spacing:.5px}
+.hero-en{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0}
+.hero-intro{grid-column:1/-1;max-width:900px;color:var(--muted);font-size:14px}
+.hero-meta{grid-column:1/-1;margin-top:6px;display:flex;gap:10px;flex-wrap:wrap}
+.pill{background:color-mix(in srgb,var(--accent) 10%,#fff);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 30%,#fff);
+padding:4px 14px;border-radius:99px;font-size:13px;font-weight:600}
+/* ---------- 首页 ---------- */
+.idx-hero{text-align:center;padding:32px 20px 26px}
+.idx-hero h1{font-size:34px;font-weight:900;letter-spacing:1px;background:linear-gradient(120deg,#4f46e5,#0ea5e9 45%,#10b981);
+-webkit-background-clip:text;background-clip:text;color:transparent}
+.idx-hero .sub{color:var(--muted);font-size:15px;margin:10px 0 18px}
+.idx-hero .sub span{display:block}
+.stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.stat{background:#fff;border:1px solid var(--border);border-radius:14px;padding:8px 20px;box-shadow:var(--shadow);min-width:132px;text-align:center}
+.stat b{display:block;font-size:20px;color:var(--text)}
+.stat span{font-size:12.5px;color:var(--muted)}
+.sec-title{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;margin:32px 0 16px}
+.sec-title .dot{width:10px;height:10px;border-radius:3px;background:linear-gradient(135deg,#6366f1,#0ea5e9)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.d-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;
+box-shadow:var(--shadow);transition:.22s;position:relative;overflow:hidden}
+.d-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--accent) 45%,var(--border))}
+.d-card .dc-top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.d-card .dc-ic{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:23px;
+background:color-mix(in srgb,var(--accent) 12%,#fff);border:1px solid color-mix(in srgb,var(--accent) 24%,#fff)}
+.d-card h3{font-size:18px}
+.d-card h3 a{color:var(--text)}
+.d-card .dc-en{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-weight:700}
+.d-card .dc-intro{font-size:13.5px;color:var(--muted);margin-bottom:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.dc-chips{display:flex;flex-wrap:wrap;gap:6px}
+.dc-chips a{font-size:12px;color:var(--muted);background:#f1f3f9;border:1px solid var(--border);
+padding:3px 10px;border-radius:99px;transition:.15s}
+.dc-chips a:hover{background:color-mix(in srgb,var(--accent) 12%,#fff);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 35%,var(--border));text-decoration:none}
+/* ---------- 速查总表 ---------- */
+.tbl-wrap{overflow-x:auto}
+.qi-table{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--radius);overflow:hidden;
+box-shadow:var(--shadow);font-size:14px}
+.qi-table th{background:#f1f3f9;text-align:left;padding:12px 14px;font-size:13px;color:var(--muted);border-bottom:2px solid var(--border)}
+.qi-table td{padding:11px 14px;border-bottom:1px solid #eef1f6;vertical-align:top}
+.qi-table tr:last-child td{border-bottom:none}
+.qi-table tr:hover td{background:#f8f9fd}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;
+background:color-mix(in srgb,var(--accent) 11%,#fff);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 28%,#fff)}
+/* ---------- 领域页：页签 ---------- */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 10px;margin-bottom:22px;scrollbar-width:thin}
+.tab-btn{border:1px solid var(--border);background:#fff;border-radius:12px;padding:9px 18px;font-size:14px;
+cursor:pointer;white-space:nowrap;color:var(--muted);font-family:inherit;transition:.18s;box-shadow:var(--shadow)}
+.tab-btn b{color:var(--accent);margin-right:7px;font-size:12.5px}
+.tab-btn:hover{border-color:color-mix(in srgb,var(--accent) 40%,var(--border));color:var(--text)}
+.tab-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tab-btn.active b{color:#fff}
+.tab-panel{display:none}
+.tab-panel.active{display:block;animation:fadein .28s}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* ---------- 模型卡 ---------- */
+.m-card{background:var(--card);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);
+margin-bottom:28px;overflow:hidden;scroll-margin-top:96px}
+.m-head{padding:26px 30px 20px;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 6%,#fff),#fff);
+border-bottom:1px solid var(--border)}
+.m-title-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.m-num{display:inline-block;background:var(--accent);color:#fff;font-weight:800;font-size:13px;
+padding:3px 11px;border-radius:9px;letter-spacing:.5px}
+.m-head h2{font-size:25px;display:inline}
+.m-en{color:var(--muted);font-size:13.5px;font-weight:600}
+.m-oneline{margin-top:12px;font-size:15.5px;padding:12px 16px;border-left:4px solid var(--accent);
+background:color-mix(in srgb,var(--accent) 6%,#fff);border-radius:0 12px 12px 0;color:var(--text)}
+.m-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:14px}
+.fact{background:#f8f9fd;border:1px solid var(--border);border-radius:12px;padding:10px 14px}
+.fact .fk{display:block;font-size:11.5px;color:var(--muted);margin-bottom:2px;letter-spacing:.5px}
+.fact .fv{font-size:13.5px;font-weight:600}
+.fact .fv.gold{color:#d97706}
+.m-body{padding:8px 30px 28px}
+.sec{margin-top:22px}
+.sec h3{font-size:17.5px;font-weight:800;display:flex;align-items:center;gap:9px;margin-bottom:12px;
+padding-bottom:8px;border-bottom:2px solid color-mix(in srgb,var(--accent) 22%,transparent)}
+.sec-ic{width:30px;height:30px;border-radius:9px;background:color-mix(in srgb,var(--accent) 12%,#fff);
+display:inline-flex;align-items:center;justify-content:center;font-size:15px;border:1px solid color-mix(in srgb,var(--accent) 22%,#fff)}
+.sec p{margin:10px 0;color:#334155}
+.sec ul,.sec ol{margin:10px 0 10px 4px;list-style:none}
+.sec ul>li{position:relative;padding-left:22px;margin:7px 0}
+.sec ul>li::before{content:"";position:absolute;left:4px;top:11px;width:7px;height:7px;border-radius:50%;
+background:color-mix(in srgb,var(--accent) 60%,#fff)}
+.sec ol{counter-reset:oli}
+.sec ol>li{position:relative;padding-left:34px;margin:9px 0;counter-increment:oli}
+.sec ol>li::before{content:counter(oli);position:absolute;left:0;top:3px;width:22px;height:22px;border-radius:7px;
+background:color-mix(in srgb,var(--accent) 13%,#fff);color:var(--accent);font-weight:800;font-size:12.5px;
+display:flex;align-items:center;justify-content:center;border:1px solid color-mix(in srgb,var(--accent) 25%,#fff)}
+.sec ul ul,.sec ol ul{margin:6px 0 2px}
+.sec ul ul>li::before{background:color-mix(in srgb,var(--accent) 30%,#fff)}
+.sec table{border-collapse:collapse;width:100%;margin:12px 0;background:#fff;font-size:14px;border-radius:12px;overflow:hidden}
+.sec th{background:color-mix(in srgb,var(--accent) 9%,#fff);text-align:left;padding:9px 13px;font-size:13px;
+border-bottom:2px solid color-mix(in srgb,var(--accent) 25%,var(--border))}
+.sec td{padding:9px 13px;border-bottom:1px solid #eef1f6}
+.sec tr:last-child td{border-bottom:none}
+.sec code{background:#eef1f8;border:1px solid var(--border);border-radius:6px;padding:1px 7px;font-size:13px;
+font-family:Consolas,"Microsoft YaHei",monospace;color:#c2410c}
+.sec strong{color:var(--text)}
+/* ---------- pager ---------- */
+.pager{display:flex;gap:12px;margin-top:38px}
+.pager a{display:block;flex:1;background:#fff;border:1px solid var(--border);border-radius:14px;padding:12px 18px;font-size:14px;
+color:var(--text);box-shadow:var(--shadow);transition:.18s;text-align:center}
+.pager a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none;transform:translateY(-2px)}
+.pager small{display:block;color:var(--muted);font-size:11.5px;margin-bottom:2px}
+.pager b{font-size:14.5px}
+@media (max-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:620px){.grid{grid-template-columns:1fr}}
+@media (max-width:900px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  main{padding:22px 14px 50px}
+  .hero{padding:30px 22px}
+  .idx-hero h1{font-size:32px}
+  .m-head,.m-body{padding-left:18px;padding-right:18px}
+  .topbar-in{padding:8px 14px}
+  .topnav{justify-content:flex-start;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
+  .pager{flex-direction:column}
+}
+/* ---------- 增强模块 ---------- */
+.sec figure.fig{margin:14px 0}
+.sec figure.fig img{width:100%;height:auto;border:1px solid var(--border);border-radius:12px;display:block}
+.sec figure.fig figcaption{margin-top:10px;font-size:13px;color:#475569;background:#f8fafc;
+border:1px dashed #cbd5e1;border-radius:10px;padding:11px 15px;line-height:1.7}
+.sec-qr{border:2px solid color-mix(in srgb,var(--accent) 40%,transparent);border-radius:16px;
+padding:6px 20px 12px;background:color-mix(in srgb,var(--accent) 3%,#fff)}
+.sec-dlg .sec-body p:first-of-type{background:#fef2f2;border-radius:10px;padding:10px 14px}
+.scene-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:8px}
+@media (max-width:760px){.scene-grid{grid-template-columns:1fr}}
+.scene{background:#fff;border:1px solid var(--border);border-radius:14px;padding:14px 18px;box-shadow:var(--shadow)}
+.scene b{display:block;margin-bottom:8px;font-size:14.5px}
+.scene .sc-chips{display:flex;flex-wrap:wrap;gap:6px}
+.scene .sc-chips a{font-size:12px;color:var(--muted);background:#f1f3f9;border:1px solid var(--border);
+padding:3px 10px;border-radius:99px;transition:.15s}
+.scene .sc-chips a:hover{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 35%,var(--border));text-decoration:none}
+.map-wrap{background:#fff;border:1px solid var(--border);border-radius:14px;padding:10px;box-shadow:var(--shadow)}
+.map-wrap img{width:100%;height:auto;border-radius:8px;display:block}
+/* ---------- 领域页：使用场景页签 ---------- */
+.dsc-intro{margin:2px 0 18px;color:var(--muted);font-size:14px;line-height:1.75;
+background:color-mix(in srgb,var(--accent) 5%,#fff);border:1px dashed color-mix(in srgb,var(--accent) 30%,var(--border));
+border-radius:12px;padding:12px 18px}
+.dsc-card{background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);
+padding:20px 26px;margin-bottom:16px}
+.dsc-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.dsc-no{flex:none;width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+font-weight:700;font-size:14.5px;color:var(--accent);
+background:color-mix(in srgb,var(--accent) 12%,#fff);border:1px solid color-mix(in srgb,var(--accent) 30%,#fff)}
+.dsc-card h4{margin:0;font-size:17px;color:var(--text)}
+.dsc-card .sec-body ul{list-style:none;margin:4px 0 0;padding:0}
+.dsc-card .sec-body li{position:relative;padding:8px 0 8px 20px;line-height:1.9;color:var(--text);
+border-bottom:1px dashed #eef1f6}
+.dsc-card .sec-body li:last-child{border-bottom:none}
+.dsc-card .sec-body li::before{content:"";position:absolute;left:3px;top:17px;width:7px;height:7px;border-radius:50%;
+background:color-mix(in srgb,var(--accent) 45%,#fff)}
+.dsc-card .sec-body li strong{color:var(--accent);margin-right:5px}
+a.dsc-chip{display:inline-block;padding:1px 9px;margin:0 1px;border-radius:99px;font-size:12.5px;font-weight:600;
+background:color-mix(in srgb,var(--accent) 10%,#fff);color:var(--accent);
+border:1px solid color-mix(in srgb,var(--accent) 30%,#fff);text-decoration:none;white-space:nowrap;cursor:pointer}
+a.dsc-chip:hover{background:color-mix(in srgb,var(--accent) 20%,#fff)}
+.dsc-tag{flex:none;padding:1px 10px;border-radius:99px;font-size:12px;font-weight:600;
+background:color-mix(in srgb,var(--accent) 10%,#fff);color:var(--accent);
+border:1px solid color-mix(in srgb,var(--accent) 30%,#fff)}
+.dsc-filter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.dsc-filter button{border:1px solid var(--border);background:#fff;border-radius:999px;
+padding:4px 14px;font-size:13px;color:var(--muted);cursor:pointer;font-family:inherit;line-height:1.5}
+.dsc-filter button:hover{border-color:color-mix(in srgb,var(--accent) 40%,var(--border));color:var(--accent)}
+.dsc-filter button.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+
+</style>
+</head>
+<body style="--accent:#d97706">
+<header class="topbar"><div class="topbar-in">
+<a class="brand" href="index.html"><span class="b-ic">🧭</span>思维模型百科</a>
+<nav class="topnav">
+<a href="index.html" class="">🏠 总览</a>
+<a href="01-thinking.html">🧠 思考与思维</a>
+<a href="02-communication.html">💬 沟通表达</a>
+<a href="03-decision.html">⚖️ 决策判断</a>
+<a href="04-learning.html">📚 学习成长</a>
+<a href="05-efficiency.html" class="active">⏱️ 时间与效率</a>
+<a href="06-management.html">🎯 目标与管理</a>
+<a href="07-innovation.html">💡 创新方法</a>
+<a href="08-psychology.html">🌱 心理认知</a>
+<a href="09-persuasion.html">🎭 影响力与说服</a>
+<a href="10-critical.html">🔍 信息甄别与批判性思维</a>
+<a href="11-emotion.html">🧘 情绪与压力管理</a>
+<a href="12-systems.html">🔄 系统思考</a>
+<a href="13-parenting.html">👨‍👩‍👧 育儿理念</a>
+<a href="14-questioning.html">❓ 学会提问</a>
+<a href="15-sales.html">🤝 销售沟通</a>
+</nav>
+</div></header>
+<main>
+<div class="hero" style="--accent:#d97706">
+<div class="hero-badge">⏱️</div>
+<h1>时间与效率</h1>
+<div class="hero-en">EFFICIENCY</div>
+<p class="hero-intro">时间与效率领域的模型解决「忙而无果」的困境：问题从来不是把时间填得更满，而是让单位时间的产出更高。这一领域沿一条完整链路展开——决定做什么（四象限）、怎么启动（番茄）、怎么安排（时间块）、怎么提浓度（深度工作）、怎么闭环（GTD）。与「06 目标与管理」的边界在于：那边回答"为什么做、做到什么程度"，这边回答"今天这几个小时怎么过"。</p>
+<div class="hero-meta"><span class="pill">5 个模型</span><span class="pill">图解 · 模板 · 速查卡</span><span class="pill">页签切换</span></div>
+</div>
+<nav class="tabs"><button class="tab-btn active" data-tab="m-5-1"><b>5.1</b>艾森豪威尔矩阵</button><button class="tab-btn" data-tab="m-5-2"><b>5.2</b>番茄工作法</button><button class="tab-btn" data-tab="m-5-3"><b>5.3</b>时间块工作法</button><button class="tab-btn" data-tab="m-5-4"><b>5.4</b>深度工作</button><button class="tab-btn" data-tab="m-5-5"><b>5.5</b>GTD 工作法</button><button class="tab-btn" data-tab="sc-05"><b>🗺</b>使用场景</button></nav>
+<section class="m-card tab-panel active" id="m-5-1"><div class="m-head">
+  <div class="m-title-row"><span class="m-num">5.1</span><h2>艾森豪威尔矩阵</h2><span class="m-en">Eisenhower Matrix</span></div>
+  <div class="m-oneline">“用「重要 × 紧急」两个维度把任务分入四象限，强制区分"别人的急"与"自己的要"，把资源持续投向第二象限。”</div>
+  <div class="m-facts"><div class="fact"><span class="fk">提出者</span><span class="fv">思想源自艾森豪威尔 1954 年的名言；史蒂芬·柯维 1989 年在《高效能人士的七个习惯》中将其框架化</span></div><div class="fact"><span class="fk">上手难度</span><span class="fv gold">★☆☆☆☆</span></div><div class="fact"><span class="fk">最佳用途</span><span class="fv">每日与每周任务分拣、摆脱救火式循环、向上对齐优先级、长期目标守门</span></div></div>
+</div>
+<div class="m-body">
+<div class="sec sec-fig"><h3><span class="sec-ic">📊</span>核心图解</h3><div class="sec-body"><figure class="fig"><img src="../assets/m5-1-eisenhower.svg" alt="艾森豪威尔矩阵：先分轻重，再排先后"><figcaption>艾森豪威尔矩阵：先分轻重，再排先后</figcaption></figure>
+<p><strong>怎么看</strong>：① 看两轴——横轴"紧急"是时间压力，是别人定义的；纵轴"重要"是与目标的关系，是自己定义的——两轴分开量，才不会把"别人的急"当"自己的要"；② 看四格策略——立即做 / 计划做 / 委派 / 删除，策略各不相同；③ 看底部心法——第二象限是战略主场：不喂它，它就变成明天的第一象限。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔬</span>核心原理</h3><div class="sec-body"><p><strong>提出背景与人物</strong>。德怀特·艾森豪威尔的双重身份——二战盟军统帅五星上将、第 34 任美国总统——意味着他职业生涯的核心问题就是"如何从海量事务中挑出真正重要的"。1954 年他在西北大学毕业典礼演讲中说："我有两类问题：紧急的和重要的。紧急的不重要，重要的从不紧急。"任内他坚持规律作息、大量阅读与思考，深知被紧急事务牵着走的决策者做不好重要决定。1989 年，管理学家史蒂芬·柯维在《高效能人士的七个习惯》中把这句名言操作化为四象限矩阵，置于"要事第一"（第三个习惯）名下，此后矩阵成为全球通用的优先级工具。</p>
+<p><strong>机制详解</strong>。矩阵用两个正交维度给任务解耦：「重要」是价值维度——与长期目标、核心职责的关联度和后果大小；「紧急」是节奏维度——外部时间压力，往往伴随他人的焦虑。两维度交叉形成四象限：</p>
+<div class="tbl-wrap"><table><thead><tr><th></th><th>紧急</th><th>不紧急</th></tr></thead><tbody><tr><td>重要</td><td>① 立即做：危机、临期硬节点</td><td>② 排期做：学习、健康、关系、预防、规划</td></tr><tr><td>不重要</td><td>③ 委派/限额：多数临时请求、可去可不去的会议</td><td>④ 删除：无意识刷手机、无营养闲聊</td></tr></tbody></table></div>
+<p>关键洞见有三。其一，多数人的日程被①③填满——终日救火、疲惫不堪，而真正拉开差距的是象限②：它没有截止日期逼迫，最容易被无限推迟，直到某天转化为①的危机（不锻炼→进医院，不维护→故障爆发，不学习→技能淘汰）。其二，时间配置是动态的：今天救的火，多半是昨天没做的预防；持续把时间投向②，①就会趋势性减少——这是矩阵最反直觉也最有杠杆效应的结论。其三，③的本质是别人的优先级：紧急度可以传染，他人的截止日会伪装成你的①。</p>
+<p><strong>支撑概念</strong>。"重要"的判定可借助帕累托法则：帕累托 1896 年观察到财富分布的严重不均衡，质量管理先驱朱兰 1941 年将其命名为"帕累托法则"——少数任务创造多数价值，所以分拣的第一问永远是价值而非时限。帕金森 1955 年在《经济学人》撰文指出"工作会膨胀到填满所有可用时间"——你不主动为②占用时间，时间就会被紧急事务自动填满。</p>
+<p><strong>概念边界</strong>。矩阵是判断框架而非日程工具——分拣之后还需排期落地（交给时间块工作法）；它与莱凯因 1973 年的 ABC 优先级法不同，ABC 只按重要度单维排序，矩阵强制加入紧急度维度，专门暴露"高紧急、低重要"的陷阱；它也与"每日三件要事"（MIT）不同——MIT 是每日精选的执行技巧，矩阵是对全部事务的全量分拣。另需说明：矩阵并非艾森豪威尔本人总结的方法论，名言只是素材，框架化归功于柯维。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🛠️</span>使用方法</h3><div class="sec-body"><ol><li><span><strong>每周日晚 20 分钟全量分拣</strong>：把工作、生活、待回复的所有事务倾倒在一张清单上，逐条先判重要、再判紧急，放入四象限。判定"重要"的三问清单：这件事与我的核心职责或季度目标直接相关吗？不做的后果由谁承担、有多大？一年后回看它还重要吗？</span></li><li><span><strong>四象限各有处置</strong>：①立即做，但压缩处理窗口，并追问"下次怎么让它不再发生"；②排期——必须落到具体日期与时段（与时间块工作法联动），否则只是愿望；③走三个出口——委派（附背景与验收标准，话术："这份报表请你出一版，格式参考上次，周五前给初稿即可"）、批量限额（每天固定时段集中处理临时请求）、有条件说不（话术："我可以做，但手头是 X 项目的硬节点，周三给你可以吗？"）；④删除或预算化——给纯娱乐设明确额度，不让它偷走零碎时段。</span></li><li><span><strong>每日开工 10 分钟</strong>：从当日的①②里选出三块"大石头"先放进日程，碎片事务填缝。</span></li><li><span><strong>每周五复盘</strong>：粗估本周四个象限的时间配比，唯一硬指标——②的占比是否比上周上升。</span></li><li><span><strong>工具建议</strong>：白板画四象限贴便利贴（最直观）、Notion 或 Obsidian 四象限模板、日历按象限标色联动。</span></li></ol></div></div>
+<div class="sec sec-tpl"><h3><span class="sec-ic">🃏</span>模板工具卡</h3><div class="sec-body"><p>四象限周计划表（每周一早上花 10 分钟填写）：</p>
+<div class="tbl-wrap"><table><thead><tr><th>象限</th><th>本周任务（每格 ≤ 5 条）</th><th>处理策略</th><th>下周检查</th></tr></thead><tbody><tr><td>Q1 重要 × 紧急</td><td>（截标、危机处置……）</td><td>立即做，安排整块时间</td><td>（完成了吗）</td></tr><tr><td>Q2 重要 × 不紧急</td><td>（规划、能力建设、关系维护——本周至少 3 条）</td><td>计划做，日历锁定时间块</td><td>（时间块被侵占了吗）</td></tr><tr><td>Q3 紧急 × 不重要</td><td>（例行事务……）</td><td>委派 / 模板化 / 简化</td><td>（能模板化的做了吗）</td></tr><tr><td>Q4 不重要 × 不紧急</td><td>（……）</td><td>删除 / 限时娱乐</td><td>（敢删吗）</td></tr></tbody></table></div>
+<p><strong>自检</strong>：Q2 时间块进日历了吗？本周 Q1 里有几件事源自上周 Q2 欠账？</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🎯</span>适用与不适用</h3><div class="sec-body"><ul><li><span>✅ 适合：被琐事淹没、终日救火的知识工作者；周计划与日计划的优先级分拣；向上沟通工作量的证据（拿四象限清单与上级对齐资源与优先级）；健康、学习等长期事务的守门。</span></li><li><span>❌ 不适合：正处于极端危机期（一切皆①，先救火，事后再复盘）；任务极少的清闲阶段（无取舍需求）；需要精确时间预算的场景（矩阵只判方向，不解决"何时做"——改用时间块工作法）。</span></li></ul></div></div>
+<div class="sec "><h3><span class="sec-ic">📖</span>实例</h3><div class="sec-body"><p><strong>实例一（工作·安全方案编写）</strong>：安全售前工程师老陈负责行业安全解决方案编制，同时被各部门临时数据请求、临时会议淹没，季度末要交付一份安全建设白皮书，连续三周毫无进展。周日晚他做了首次全量分拣，共 62 条事务——约六成落在象限③（各部门临时要数据、可去可不去的会），白皮书躺在②却没有日期。行动：把高频数据请求做成自助报表开放查询（③流程化）；白皮书拆为每周两个半天的深度时间块（②落实）；临时请求采用"周三批量响应"限额加协商话术。三个月后：白皮书按期发布并在两个客户处直接引发商机；临时数据请求基本消失；周复盘显示②的时间占比从不足 10% 升到约 35%。</p>
+<p><strong>实例二（生活·家庭事务）</strong>：双职工家庭里，妻子总觉得被"紧急"追着跑：临时接送、老人代购、家长群接龙、水电缴费……情绪频繁爆发。一次家庭会议做了家庭事务四象限分拣：大量事务是③——可委派（丈夫分担接送）、可合并（社区团购统一采购）、可自动化（水电设自动扣费）；长期被拖延的②是自己的体检、孩子视力复查、家庭财务规划。行动：体检预约到具体日期；财务规划放进周日 30 分钟家庭例会；家长群消息改为每天两次定时查看。半年后：夫妻争吵明显减少，两人的年度体检如期完成，孩子视力复查建立了每半年一次的固定节奏。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔗</span>延伸与组合</h3><div class="sec-body"><p>柯维本人 1994 年在《要事第一》中把矩阵扩展为以周为单位、以人生角色为轴的第二代时间管理体系；莱凯因 1973 年《如何掌控你的时间和生活》的 ABC 法是它的单维前身；高效能领域流传的"大石头"比喻（先放大石头再填沙砾）讲的也是同一道理。组合用法：与「05.3 时间块」组合——矩阵筛出的②类事务必须排进深度块，否则矩阵只是愿望清单；与「05.5 GTD」组合——GTD 管行动的完整性，矩阵管方向的重要性，一个不漏、一个不偏；与「06 目标与管理」的 OKR 组合——"重要"的判定标准锚定季度目标，避免重要度被临时事件劫持；与「08 心理认知」组合——现时偏差与紧急偏误解释了人为什么天然被紧急事务吸走，理解机制才能坚持分拣；与「09 影响力与说服」组合——向上沟通时用四象限清单呈现取舍，比一句"我很忙"更有说服力。延伸阅读：《高效能人士的七个习惯》史蒂芬·柯维（1989）；《要事第一》史蒂芬·柯维、罗杰·梅里尔（1994）。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">⚠️</span>常见误区</h3><div class="sec-body"><ul><li><span><strong>把别人紧急当自己重要</strong>：同事的截止日、领导随口的一句"尽快"都被当成①处理，全天替他人的优先级打工——先过"重要"筛子，紧急度只是时间属性，不改变价值属性；真正属于你的①，判据是后果由你承担。</span></li><li><span><strong>象限②只排不做</strong>：学习计划在待办清单里躺了三年——②必须落到具体日期与时段（结合时间块），并为每个②类目标写出下一步行动（见 GTD），否则它只是愿望。</span></li><li><span><strong>把矩阵当刻板清单</strong>：陪家人散步、午休被判定为④而心怀愧疚——判据是长期价值而非活动形式，高质量休息与关系投入都是②。</span></li><li><span><strong>一次分拣一劳永逸</strong>：月初分完不再复盘，任务悄悄跨象限漂移——每周重新分拣，重点检查③是否又长了回来。</span></li><li><span><strong>用矩阵逃避决策</strong>：大量事务堆在③"待委派"却从不真正委派——每条③必须给出明确出路（委派/限额/说不），矩阵是行动触发器，不是心理收纳箱。</span></li></ul></div></div>
+<div class="sec sec-qr"><h3><span class="sec-ic">📌</span>速查卡</h3><div class="sec-body"><p><strong>四步</strong>：列全任务 → 逐条问"与目标有关吗"（定重要）→ 再问"不做立刻有后果吗"（定紧急）→ 按格选策略并排期。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"这件事的 deadline 是谁定的？"</span></li><li><span>"它推进我的季度目标吗？"</span></li><li><span>"这个必须我亲自做吗？"</span></li></ol>
+<p><strong>开工自检</strong>：Q2 列了至少 3 条吗 / Q2 时间块进日历了吗 / Q3 有能模板化的吗 / Q4 敢删吗 / 本周 Q1 源自哪格欠账。</p>
+<p><strong>陷阱提醒</strong>：别把"紧急"当"重要"——通知、群消息、临时取数都自带紧迫感包装；判别永远先问"与我的目标有关吗"。</p></div></div>
+</div></section>
+<section class="m-card tab-panel" id="m-5-2"><div class="m-head">
+  <div class="m-title-row"><span class="m-num">5.2</span><h2>番茄工作法</h2><span class="m-en">Pomodoro Technique</span></div>
+  <div class="m-oneline">“以 25 分钟为单位做"单任务冲刺 + 强制休息"的循环，把专注变成可计数的单位，专治启动难与分心。”</div>
+  <div class="m-facts"><div class="fact"><span class="fk">提出者</span><span class="fv">弗朗西斯科·西里洛，1980 年代末创立，2006 年出版方法手册；2009 年诺特贝格《番茄工作法图解》使其风行全球</span></div><div class="fact"><span class="fk">上手难度</span><span class="fv gold">★☆☆☆☆</span></div><div class="fact"><span class="fk">最佳用途</span><span class="fv">对抗拖延与启动困难、保持专注节奏、校准时间感知、量化实际投入</span></div></div>
+</div>
+<div class="m-body">
+<div class="sec sec-fig"><h3><span class="sec-ic">📊</span>核心图解</h3><div class="sec-body"><figure class="fig"><img src="../assets/m5-2.svg" alt="番茄工作法：冲刺—休息循环与两条中断处理线"><figcaption>番茄工作法：冲刺—休息循环与两条中断处理线</figcaption></figure>
+<p><strong>怎么看</strong>：① 看上方的循环时间条——25 分钟专注、5 分钟休息、每 4 轮长休首尾相接，"铃响即换"是节律的一半；② 看下方的分叉——中断先分类再走各自的处理线，打断就从"干扰"变成"待办"；③ 看两条线的落点——内部中断三步回到原任务，外部中断四步重开番茄，"记下来"与"约时间"是共同的枢纽动作。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔬</span>核心原理</h3><div class="sec-body"><p><strong>提出背景</strong>。1980 年代末，罗马路易斯大学的学生弗朗西斯科·西里洛被考前拖延折磨得无法开始复习。某天他盯着厨房里那个番茄形状的计时器，和它做了个约定——先坚持 10 分钟。他做到了，并逐步把方法打磨成 25 分钟版本；进入软件行业做咨询与创业后，他把这套个人技巧团队化，2006 年自费出版《番茄工作法》。pomodoro（意大利语"番茄"）从此成为全球效率社群的通用词汇。</p>
+<p><strong>机制详解</strong>。番茄法的有效性来自五个机制。一是<strong>短周期承诺降低启动门槛</strong>：拖延研究的主流共识是，拖延很大程度上是情绪调节问题——任务越庞大模糊，启动焦虑越强；"只做 25 分钟"把一座山变成一级台阶，先动起来，情绪往往随之改变。二是<strong>外部计时器替代意志力</strong>：倒计时是外部约束，比"我要专心"的自我命令省力，滴答声还制造温和的紧迫感。90 年代末鲍迈斯特团队提出的自我损耗理论曾为"自控是有限资源"提供解释（该理论近年面临可重复性质疑，但"外部规则比自我命令省力"是稳定的普遍经验）。三是<strong>强制休息维持续航</strong>：专注以 25-45 分钟为单位自然衰减，休息期间潜意识仍在后台加工——酝酿效应由心理学家沃拉斯 1926 年在创造性思维四阶段（准备—酝酿—明晰—验证）中提出，2009 年西奥与奥默罗德的元分析进一步支持间歇期对创造性问题解决的增益。四是<strong>计数带来诚实反馈</strong>：每天完成几个番茄是客观数据，很多人第一次记录才发现，一天"上班 10 小时"，纯净工作不足 3 小时。五是<strong>打断的结构化处理</strong>：内生打断（自己冒出的念头）记入"分心清单"延后处理，外部打断（他人请求）协商延迟——打断从"中断"变成"待办"。</p>
+<p><strong>概念边界</strong>。番茄是专注节律器，不是任务管理系统——它不回答"做什么"（那是四象限与 GTD 的事），只回答"怎么开始与持续"；它不保证认知强度——同样 25 分钟，回邮件和写方案价值完全不同；它与心流（契克森米哈赖 1975 年提出概念、1990 年成书）存在张力：对进入成本高的长创作，25 分钟一断可能是净损失，这是它的适用边界；25 分钟是实践调优值而非科学常数，个体在 20-50 分钟间自行调整完全正常。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🛠️</span>使用方法</h3><div class="sec-body"><ol><li><span><strong>事前规划（前一晚或清晨 5 分钟）</strong>：从待办中选出今日任务，逐项预估番茄数——"标书第 3 章：8 个番茄""季度总结：3 个番茄"。预估能力是练习的副产品，两周即可见效。</span></li><li><span><strong>启动第一番茄</strong>：上计时器，规则三条——一个番茄不可分割；番茄内只做选定任务；其他念头一律记入"分心清单"。</span></li><li><span><strong>分心处理话术</strong>：对自己（内生打断）："这事重要，记下来，铃响后处理"——写一行字即可，不展开。对同事（外部打断）："我在一个专注时段里，X 点整回复你，真有急事请直接打断我。"对领导："您说的事我记下了，25 分钟后给您完整回复。"</span></li><li><span><strong>响铃即休</strong>：5 分钟，离座、远眺、接水、拉伸——不刷手机，刷手机是换一种消耗，不是休息。</span></li><li><span><strong>每四轮长休 15-30 分钟</strong>：散步、小睡、闲聊均可。</span></li><li><span><strong>收工记录</strong>：当日各任务实际番茄数、被打断次数、预估偏差；周末 10 分钟对比，校准时间感知。</span></li><li><span><strong>工具建议</strong>：西里洛本人推荐实体厨房计时器（滴答声即仪式）；Forest 等专注 App、手机自带计时器均可；记录用一张表格足矣。</span></li><li><span><strong>参数自定义</strong>：25/5 是默认值不是圣旨，可试 45/15、50/10——"计时 + 单任务 + 强制休"的结构不变即可。</span></li></ol></div></div>
+<div class="sec sec-tpl"><h3><span class="sec-ic">🃏</span>模板工具卡</h3><div class="sec-body"><p>番茄日计划与记录卡（前一晚 5 分钟填左半，收工后回填右半）：</p>
+<div class="tbl-wrap"><table><thead><tr><th>要素</th><th>填写提示</th></tr></thead><tbody><tr><td>今日任务＋预估番茄数</td><td>（写任务和预估数，如"技术方案初稿：6 个"）</td></tr><tr><td>分心清单</td><td>（番茄内冒出的念头，一行一条，铃响后批量清）</td></tr><tr><td>外部中断登记</td><td>（谁、什么事、约定几点回复）</td></tr><tr><td>实际完成番茄数</td><td>（按任务回填，与预估并排对比）</td></tr><tr><td>作废与被打断次数</td><td>（今天作废几个番茄、被拖走几次）</td></tr><tr><td>明日调整</td><td>（预估偏差最大的一项，明天怎么改）</td></tr></tbody></table></div>
+<p><strong>使用规则</strong>：预估在前、回填在后，连续记录两周即可校准时间感知；分心清单当天清空，不留过夜。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🎯</span>适用与不适用</h3><div class="sec-body"><ul><li><span>✅ 适合：拖延严重、启动困难的场景；写作、编码、学习、整理等可独立推进的任务；注意力易分散、需要外部结构的人（包括 ADHD 倾向者）；时间感差、常低估耗时的人（用番茄数校准估计）。</span></li><li><span>❌ 不适合：需要长连续心流的工作（系统设计、长文创作——打断是净损失，改用时间块留出完整长时段）；会议连轴、分钟级响应的岗位（番茄只在可自主支配的时段适用）；需要高频即时协作的冲刺期。</span></li></ul></div></div>
+<div class="sec "><h3><span class="sec-ic">📖</span>实例</h3><div class="sec-body"><p><strong>实例一（工作·投标攻坚）</strong>：售前工程师小周面对 300 页投标文件、截止日 10 天，迟迟无法动笔——一想到"写标书"就先刷一小时手机。他把任务拆为三块并预估番茄数：技术方案 24 个、商务应答 10 个、排版自查 6 个，第一天目标 10 个。第一个番茄只画系统架构图，铃响时主框架已有雏形，启动焦虑在计时器响后才被察觉。当天分心清单记了 7 条（"查公司资质扫描件""给商务发确认函"），全部留到番茄间隙批量处理。第一天完成 11 个番茄、约 4.5 小时纯净工作，超过他此前"忙碌一整天"的实际产出。结果：第 8 天完成初稿，留出两天评审缓冲，投标按时提交；复盘发现自己对"写一章要几个番茄"的预估偏差从五成降到一成以内。</p>
+<p><strong>实例二（生活·在职备考）</strong>：宝妈林姐备考中级会计，每天只有孩子睡后的 21:30-23:00 可用，却总在"先刷会儿手机"中耗尽。她把 90 分钟切成"两个番茄（听课、做题各一）+ 15 分钟错题复盘 + 10 分钟缓冲"，手机放客厅充电，计时器上桌。第一周最难，十点后强忍摸手机的渴望，靠分心清单熬过；第三周成为习惯。结果：每晚稳定 2 个番茄，每周 5 晚，12 周累计约 120 个番茄、50 小时净学习，三门科目一次通过。她说最大的收获不是证书，而是确认了"原来我每天都有 90 分钟可用"。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔗</span>延伸与组合</h3><div class="sec-body"><p>诺特贝格 2009 年《番茄工作法图解》用图解把方法推向大众；后续变体包括"流时间法"（不设固定时长，跟随任务自然节奏、累了才休，适合心流型工作）与 52/17 节奏（2014 年时间追踪软件公司 DeskTime 依据其高绩效用户数据提出的工作—休息配比）；睡眠研究者克莱特曼提出的"基本休息—活动周期"认为人体以约 90 分钟为节律单元，为更长周期的工作法提供了生理学参照。组合用法：与「05.3 时间块」——时间块划分"9:00-11:00 写方案"，番茄填充块内的微观节拍，二者是布局与节拍的关系；与「05.4 深度工作」——番茄是深度耐力的入门训练，从每天 4 个番茄起步，逐步延长深度块；与「04 学习成长」——用番茄作为间隔重复与刻意练习的计量单位；与「11 情绪与压力管理」——拖延本质是情绪调节问题，番茄的"小承诺"绕过对任务的情绪阻抗；与「05.1 四象限」——先用矩阵确认这件事值得做，再用番茄把它做成。延伸阅读：《番茄工作法》弗朗西斯科·西里洛（2006）；《番茄工作法图解》诺特贝格（2009）；《拖延心理学》简·博克、莱诺拉·袁（2008）。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">⚠️</span>常见误区</h3><div class="sec-body"><ul><li><span><strong>休息时不休息</strong>：铃响后"再写五分钟"、休息时间刷短视频——休息是节律的一半而非奖励，离座、动眼、不碰屏幕，下一轮番茄的质量取决于这五分钟。</span></li><li><span><strong>打断不记账</strong>：被电话打断十分钟，回来"接着算这个番茄"——打断超过几分钟该番茄作废重计，且打断要登记（谁、什么事），高频打断说明该主动协商响应规则。</span></li><li><span><strong>用番茄数表演勤奋</strong>：一天 20 个番茄但产出平庸——先四象限定方向、再番茄定节奏，番茄计的是投入，产出要另行结算。</span></li><li><span><strong>机械照搬 25 分钟</strong>：硬让长周期体质的人 25 分钟一断——时长可调（45/15、50/10 均可），"计时+单任务+强制休"三件套不能丢。</span></li><li><span><strong>番茄中顺手切换</strong>："回条消息不算打断"——番茄期间任何任务切换都是破坏，念头写进分心清单，铃响再办。</span></li></ul></div></div>
+<div class="sec sec-qr"><h3><span class="sec-ic">📌</span>速查卡</h3><div class="sec-body"><p><strong>六步</strong>：选任务并预估番茄数 → 上计时器只做一件事 → 念头记入稍后清单 → 铃响即休 5 分钟 → 每 4 轮长休 → 收工回填记录。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"念头先落纸：写一行，铃响后处理。"</span></li><li><span>"我在专注时段，X 点整回复你，急事请直接打断我。"</span></li><li><span>"您说的事我记下了，这轮结束后给您完整答复。"</span></li></ol>
+<p><strong>开工自检</strong>：计时器上了吗 / 只做一件事吗 / 念头有清单吗 / 铃响就休吗 / 收工回填了吗。</p>
+<p><strong>陷阱提醒</strong>：铃响后"再写五分钟"和刷手机式"假休息"，透支的都是下一个番茄。</p></div></div>
+</div></section>
+<section class="m-card tab-panel" id="m-5-3"><div class="m-head">
+  <div class="m-title-row"><span class="m-num">5.3</span><h2>时间块工作法</h2><span class="m-en">Time Blocking</span></div>
+  <div class="m-oneline">“预先把一天划成"任务 + 时段"的预约块，给时间派任务而非让任务找时间，日历即个人资源配置地图。”</div>
+  <div class="m-facts"><div class="fact"><span class="fk">提出者</span><span class="fv">实践传统悠久（富兰克林的日程表已有雏形），由卡尔·纽波特等当代效率研究者系统化推广</span></div><div class="fact"><span class="fk">上手难度</span><span class="fv gold">★★★☆☆</span></div><div class="fact"><span class="fk">最佳用途</span><span class="fv">保护深度时段、多项目并行排布、对抗待办清单式拖延、远程办公自我结构化</span></div></div>
+</div>
+<div class="m-body">
+<div class="sec sec-fig"><h3><span class="sec-ic">📊</span>核心图解</h3><div class="sec-body"><figure class="fig"><img src="../assets/m5-3.svg" alt="时间块工作法：一天排成四类预约色块"><figcaption>时间块工作法：一天排成四类预约色块</figcaption></figure>
+<p><strong>怎么看</strong>：① 看竖条自上而下的顺序——橙色深度块独占上午精力高峰、连排两小时并标注"通知全关"，邮件审批只在灰色浅工作块里批量出现，这就是"给时间派任务"的样子；② 看黄色缓冲块、白色机动块与块间 15 分钟缝隙——留白是结构的一部分，计划外事务有专属去处，不会反过来吃掉深度块；③ 看右侧四类色卡与底部四问——每类块各司其职，排完用四问自检当天时间结构是否健康。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔬</span>核心原理</h3><div class="sec-body"><p><strong>提出背景</strong>。时间块（time blocking）不是某一个人的发明，而是被反复重写的古老实践：富兰克林在 18 世纪的自传中就记录过按小时规划的一天。它当代的流行，很大程度上归功于乔治城大学教授卡尔·纽波特在博客与著作中的持续推广——他主张把"待办清单 + 日历"合并为一份时间块计划。要理解它为什么有效，先看待办清单的三个结构性缺陷：只有"做什么"，没有"何时做"；清单可以无限长，两条各需 3 小时的任务排在同一天不会报警；"写报告"这样的条目没有完成定义，从周一挂到周五。时间块把任务清单与日历合二为一——每个时间块等于一项任务加明确的起止时间，一天中每个时段都有归属：深度块、会议块、事务块、休息块、缓冲块。</p>
+<p><strong>机制详解</strong>。一是<strong>日历是稀缺性的可视化工具</strong>：一天只有 8 小时，塞不下就是塞不下——过载在规划时暴露，而不是在执行时崩溃。规划谬误（卡尼曼与特沃斯基于 1979 年提出）指出人系统性地低估任务耗时，布勒等人 1994 年的经典实验中，大学生估计的毕业论文完成时间，实际用时比估计多出约六成；日历用物理边界对冲这种乐观。二是<strong>减少切换损耗</strong>：加州大学欧文分校格洛丽亚·马克团队 2000 年代中期的现场观察研究显示，知识工作者平均约 11 分钟切换一次任务，被打断后平均要 20 余分钟才能回到原任务；时间块通过同类事务批次化（邮件一次清、审批一次过）让注意力不必反复热机。三是<strong>把决策前置</strong>：每个时间块都是一次"预先决策"，执行时不再消耗精力思考"接下来做什么"；对拖延者，"14:00-15:00 写方案"远比"有空写方案"的启动率高。四是<strong>社会可见性与心理契约</strong>：在会议邀请文化里，空白日历等于"可被侵占"——别人会按你日历上的空白安排你，也会按你的占用尊重你。五是<strong>边界反向利用帕金森定律</strong>：帕金森 1955 年指出"工作会膨胀到填满所有可用时间"，时间块给任务设上限，强制"到点即止"，倒逼完成度而非完美度。</p>
+<p><strong>概念边界</strong>。时间块不是"把日程排满"——缓冲块（留白）是结构的一部分；与甘特图的差异在于，甘特图管理项目内部的任务依赖与进度，时间块管理个人一天的时间配置；与番茄的关系是中观与微观——时间块决定 9:00-11:00 写方案，番茄法填充这两小时的节拍；与深度工作的关系是，时间块提供"何时"，深度工作定义"以什么状态做"。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🛠️</span>使用方法</h3><div class="sec-body"><ol><li><span><strong>排块（前一晚 10 分钟或清晨 15 分钟）</strong>，按固定顺序：固定块——会议、约见等硬日程先入位；深度块——当天最重要的 1-2 件事，安排在个人精力高峰（多数人在上午），每次 90-120 分钟；事务块——邮件、审批、报销等批量处理，放在精力低谷；缓冲块——留出约 20% 时段应对意外，没有缓冲的时间表第一天就会崩。</span></li><li><span><strong>排块后过一遍四问检查清单</strong>：今天最重要的事有块了吗？深度块在精力高峰吗？留白够一小时吗？同类型事务批处理了吗？</span></li><li><span><strong>执行话术</strong>：拒临时会议——"今天 10 点前我在赶一个交付物，15:00-16:00 我有空，那时聊可以吗？"对上级的优先级冲突——"投标书定稿我排在周二上午，如果 X 更急，您看我把哪件往后放？"自动回复——"我在专注时段，12:30 与 16:30 统一回复，急事请电话。"</span></li><li><span><strong>标色管理</strong>：红=深度、蓝=会议、绿=事务、灰=缓冲，扫一眼就知道当天时间结构是否健康（深度块是否被挤压）。</span></li><li><span><strong>执行纪律</strong>：允许修改，不允许废弃——计划被打乱时花 2 分钟重排余下时段，每天至少保住一个深度块。</span></li><li><span><strong>每周回顾</strong>：本周深度块总数、被挤占次数、缓冲块利用率，三个数字决定下周怎么调。</span></li><li><span><strong>工具建议</strong>：任意日历软件（颜色标记 + 状态"忙碌"）；纸质派可用纽波特式的手绘时间块计划本——左列小时刻度、右侧任务栏。</span></li></ol></div></div>
+<div class="sec sec-tpl"><h3><span class="sec-ic">🃏</span>模板工具卡</h3><div class="sec-body"><p>一日排块卡（前一晚 10 分钟填一次，次日照此执行）：</p>
+<div class="tbl-wrap"><table><thead><tr><th>要素</th><th>填写提示</th></tr></thead><tbody><tr><td>① 固定块</td><td>（会议、约见等硬日程，先入位）</td></tr><tr><td>② 深度块</td><td>（最重要 1-2 件事：任务 + 时段 + 产出目标，如"9:00-11:00 方案第三章初稿"）</td></tr><tr><td>③ 浅工作块</td><td>（邮件、审批、报销，同类合并填精力低谷）</td></tr><tr><td>④ 缓冲块</td><td>（约 20% 时段，专门接计划外事务）</td></tr><tr><td>⑤ 机动块与缝隙</td><td>（留白时段可让可换；块间 15 分钟作切换缓冲）</td></tr><tr><td>⑥ 收尾</td><td>（当日重排余下时段，排好次日第一块）</td></tr></tbody></table></div>
+<p><strong>使用规则</strong>：先固定、再深度、后杂事，顺序不颠倒；每天至少保住一个深度块；计划被打乱允许重排、不允许废弃；块内执行可开番茄钟（5.2）维持节拍。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🎯</span>适用与不适用</h3><div class="sec-body"><ul><li><span>✅ 适合：日程有自主权但常被侵占的知识工作者；多项目并行的管理者与自由职业者；远程与混合办公（外部结构消失时更需要自我结构化）；习惯用待办清单却总完不成的人。</span></li><li><span>❌ 不适合：分钟级响应的岗位（一线客服、值班运维——先争取每天 1 小时保护时段再逐步扩大）；把时间块排到 10 分钟颗粒度的做法（弹性丧失会反噬执行，保持小时级或半小时级）；完全被口头指派驱动、无任何日程自主权的阶段（先向上争取）。</span></li></ul></div></div>
+<div class="sec "><h3><span class="sec-ic">📖</span>实例</h3><div class="sec-body"><p><strong>实例一（工作·方案经理的一天）</strong>：安全方案经理老方此前的一天是——9 点到岗，一封"紧急"邮件引发三小时救火，下午被拉进两个临时会议，方案只能晚上写，长年熬夜。他改为前一晚排块：8:30-8:45 规划 → 9:00-11:30 深度块（客户安全方案，日历标红、状态"忙碌"）→ 11:30-12:00 事务块（邮件审批一次清）→ 13:30-15:00 第二深度块 → 15:00-16:00 会议窗口（对外统一开放）→ 16:00-17:00 事务加缓冲 → 17:00-17:15 次日排块；临时请求一律协商进会议窗口或缓冲。结果：第一周时间块命中率仅约 55%，坚持"重排不废弃"，第四周升至约 80%；方案不再熬夜；最意外的收获是临时拉会明显变少——同事看到红色占用会自觉改约。两个月后复盘：每周深度块从不足 5 小时升到 15 小时。</p>
+<p><strong>实例二（生活·家庭时间块）</strong>：双职工三口之家，周末总在"该做的事没做、想做的事没去"中度过，周日晚上互相埋怨。他们引入家庭时间块：周六上午 9:00-10:30 全家家务块（分工：一人做饭打扫、一人采购、孩子整理自己的物品，90 分钟完成主要家务）；周六下午 14:00-17:00 固定家庭出游块（提前一周想好去处）；周日 20:00-20:30 家庭例会（对齐下周日程、缴费报销、孩子活动接送分工）。结果：家务从"全天随时被念叨"压缩为 90 分钟共同冲刺；出游块执行三个月，兑现了此前口头说了两年的动物园和露营地；例会把零散分歧集中解决，周末争吵基本消失。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔗</span>延伸与组合</h3><div class="sec-body"><p>敏捷开发中的"时间盒"（timeboxing）是近亲——固定时长、到点即止、范围可调，常用于会议与冲刺；"主题日"（day theming）按天分配领域（周一产品、周二客户），推特联合创始人杰克·多西同时执掌两家公司时的日程安排是常被引用的案例；纽波特本人是纸笔时间块计划的倡导者，认为手写排块本身就是一次深度思考。组合用法：与「05.1 四象限」——②类事务只有排进时间块才算落地，矩阵负责筛选、时间块负责落地；与「05.2 番茄」——块内用番茄维持节拍，块间用长休恢复；与「05.4 深度工作」——深度块是深度工作的容器，组合即"何时做 + 以什么状态做"；与「05.5 GTD」——日历正是 GTD 的三类输出之一；与「06 目标与管理」——周维度的时间块规划直接承接 OKR 的每周关键结果；与「11 情绪与压力管理」——缓冲块是情绪防火墙，留白降低计划性焦虑。延伸阅读：《深度工作》卡尔·纽波特（2016）；《168 小时》劳拉·范德卡姆（2010）——用时间日志看见时间的真实去向。</p></div></div>
+<div class="sec sec-cmp"><h3><span class="sec-ic">⚖️</span>易混淆辨析</h3><div class="sec-body"><p>与 <strong>番茄工作法（5.2）</strong> 的一句话区分：时间块是日级编排——把任务预约进日历；番茄钟是分钟级执行单元——在块内保持专注。先有块，块内再开番茄。</p>
+<div class="tbl-wrap"><table><thead><tr><th>维度</th><th>本模型（时间块工作法）</th><th>番茄工作法（5.2）</th></tr></thead><tbody><tr><td>性质</td><td>日历级排程工具</td><td>分钟级专注节拍器</td></tr><tr><td>回答的问题</td><td>这件事何时做、占多久</td><td>这 25 分钟如何不被打断</td></tr><tr><td>典型时机</td><td>前一晚或清晨排全天</td><td>块内任务启动之后</td></tr><tr><td>使用动作</td><td>划块、标色、留缝</td><td>计时、专注、短休循环</td></tr></tbody></table></div></div></div>
+<div class="sec "><h3><span class="sec-ic">⚠️</span>常见误区</h3><div class="sec-body"><ul><li><span><strong>排满不留白</strong>：把一天排到 100% 利用率，一个意外就全盘崩塌，还附带持续挫败感——缓冲块是必需品而非奢侈品，20% 起步。</span></li><li><span><strong>深度块放在精力低谷</strong>：上午黄金两小时喂给了邮件，下午昏沉期硬啃方案——深度块跟生物钟走，事务块填低谷。</span></li><li><span><strong>只排工作不排生活</strong>：运动、家庭、睡眠"有空再说"，于是永远没空——生活块同样上日历，且保护级别相同。</span></li><li><span><strong>完美主义废弃</strong>：计划偏了一小时就认定"今天废了"、整周放弃——时间块是提高命中率的概率游戏，60% 命中已是高手，中断后 2 分钟重排即可。</span></li><li><span><strong>把时间块当美化版待办清单</strong>：列 15 个块不分主次、深度块里塞的全是杂事——先用四象限分拣，深度块只放高价值任务，否则只是把拖延排进了日程。</span></li></ul></div></div>
+<div class="sec sec-qr"><h3><span class="sec-ic">📌</span>速查卡</h3><div class="sec-body"><p><strong>五步</strong>：固定块入位 → 深度块进高峰 → 杂事批处理进低谷 → 缓冲机动留白 → 睡前排好次日。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"10 点前专注，16:00 后随时聊。"</span></li><li><span>"方案定稿在周三上午，X 更急您定先后？"</span></li><li><span>"上午专注，11:30/16:30 各回一次，急事电话。"</span></li></ol>
+<p><strong>开工自检</strong>：要事入块 / 深度在高峰 / 留白够 / 杂事批处理 / 块间留缝。</p>
+<p><strong>陷阱提醒</strong>：别因一小时偏差废弃全天，花 2 分钟重排余下时段即可。</p></div></div>
+</div></section>
+<section class="m-card tab-panel" id="m-5-4"><div class="m-head">
+  <div class="m-title-row"><span class="m-num">5.4</span><h2>深度工作</h2><span class="m-en">Deep Work</span></div>
+  <div class="m-oneline">“在无干扰状态下专注进行的高认知强度工作——知识经济中最稀缺、也最能转化为职业壁垒的能力资产。”</div>
+  <div class="m-facts"><div class="fact"><span class="fk">提出者</span><span class="fv">卡尔·纽波特，2016 年《深度工作：如何有效使用每一点脑力》</span></div><div class="fact"><span class="fk">上手难度</span><span class="fv gold">★★★★☆</span></div><div class="fact"><span class="fk">最佳用途</span><span class="fv">提升知识工作产出质量、构建个人专业壁垒、摆脱"忙碌但平庸"的浮浅循环</span></div></div>
+</div>
+<div class="m-body">
+<div class="sec sec-fig"><h3><span class="sec-ic">📊</span>核心图解</h3><div class="sec-body"><figure class="fig"><img src="../assets/m5-4.svg" alt="深度工作：注意力残留锯齿 × 深浅工作对比条"><figcaption>深度工作：注意力残留锯齿 × 深浅工作对比条</figcaption></figure>
+<p><strong>怎么看</strong>：① 看左侧曲线的锯齿——深度块内每切换一次任务（红点），注意力先坠到底部，再花约 15-25 分钟才爬回深度水平线；② 看三次切换叠加的代价——损失不在切换那一秒，而在其后每一段恢复期，碎片化的一天即使总时长足够，净深度产出仍以小时计流失；③ 看右侧对比条——深度工作（方案/架构/复盘）价值高、需整块保护，浅工作（邮件/群消息/审批）必要但限时批处理：管理的是比例，不是消灭浅活。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔬</span>核心原理</h3><div class="sec-body"><p><strong>提出背景</strong>。卡尔·纽波特是乔治城大学计算机科学教授，在研究分布式算法的同时，长期在个人博客研究"少数人如何做到高产出"。2016 年《深度工作》成书的动因是一个悖论：知识工作者从未像今天这样忙碌，也从未像今天这样难以产出真正有分量的东西。</p>
+<p><strong>机制详解</strong>。纽波特首先给出二分法：<strong>深度工作</strong>（deep work）是在无干扰状态下专注进行的高认知强度活动——写方案、写代码、做战略分析，产出新价值、难以复制；<strong>浮浅工作</strong>（shallow work）是事务性、低认知要求、常在干扰中进行的活动——回邮件、开会、填表，产出易被复制。注意浮浅不等于无价值，问题在比例。支撑论断的机制有六：一是<strong>稀缺 × 价值 = 高回报</strong>。纽波特借用经济学家罗森 1981 年"超级明星"市场的分析：当能力可被大规模复制时，顶尖与次顶尖的回报差距被急剧拉大；而即时通讯文化让深度越来越稀缺——多数人做不到，你能做到，它就成了壁垒。二是<strong>注意力残留</strong>（attention residue）。勒鲁瓦 2009 年提出：从任务 A 切到 B，A 的"残迹"仍占用工作记忆，B 的表现显著下降——碎片化的一天即使总时长 10 小时，深度产出可能不足 1 小时，每次切换都在缴税。三是<strong>最小阻力原则</strong>：没有明确反馈时，人默认选择当下最容易的行为（回消息比写方案容易），"看得见的忙碌"替代"看不见的产出"。四是<strong>度量黑洞</strong>：忙碌容易度量、深度产出滞后显现，个体与组织都缺乏纠错的依据。五是<strong>神经可塑性</strong>：注意力在哪里，技能就长在哪里——"一起激发的神经元连在一起"（赫布 1949），专注本身就是训练。六是<strong>上限与恢复</strong>：纽波特引艾利克森 1993 年对专家练习的研究——高水平的刻意练习每天约 3-5 小时便到上限，深度能力是有限资源，收工后的彻底恢复是体系的一部分。</p>
+<p><strong>概念边界</strong>。深度工作不等于长时间工作——在场时长与无干扰净时长是两回事；不等于拒绝协作——高强度的结对编程、方案共创同样是深度；不等于心流——心流是契克森米哈赖描述的最优体验状态，深度工作是以产出为导向的工作方式，深度常引发心流但不必以心流为标准；更不是道德高地——浮浅工作是组织必需，该管理的是比例而非消灭它。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🛠️</span>使用方法</h3><div class="sec-body"><ol><li><span><strong>选择一种深度哲学</strong>（按工作性质选）：修道院模式——彻底隔绝，长期只做一件事（学者闭关写书）；双峰模式——时间两分，深度期完全封闭、协作期完全开放，按天或按周切换（如周四设为"无会议日"）；节奏模式——每天固定时段深度工作（如 9:00-12:00 雷打不动），对多数上班族最可行；记者模式——随时随地可切入深度状态，属高级技能，新手勿试。</span></li><li><span><strong>仪式化启动</strong>：固定时间、固定地点、固定开场动作（倒咖啡、降噪耳机、关通知），用仪式绕过"想不想做"的谈判。</span></li><li><span><strong>每个深度块设定艰巨而明确的产出目标</strong>：如"本块完成方案第三章初稿"而非"推进方案"——无目标的深度块会退化成慢速浮浅。</span></li><li><span><strong>阻断干扰源</strong>：通知全关、消息固定时段处理（如每天 11:30 与 16:30 各一次）、随身携带分心记录本。对外设响应预期，话术："我上午在专注时段，12:30 后统一回复，急事请直接打电话。"</span></li><li><span><strong>渐进训练</strong>：从每天 1 小时起步，每两周加 30 分钟，目标 3-4 小时；深度耐力像肌肉，冒进必伤。</span></li><li><span><strong>设浮浅预算</strong>：与上级协商每日浮浅工作总额度（如 2.5 小时），公开额度倒逼批处理与精简；纽波特推荐的"固定日程生产力"（如下午 5:30 后不工作）是硬边界。</span></li><li><span><strong>收工仪式</strong>：下班前 10 分钟清点任务、写下每件事的下一步、对大脑说"收工"——蔡格尼克 1927 年发现未完成任务会持续占据认知（蔡格尼克效应），收工仪式把未竟之事卸载给系统，让大脑真正下班。</span></li></ol></div></div>
+<div class="sec sec-tpl"><h3><span class="sec-ic">🃏</span>模板工具卡</h3><div class="sec-body"><p>深度块排程卡（每晚收工前花 5 分钟，为明天排一个可执行的深度块）：</p>
+<div class="tbl-wrap"><table><thead><tr><th>要素</th><th>填写</th></tr></thead><tbody><tr><td>时间段</td><td>（如 9:00-11:00，与日历时间块对应）</td></tr><tr><td>固定地点与启动仪式</td><td>（工位/会议室＋降噪耳机＋倒咖啡＋通知全关）</td></tr><tr><td>产出目标（艰巨而明确）</td><td>（如"完成等保方案第 3 章初稿"，写到交付物级）</td></tr><tr><td>干扰预案</td><td>（IM 自动回复话术＋急事转手机号）</td></tr><tr><td>浅活批次</td><td>（邮件/群消息固定 11:30、16:30 各批一次）</td></tr><tr><td>收工确认</td><td>（目标是否达成；未竟事项写下一步并说"收工"）</td></tr></tbody></table></div>
+<p><strong>使用规则</strong>：产出目标必须到"交付物"颗粒度，"推进方案"不算目标；一块只做一个产出，块内不切换、不升级任务；深度块与浅活批次都进日历，冲突时先保深度块。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🎯</span>适用与不适用</h3><div class="sec-body"><ul><li><span>✅ 适合：产出取决于认知强度的工作（方案编写、研发、分析、创作、备考）；希望在专业上构建壁垒的人；被即时通讯切碎时间、想夺回专注主动权的知识工作者；复杂问题的攻坚期。</span></li><li><span>❌ 不适合：职责以即时响应为主的岗位（一线客服、值班运维——应优化排班与响应流程，而非强推深度）；协作网络中的枢纽型岗位（其价值恰在连接与流转）；把深度当人设的组织——正确做法是团队级响应协议与公开的浮浅预算。</span></li></ul></div></div>
+<div class="sec "><h3><span class="sec-ic">📖</span>实例</h3><div class="sec-body"><p><strong>实例一（工作·两个售前工程师）</strong>：同一售前团队的小 A 与小 B。小 A 随叫随到、消息秒回、每晚 10 点后下班；小 B 每天上午关闭即时消息，自动回复注明"12:30 与 16:30 统一回复，急事电话"。小 B 采用节奏模式：9:00-12:00 深度块写方案，上午的会议一律不接，并坚持 17:30 收工仪式。小 A 的时间被切成 5 分钟的碎片——以每次约 20 分钟的注意力残留粗算，一天几十次切换吞掉的净认知时间以小时计。年底盘点：小 B 主笔 14 份方案、中标率明显领先；小 A 疲惫不堪，主笔仅 5 份且多为标准化应答。领导复盘时说破本质：小 A 的忙碌是真实的，但那是"用战术上的勤奋，掩盖认知产出上的平庸"。</p>
+<p><strong>实例二（生活·在职备考）</strong>：法务专员小赵备考法律职业资格，在职、已婚，学习只能挤时间。他采用双峰 + 节奏组合：工作日每晚 19:30-21:30 节奏模式（两个 50 分钟深度块——一节系统课加一轮真题，手机锁进盒子）；周六上午 8:30-12:30 双峰深度（图书馆，家人知晓"半天失联"）；浮浅学习（整理错题、听带背音频）放在通勤。每两周复盘一次深度块完成率。32 周累计深度学习约 450 小时，客观题一次通过。他的总结是：关键不是总时长，而是深度块的"纯度"——同样 450 小时，碎片化状态下至少要多花一倍时间。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔗</span>延伸与组合</h3><div class="sec-body"><p>纽波特此后出版《数字极简主义》（2019，治理注意力被技术切碎的根源）与《慢生产力》（2023，主张少做、按自然节奏、执迷质量，把深度从单日战术升为职业生涯战略）；在他之前，契克森米哈赖的心流研究（1990《心流》）提供了体验侧的描述，艾利克森的刻意练习研究（1993）提供了技能侧的机制。组合用法：与「05.3 时间块」——深度块是深度工作的落地容器；与「05.2 番茄」——番茄是深度耐力的入门训练器；与「05.5 GTD」——GTD 把未竟事务移出大脑，为深度腾出认知带宽（后台进程太多，前台必然卡顿）；与「04 学习成长」——刻意练习与深度学习同源，都依赖高强度专注；与「07 创新方法」——复杂问题的顿悟常在深度之后的放松期出现（酝酿效应）；与「11 情绪与压力管理」——深度投入是心流体验的重要来源，与主观幸福感正相关。延伸阅读：《深度工作》卡尔·纽波特（2016）；《心流：最优体验心理学》米哈里·契克森米哈赖（1990）；《数字极简主义》卡尔·纽波特（2019）。</p></div></div>
+<div class="sec sec-cmp"><h3><span class="sec-ic">⚖️</span>易混淆辨析</h3><div class="sec-body"><p>与 <strong>心流理论（8.4）</strong> 的一句话区分：心流是心理状态（描述沉浸是什么），深度工作是把该状态制度化的行为设计（怎么安排出沉浸）——一个是现象，一个是工程。</p>
+<div class="tbl-wrap"><table><thead><tr><th>维度</th><th>本模型（深度工作）</th><th>心流理论（8.4）</th></tr></thead><tbody><tr><td>性质</td><td>工作方式与时间设计</td><td>最优体验的心理状态</td></tr><tr><td>回答的问题</td><td>怎样安排出高质量专注</td><td>沉浸发生时内部发生了什么</td></tr><tr><td>典型时机</td><td>事前：排深度块、设防护与产出目标</td><td>事中/事后：校准挑战与技能的匹配</td></tr><tr><td>使用动作</td><td>排块、断干扰、批处理浅活</td><td>调难度、设即时反馈、识别心流通道</td></tr></tbody></table></div></div></div>
+<div class="sec "><h3><span class="sec-ic">⚠️</span>常见误区</h3><div class="sec-body"><ul><li><span><strong>把长工时当深度</strong>：人在工位 10 小时、每小时摸 8 次手机——深度以"无干扰净时长"计，先做一周时间审计，看清真实净时长再谈改进。</span></li><li><span><strong>一步到位排 4 小时</strong>：新手第一天就排出 4 小时深度块，当天崩溃后彻底放弃——从 1 小时起步，每两周加 30 分钟，深度耐力要渐进训练。</span></li><li><span><strong>用"没时间"当挡箭牌</strong>：抱怨没时间却从未审计过去向——记录一周，通常能找到每天 1-2 小时被即时消息和低效会议吃掉的时段。</span></li><li><span><strong>深度道德化</strong>：鄙视回消息的同事、以"深度"为名拒绝一切协作——浮浅是组织必需，管理的是比例；深度是产出策略，不是人设与优越感。</span></li><li><span><strong>忽视恢复</strong>：深度块排满全天、取消一切休息，两周后倦怠反弹——每日深度上限约 4 小时，收工仪式与彻底放空是体系的一半。</span></li></ul></div></div>
+<div class="sec sec-qr"><h3><span class="sec-ic">📌</span>速查卡</h3><div class="sec-body"><p><strong>五步</strong>：选深度哲学 → 仪式化启动 → 定艰巨产出目标 → 断干扰、浅活批处理 → 收工仪式。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"我上午在深度块，12:30 后统一回复，急事请打电话。"</span></li><li><span>"这块的产出是等保方案第三章，其余 16:30 批处理。"</span></li><li><span>"这事记下了，并入明天 9:00 的深度块一起处理。"</span></li></ol>
+<p><strong>开工自检</strong>：哲学选了吗 / 仪式固定了吗 / 目标到交付物了吗 / 通知关了吗 / 收工说了吗。</p>
+<p><strong>陷阱提醒</strong>：把在场时长当深度——先审计一周无干扰净时长，再谈加量。</p></div></div>
+</div></section>
+<section class="m-card tab-panel" id="m-5-5"><div class="m-head">
+  <div class="m-title-row"><span class="m-num">5.5</span><h2>GTD 工作法</h2><span class="m-en">Getting Things Done</span></div>
+  <div class="m-oneline">“把一切承诺从大脑移入可信的外部系统，用"收集—厘清—组织—回顾—执行"五步闭环，让大脑只做事、不记事。”</div>
+  <div class="m-facts"><div class="fact"><span class="fk">提出者</span><span class="fv">大卫·艾伦，2001 年《搞定：无压工作的艺术》（Getting Things Done）</span></div><div class="fact"><span class="fk">上手难度</span><span class="fv gold">★★★☆☆</span></div><div class="fact"><span class="fk">最佳用途</span><span class="fv">多项目多来源的事务管理、化解"总怕忘事"的隐性焦虑、建立个人任务操作系统、团队协作与交接</span></div></div>
+</div>
+<div class="m-body">
+<div class="sec sec-fig"><h3><span class="sec-ic">📊</span>核心图解</h3><div class="sec-body"><figure class="fig"><img src="../assets/m5-5.svg" alt="GTD 工作法：五步主线与厘清三问五出口放大图"><figcaption>GTD 工作法：五步主线与厘清三问五出口放大图</figcaption></figure>
+<p><strong>怎么看</strong>：① 看左列主线——收集、厘清、组织、回顾、执行五步自上而下，收集箱接住一切进入大脑的承诺，左侧虚线回环表示新事务随时回流收件箱；② 看中间放大框——厘清是全线最容易卡壳的一步，三连问依次分流：是垃圾就删、两分钟内能做完就立即做；③ 看五个出口——出口与组织层的清单一一对应，日历只收有明确日期的硬节点，其余事务各有归处，无一项悬空。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔬</span>核心原理</h3><div class="sec-body"><p><strong>提出背景</strong>。大卫·艾伦在成为生产力教练之前做过企业管理顾问、空手道教练、园丁、旅行代理等十余种职业——正是这些经历让他确信：效率问题的根源不在"更宏大的计划"，而在"个人日常的微观秩序"。2001 年《搞定：无压工作的艺术》出版并成为全球畅销书，GTD 从一套个人方法长成一个拥有认证教练体系的产业。</p>
+<p><strong>机制详解</strong>。一是<strong>"心如止水"</strong>（mind like water）：石子入水，水以与石子大小相称的方式回应——不反应不足，也不过度反应。外部系统足够可靠，人对每件事的响应才能由选择驱动，而非由焦虑驱动。二是<strong>大脑是糟糕的存储器、优秀的处理器</strong>。蔡格尼克 1927 年的系列实验发现，服务员对未结账的订单记得清清楚楚、结账后迅速遗忘（蔡格尼克效应）——未完成的任务会持续占据认知。马西亚姆波与鲍迈斯特 2011 年的实验进一步表明：未完成目标引发的分心，可以通过"为它写下具体计划"而显著缓解，哪怕计划尚未执行——这正是 GTD"写下下一步行动"有效的科学依据：外部系统替大脑保管，回路即告"心理关闭"。三是<strong>开放回路</strong>（open loops）：每一件未兑现的承诺——"该约体检了""欠王总一个回复"——都是一个开放回路；回路越多，后台占用越大，表现为莫名的焦虑与睡前的反刍。四是<strong>五步工作流</strong>：收集（capture）——一切进入收件箱，追求 100% 捕获；厘清（clarify）——对每件物品问"这是什么？需要行动吗？"；组织（organize）——需要行动的按情境归入下一步清单，多步骤的进项目清单，委派出去的进等待清单，有日期的进日历，不需要行动的归入垃圾、将来/也许清单或参考资料；回顾（reflect）——每周回顾是系统的心跳；执行（engage）——按情境、时间、精力、优先级四标准选行动。五是<strong>2 分钟法则</strong>：厘清时若此事两分钟内可完成，立即做——处理比存储便宜。六是<strong>自下而上的六层次</strong>（Horizons of Focus）：行动—项目—责任—目标—愿景—原则。艾伦反常识地主张自下而上：先把行动层理顺，再向上梳理，因为行动层的混乱会污染所有上层思考。</p>
+<p><strong>概念边界</strong>。GTD 是"横向管理"——许多项目齐头并进时的广度管理；与之互补的是"纵向规划"（自然计划模式：目标—展望结果—头脑风暴—组织—下一步）。GTD 在优先级上刻意中立——它保证"不遗漏"，不回答"什么最重要"，需与四象限或 OKR 组合才完整；它不是一份待办清单——清单只是组织层的输出之一；它也不替你排时间——日历只收"指定时间必须发生"的事，排期交给时间块。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🛠️</span>使用方法</h3><div class="sec-body"><ol><li><span><strong>初次安装（一次性，2-4 小时）</strong>：做一次"大脑倾倒"（mind sweep）——借助触发清单（工作、家人、健康、财务、家里每个房间、电脑各文件夹、通讯录里的人）把一切未竟之事写下来，多数人首轮能写出 50-150 条。自问话术："家里哪个抽屉、哪个收藏夹、哪封未回邮件，在提醒我还有事没做？"</span></li><li><span><strong>逐一厘清三连问</strong>："这是什么？需要行动吗？下一步行动是什么？"行动表述的硬标准是"拿起电话就能照做"。对照示例：不写"处理年会"（模糊项目），写"给场地张经理打电话，问 12 月 8 日档期与报价"（可执行行动）。</span></li><li><span><strong>五个去处</strong>：两分钟内能完成的立即做；多步骤、有完成定义的进"项目清单"；单步行动进"下一步清单"（按 @电话、@电脑、@外出、@沟通 情境分组）；等他人的进"等待清单"（附催办日期）；有明确日期的进日历。暂不行动的进"将来/也许"清单或归档为参考资料。</span></li><li><span><strong>每周回顾（1-1.5 小时）固定检查清单</strong>：收件箱清空了吗？每个项目都有下一步吗？等待清单要催办了吗？未来两周日历有硬节点吗？将来/也许清单要升级或删除吗？</span></li><li><span><strong>每日执行四问</strong>："我在哪？有多少时间？精力如何？优先级如何？"——据此从对应情境清单里选行动，切换场景零成本。</span></li><li><span><strong>工具建议</strong>：起步只需"两个清单 + 一个日历"（收件箱、下一步清单加日历）；进阶可用 OmniFocus、Todoist、滴答清单、Notion 数据库。艾伦反复强调：工具次要，流程首要。</span></li></ol></div></div>
+<div class="sec sec-tpl"><h3><span class="sec-ic">🃏</span>模板工具卡</h3><div class="sec-body"><p>厘清分流卡（任何一条从收件箱拿出的事，60 秒内走完一遍）：</p>
+<div class="tbl-wrap"><table><thead><tr><th>厘清步骤</th><th>填写提示</th></tr></thead><tbody><tr><td>① 这是什么</td><td>（一句话写原始承诺，如“客户要补一份等保整改说明”）</td></tr><tr><td>② 是垃圾吗</td><td>（过时、无意义、无义务的，直接删除）</td></tr><tr><td>③ 需要行动吗</td><td>（不需要 → 将来/也许 或参考资料归档）</td></tr><tr><td>④ 两分钟能做完吗</td><td>（能 → 立即做，不进清单）</td></tr><tr><td>⑤ 下一步行动</td><td>（动词＋对象＋期望输出，写到拿起电话就能照做）</td></tr><tr><td>⑥ 归入哪个清单</td><td>（下一步/等待/日历/将来/参考，五选一）</td></tr></tbody></table></div>
+<p><strong>使用规则</strong>：每条事必须一次走完六步、落到唯一出口；任何“回头再想想”都是把存储权还给大脑的开始——卡住时先随便落一个出口，周五回顾时再修正。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🎯</span>适用与不适用</h3><div class="sec-body"><ul><li><span>✅ 适合：多项目、多来源、多角色的知识工作者与管理者；事务多到"总怕忘事"、夜里突然想起事情的人；需要清晰交接与协作的团队；自由职业者与创业者。</span></li><li><span>❌ 不适合：任务单一专注的阶段（封闭研发期、深度冲刺期——简单清单即可，全套 GTD 属过度工程）；完美主义倾向者需警惕"折腾系统成瘾"；事务本身严重超载时（先用四象限砍需求，再上系统装剩下的）。</span></li></ul></div></div>
+<div class="sec "><h3><span class="sec-ic">📖</span>实例</h3><div class="sec-body"><p><strong>实例一（工作·售前主管）</strong>：售前主管老葛带 5 人团队、同时跟进 8 个在投项目，大小事全靠脑记与翻微信记录；一次漏掉客户答疑截止差点废标，从此夜夜惊醒式记事。周日下午他用 3 小时完成初次安装——大脑倾倒出 137 条；厘清后发现 8 个投标项目中有 3 个没有明确下一步。他建立三件套：项目清单（8 个项目各挂下一步与开标日）、等待清单（等搭档的技术输入、等客户澄清函，均附催办日期）、日历（答疑截止、开标日、内部评审会）；分身乏术的临时请求用话术延后："这事我周五下午处理，急的话先找小唐。"每周五 16:00-17:30 雷打不动回顾。一个月后：漏项归零，加班从常态变为例外；下属反馈"他不再半夜想起来一件事就打电话"。</p>
+<p><strong>实例二（生活·家庭装修）</strong>：上班族小两口装修新房，工期三个月，要对接工长、水电工、橱柜定制、瓷砖商等七八方，信息散落在十几个微信群里，错过两次尺寸确认、返工一次。妻子改用轻量 GTD：手机备忘录做收件箱（想到就记），周末半小时厘清，建立三个清单——"本周行动"（@电话：催橱柜复尺、问瓷砖到货时间）、"等对方"（等工长排水电验收，周五没回复就催）、日历（周六瓷砖进场、周三灯位确认到场）；每周日晚 15 分钟全家回顾。三个月装修顺利收尾，仅一次因商家原因的尺寸差错。她说最直观的变化是"睡前不再在心里过一遍明天要联系谁"——那份清单在纸上。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔗</span>延伸与组合</h3><div class="sec-body"><p>2015 年《搞定（修订版）》把体系适配到数字工具时代；后续演化出的近亲包括赖德·卡罗尔的"子弹笔记"（Bullet Journal，2018，用一本手账完成收集与索引，模拟世界版 GTD）与蒂亚戈·福特的"PARA 法"（项目/领域/资源/归档，2022《打造第二大脑》，重新定义资料的组织维度）。组合用法：与「05.1 四象限」——GTD 管完整性、四象限管重要性，前者保证不漏、后者保证不偏，是最经典的组合；与「05.3 时间块」——GTD 的日历输出即时间块的原料；与「05.4 深度工作」——系统接管记忆，大脑才腾得出带宽进入深度；与「06 目标与管理」——六层次中的目标、愿景层可对接 OKR 与年度复盘；与「08 心理认知」——蔡格尼克效应与认知负荷理论是 GTD 的心理学地基；与「02 沟通表达」——委派与协商话术决定"等待清单"是否健康。延伸阅读：《搞定：无压工作的艺术》大卫·艾伦（2001，修订版 2015）；《打造第二大脑》蒂亚戈·福特（2022）；《子弹笔记》赖德·卡罗尔（2018）。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">⚠️</span>常见误区</h3><div class="sec-body"><ul><li><span><strong>收集不全</strong>：只把邮件放进收件箱，微信里的承诺、会上口头接的活、脑中闪念仍散落各处——凡能触发"我还有事没做"之感的信息源都该有入口，手机随手记是关键补丁。</span></li><li><span><strong>下一步行动写得太糊</strong>："推进方案"在清单上挂两周无人执行——行动要写到"拿起电话就能照做"的颗粒度：动词 + 对象 + 期望输出。</span></li><li><span><strong>跳过每周回顾</strong>：三周不回顾，收件箱爆满、清单腐烂，大脑被迫收回存储权——把回顾固定进日程（周五下午或周日晚），它是 GTD 唯一的心跳，停跳即死亡。</span></li><li><span><strong>把日历当愿望清单</strong>：想做的事全塞日历，日期一过批量作废——GTD 铁律：日历只放"指定时间必须发生"的事，其余一律进下一步清单。</span></li><li><span><strong>折腾工具成瘾</strong>：不断迁移应用、调整层级、美化界面，系统本身成了最大的项目——两清单一日历即可运行完整 GTD，工具够用就好。</span></li></ul></div></div>
+<div class="sec sec-qr"><h3><span class="sec-ic">📌</span>速查卡</h3><div class="sec-body"><p><strong>五步</strong>：收集（100% 捕获）→ 厘清（三连问）→ 组织（归清单）→ 回顾（每周）→ 执行（四问选事）。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>“这事两分钟，我现在就做。”</span></li><li><span>“先记进收件箱，厘清时给你答复。”</span></li><li><span>“已入等待清单，周五没回音我就催。”</span></li></ol>
+<p><strong>开工自检</strong>：收件箱清空了吗 / 下一步是动词＋对象吗 / 等待项有催办日吗 / 日历只有硬节点吗 / 周五回顾进日程了吗。</p>
+<p><strong>陷阱提醒</strong>：跳过的回顾不会自己补上——别用“换个新工具”代替周五那一个半小时。</p></div></div>
+</div></section>
+<section class="tab-panel" id="sc-05"><div class="dsc-intro">按任务场景查用法：每张场景卡给出「何时用 → 动线 → 话术 → 避坑」四要素；动线中的模型名可点击直达对应详解页签。</div><div class="dsc-card"><div class="dsc-head"><span class="dsc-no">1</span><h4>天天救火，下班却感觉什么都没干</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：一天救火七八次、回消息几十条，晚上复盘，自己手头的方案一行没写——被别人的急事牵着走了一整天。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-5-1">艾森豪威尔矩阵</a>（周日晚 20 分钟全量分拣：事务全部倒出来，逐条先判重要、再判紧急，认出哪些是第三象限"别人的急"）→ <a class="dsc-chip" href="#m-5-5">GTD 工作法</a>（分拣结果移出大脑：第二象限排进日历，第三象限逐条给委派或批量限额的出口，新事务随时记入收件箱）。</span></li><li><span><strong>话术</strong>："李经理，这个取数我先记进收件箱，周三下午集中处理；手头是银行等保方案的硬节点，周三给您可以吗？"</span></li><li><span><strong>避坑</strong>：① 把紧急当重要——临时取数自带紧迫感包装，先问"它推进我的季度目标吗"；② 第三象限的事堆着不委派，等于没分拣；③ 光分拣不复盘，周五要核对第二象限占比是否比上周上升。</span></li></ul></div></div><div class="dsc-card"><div class="dsc-head"><span class="dsc-no">2</span><h4>大活总被打断，推进不了</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：写等保方案一周还卡在第三章，刚进入状态就被拉会、被消息打断，一天十几次，大活永远差一口气。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-5-4">深度工作</a>（定下节奏哲学：固定时段、仪式化启动、通知全关，产出目标写到"第三章初稿"的交付物级，浅活固定 11:30、16:30 批处理）→ <a class="dsc-chip" href="#m-5-3">时间块工作法</a>（把这种状态固化进日历：深度块排上午精力高峰、标红"忙碌"，留 20% 缓冲块接计划外，杂事批量进低谷）。</span></li><li><span><strong>话术</strong>："王总，9 点到 11 点半是方案深度块，即时消息走自动回复，12:30 统一回应；真有急事请直接打我电话。"</span></li><li><span><strong>避坑</strong>：① 通知不关靠意志力硬扛——每次切换约 20 分钟注意力才回到原任务；② 深度块排进下午低谷，黄金上午喂给了邮件；③ 计划被搅就废弃全天——允许重排、不允许废弃，每天至少保住一个深度块。</span></li></ul></div></div><div class="dsc-card"><div class="dsc-head"><span class="dsc-no">3</span><h4>任务启动难，一直拖延</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：明知该写标书、该出方案，就是刷手机不动手，越重要越启动不了，一拖一下午。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-5-2">番茄工作法</a>（把任务预估成番茄数——"标书第三章 8 个番茄"，上计时器只做一件事，念头写进分心清单，铃响即休）→ <a class="dsc-chip" href="#m-5-3">时间块工作法</a>（把番茄安进日历：前一晚排好"9:00-11:00 写方案"的深度块，块内开番茄钟维持节拍，不靠"有空再做"）。</span></li><li><span><strong>话术</strong>："张工，标书第三章拆了 8 个番茄，第一个只画系统架构图，25 分钟，铃响就休；这事我排在明早 9 点那块。"</span></li><li><span><strong>避坑</strong>：① 任务不拆就计时——"写标书"太重压垮启动，先拆成"只画架构图"的一级台阶；② 铃响后"再写五分钟"、休息刷手机，透支的都是下一个番茄；③ 用"有空写方案"的待办清单代替"14:00 写方案"的时段，启动率差一个量级。</span></li></ul></div></div><div class="dsc-card"><div class="dsc-head"><span class="dsc-no">4</span><h4>事多到记不住，老漏事</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：八个项目并行，承诺散落在微信、会议、电话里，全靠脑子记，漏过一次答疑截止差点废标。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-5-5">GTD 工作法</a>（大脑倾倒加收件箱全量捕获，厘清三连问，下一步行动写到"拿起电话就能照做"，等待清单附催办日期，日历只收硬节点）→ <a class="dsc-chip" href="#m-5-1">艾森豪威尔矩阵</a>（每周回顾时对全量事务判重要紧急：第二象限排进日历，第三象限委派或限额——一个管不漏，一个管不偏）。</span></li><li><span><strong>话术</strong>："张工，整改确认函已入我的等待清单，周五没回音我就催；15 号答疑截止挂了日历，提前三天给您提纲。"</span></li><li><span><strong>避坑</strong>：① 收集不全——微信里的承诺、会上口头接的活仍是漏网之鱼，凡触发"我还有事没做"的信息源都该有入口；② 跳过每周回顾，收件箱爆满、清单腐烂，大脑被迫收回存储权；③ 日历当愿望清单——只放"指定时间必须发生"的事。</span></li></ul></div></div><div class="dsc-card"><div class="dsc-head"><span class="dsc-no">5</span><h4>标书冲刺周/交付冲刺</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：开标倒计时 10 天，300 页投标文件要产出，白天还排着客户访谈和内部评审，容不得半天低效。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-5-3">时间块工作法</a>（前一晚排块：深度块进上午精力高峰，会议统一收进固定窗口，留 20% 缓冲）→ <a class="dsc-chip" href="#m-5-4">深度工作</a>（块内通知全关、仪式化启动，产出目标写到"技术方案第三章初稿"的交付物级，邮件审批固定时点批处理）→ <a class="dsc-chip" href="#m-5-2">番茄工作法</a>（块内 25 分钟一个节拍，分心记清单、中断协商延迟，收工回填实际番茄数，校准次日预估）。</span></li><li><span><strong>话术</strong>："李经理，冲刺周我按块走：上午 9 到 11 点半是标书深度块，技术方案 24 个番茄、商务应答 10 个；临时的事 15 点窗口聊，急事直接打我电话。"</span></li><li><span><strong>避坑</strong>：① 冲刺期排满不留白——意外比平时多，缓冲块反而要给足；② "推进标书"不算目标，深度块目标要到交付物级；③ 被打断不记账——作废的番茄与外部中断要登记，高频打断就得主动协商响应规则。</span></li></ul></div></div><div class="dsc-card"><div class="dsc-head"><span class="dsc-no">6</span><h4>生活：边工作边备考的时间安排</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：在职备考，每晚只有孩子睡后的 21:30-23:00，总在"先刷会儿手机"里不知不觉耗尽。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-5-3">时间块工作法</a>（把晚上 90 分钟像会议一样排进日历：学习块挂"忙碌"，保护级别与工作块相同，前一晚排好）→ <a class="dsc-chip" href="#m-5-2">番茄工作法</a>（块内切成"两个番茄 + 15 分钟错题复盘 + 10 分钟缓冲"，手机放客厅充电，分心记清单，铃响即休）。</span></li><li><span><strong>话术</strong>："老公，宝宝睡后 21:30 到 23:00 是我的学习块，手机放客厅；今晚就两个番茄，听课一个、做题一个，铃响休 5 分钟。"</span></li><li><span><strong>避坑</strong>：① 只排工作不排生活——学习块不上日历，"有空再学"等于永远没空；② 休息刷手机——那是换一种消耗，离座、接水、拉伸才是休息；③ 一周不复盘——周末 10 分钟对比预估与实际番茄数，持续校准时间感知。</span></li></ul></div></div></section>
+<nav class="pager"><div class="pg-side "><a href="04-learning.html"><small>← 上一领域</small><b>📚 学习成长</b></a></div><div class="pg-mid"><a href="index.html"><small>目录</small><b>🏠 返回总览</b></a></div><div class="pg-side r"><a href="06-management.html"><small>下一领域 →</small><b>🎯 目标与管理</b></a></div></nav>
+</main>
+<div class="footer">思维模型百科 · 个人学习速查手册 · 生成于 2026-09-15</div>
+<script>
+(function(){
+  var tabs=document.querySelectorAll('.tab-btn');
+  if(!tabs.length)return;
+  function act(id,scroll){
+    tabs.forEach(function(b){b.classList.toggle('active',b.dataset.tab===id);});
+    var panels=document.querySelectorAll('.tab-panel');
+    panels.forEach(function(p){p.classList.toggle('active',p.id===id);});
+    if(scroll!==false){
+      var t=document.querySelector('.tabs');
+      var y=t.getBoundingClientRect().top+window.pageYOffset-84;
+      window.scrollTo({top:y,behavior:'smooth'});
+    }
+  }
+  tabs.forEach(function(b){
+    b.addEventListener('click',function(){
+      act(b.dataset.tab);
+      history.replaceState(null,'','#'+b.dataset.tab);
+    });
+  });
+  var h=location.hash?location.hash.slice(1):'';
+  if(h&&document.getElementById(h)){act(h);}
+  window.addEventListener('hashchange',function(){
+    var hh=location.hash?location.hash.slice(1):'';
+    if(hh&&document.getElementById(hh)){act(hh);}
+  });
+  var filters=document.querySelectorAll('.dsc-filter');
+  filters.forEach(function(f){
+    f.addEventListener('click',function(e){
+      var b=e.target.closest('button');if(!b)return;
+      f.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});
+      b.classList.add('on');
+      var t=b.getAttribute('data-ftag');
+      var panel=f.closest('.tab-panel')||document;
+      panel.querySelectorAll('.dsc-card').forEach(function(c){
+        c.style.display=(!t||c.getAttribute('data-tag')===t)?'':'none';
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>速查卡合集 · 思维模型百科</title>
+<style>
+:root{--text:#1e293b;--muted:#64748b;--border:#e2e8f0}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+color:var(--text);line-height:1.7;font-size:14px;background:#f5f6fa;padding:26px 18px 60px}
+.cover{max-width:900px;margin:0 auto 26px;text-align:center}
+.cover h1{font-size:26px;letter-spacing:.5px}
+.cover .sub{color:var(--muted);font-size:13.5px;margin-top:6px}
+.wrap{max-width:900px;margin:0 auto}
+.dom{margin-bottom:26px}
+.dom-h{display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:12px;
+color:#fff;font-weight:800;font-size:16px;margin-bottom:12px}
+.dom-h small{font-weight:500;opacity:.85;margin-left:auto;font-size:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 18px;
+box-shadow:0 1px 2px rgba(15,23,42,.05);border-left:4px solid var(--accent, #6366f1)}
+.card .t{font-weight:800;font-size:15px;margin-bottom:6px;display:flex;align-items:baseline;gap:8px}
+.card .t .no{font-size:11.5px;color:var(--accent);letter-spacing:.5px;font-weight:700}
+.card .body{font-size:12.8px}
+.card .body p{margin:5px 0}
+.card .body ul,.card .body ol{margin:5px 0 5px 18px}
+.card .body li{margin:3px 0}
+.card .body strong{color:var(--text)}
+@media print{
+  body{background:#fff;padding:0;font-size:12.5px}
+  .cover{page-break-after:always;margin-bottom:0;padding-top:40px}
+  .dom{page-break-inside:avoid;margin-bottom:14px}
+  .dom-h{margin-bottom:10px}
+  .card{box-shadow:none;break-inside:avoid}
+  .grid{gap:10px}
+}
+</style>
+</head>
+<body>
+<div class="cover"><h1>🧭 思维模型速查卡合集</h1>
+<p class="sub">15 大领域 · 76 个模型 · 每张卡：步骤 / 救急话术 / 开工自检 / 陷阱提醒</p>
+<p class="sub">打印建议：A4 纵向，双面；或浏览器"打印 → 另存为 PDF"随身携带</p></div>
+<div class="wrap">
+<section class="dom">
+<div class="dom-h" style="background:#6366f1">🧠 思考与思维 <small>5 张</small></div>
+<div class="grid">
+<div class="card" style="--accent:#6366f1">
+<div class="t"><span class="no">1.1</span>第一性原理</div>
+<div class="body"><p><strong>六步</strong>：写真问题 → 摊开假设 → 问到触底 → 贴标签 → 事实重构 → 小步验证。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"它成立，依赖哪些前提？"</span></li><li><span>"这是事实，还是只是共识？"</span></li><li><span>"从零开始，你会怎么设计？"</span></li></ol>
+<p><strong>开工自检</strong>：问题藏方案词了吗 / 假设摊全了吗 / 拆到数据触底了吗 / 经验验证后继承了吗 / 重构有验证路径吗。</p>
+<p><strong>陷阱提醒</strong>：拆解是打开经验做验证，不是推翻另起炉灶——只质疑不附验证路径，就成了抬杠。</p></div></div>
+<div class="card" style="--accent:#6366f1">
+<div class="t"><span class="no">1.2</span>六顶思考帽</div>
+<div class="body"><p><strong>七步</strong>：蓝定题 → 白摆事实 → 绿出选项 → 黄讲价值 → 黑挑风险 → 红表直觉 → 蓝收口。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"现在全场只戴白帽，先摆事实。"</span></li><li><span>"这条反对记入黑帽栏，绿帽先出新思路。"</span></li><li><span>"红帽时间：每人一句直觉，免讲理由。"</span></li></ol>
+<p><strong>开工自检</strong>：定了主持人吗 / 议题一句话了吗 / 黄黑对等吗 / 红帽留位了吗 / 有行动项吗。</p>
+<p><strong>陷阱提醒</strong>：有人赖在黑帽里不停挑刺时，别接招，宣告换帽即可——"风险已记录，现在全场戴黄帽"。</p></div></div>
+<div class="card" style="--accent:#6366f1">
+<div class="t"><span class="no">1.3</span>金字塔原理</div>
+<div class="body"><p><strong>五步</strong>：定塔尖 → MECE 拆支撑 → 逐层下探到事实 → 向上问"所以呢" → 向下问"凭什么"。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"一句话说，我们的建议是……"</span></li><li><span>"这三条共同说明……"</span></li><li><span>"凭什么？证据在第 X 页。"</span></li></ol>
+<p><strong>开工自检</strong>：第一段有完整结论吗 / 各级标题是判断句吗 / 每层要点 ≤ 5 个吗 / 正文不超过 3 层吗 / 塔基是可核查事实吗。</p>
+<p><strong>陷阱提醒</strong>：先有结论再倒找证据 = 给确认偏误开绿灯——塔尖必须经得起逐层"凭什么"检验，答不上先修结论，而不是补说辞。</p></div></div>
+<div class="card" style="--accent:#6366f1">
+<div class="t"><span class="no">1.4</span>5W2H 分析法</div>
+<div class="body"><p><strong>四步</strong>：一句话定事名 → 七问逐格填实词 → 含糊词当场翻成人名、日期、数字 → 空白写「未定＋决策人＋期限」。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>“我按七问复述一遍，您随时打断。”</span></li><li><span>“您说的‘尽快’，最晚是哪一天？”</span></li><li><span>“这一项由谁、哪天前定下来？”</span></li></ol>
+<p><strong>开工自检</strong>：事名能一句说清 / Why 问到第二层 / 每格都是实词 / 日期精确到天 / 标准可复核。</p>
+<p><strong>陷阱提醒</strong>：七格填满只是开工门槛，不等于问题已看清——因果与根因，另用 5 Why 去挖。</p></div></div>
+<div class="card" style="--accent:#6366f1">
+<div class="t"><span class="no">1.5</span>第二序思维</div>
+<div class="body"><p><strong>三步</strong>：写下行动与一阶结果 → 连问三声"然后呢" → 按干系人贴标签重算总账。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"这个结果落地后，各方会怎么变招？"</span></li><li><span>"一年后我要为今天多付什么？"</span></li><li><span>"对手这样对我，我会怎么反击？"</span></li></ol>
+<p><strong>开工自检</strong>：一阶落纸了吗 / 问满三层了吗 / 干系人扫全了吗 / 每条标概率时点了吗 / 正负同列一张表了吗。</p>
+<p><strong>陷阱提醒</strong>：别把"然后呢"问成只往坏处想的恐惧清单——正负二阶同列一张表，反对的是只算一阶账，不是行动。</p></div></div>
+</div></section>
+<section class="dom">
+<div class="dom-h" style="background:#0284c7">💬 沟通表达 <small>5 张</small></div>
+<div class="grid">
+<div class="card" style="--accent:#0284c7">
+<div class="t"><span class="no">2.1</span>SCQA 叙事框架</div>
+<div class="body"><p><strong>四步</strong>：先定 A（一句话主张）→ 倒推 Q（听众原话）→ 挑 C（变化 / 差距 / 代价 / 约束）→ 补 S（对方必点头）。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"我们都知道：……。"</span></li><li><span>"但最近变了：……，再照旧会……。"</span></li><li><span>"所以真正的问题是：……？我的建议是……。"</span></li></ol>
+<p><strong>开工自检</strong>：S 有争议点吗 / C 痛在对方吗 / Q 是他的原话吗 / A 直答 Q 吗 / 全段四句内吗。</p>
+<p><strong>陷阱提醒</strong>：听众开始挑 S 或 C 的数据毛病时，别辩护——那说明共识没建立，换一处对方必点头的事实重来。</p></div></div>
+<div class="card" style="--accent:#0284c7">
+<div class="t"><span class="no">2.2</span>乔哈里视窗</div>
+<div class="body"><p><strong>四步</strong>：画格子盘点 → 先披露（背景、约束、诉求）→ 求反馈（钉事件、复述确认）→ 让改变被看见。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"先交个底：我这边还有个约束……"</span></li><li><span>"今天这场，哪一段我最没讲透？"</span></li><li><span>"你的意思是……？记下了，我改。"</span></li></ol>
+<p><strong>开工自检</strong>：这条信息对方需要吗 / 问题钉住具体事件了吗 / 听完先复述了吗 / 三十天内有可见改变吗 / 环境安全吗。</p>
+<p><strong>陷阱提醒</strong>：零和谈判与政治化环境里先别交底——可以只求反馈、不掏底牌。</p></div></div>
+<div class="card" style="--accent:#0284c7">
+<div class="t"><span class="no">2.3</span>非暴力沟通</div>
+<div class="body"><p><strong>四要素</strong>：观察（摄像机拍得到）→ 感受（纯情绪词）→ 需要（中性、属于自己）→ 请求（具体、可执行、可拒绝）。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"当我看到……我感到……"</span></li><li><span>"因为我需要……"</span></li><li><span>"你是否愿意……？"</span></li></ol>
+<p><strong>开工自检</strong>：观察可拍吗 / 感受是纯情绪词吗 / 需要中性吗 / 请求被拒后愿协商吗。</p>
+<p><strong>陷阱提醒</strong>：对方情绪激烈时先别表达自己——用 3F 倾听（2.4）接住事实、情绪、意图，再回到四要素；安全违规先叫停，平息后再复盘。</p></div></div>
+<div class="card" style="--accent:#0284c7">
+<div class="t"><span class="no">2.4</span>3F 倾听法</div>
+<div class="body"><p><strong>三步</strong>：听事实（还原成数字）→ 听情绪（软化词命名）→ 听意图（开放式确认），回应倒序：情绪 → 事实 → 意图。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"您是说……，我没理解错吧？"</span></li><li><span>"听得出您……（情绪词）。"</span></li><li><span>"眼下您最想先解决什么？"</span></li></ol>
+<p><strong>开工自检</strong>：能复述对方的话吗 / 情绪命名了吗 / 意图是确认的还是我以为 / 自己被触发了吗 / 三层过完再开口吗。</p>
+<p><strong>陷阱提醒</strong>：接住不等于同意——先看见人再谈事；组织回应可切到非暴力沟通四要素（02.3）。</p></div></div>
+<div class="card" style="--accent:#0284c7">
+<div class="t"><span class="no">2.5</span>PREP 结构化表达</div>
+<div class="body"><p><strong>四步</strong>：观点 → 理由 → 实例 → 观点。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"我的看法是：……"</span></li><li><span>"一是……二是……"</span></li><li><span>"举个例子：……所以建议还是……"</span></li></ol>
+<p><strong>开工自检</strong>：第一句是主张吗 / 理由不超过两条吗 / 实例带数字吗 / 收尾换措辞了吗 / 带出下一步了吗。</p>
+<p><strong>陷阱提醒</strong>：容器装不下没想清楚的判断——被点名先默问自己"我要建议什么动作"，想不出就先要 10 秒定 P，再开口。</p></div></div>
+</div></section>
+<section class="dom">
+<div class="dom-h" style="background:#7c3aed">⚖️ 决策判断 <small>5 张</small></div>
+<div class="grid">
+<div class="card" style="--accent:#7c3aed">
+<div class="t"><span class="no">3.1</span>加权决策矩阵</div>
+<div class="body"><p><strong>五步</strong>：定候选（否决项先筛）→ 定维度（5-8 个）→ 锁权重（合计 100%）→ 逐维度打分 → 加权求和＋敏感性检查。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"先别急着报方案，把'我们到底在乎什么'写下来再比。"</span></li><li><span>"权重打分前锁定，不然就是先选后算。"</span></li><li><span>"总分只差零点几就按打平处理，聚焦差异最大的维度。"</span></li></ol>
+<p><strong>开工自检</strong>：候选 3-7 个 / 维度互相独立 / 权重合计 100% / 打分前锁定公示 / 做过敏感性检查。</p>
+<p><strong>陷阱提醒</strong>：资质合规这类否决项要前置筛除，别让不合格者被平均分"救活"。</p></div></div>
+<div class="card" style="--accent:#7c3aed">
+<div class="t"><span class="no">3.2</span>10/10/10 法则</div>
+<div class="body"><p><strong>三步</strong>：识别触发（心里翻腾才启用）→ 三行独立作答 → 并排比较定方向。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"10 分钟后，我会怎么感觉？"</span></li><li><span>"10 个月后，这事还剩几分分量？"</span></li><li><span>"10 年后，我想成为做了这件事的人吗？"</span></li></ol>
+<p><strong>开工自检</strong>：触发了吗 / 三行独立写了吗 / 中期一列过关了吗 / 只赢当下吗 / 找旁观者核过吗。</p>
+<p><strong>陷阱提醒</strong>：别只拿 10 年镜头当免罪牌——中期那一列骗不了人，它不点头，这个决定就先缓一缓。</p></div></div>
+<div class="card" style="--accent:#7c3aed">
+<div class="t"><span class="no">3.3</span>事前验尸法</div>
+<div class="body"><p><strong>五步</strong>：定结局 → 独立写死因 → 轮读不评判 → 概率×影响排序 → 三选一对策落责任人。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>“快进到一年后：这个项目已经彻底失败了。”</span></li><li><span>“先各写各的，写完再开口。”</span></li><li><span>“这条先照记，成立与否下一步再论。”</span></li></ol>
+<p><strong>开工自检</strong>：结局有日期人物吗 / 人人落笔了吗 / 死因限于流程假设依赖吗 / 前三死因有对策吗 / 对策有人名期限吗。</p>
+<p><strong>陷阱提醒</strong>：白板挂满死因却没配名字和期限就散会，验尸就退化成一场集体许愿。</p></div></div>
+<div class="card" style="--accent:#7c3aed">
+<div class="t"><span class="no">3.4</span>双向门决策</div>
+<div class="body"><p><strong>三步</strong>：问回退成本 → 贴门向标签 → 双向门快试错、单向门慢论证。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"先对齐一件事：这是双向门还是单向门？"</span></li><li><span>"这是双向门，先小范围试，不用会上定。"</span></li><li><span>"这是单向门，今天不拍板，睡一觉再验一次。"</span></li></ol>
+<p><strong>开工自检</strong>：回退成本算了吗 / 窗口期查了吗 / 退出标准写了吗 / 魔鬼代言人请了吗 / 沾客户预期吗。</p>
+<p><strong>陷阱提醒</strong>：多数拖延不是怕错，是用单向门的礼仪讨论双向门——先贴标签，节奏跟着门走，而不是跟着情绪走。</p></div></div>
+<div class="card" style="--accent:#7c3aed">
+<div class="t"><span class="no">3.5</span>决策树与期望值</div>
+<div class="body"><p><strong>五步</strong>：列选项（含"不投"）→ 长机会枝 → 标概率（锚基准）→ 标全成本净结果 → 折叠（○ 平均、□ 取大）。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"先画树再争论：哪些是骰子，哪些是我们的手？"</span></li><li><span>"概率按历史基准是三成，'感觉能中'不入树。"</span></li><li><span>"期望 96 万不是稳赚，最坏枝亏 8 万可承受吗？"</span></li></ol>
+<p><strong>开工自检</strong>：选项含"不投"吗 / 概率合计 100% 吗 / 隐性成本入树吗 / 最坏枝可承受吗 / 期望差大过误差吗。</p>
+<p><strong>陷阱提醒</strong>："2% 概损 2000 万"别被平均成 40 万"可接受"——毁灭性尾部先过底线，再谈期望。</p></div></div>
+</div></section>
+<section class="dom">
+<div class="dom-h" style="background:#059669">📚 学习成长 <small>5 张</small></div>
+<div class="grid">
+<div class="card" style="--accent:#059669">
+<div class="t"><span class="no">4.1</span>费曼技巧</div>
+<div class="body"><p><strong>四步</strong>：学（圈出讲不清的术语）→ 教（脱稿讲给外行）→ 卡壳（当场标记）→ 回炉（回原始资料补漏）→ 再教。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"我用三分钟讲个东西，讲完你随便提问。"</span></li><li><span>"这里我讲不下去了——这就是我的漏洞。"</span></li><li><span>"换成大白话就是……（现场造一个类比）。"</span></li></ol>
+<p><strong>开工自检</strong>：有具体听众 / 全程脱稿 / 零行话 / 卡壳即标记 / 至少两轮。</p>
+<p><strong>陷阱提醒</strong>：一遍讲顺不等于掌握——换一个新听众再讲一轮仍不塌，才算数。</p></div></div>
+<div class="card" style="--accent:#059669">
+<div class="t"><span class="no">4.2</span>刻意练习</div>
+<div class="body"><p><strong>六步</strong>：拆子技能 → 定微目标 → 备反馈源 → 调难度到七八成 → 短时高频练 → 提炼一条规则。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>“这轮我只攻一个点。”</span></li><li><span>“全对加难度，全错降一级。”</span></li><li><span>“没有反馈源，先不开练。”</span></li></ol>
+<p><strong>开工自检</strong>：子技能拆细了吗 / 微目标只有一个吗 / 反馈源落实了吗 / 难度踮脚可及吗 / 练完提炼规则了吗。</p>
+<p><strong>陷阱提醒</strong>：练完说得出“练了多久”、说不出“改了哪条规则”——练的是时长，不是结构。</p></div></div>
+<div class="card" style="--accent:#059669">
+<div class="t"><span class="no">4.3</span>间隔重复</div>
+<div class="body"><p><strong>三步</strong>：学完当天记下日期 → 按 1/3/7/15/30 天排程 → 复习前先自测再决定复习或推迟。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"这个点我上次是什么时候看的？"</span></li><li><span>"先默写，再翻书。"</span></li><li><span>"答得出就推迟，答不上立即。"</span></li></ol>
+<p><strong>开工自检</strong>：学完记日期了吗 / 先自测了吗 / 用提取还是重读 / 间隔在拉长吗 / 毕业标准明确吗。</p>
+<p><strong>陷阱提醒</strong>：通读笔记 = 流利度错觉——"看着眼熟"不等于"提取得出"；只有合上材料的提取（默写、自测、讲给别人）才算复习。</p></div></div>
+<div class="card" style="--accent:#059669">
+<div class="t"><span class="no">4.4</span>学习金字塔</div>
+<div class="body"><p><strong>三步</strong>：盘点被动/主动时间占比 → 每个输入配一个最小输出 → 核心内容走到"教他人"。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"这次学习，我产出了什么成品？"</span></li><li><span>"同样一小时，把听课的人换成干活、讲课的人。"</span></li><li><span>"金字塔只引用趋势——被动到主动，不引小数。"</span></li></ol>
+<p><strong>开工自检</strong>：有目标物吗 / 输出可验收吗 / 讲授超三分之一了吗 / 互动有任务单吗 / 引用小数了吗。</p>
+<p><strong>陷阱提醒</strong>：输出型学习更慢更贵——核心技能才配走到顶层，外围知识读完即可。</p></div></div>
+<div class="card" style="--accent:#059669">
+<div class="t"><span class="no">4.5</span>库伯经验学习圈</div>
+<div class="body"><p><strong>四步</strong>：经历（发生了什么）→ 反思（我注意到什么）→ 概念（我得出什么规律）→ 实验（下次怎么试）。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"先对齐时间线，不谈责任。"</span></li><li><span>"预期与实际，差距卡在哪一步？"</span></li><li><span>"这条规律，下个项目怎么试？"</span></li></ol>
+<p><strong>开工自检</strong>：事件有落差吗 / 时间线拼齐了吗 / 差异到环节了吗 / 规律成句了吗 / 实验定好场景吗。</p>
+<p><strong>陷阱提醒</strong>：规律写完没人认领"下次怎么试"，圈就断在第三步——认真复盘也白转。</p></div></div>
+</div></section>
+<section class="dom">
+<div class="dom-h" style="background:#d97706">⏱️ 时间与效率 <small>5 张</small></div>
+<div class="grid">
+<div class="card" style="--accent:#d97706">
+<div class="t"><span class="no">5.1</span>艾森豪威尔矩阵</div>
+<div class="body"><p><strong>四步</strong>：列全任务 → 逐条问"与目标有关吗"（定重要）→ 再问"不做立刻有后果吗"（定紧急）→ 按格选策略并排期。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"这件事的 deadline 是谁定的？"</span></li><li><span>"它推进我的季度目标吗？"</span></li><li><span>"这个必须我亲自做吗？"</span></li></ol>
+<p><strong>开工自检</strong>：Q2 列了至少 3 条吗 / Q2 时间块进日历了吗 / Q3 有能模板化的吗 / Q4 敢删吗 / 本周 Q1 源自哪格欠账。</p>
+<p><strong>陷阱提醒</strong>：别把"紧急"当"重要"——通知、群消息、临时取数都自带紧迫感包装；判别永远先问"与我的目标有关吗"。</p></div></div>
+<div class="card" style="--accent:#d97706">
+<div class="t"><span class="no">5.2</span>番茄工作法</div>
+<div class="body"><p><strong>六步</strong>：选任务并预估番茄数 → 上计时器只做一件事 → 念头记入稍后清单 → 铃响即休 5 分钟 → 每 4 轮长休 → 收工回填记录。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"念头先落纸：写一行，铃响后处理。"</span></li><li><span>"我在专注时段，X 点整回复你，急事请直接打断我。"</span></li><li><span>"您说的事我记下了，这轮结束后给您完整答复。"</span></li></ol>
+<p><strong>开工自检</strong>：计时器上了吗 / 只做一件事吗 / 念头有清单吗 / 铃响就休吗 / 收工回填了吗。</p>
+<p><strong>陷阱提醒</strong>：铃响后"再写五分钟"和刷手机式"假休息"，透支的都是下一个番茄。</p></div></div>
+<div class="card" style="--accent:#d97706">
+<div class="t"><span class="no">5.3</span>时间块工作法</div>
+<div class="body"><p><strong>五步</strong>：固定块入位 → 深度块进高峰 → 杂事批处理进低谷 → 缓冲机动留白 → 睡前排好次日。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"10 点前专注，16:00 后随时聊。"</span></li><li><span>"方案定稿在周三上午，X 更急您定先后？"</span></li><li><span>"上午专注，11:30/16:30 各回一次，急事电话。"</span></li></ol>
+<p><strong>开工自检</strong>：要事入块 / 深度在高峰 / 留白够 / 杂事批处理 / 块间留缝。</p>
+<p><strong>陷阱提醒</strong>：别因一小时偏差废弃全天，花 2 分钟重排余下时段即可。</p></div></div>
+<div class="card" style="--accent:#d97706">
+<div class="t"><span class="no">5.4</span>深度工作</div>
+<div class="body"><p><strong>五步</strong>：选深度哲学 → 仪式化启动 → 定艰巨产出目标 → 断干扰、浅活批处理 → 收工仪式。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"我上午在深度块，12:30 后统一回复，急事请打电话。"</span></li><li><span>"这块的产出是等保方案第三章，其余 16:30 批处理。"</span></li><li><span>"这事记下了，并入明天 9:00 的深度块一起处理。"</span></li></ol>
+<p><strong>开工自检</strong>：哲学选了吗 / 仪式固定了吗 / 目标到交付物了吗 / 通知关了吗 / 收工说了吗。</p>
+<p><strong>陷阱提醒</strong>：把在场时长当深度——先审计一周无干扰净时长，再谈加量。</p></div></div>
+<div class="card" style="--accent:#d97706">
+<div class="t"><span class="no">5.5</span>GTD 工作法</div>
+<div class="body"><p><strong>五步</strong>：收集（100% 捕获）→ 厘清（三连问）→ 组织（归清单）→ 回顾（每周）→ 执行（四问选事）。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>“这事两分钟，我现在就做。”</span></li><li><span>“先记进收件箱，厘清时给你答复。”</span></li><li><span>“已入等待清单，周五没回音我就催。”</span></li></ol>
+<p><strong>开工自检</strong>：收件箱清空了吗 / 下一步是动词＋对象吗 / 等待项有催办日吗 / 日历只有硬节点吗 / 周五回顾进日程了吗。</p>
+<p><strong>陷阱提醒</strong>：跳过的回顾不会自己补上——别用“换个新工具”代替周五那一个半小时。</p></div></div>
+</div></section>
+<section class="dom">
+<div class="dom-h" style="background:#e11d48">🎯 目标与管理 <small>5 张</small></div>
+<div class="grid">
+<div class="card" style="--accent:#e11d48">
+<div class="t"><span class="no">6.1</span>SMART 原则</div>
+<div class="body"><p><strong>五步</strong>：写朴素版 → 补齐谁与程度（S）→ 定数字（M）→ 核基线、对齐上级（R）→ 定期限与检查点（T）。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"由谁、在什么范围内，把什么指标从多少做到多少？"</span></li><li><span>"到截止日，拿哪份数据判定成没成？"</span></li><li><span>"基线是多少？支撑上级哪条目标？"</span></li></ol>
+<p><strong>开工自检</strong>：范围写死了吗 / 数字可取吗 / 基线有据吗 / 能点名上级目标吗 / 检查点进日历了吗。</p>
+<p><strong>陷阱提醒</strong>："每周开对齐会"是手段不是目标——目标写结果状态，手段可换。</p></div></div>
+<div class="card" style="--accent:#e11d48">
+<div class="t"><span class="no">6.2</span>OKR 目标与关键结果法</div>
+<div class="body"><p><strong>四步</strong>：定 O（定性）→ 拆 KR（可量化结果）→ 对齐三看（写出名字）→ 周五亮灯、季末评分 0.6-0.7。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"这条是动作还是结果？"</span></li><li><span>"我的哪条 KR 支撑你的哪条？"</span></li><li><span>"0.7 是健康分，说明敢定挑战。"</span></li></ol>
+<p><strong>开工自检</strong>：O ≤3 个吗 / KR 是结果吗 / 对齐有名字吗 / 周五亮灯了吗 / 评分奖金分开了吗。</p>
+<p><strong>陷阱提醒</strong>：KR 写成待办清单还挂钩考核，聚焦与挑战一起死亡。</p></div></div>
+<div class="card" style="--accent:#e11d48">
+<div class="t"><span class="no">6.3</span>PDCA 循环</div>
+<div class="body"><p><strong>四步</strong>：P 数据化目标 → D 小范围试点 → C 对照找偏差 → A 固化新标准。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"先别翻篇，这轮 C 的偏差数据摆出来。"</span></li><li><span>"有效的今天写进模板，无效的列进下轮 P。"</span></li><li><span>"才转第一轮，跑满三轮再下结论。"</span></li></ol>
+<p><strong>开工自检</strong>：现状有数据吗 / 根因问五次了吗 / 试点边界小吗 / 口径与基线一致吗 / A 落三张牌了吗。</p>
+<p><strong>陷阱提醒</strong>：复盘会开得再热闹，只要没改模板、制度、检查表任何一张，这轮循环就没上锁——锁扣在 A，不在会议纪要里。</p></div></div>
+<div class="card" style="--accent:#e11d48">
+<div class="t"><span class="no">6.4</span>SWOT 分析</div>
+<div class="body"><p><strong>六步</strong>：定决策问题 → 收证据 → 可控性测试分内外 → 证据化书写删到 3-5 条 → TOWS 交叉 → 回扣决策设保鲜期。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"这条靠我们自身行动能改变吗？"</span></li><li><span>"依据是什么？写不出依据的删掉。"</span></li><li><span>"这两格交叉，得出什么策略？"</span></li></ol>
+<p><strong>开工自检</strong>：问题写在纸上方 / 每条有依据 / 内外没混 / 每格不超 5 条 / 策略标了来源。</p>
+<p><strong>陷阱提醒</strong>：填满四格只完成一半——交叉不出策略、回扣不了决策问题的，推倒重删。</p></div></div>
+<div class="card" style="--accent:#e11d48">
+<div class="t"><span class="no">6.5</span>情境领导模型</div>
+<div class="body"><p><strong>四步</strong>：任务级诊断（能力 × 意愿）→ 定级 R1-R4 → 对角线匹配 S1-S4 → 两周后看信号再校准。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"这件事交给你了，月底前我只看一次节点。"</span></li><li><span>"先说说你打算怎么入手，我看看思路对不对。"</span></li><li><span>"你有什么想法？需要我搭什么手？"</span></li></ol>
+<p><strong>开工自检</strong>：任务写具体了吗 / 能力意愿分开评了吗 / 风格落在对角线吗 / 授权约节点了吗 / 切换说明原因了吗。</p>
+<p><strong>陷阱提醒</strong>：别拿他在熟练任务上的表现给新任务放权——印象会过期，任务一换，诊断重做。</p></div></div>
+</div></section>
+<section class="dom">
+<div class="dom-h" style="background:#c026d3">💡 创新方法 <small>5 张</small></div>
+<div class="grid">
+<div class="card" style="--accent:#c026d3">
+<div class="t"><span class="no">7.1</span>设计思维</div>
+<div class="body"><p><strong>五步</strong>：共情问经历 → 定义写 POV → 构思先求数量 → 原型一天可弃 → 测试看行为。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"上一次遇到这个问题是什么时候？当时您怎么处理的？"</span></li><li><span>"【用户】需要【方式】，因为【洞察】。"</span></li><li><span>"我们可以如何（HMW）……？"</span></li></ol>
+<p><strong>开工自检</strong>：有第一手素材吗 / POV 引用原话了吗 / 点子过 20 条了吗 / 原型当天可弃吗 / 测试看到卡顿了吗。</p>
+<p><strong>陷阱提醒</strong>：共情访谈最忌问"您想要什么"——那只会收获一张功能清单；要问上一次的经历，看绕过流程的动作。</p></div></div>
+<div class="card" style="--accent:#c026d3">
+<div class="t"><span class="no">7.2</span>SCAMPER 奔驰法</div>
+<div class="body"><p><strong>七镜</strong>：S 替代 → C 合并 → A 调整 → M 放大 → P 他用 → E 消除 → R 重排。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"换成什么会怎样？"</span></li><li><span>"必须删掉一步，删哪个最痛快？"</span></li><li><span>"顺序倒过来做会怎样？"</span></li></ol>
+<p><strong>开工自检</strong>：对象拆到要素级了吗 / 七镜都轮到了吗 / 每镜满三条了吗 / 评判推迟了吗 / 候选答得出客户价值吗。</p>
+<p><strong>陷阱提醒</strong>：方案越改越重时，多半是只拧了 M（加功能）一面透镜——E 删一步、R 倒顺序，常常是更便宜也更优雅的答案。</p></div></div>
+<div class="card" style="--accent:#c026d3">
+<div class="t"><span class="no">7.3</span>头脑风暴法</div>
+<div class="body"><p><strong>五步</strong>：议题 HMW → 规则上墙 → 限时发散 → 亲和归组 → 矩阵定案。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"这条先上墙，评价留到下半场。"</span></li><li><span>"如果预算不受限呢？"</span></li><li><span>"在这条上还能加什么？"</span></li></ol>
+<p><strong>开工自检</strong>：议题一句话吗 / 5-8 人混背景吗 / 规则上墙了吗 / 有记录员吗 / 每条想法有负责人吗。</p>
+<p><strong>陷阱提醒</strong>：主持人一句"太贵了"就能让全场退回安全区——评判的手，只能同时是记录的手。</p></div></div>
+<div class="card" style="--accent:#c026d3">
+<div class="t"><span class="no">7.4</span>逆向思维</div>
+<div class="body"><p><strong>五步</strong>：写正向目标 → 反转致败问句 → 静默穷举 → 三问标红 → 倒推防御。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"假如这单成了反面案例，怎么死的？"</span></li><li><span>"要保证必然落标，要做哪几件事？"</span></li><li><span>"哪条失败路径在赌运气？"</span></li></ol>
+<p><strong>开工自检</strong>：目标可验证 / 问句到行为级 / 先默写再汇总 / 标红对策到人 / 里程碑重跑。</p>
+<p><strong>陷阱提醒</strong>：只列不堵，逆向会就开成唱衰会——每条失败路径须当场配上对策。</p></div></div>
+<div class="card" style="--accent:#c026d3">
+<div class="t"><span class="no">7.5</span>TRIZ 发明问题解决理论</div>
+<div class="body"><p><strong>四步</strong>：形式化矛盾 → 定类型 → 查矩阵或过分离四问 → 翻译回客户语言。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"改善的是……，恶化的是……"</span></li><li><span>"这个既要又要，能不同时、不同地成立吗？"</span></li><li><span>"我们没有折衷，而是让它们不再互斥。"</span></li></ol>
+<p><strong>开工自检</strong>：矛盾句 A B 写清 / 类型判断对 / IFR 避开新系统 / 分离四问都问过 / 原理译成客户语言。</p>
+<p><strong>陷阱提醒</strong>：矛盾句还没写就先翻 40 条原理找灵感，规律库会被用成随机清单。</p></div></div>
+</div></section>
+<section class="dom">
+<div class="dom-h" style="background:#0d9488">🌱 心理认知 <small>5 张</small></div>
+<div class="grid">
+<div class="card" style="--accent:#0d9488">
+<div class="t"><span class="no">8.1</span>马斯洛需求层次</div>
+<div class="body"><p><strong>三步</strong>：看信号定层 → 给对层钥匙 → 变动后重测。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"您最不放心哪件事？今天敲定它。"</span></li><li><span>"这段对外署您的名，您把关。"</span></li><li><span>"我缺的是钱、安稳，还是被看见？"</span></li></ol>
+<p><strong>开工自检</strong>：对象明确吗 / 信号来自言行吗 / 最低缺口锁了吗 / 钥匙配缺口层吗 / 半年内重测吗。</p>
+<p><strong>陷阱提醒</strong>：激励失效先别加码，多半是配错了层。</p></div></div>
+<div class="card" style="--accent:#0d9488">
+<div class="t"><span class="no">8.2</span>核心认知偏差</div>
+<div class="body"><p><strong>四步</strong>：查反例 → 拆锚点 → 找败者样本 → 按最坏情形估工期。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"给我两条这个结论不成立的理由。"</span></li><li><span>"这个数是分项算出来的，还是被第一个数带出来的？"</span></li><li><span>"按最不顺利的情形，工期和报价各是多少？"</span></li></ol>
+<p><strong>开工自检</strong>：反例列了几条 / 第一个数是谁放的 / 败者样本看了吗 / 最坏情况写了吗 / 只凭最近一次吗。</p>
+<p><strong>陷阱提醒</strong>：最该填这张卡的人，往往觉得自己不用填——偏差盲点让人人自认例外。</p></div></div>
+<div class="card" style="--accent:#0d9488">
+<div class="t"><span class="no">8.3</span>成长型思维</div>
+<div class="body"><p><strong>三步</strong>：被触发 → 察觉（我在用判决句吗）→ 重述（加"暂时"和"方法"）。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"我还没掌握的是方法，不是缺天赋。"</span></li><li><span>"这次暴露了哪三块可补的短板？"</span></li><li><span>"他做对了哪件事，我可以先复制？"</span></li></ol>
+<p><strong>开工自检</strong>：逮住判决句了吗 / 加"还没"了吗 / 短板写具体了吗 / 补法排进日程了吗 / 夸人夸过程了吗。</p>
+<p><strong>陷阱提醒</strong>：连输两次还只说"再努力一下"不是成长型，是努力崇拜——先换策略，再谈坚持。</p></div></div>
+<div class="card" style="--accent:#0d9488">
+<div class="t"><span class="no">8.4</span>心流理论</div>
+<div class="body"><p><strong>三件套</strong>：目标一句话说清 → 反馈即时可见 → 难度踮脚可及。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"这 90 分钟只交付一件事：……，验收标准是……。"</span></li><li><span>"进度用什么看见？打勾、字数、15 分钟快评。"</span></li><li><span>"难度打几分？7 分开工，9 分先拆，5 分加码。"</span></li></ol>
+<p><strong>开工自检</strong>：目标一句话能说清吗 / 反馈最快多快到 / 难度七分左右吗 / 整块时间够 90 分钟吗 / 打断源关了吗。</p>
+<p><strong>陷阱提醒</strong>：别用疲劳感给一天打分，也别等"有感觉"才开工——用时间日志验收，用固定启动仪式唤状态。</p></div></div>
+<div class="card" style="--accent:#0d9488">
+<div class="t"><span class="no">8.5</span>峰终定律</div>
+<div class="body"><p><strong>五步</strong>：切旅程标强度 → 排负峰值 → 砍背景板 → 砸一个正峰值 → 结尾只回扣承诺。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"时间不够，公司介绍压到三分钟，把时间留给演示。"</span></li><li><span>"散会前只请您记住三句话：……"</span></li><li><span>"您这个问题，正好回到我们结尾的承诺上。"</span></li></ol>
+<p><strong>开工自检</strong>：峰值唯一吗 / 峰值砸够资源吗 / 负峰拆了吗 / 结尾只回扣吗 / 最后一页放了什么。</p>
+<p><strong>陷阱提醒</strong>：峰值与结尾是两根独立杠杆——省掉峰值只包装结尾，或用结尾盖住中段的烂，终会被后续履约反噬。</p></div></div>
+</div></section>
+<section class="dom">
+<div class="dom-h" style="background:#dc2626">🎭 影响力与说服 <small>5 张</small></div>
+<div class="grid">
+<div class="card" style="--accent:#dc2626">
+<div class="t"><span class="no">9.1</span>西奥迪尼影响力六原则</div>
+<div class="body"><p><strong>四步</strong>：诊断缺口（不信/不急/不选你）→选 1-2 个对症原则→备齐可验证触发点→散场复核原则数。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"评估结果先归您，谈不谈都用得上。"</span></li><li><span>"这条对应 GB/T 22239 具体条款。"</span></li><li><span>"测评排期就在下月，POC 要两周。"</span></li></ol>
+<p><strong>开工自检</strong>：主缺口是什么 / 原则≤2个 / 触发点可验证 / 案例经得起追问 / 客户被帮助还是被套路。</p>
+<p><strong>陷阱提醒</strong>：触发点只是放大器，方案不过关时，最先被放大的是缺陷。</p></div></div>
+<div class="card" style="--accent:#dc2626">
+<div class="t"><span class="no">9.2</span>登门槛效应</div>
+<div class="body"><p><strong>五步</strong>：微请求 → 兑现价值 → 身份标签 → 中请求 → 大请求。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"想请您帮个小忙，只占您 5 分钟。"</span></li><li><span>"结果整理好只发您本人。"</span></li><li><span>"您对数据安全真上心，我们顺手帮您复测一轮？"</span></li></ol>
+<p><strong>开工自检</strong>：首请求 5 分钟内吗 / 无物质报酬吗 / 上一级兑现了吗 / 新请求同向吗 / 被拒留退路吗。</p>
+<p><strong>陷阱提醒</strong>：第一级被拒时别硬推——把请求再磨小一级或换个身份线索，别让"自愿"变成"被迫"。</p></div></div>
+<div class="card" style="--accent:#dc2626">
+<div class="t"><span class="no">9.3</span>留面子效应</div>
+<div class="body"><p><strong>三步</strong>：大请求（大而真实）→ 等拒（稳住不降价）→ 标价让步（退到靶心）。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"这个体量我理解，你们先合计。"</span></li><li><span>"这版只做出口和研发网两块，148 万，其余放二期。"</span></li><li><span>"这周定下来，排期可以优先。"</span></li></ol>
+<p><strong>开工自检</strong>：首请求愿兑现吗 / 两请求同一议题吗 / 让步标价了吗 / 台阶留了两级吗 / 对面是谈判老手吗。</p>
+<p><strong>陷阱提醒</strong>：被拒后心一慌直降到底、让步不换对价——对方看到的是水分，不是诚意。</p></div></div>
+<div class="card" style="--accent:#dc2626">
+<div class="t"><span class="no">9.4</span>框架效应</div>
+<div class="body"><p><strong>三步</strong>：定结论 → 抄下对方默认框架 → 换轴重写关键句（数字不动）。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"剩下那 0.6% 是什么？"</span></li><li><span>"按贵司的量，等于每天……"</span></li><li><span>"这笔账放到三年算，是……"</span></li></ol>
+<p><strong>开工自检</strong>：结论一句话了吗 / 对方原话抄了吗 / 两版对照过吗 / 数字有出处吗 / 反面信息给了吗。</p>
+<p><strong>陷阱提醒</strong>：损失框架场场用就成了恐吓营销——开场点一次损失即可，随后必须切回收益与方案。</p></div></div>
+<div class="card" style="--accent:#dc2626">
+<div class="t"><span class="no">9.5</span>故事化说服</div>
+<div class="body"><p><strong>五步</strong>：定目标 → 选同类主角 → 铺冲突代价 → 转折带出方案 → 落点换算成听众的损失。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"上季度有家和贵司很像的客户……"</span></li><li><span>"事后复盘，结论只有三条……"</span></li><li><span>"按贵司的量，这笔账您比我们清楚。"</span></li></ol>
+<p><strong>开工自检</strong>：主角像听众吗 / 冲突有代价吗 / 结果可量化吗 / 结尾绑定行动了吗 / 事件真实可查吗。</p>
+<p><strong>陷阱提醒</strong>：故事再动人，参数比对与条款核对仍要交给表格——故事负责开门，数据负责拍板。</p></div></div>
+</div></section>
+<section class="dom">
+<div class="dom-h" style="background:#475569">🔍 信息甄别与批判性思维 <small>5 张</small></div>
+<div class="grid">
+<div class="card" style="--accent:#475569">
+<div class="t"><span class="no">10.1</span>图尔敏论证模型</div>
+<div class="body"><p><strong>六步</strong>：钉住主张 → 列出资料 → 显式化正当理由 → 验支援 → 加限定词 → 预演反驳。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"先确认结论：您的意思是……对吗？"</span></li><li><span>"从这份数据到这个结论，中间的推理是……您认吗？"</span></li><li><span>"在……前提下预计……，除非出现……"</span></li></ol>
+<p><strong>开工自检</strong>：主张唯一吗 / 资料可核查吗 / 理由写过一次吗 / 支援是本领域共识吗 / 限定词配得上证据吗。</p>
+<p><strong>陷阱提醒</strong>：六格填满不等于论证成立——先把省略的那道桥显式写出来，再谈结论强度。</p></div></div>
+<div class="card" style="--accent:#475569">
+<div class="t"><span class="no">10.2</span>常见逻辑谬误</div>
+<div class="body"><p><strong>三步</strong>：转写论证骨架 → 对照六谬误定位断点 → 提问补环，再反向自查。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"结论我暂不质疑，但从理由到结论缺了哪一环？"</span></li><li><span>"这是单点样本，有对照或行业基线吗？"</span></li><li><span>"A 必然导致 B，推导有几步、每步依据是什么？"</span></li></ol>
+<p><strong>开工自检</strong>：先转写再判断吗 / 定位断点不贴名词吗 / 区分论证错与结论错吗 / 用同一清单查自己吗。</p>
+<p><strong>陷阱提醒</strong>：驳倒论证不等于推翻结论——断点找到后，事实本身仍要另行核查。</p></div></div>
+<div class="card" style="--accent:#475569">
+<div class="t"><span class="no">10.3</span>证据金字塔</div>
+<div class="body"><p><strong>三步</strong>：定级（看方法类型）→ 追问（对照与来源独立性）→ 升级（换独立评测）。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"检出率出自自建测试集还是第三方评测？"</span></li><li><span>"这条结论有两个以上独立来源印证吗？"</span></li><li><span>"先标注为厂商自评，独立评测随后补上。"</span></li></ol>
+<p><strong>开工自检</strong>：定级了吗 / 有无对照或基线 / 样本贴场景吗 / 来源独立吗 / 多源一致吗。</p>
+<p><strong>陷阱提醒</strong>：样本再大、牌子再响也定不了级——等级只认偏倚控制。</p></div></div>
+<div class="card" style="--accent:#475569">
+<div class="t"><span class="no">10.4</span>横向阅读法</div>
+<div class="body"><p><strong>三步</strong>：离开页面 → 开新标签查『别人怎么说这个信源』→ 带外部证据回来判断。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>“这个结论是哪家机构出的？我先查查。”</span></li><li><span>“排版专业不等于可信，先看谁在背书。”</span></li><li><span>“找到最初出处前，这条数据先不进方案。”</span></li></ol>
+<p><strong>开工自检</strong>：逐段细读陌生页面了吗 / 查过『别人怎么说它』吗 / 在信源白名单里吗 / 关键数字有独立信源吗 / 查的是信源还是内容。</p>
+<p><strong>陷阱提醒</strong>：信源过关不等于内容全对，白名单也要抽查。</p></div></div>
+<div class="card" style="--accent:#475569">
+<div class="t"><span class="no">10.5</span>CRAAP 信息检验法</div>
+<div class="body"><p><strong>五维</strong>：时效 → 相关 → 权威 → 准确 → 目的。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"这个数字出自哪一年、哪份报告？"</span></li><li><span>"作者是谁、挂靠哪个机构？我查一下。"</span></li><li><span>"它是想告知我，还是想卖我东西？"</span></li></ol>
+<p><strong>开工自检</strong>：数据年龄清楚吗 / 场景对口吗 / 作者可查吗 / 数字能溯源吗 / 谁在受益吗。</p>
+<p><strong>陷阱提醒</strong>：别只拿它查对手的引用——自己方案里对己有利的数字，才是最容易放水的地方。</p></div></div>
+</div></section>
+<section class="dom">
+<div class="dom-h" style="background:#db2777">🧘 情绪与压力管理 <small>5 张</small></div>
+<div class="grid">
+<div class="card" style="--accent:#db2777">
+<div class="t"><span class="no">11.1</span>情绪 ABC 理论</div>
+<div class="body"><p><strong>五步</strong>：命名打分 → 记摄像机事实 → 写信念原句 → 三连问辩驳 → 换希望式新信念。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"我现在感到____，____分。"</span></li><li><span>"这句里，事实是哪半，解读是哪半？"</span></li><li><span>"我希望____；没做到，说明方法要调。"</span></li></ol>
+<p><strong>开工自检</strong>：先承认情绪了吗 / A 里有形容词吗 / B 命中标志词了吗 / 新信念有证据吗 / E 落到动作了吗。</p>
+<p><strong>陷阱提醒</strong>：新信念必须经得起证据检验，允许保留有据的负面结论——求理性，不求强行正面。</p></div></div>
+<div class="card" style="--accent:#db2777">
+<div class="t"><span class="no">11.2</span>认知重评</div>
+<div class="body"><p><strong>四步</strong>：觉察点燃 → 写下自动解释 → 换成带证据、可操作的替代解释 → 落成动作。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>“他否的是这一版方案，不是我这个人。”</span></li><li><span>“这是数据，不是审判。”</span></li><li><span>“影响的只是这一版方案，不是生涯。”</span></li></ol>
+<p><strong>开工自检</strong>：有证据吗 / 同样真实吗 / 可操作吗 / 落成动作了吗 / 情境可控吗。</p>
+<p><strong>陷阱提醒</strong>：硬贴正能量不是重评——立不住证据就退用缩放版；可控的事，稳住后回到解题。</p></div></div>
+<div class="card" style="--accent:#db2777">
+<div class="t"><span class="no">11.3</span>应对双路径模型</div>
+<div class="body"><p><strong>四步</strong>：测压打分 → 三问分诊 → 可控动手、不可控安顿 → 24 小时复盘。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"现在的情绪是____，强度____分。"</span></li><li><span>"能改的是____，改不了的是____。"</span></li><li><span>"难受 20 分钟，闹钟响就回行动。"</span></li></ol>
+<p><strong>开工自检</strong>：先命名 / 再三问 / 第一步进日历 / 情绪限时 / 次日复分。</p>
+<p><strong>陷阱提醒</strong>：猛干或躺平都是跳过分诊——在改不动的部分发力，只会越努力越挫败。</p></div></div>
+<div class="card" style="--accent:#db2777">
+<div class="t"><span class="no">11.4</span>心理韧性 4C 模型</div>
+<div class="body"><p><strong>四步</strong>：四问各打 1-10 分 → 锁定最低维 → 只为它配最小练习 → 四周复测看趋势。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>“此刻我能控制的下一步是什么？”</span></li><li><span>“这件事在教我什么？”</span></li><li><span>“上次这种局面，我是怎么拿下的？”</span></li></ol>
+<p><strong>开工自检</strong>：四问打完分了吗 / 最低维锁定了吗 / 最小练习配好了吗 / 恢复时间进日程了吗 / 压力是系统问题还是个人问题。</p>
+<p><strong>陷阱提醒</strong>：别把“专练最弱一维”用成四面出击的疲劳战——低分是训练起点，不是加班许可。</p></div></div>
+<div class="card" style="--accent:#db2777">
+<div class="t"><span class="no">11.5</span>自我关怀</div>
+<div class="body"><p><strong>五步</strong>：命名情绪 → 接入共通人性 → 说一句友善的话 → 问此刻需要 → 回到具体改进。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"换成朋友搞砸了，我会这么骂他吗？"</span></li><li><span>"杯子早就空了——先补水，再复盘。"</span></li><li><span>"此刻有无数同行，和我坐在同一份感受里。"</span></li></ol>
+<p><strong>开工自检</strong>：把失误当成"我不行"了吗 / 情绪命名了吗 / 找到共同经验了吗 / 对自己说了友善的话吗 / 改进落到下一步了吗。</p>
+<p><strong>陷阱提醒</strong>：善待自己只是上半场，欠下的复盘与道歉一样要还——那才是关怀的下半场。</p></div></div>
+</div></section>
+<section class="dom">
+<div class="dom-h" style="background:#2563eb">🔄 系统思考 <small>5 张</small></div>
+<div class="grid">
+<div class="card" style="--accent:#2563eb">
+<div class="t"><span class="no">12.1</span>增强回路与调节回路</div>
+<div class="body"><p><strong>四步</strong>：找存量（什么在积累）→ 写因果链回到起点 → 判型（放大还是拉回）→ 标滞延、选干预点。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"这件事是'越……越……'吗？"</span></li><li><span>"这条回路在守谁定的什么目标？"</span></li><li><span>"这个干预多久能见效？"</span></li></ol>
+<p><strong>诊断自检</strong>：回路真的闭合吗 / 每个箭头经得起反例吗 / 滞延标了吗 / 当前主导回路是哪条 / 画完图之后有行动吗。</p>
+<p><strong>陷阱提醒</strong>：与调节回路硬碰硬只会反弹更大——先改它守的目标，再顺势推动；分析用回路图，落地必须回到一个可执行的干预点。</p></div></div>
+<div class="card" style="--accent:#2563eb">
+<div class="t"><span class="no">12.2</span>存量与流量</div>
+<div class="body"><p><strong>三步</strong>：圈存量→算净流量→动阀门（关小流入、加粗流出）。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"这个数是拍照的，还是计时的？"</span></li><li><span>"报净流量，别报'很忙'：方向正还是负？"</span></li><li><span>"与其突击清零，不如先压每月新增。"</span></li></ol>
+<p><strong>开工自检</strong>：存量对吗/流出漏谁/净流量方向/窗口够长/功夫在阀门。</p>
+<p><strong>陷阱提醒</strong>：只报修复量，答不出水位往哪走。</p></div></div>
+<div class="card" style="--accent:#2563eb">
+<div class="t"><span class="no">12.3</span>时间滞延</div>
+<div class="body"><p><strong>四步</strong>：画因果链 → 标滞延时长 → 定先行指标与评估窗口 → 窗口内只试探。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"效果要到……才能观测，先约定窗口。"</span></li><li><span>"读数没变，可能只是效果还没到。"</span></li><li><span>"上一轮消化完了吗？没完，先不加码。"</span></li></ol>
+<p><strong>开工自检</strong>：效果多久可观测 / 先行指标是什么 / 窗口约定了吗 / 上一轮消化完了吗 / 只改一个变量吗。</p>
+<p><strong>陷阱提醒</strong>：不见效果就翻倍加码，滞延兑现时全过头——先用窗口锁住手。</p></div></div>
+<div class="card" style="--accent:#2563eb">
+<div class="t"><span class="no">12.4</span>系统基模</div>
+<div class="body"><p><strong>三步</strong>：画复发曲线 → 对号基模 → 锁死根本解投入。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"是不是同一个老问题又发作了？"</span></li><li><span>"这个快解上周见效，六周后会怎样？"</span></li><li><span>"治本投入先锁死，症状解只作救急。"</span></li></ol>
+<p><strong>开工自检</strong>：画复发曲线了吗 / 对号前找反例了吗 / 标出滞延了吗 / 根本解有保护吗 / 基线防漂移了吗。</p>
+<p><strong>陷阱提醒</strong>：对上模板先别急着宣布"中了舍本逐末"——它是假设不是结论，让当事人挑错后再定稿。</p></div></div>
+<div class="card" style="--accent:#2563eb">
+<div class="t"><span class="no">12.5</span>杠杆点</div>
+<div class="body"><p><strong>四步</strong>：画回路 → 方案分层 → 挑高性价比区 1-2 条 → 试点固化。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"先分层再用力：这条办法落在第几层？"</span></li><li><span>"预算和人力都冻结，这个问题还有解吗？"</span></li><li><span>"改一条规则或信息通道，能替掉三个月加班吗？"</span></li></ol>
+<p><strong>开工自检</strong>：画回路了吗 / 分层了吗 / 有深层选项吗 / 推演过方向吗 / 观察窗够吗。</p>
+<p><strong>陷阱提醒</strong>：两周没动静就收手，多半不是选错杠杆，是没熬过滞延。</p></div></div>
+</div></section>
+<section class="dom">
+<div class="dom-h" style="background:#ea580c">👨‍👩‍👧 育儿理念 <small>6 张</small></div>
+<div class="grid">
+<div class="card" style="--accent:#ea580c">
+<div class="t"><span class="no">13.1</span>依恋理论</div>
+<div class="body"><p><strong>四步</strong>：停（蹲下平视）→ 命名情绪 → 陪伴（我在这里）→ 先接情绪再处理要求。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"爸爸六点回来，说到就到——奶奶会陪着你。"</span></li><li><span>"你很难过，因为积木倒了，我在这里。"</span></li><li><span>"对不起，刚才爸爸凶了，你没错，抱一下。"</span></li></ol>
+<p><strong>开工自检</strong>：分离有预告吗 / 偷偷溜走吗 / 重聚头三十秒放下手机吗 / 先接情绪再讲理吗 / 承诺兑现了吗。</p>
+<p><strong>陷阱提醒</strong>：接住情绪不等于答应要求，"你特别想要"与"今天不买"是两句话，不是一道单选题。</p></div></div>
+<div class="card" style="--accent:#ea580c">
+<div class="t"><span class="no">13.2</span>教养方式四类型</div>
+<div class="body"><p><strong>三步</strong>：自评定象限 → 立规附理由 → 执行先接情绪。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"我知道这局关掉很难受，同时时间到了。"</span></li><li><span>"这条规矩护着什么，你说说看？"</span></li><li><span>"你自己关，还是我把闹钟再上五分钟？"</span></li></ol>
+<p><strong>开工自检</strong>：两维度本周各打几分 / 规则带理由了吗 / 先接情绪了吗 / 给有限选择了吗 / 复盘开了吗。</p>
+<p><strong>陷阱提醒</strong>：把"权威"听成"严厉"而不敢提要求，就从专制滑向放任——高要求与高回应是一对，别只挑省事的那半。</p></div></div>
+<div class="card" style="--accent:#ea580c">
+<div class="t"><span class="no">13.3</span>正面管教</div>
+<div class="body"><p><strong>四步</strong>：接情绪 → 说事实 → 守界限 → 给二选一。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"我尊重你的感受，规则不变。"</span></li><li><span>"你来选：现在做，还是十分钟后？"</span></li><li><span>"我看到你自己完成了……（说行为）"</span></li></ol>
+<p><strong>开工自检</strong>：只剩和善还是只剩坚定 / 先连接了吗 / 选择在界内吗 / 夸的是行为还是人 / 在赢得还是在赢。</p>
+<p><strong>陷阱提醒</strong>：语气冰冷地照念模板等于假共情——对方先听语气，再听话。</p></div></div>
+<div class="card" style="--accent:#ea580c">
+<div class="t"><span class="no">13.4</span>PET 父母效能训练</div>
+<div class="body"><p><strong>三步</strong>：判归属（谁的需求没满足）→ 选技术（倾听 / 我-信息 / 第三法）→ 复盘（归谁、哪一招）。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"你看起来挺……的，是因为……吗？"</span></li><li><span>"你……（行为），我……（影响），我感到……"</span></li><li><span>"你需要……，我需要……，找个都能接受的方案。"</span></li></ol>
+<p><strong>开工自检</strong>：归属判清了吗 / 在替谁焦虑 / 主语是我吗 / 有"你总是"吗 / 安全先叫停了吗。</p>
+<p><strong>陷阱提醒</strong>：孩子哭得更凶常是测试——倾听不为立刻止哭，先跟随两轮再下结论。</p></div></div>
+<div class="card" style="--accent:#ea580c">
+<div class="t"><span class="no">13.5</span>自我决定理论</div>
+<div class="body"><p><strong>三步</strong>：查电量（自主/胜任/归属哪块亏）→ 先充最亏的一块（给选择/给台阶/给退路）→ 奖励降级为惊喜，不做交易。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"先做哪科，你定。"</span></li><li><span>"这步确实难，退半级再来一次。"</span></li><li><span>"不管结果怎样，我们一起看错题。"</span></li></ol>
+<p><strong>开工自检</strong>：选项是真实的有边界吗 / 台阶贴着能力吗 / 接纳附带条件吗 / 奖励变成交易了吗 / 我自己还剩几格电。</p>
+<p><strong>陷阱提醒</strong>：孩子一开口谈条件，别急着加码奖励——加码等于确认"这事本身不值得做"，回头再补电池要贵得多。</p></div></div>
+<div class="card" style="--accent:#ea580c">
+<div class="t"><span class="no">13.6</span>蒙台梭利教育法</div>
+<div class="body"><p><strong>四步</strong>：观察（他在反复做什么）→ 备环境（改到他能做成）→ 示范（放慢动作）→ 退出（不打扰）。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"你来试，我只扶一下开头。"</span></li><li><span>"看我慢慢做一遍，该你了。"</span></li><li><span>"水洒了没关系，海绵在老地方。"</span></li></ol>
+<p><strong>开工自检</strong>：器物真实吗 / 他够得着吗 / 能等三分钟吗 / 示范后退出吗 / 专注时闭嘴吗。</p>
+<p><strong>陷阱提醒</strong>：别急着下单教具——厨房真碗真水才是主场，稀缺的是你的等待。</p></div></div>
+</div></section>
+<section class="dom">
+<div class="dom-h" style="background:#0891b2">❓ 学会提问 <small>5 张</small></div>
+<div class="grid">
+<div class="card" style="--accent:#0891b2">
+<div class="t"><span class="no">14.1</span>苏格拉底提问法</div>
+<div class="body"><p><strong>六步</strong>：锚定主张 → 征求许可 → 澄清概念 → 探假设 → 审证据 → 换视角、推含义、问元问题。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"你说的 X，具体指什么？"</span></li><li><span>"这个判断依赖什么前提？"</span></li><li><span>"如果这一点成立，接下来意味着什么？"</span></li></ol>
+<p><strong>开工自检</strong>：主张写成一句话了吗 / 征得许可了吗 / 概念澄清了吗 / 只问没评吗 / 产出记清单了吗。</p>
+<p><strong>陷阱提醒</strong>：连环追问一旦带上胜负心就滑向辩论赛——先声明"我们一起检验"，并同样接受对方的反问。</p></div></div>
+<div class="card" style="--accent:#0891b2">
+<div class="t"><span class="no">14.2</span>批判性提问清单</div>
+<div class="body"><p><strong>五步</strong>：通读标记结论与理由 → 列歧义词 → 审隐藏假设 → 评证据强度 → 输出一页质询表。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"结论是 X，理由是哪几条？"</span></li><li><span>"这个数字的口径是什么？谁测的？"</span></li><li><span>"补齐这两份材料，即可进入下一轮。"</span></li></ol>
+<p><strong>开工自检</strong>：结论找到了吗 / 理由成链了吗 / 大词能定义吗 / 证据分过级吗 / 谁受益想过吗。</p>
+<p><strong>陷阱提醒</strong>：清单的产出是"还差什么信息才敢信"，不是"一切都是假的"——别把校准置信度开成批斗会。</p></div></div>
+<div class="card" style="--accent:#0891b2">
+<div class="t"><span class="no">14.3</span>开放式与封闭式提问</div>
+<div class="body"><p><strong>三步</strong>：定目标配比 → 开放式广撒 → 封闭式确认收口。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"这半年下来，最磨人的一块是什么？"</span></li><li><span>"能带我看看那次是怎么收场的吗？"</span></li><li><span>"所以第一优先级是这件事，对吗？"</span></li></ol>
+<p><strong>开工自检</strong>：目标定了吗 / 配比写了吗 / 问句里藏答案了吗 / 连封超三个了吗 / 收口句备好了吗。</p>
+<p><strong>陷阱提醒</strong>："你不觉得这样更好吗"是伪开放，实为诱导确认；对方答话变短先换形态，别硬追问。</p></div></div>
+<div class="card" style="--accent:#0891b2">
+<div class="t"><span class="no">14.4</span>GROW 教练提问模型</div>
+<div class="body"><p><strong>四步</strong>：Goal（怎么算达成）→ Reality（试过什么）→ Options（暂缓评判列六个）→ Will（动词 + 时间 + 衡量）。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"你想要的结果是什么？怎么衡量？"</span></li><li><span>"还有吗？"</span></li><li><span>"你先做哪一步？哪天开始？"</span></li></ol>
+<p><strong>开工自检</strong>：目标有刻度吗 / 现状含尝试吗 / 方案满六个吗 / 行动有动词和时间吗 / 承诺分到 7 了吗。</p>
+<p><strong>陷阱提醒</strong>：忍不住想给建议时，把它包装成一个选项放回 O 步，别让"我觉得你应该"脱口而出。</p></div></div>
+<div class="card" style="--accent:#0891b2">
+<div class="t"><span class="no">14.5</span>提问漏斗</div>
+<div class="body"><p><strong>三步</strong>：开放广撒（不带选项）→ 聚焦深挖（一次一条线，探针追问）→ 封闭确认（复述数字，锁定共识）。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"您先聊聊，现在最耗精力的是哪块？"</span></li><li><span>"您刚才提到……能举个最近的例子吗？"</span></li><li><span>"所以您的意思是……，对吗？"</span></li></ol>
+<p><strong>开工自检</strong>：收口目标写下了吗 / 开场是开放题吗 / 只追一条线索吗 / 确认句说出口了吗 / 防漏题问了吗。</p>
+<p><strong>陷阱提醒</strong>：开场就问"预算多少、要不要买"，对方的思路被锚死，漏斗当场倒置。</p></div></div>
+</div></section>
+<section class="dom">
+<div class="dom-h" style="background:#65a30d">🤝 销售沟通 <small>5 张</small></div>
+<div class="grid">
+<div class="card" style="--accent:#65a30d">
+<div class="t"><span class="no">15.1</span>SPIN 销售法</div>
+<div class="body"><p><strong>四问</strong>：背景（摸清现状）→ 难点（说出痛）→ 暗示（放大代价）→ 需求-效益（自己说价值）。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"这些告警现在是怎么消化的？忙得过来吗？"</span></li><li><span>"这事一直没解决，下一步会怎样？"</span></li><li><span>"如果这问题解决了，对您意味着什么？"</span></li></ol>
+<p><strong>开工自检</strong>：背景问超五分钟了吗 / 客户说出具体困难了吗 / 暗示问满三条了吗 / 价值是客户亲口说的吗 / 产品介绍忍到最后了吗。</p>
+<p><strong>陷阱提醒</strong>：客户刚吐苦水就递方案，等于让他闭嘴——先问透代价，再等他来问你。</p></div></div>
+<div class="card" style="--accent:#65a30d">
+<div class="t"><span class="no">15.2</span>FABE 话术</div>
+<div class="body"><p><strong>四步</strong>：F 特征（我们有什么）→ A 优点（比什么好）→ B 利益（您得到什么）→ E 证据（凭什么信）。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>“本方案采用……，相比……，它能……”</span></li><li><span>“对您来说，这意味着……”</span></li><li><span>“某客户上线后……，报告在此，可以核验。”</span></li></ol>
+<p><strong>开工自检</strong>：F 是事实吗 / A 有基准吗 / B 主语是您吗 / E 可验证吗 / 卖点不超三个吗。</p>
+<p><strong>陷阱提醒</strong>：开口前扫一眼 B 层主语——“我们能帮您减一半人力”仍是厂商视角，换成“您周末不用再盯屏”才能出口。</p></div></div>
+<div class="card" style="--accent:#65a30d">
+<div class="t"><span class="no">15.3</span>AIDA 模型</div>
+<div class="body"><p><strong>四步</strong>：注意（反差·相关·具象）→兴趣（翻译成与我有关）→欲望（证据＋图景＋不做的代价）→行动（给选择题）。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"占用 30 秒，讲个和贵司很像的事故。"</span></li><li><span>"贵司有条整改项，复测还会被盯。"</span></li><li><span>"您看下周三，还是下周五？"</span></li></ol>
+<p><strong>开工自检</strong>：第一句是对方的事吗 / 用了对方数据吗 / 卖点配证据了吗 / 结尾是选择题吗 / 介绍压一句了吗。</p>
+<p><strong>陷阱提醒</strong>：点头不等于想要——没算清"不做的代价"，客户不会掏钱。</p></div></div>
+<div class="card" style="--accent:#65a30d">
+<div class="t"><span class="no">15.4</span>信任方程式</div>
+<div class="body"><p><strong>四步</strong>：打分找短板 → 先降分母（多问少说）→ 再补分子（认账 / 小承诺 / 守边界）→ 复盘看趋势。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"您先讲，我记下来，今天不推产品。"</span></li><li><span>"这个我答不上来，明早十点前给您准确说法。"</span></li><li><span>"涉密的不看原件，只对脱敏结论。"</span></li></ol>
+<p><strong>开工自检</strong>：客户说话过半了吗 / 敢认不知道吗 / 承诺到日期了吗 / 贬低竞品了吗 / 惦记事还是单子吗。</p>
+<p><strong>陷阱提醒</strong>：打分不是 KPI：别算总分排座次，只用来找短板、看趋势。</p></div></div>
+<div class="card" style="--accent:#65a30d">
+<div class="t"><span class="no">15.5</span>LAER 异议处理</div>
+<div class="body"><p><strong>四步</strong>：倾听（听完停 3 秒）→ 承认（合理 ≠ 认同）→ 探究（至少两问挖真顾虑）→ 回应（只回澄清后的问题）。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>“您继续说，这条我记一下。”</span></li><li><span>“您说的贵，是相对预算还是预期效果？”</span></li><li><span>“这样是否回应了您的顾虑？”</span></li></ol>
+<p><strong>开工自检</strong>：让对方说完了吗 / 复述被纠正过吗 / 问满两问了吗 / 真顾虑隔离了吗 / 回应拿到确认了吗。</p>
+<p><strong>陷阱提醒</strong>：最危险的不是答错，而是没问就答——对着“太贵了”开火，打中的往往是假想的靶子。</p></div></div>
+</div></section>
+</div>
+</body>
+</html>

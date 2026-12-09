@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" font-family="system-ui,'Segoe UI','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0284c7"/>
+    </marker>
+  </defs>
+  <rect width="960" height="380" fill="#ffffff"/>
+  <text x="480" y="30" text-anchor="middle" font-size="18" font-weight="700" fill="#1e293b">PREP 结构化表达：30 秒即席小闭环</text>
+  <text x="480" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="#0369a1">「首尾闭合」</text>
+  <path d="M847,96 C847,50 142,50 142,90" fill="none" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arw)"/>
+  <rect x="40" y="96" width="205" height="92" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+  <text x="142" y="126" text-anchor="middle" font-size="15" font-weight="700" fill="#0369a1">① Point 观点</text>
+  <text x="142" y="148" text-anchor="middle" font-size="11" fill="#64748b">结论先行，可拍板</text>
+  <rect x="275" y="96" width="205" height="92" rx="12" fill="#ffffff" stroke="#bae6fd" stroke-width="1.8"/>
+  <text x="377" y="126" text-anchor="middle" font-size="15" font-weight="700" fill="#0369a1">② Reason 理由</text>
+  <text x="377" y="148" text-anchor="middle" font-size="11" fill="#64748b">一到两条，最硬的放第一</text>
+  <rect x="510" y="96" width="205" height="92" rx="12" fill="#ffffff" stroke="#bae6fd" stroke-width="1.8"/>
+  <text x="612" y="126" text-anchor="middle" font-size="15" font-weight="700" fill="#0369a1">③ Example 实例</text>
+  <text x="612" y="148" text-anchor="middle" font-size="11" fill="#64748b">时间·对象·数字三要素</text>
+  <rect x="745" y="96" width="205" height="92" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+  <text x="847" y="126" text-anchor="middle" font-size="15" font-weight="700" fill="#0369a1">④ Point 重申</text>
+  <text x="847" y="148" text-anchor="middle" font-size="11" fill="#64748b">换措辞，带出下一步</text>
+  <line x1="251" y1="142" x2="269" y2="142" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arw)"/>
+  <line x1="486" y1="142" x2="504" y2="142" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arw)"/>
+  <line x1="721" y1="142" x2="739" y2="142" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arw)"/>
+  <text x="480" y="199" text-anchor="middle" font-size="10.5" fill="#94a3b8">（卡下这句，即席时真正说出口）</text>
+  <rect x="40" y="206" width="205" height="46" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="142" y="234" text-anchor="middle" font-size="11" fill="#334155">“我建议本期先做主机加固。”</text>
+  <rect x="275" y="206" width="205" height="46" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="377" y="234" text-anchor="middle" font-size="11" fill="#334155">“攻击队最常拿未加固主机当跳板。”</text>
+  <rect x="510" y="206" width="205" height="46" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="612" y="234" text-anchor="middle" font-size="11" fill="#334155">“上月演练，第 11 分钟即告警阻断。”</text>
+  <rect x="745" y="206" width="205" height="46" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="847" y="234" text-anchor="middle" font-size="11" fill="#334155">“所以建议还是本月启动排期。”</text>
+  <rect x="40" y="272" width="880" height="62" rx="12" fill="#f0f9ff" stroke="#bae6fd"/>
+  <text x="480" y="298" text-anchor="middle" font-size="13" font-weight="700" fill="#075985">30 秒即席结构：P 3 秒 → R 6 秒 → E 18 秒 → P 3 秒</text>
+  <text x="480" y="322" text-anchor="middle" font-size="11" fill="#475569">篇幅约 10% · 20% · 60% · 10%：实例一格占六成，理由两条为限，观点各三秒</text>
+  <text x="480" y="360" text-anchor="middle" font-size="12" fill="#475569">开口第一句与收尾最后一句必须是同一件事——首尾一闭，30 秒也能立住一个观点</text>
+</svg>

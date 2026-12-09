@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 640" font-family="system-ui,'Segoe UI','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0891b2"/>
+    </marker>
+  </defs>
+  <rect width="940" height="640" fill="#ffffff"/>
+  <text x="470" y="34" text-anchor="middle" font-size="19" font-weight="700" fill="#1e293b">批判性提问清单：论证 X 光与一页质询表</text>
+
+  <rect x="28" y="56" width="580" height="516" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="318" y="84" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7490">论证 X 光：五个检查位</text>
+  <text x="318" y="102" text-anchor="middle" font-size="10.5" fill="#64748b">示例：某厂商安全投标方案节选</text>
+
+  <ellipse cx="318" cy="152" rx="128" ry="40" fill="#cffafe" stroke="#0891b2" stroke-width="1.8"/>
+  <text x="318" y="144" text-anchor="middle" font-size="10" fill="#64748b">对方要你相信的</text>
+  <text x="318" y="166" text-anchor="middle" font-size="13" font-weight="700" fill="#0e7490">结论：应选用 A 方案</text>
+
+  <rect x="44" y="138" width="118" height="28" rx="14" fill="#ffffff" stroke="#a5f3fc" stroke-width="1.4"/>
+  <circle cx="62" cy="152" r="7.5" fill="#cffafe" stroke="#0891b2" stroke-width="1.8"/>
+  <line x1="67.5" y1="157.5" x2="73" y2="163" stroke="#0891b2" stroke-width="2.4" stroke-linecap="round"/>
+  <text x="78" y="156" font-size="10.5" font-weight="700" fill="#0e7490">① 结论是什么？</text>
+
+  <rect x="448" y="138" width="138" height="28" rx="14" fill="#ffffff" stroke="#a5f3fc" stroke-width="1.4"/>
+  <circle cx="466" cy="152" r="7.5" fill="#cffafe" stroke="#0891b2" stroke-width="1.8"/>
+  <line x1="471.5" y1="157.5" x2="477" y2="163" stroke="#0891b2" stroke-width="2.4" stroke-linecap="round"/>
+  <text x="482" y="156" font-size="10.5" font-weight="700" fill="#0e7490">④ 关键词有歧义吗？</text>
+
+  <line x1="278" y1="184" x2="240" y2="216" stroke="#0891b2" stroke-width="2.2" marker-end="url(#arw)"/>
+  <line x1="358" y1="184" x2="396" y2="216" stroke="#0891b2" stroke-width="2.2" marker-end="url(#arw)"/>
+
+  <rect x="156" y="221" width="152" height="96" rx="8" fill="#ffffff" stroke="#a5f3fc" stroke-width="1.6"/>
+  <text x="232" y="245" text-anchor="middle" font-size="12" font-weight="700" fill="#0e7490">理由①</text>
+  <text x="232" y="264" text-anchor="middle" font-size="11.5" fill="#334155">处理能力提升 3 倍</text>
+  <path d="M180,272 l12,6 l-8,7 l13,6 l-9,7" fill="none" stroke="#dc2626" stroke-width="2"/>
+  <text x="232" y="312" text-anchor="middle" font-size="10" fill="#dc2626">歧义裂缝：『3 倍』无口径</text>
+
+  <rect x="328" y="221" width="160" height="96" rx="8" fill="#ffffff" stroke="#a5f3fc" stroke-width="1.6"/>
+  <text x="408" y="245" text-anchor="middle" font-size="12" font-weight="700" fill="#0e7490">理由②</text>
+  <text x="408" y="264" text-anchor="middle" font-size="11.5" fill="#334155">服务过 200 家客户</text>
+  <text x="408" y="285" text-anchor="middle" font-size="10" fill="#64748b">（同规模的有几家？）</text>
+  <text x="408" y="303" text-anchor="middle" font-size="10" fill="#64748b">（留存率只字未提）</text>
+
+  <rect x="28" y="255" width="126" height="28" rx="14" fill="#ffffff" stroke="#a5f3fc" stroke-width="1.4"/>
+  <circle cx="46" cy="269" r="7.5" fill="#cffafe" stroke="#0891b2" stroke-width="1.8"/>
+  <line x1="51.5" y1="274.5" x2="57" y2="280" stroke="#0891b2" stroke-width="2.4" stroke-linecap="round"/>
+  <text x="62" y="273" font-size="10.5" font-weight="700" fill="#0e7490">② 理由撑得住吗？</text>
+
+  <rect x="156" y="336" width="332" height="56" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="6,4"/>
+  <text x="322" y="360" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">假设地基：没说出口的桥</text>
+  <text x="322" y="380" text-anchor="middle" font-size="10.5" fill="#64748b">样本代表总体？过去预测未来？</text>
+
+  <rect x="28" y="350" width="126" height="28" rx="14" fill="#ffffff" stroke="#a5f3fc" stroke-width="1.4"/>
+  <circle cx="46" cy="364" r="7.5" fill="#cffafe" stroke="#0891b2" stroke-width="1.8"/>
+  <line x1="51.5" y1="369.5" x2="57" y2="375" stroke="#0891b2" stroke-width="2.4" stroke-linecap="round"/>
+  <text x="62" y="368" font-size="10.5" font-weight="700" fill="#0e7490">③ 藏了什么假设？</text>
+
+  <ellipse cx="536" cy="364" rx="38" ry="26" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5,4"/>
+  <text x="536" y="371" text-anchor="middle" font-size="17" font-weight="800" fill="#64748b">？</text>
+  <text x="536" y="404" text-anchor="middle" font-size="10" fill="#64748b">省略的不利证据</text>
+
+  <rect x="440" y="418" width="146" height="28" rx="14" fill="#ffffff" stroke="#a5f3fc" stroke-width="1.4"/>
+  <circle cx="458" cy="432" r="7.5" fill="#cffafe" stroke="#0891b2" stroke-width="1.8"/>
+  <line x1="463.5" y1="437.5" x2="469" y2="443" stroke="#0891b2" stroke-width="2.4" stroke-linecap="round"/>
+  <text x="474" y="436" font-size="10.5" font-weight="700" fill="#0e7490">⑤ 漏了什么不利证据？</text>
+
+  <rect x="44" y="456" width="548" height="92" rx="10" fill="#cffafe" stroke="#a5f3fc" stroke-width="1.5"/>
+  <text x="64" y="482" font-size="12.5" font-weight="700" fill="#0e7490">X 光的产出：不是十页批判，是一页质询表</text>
+  <text x="64" y="504" font-size="11" fill="#0c4a6e">五个检查位的疑点逐条归档，落到右侧质询表：</text>
+  <text x="64" y="524" font-size="11" fill="#0c4a6e">能答的当场答，答不了的限期补——置信度校准完毕。</text>
+
+  <rect x="628" y="56" width="284" height="516" rx="14" fill="#ffffff" stroke="#a5f3fc" stroke-width="1.5"/>
+  <text x="770" y="88" text-anchor="middle" font-size="14" font-weight="700" fill="#0e7490">评审质询表（模板缩略）</text>
+  <text x="770" y="106" text-anchor="middle" font-size="10" fill="#64748b">十个问题收敛成一页</text>
+  <rect x="644" y="120" width="252" height="26" rx="8" fill="#cffafe"/>
+  <text x="658" y="137" font-size="12" font-weight="700" fill="#0e7490">① 三个最要害的问题</text>
+  <text x="658" y="162" font-size="11" fill="#334155">□『行业领先』的评判口径？</text>
+  <text x="658" y="180" font-size="11" fill="#334155">□ 提升 3 倍：谁测、怎么测？</text>
+  <text x="658" y="198" font-size="11" fill="#334155">□ 200 家客户：同规模几家？</text>
+  <rect x="644" y="216" width="252" height="26" rx="8" fill="#cffafe"/>
+  <text x="658" y="233" font-size="12" font-weight="700" fill="#0e7490">② 必须补充的两条信息</text>
+  <text x="658" y="258" font-size="11" fill="#334155">□ 测试环境与对比基线说明</text>
+  <text x="658" y="276" font-size="11" fill="#334155">□ 同规模案例清单与留存率</text>
+  <rect x="644" y="294" width="252" height="26" rx="8" fill="#cffafe"/>
+  <text x="658" y="311" font-size="12" font-weight="700" fill="#0e7490">③ 一个交换条件</text>
+  <text x="658" y="336" font-size="11" fill="#334155">□ 两周内补齐口径与案例清单</text>
+  <text x="672" y="356" font-size="10.5" fill="#64748b">即进入二轮评审——是校准，不是否决</text>
+  <line x1="644" y1="384" x2="896" y2="384" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="658" y="410" font-size="10.5" fill="#64748b">落款：评审人 / 日期 / 答复期限</text>
+  <text x="658" y="432" font-size="10.5" fill="#64748b">口头承诺不算数，一律落纸面</text>
+
+  <text x="470" y="612" text-anchor="middle" font-size="12" fill="#475569">清单只查论证结构与证据强度，事实真伪仍需交叉验证——结构完美不等于内容真实</text>
+</svg>

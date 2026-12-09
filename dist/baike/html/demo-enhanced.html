@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>增强格式演示 · 思维模型百科</title>
+<style>
+:root{--accent:#6366f1;--bg:#f5f6fa;--card:#fff;--text:#1e293b;--muted:#64748b;--border:#e2e8f0;
+--radius:16px;--shadow:0 1px 2px rgba(15,23,42,.05),0 10px 30px rgba(15,23,42,.07)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+background:var(--bg);color:var(--text);line-height:1.75;font-size:15.5px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.topbar{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.topbar-in{max-width:1180px;margin:0 auto;padding:10px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:16px;white-space:nowrap}
+.brand span{color:var(--accent)}
+.topnav{display:flex;gap:6px;flex-wrap:wrap;flex:1;justify-content:flex-end}
+.topnav a{padding:4px 11px;border-radius:99px;font-size:12.5px;color:var(--muted);background:#f1f3f9;transition:.18s}
+.topnav a:hover{background:color-mix(in srgb,var(--accent) 14%,#fff);color:var(--accent);text-decoration:none}
+main{max-width:1180px;margin:0 auto;padding:30px 22px 70px}
+.footer{border-top:1px solid var(--border);padding:26px 22px;text-align:center;color:var(--muted);font-size:13px;background:#fff}
+
+/* hero */
+.hero{background:linear-gradient(135deg,#312e81 0%,#4f46e5 55%,#7c3aed 100%);border-radius:20px;
+color:#fff;padding:44px 40px;margin-bottom:26px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:280px;height:280px;border-radius:50%;
+background:radial-gradient(circle,rgba(255,255,255,.16),transparent 70%)}
+.hero h1{font-size:27px;font-weight:800;margin-bottom:10px}
+.hero p{font-size:14.5px;opacity:.92;max-width:840px}
+.hero .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.hero .chips span{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.28);
+padding:4px 13px;border-radius:99px;font-size:12.5px;backdrop-filter:blur(4px)}
+
+/* module legend */
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:34px}
+.legend .lg{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 16px;transition:.2s}
+.legend .lg:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.legend .lg b{display:block;font-size:14px;margin-bottom:3px}
+.legend .lg small{color:var(--muted);font-size:12px;line-height:1.55;display:block}
+
+/* model block */
+.model{margin-bottom:44px}
+.model-head{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+box-shadow:var(--shadow);padding:24px 28px;margin-bottom:14px;display:flex;gap:18px;align-items:flex-start}
+.model-no{flex-shrink:0;width:58px;height:58px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+font-weight:800;font-size:17px;color:#fff}
+.model-head h2{font-size:21px;font-weight:800;margin-bottom:4px}
+.model-head .en{color:var(--muted);font-size:12px;letter-spacing:.4px;text-transform:uppercase}
+.model-head .oneline{margin-top:8px;font-size:13.5px;color:#475569;background:#f8fafc;border-left:3px solid var(--accent);
+padding:7px 13px;border-radius:0 8px 8px 0}
+
+/* module blocks */
+.mod{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);
+padding:22px 28px;margin-bottom:14px}
+.mod-t{display:flex;align-items:center;gap:9px;font-size:16.5px;font-weight:800;margin-bottom:14px}
+.mod-t .pill{font-size:11px;font-weight:700;color:#fff;background:var(--accent);border-radius:99px;padding:2px 10px;letter-spacing:.5px}
+
+/* figure */
+figure.fig{margin:0}
+figure.fig img{width:100%;height:auto;border:1px solid var(--border);border-radius:12px;display:block}
+figcaption{margin-top:12px;font-size:13px;color:#475569;background:#f8fafc;border:1px dashed #cbd5e1;
+border-radius:10px;padding:12px 16px}
+figcaption b{color:var(--text)}
+
+/* dialogue */
+.dlg{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:820px){.dlg{grid-template-columns:1fr}}
+.dlg .col{border-radius:12px;padding:16px 18px;font-size:13.5px}
+.dlg .bad{background:#fef2f2;border:1px solid #fecaca}
+.dlg .good{background:#f0fdf4;border:1px solid #bbf7d0}
+.dlg .col h4{font-size:13px;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.dlg .bad h4{color:#b91c1c}.dlg .good h4{color:#15803d}
+.dlg .line{padding:8px 12px;border-radius:9px;margin-bottom:8px;background:rgba(255,255,255,.75);position:relative}
+.dlg .line .tag{display:block;font-size:11px;font-weight:700;margin-bottom:2px}
+.dlg .bad .tag{color:#dc2626}.dlg .good .tag{color:#16a34a}
+.dlg .note{font-size:12px;color:var(--muted);font-style:italic}
+
+
+/* template table */
+.tbl-wrap{overflow-x:auto}
+table.tpl{width:100%;border-collapse:collapse;font-size:13px}
+table.tpl th,table.tpl td{border:1px solid var(--border);padding:9px 13px;text-align:left;vertical-align:top}
+table.tpl th{background:#f1f5f9;font-size:12.5px;white-space:nowrap}
+table.tpl td.fill{background:#fffbeb;min-width:120px}
+table.tpl td .hint{color:#94a3b8;font-size:11.5px}
+
+/* compare */
+table.cmp{width:100%;border-collapse:collapse;font-size:13px}
+table.cmp th,table.cmp td{border:1px solid var(--border);padding:10px 14px;text-align:left;vertical-align:top}
+table.cmp th{background:#f1f5f9;font-size:13px}
+table.cmp td:first-child{font-weight:700;white-space:nowrap;background:#fbfcfe;color:#475569}
+table.cmp .key{color:var(--accent);font-weight:700}
+
+/* quickref */
+.quickref{border:2px solid var(--accent);border-radius:14px;overflow:hidden}
+.quickref .qr-h{background:var(--accent);color:#fff;font-weight:800;padding:10px 20px;font-size:15px;
+display:flex;justify-content:space-between;align-items:center}
+.quickref .qr-h small{font-weight:500;opacity:.85;font-size:11.5px}
+.quickref .qr-b{padding:18px 22px;background:#fbfbff}
+.quickref .qr-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+@media(max-width:820px){.quickref .qr-grid{grid-template-columns:1fr}}
+.quickref .qr-grid h5{font-size:12px;color:var(--accent);margin-bottom:7px;letter-spacing:.5px}
+.quickref ol,.quickref ul{padding-left:20px;font-size:12.8px;color:#334155}
+.quickref li{margin-bottom:5px}
+.quickref .quote{margin-top:14px;font-size:12.8px;color:#475569;background:#eef2ff;border-radius:9px;padding:10px 14px}
+@media print{.model{page-break-inside:avoid}.topbar,.hero .chips{display:none}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="topbar-in">
+  <div class="brand">🧠 思维模型百科 · <span>增强格式演示</span></div>
+  <nav class="topnav">
+    <a href="#m-1-3">金字塔原理</a><a href="#m-5-1">四象限</a><a href="#m-2-3">非暴力沟通</a>
+    <a href="#m-4-3">间隔重复</a><a href="#m-12-1">因果回路</a><a href="#compare">易混辨析</a>
+  </nav>
+</div></div>
+
+<main>
+
+<div class="hero">
+  <h1>补充后会是什么样？—— 5 个模型的完整增强演示</h1>
+  <p>现有七段式（速览 → 原理 → 方法 → 适用 → 实例 → 延伸 → 误区）解决"讲清楚"；本页在其后追加五个补充模块，解决"看得懂、学得会、用得上、复习得快"。以下每个模型都是全模块落成后的标准形态，配套方案详见根目录《内容增强方案.md》。</p>
+  <div class="chips">
+    <span>📊 核心图解</span><span>🗣️ 对话实录</span>
+    <span>🃏 模板工具卡</span><span>⚖️ 易混淆辨析</span><span>📌 一页速查卡</span>
+  </div>
+</div>
+
+<div class="legend">
+  <div class="lg"><b>📊 核心图解</b><small>一图还原模型结构，配三句话"怎么看"导览</small></div>
+  <div class="lg"><b>🗣️ 对话实录</b><small>同一场景 ❌ 直觉版 vs ✅ 模型版，逐句标注要素</small></div>
+  <div class="lg"><b>🃏 模板工具卡</b><small>复制即可填写的空白工作表，打印友好</small></div>
+  <div class="lg"><b>⚖️ 易混淆辨析</b><small>与相近模型的一句话区分 + 四行对比表</small></div>
+  <div class="lg"><b>📌 一页速查卡</b><small>200 字浓缩版，手机截图 / 工位打印</small></div>
+</div>
+
+<!-- ================= 1.3 金字塔原理 ================= -->
+<section class="model" id="m-1-3">
+  <div class="model-head">
+    <div class="model-no" style="background:linear-gradient(135deg,#6366f1,#818cf8)">1.3</div>
+    <div>
+      <h2>金字塔原理 <span class="en">Pyramid Principle</span></h2>
+      <div class="oneline">先给答案再给理由，观点如金字塔般层层支撑——本节演示 <b>层级型图解</b> + 模板 + 速查卡。</div>
+    </div>
+  </div>
+
+  <div class="mod">
+    <div class="mod-t"><span class="pill">模块 A</span>📊 核心图解</div>
+    <figure class="fig">
+      <img src="../assets/m1-3-pyramid.svg" alt="金字塔原理结构图：塔尖总结论、中层三大理由、底层事实证据，左右两条验证路径">
+      <figcaption><b>怎么看这张图：</b>① 看塔尖——全文只有一个总结论，且必须是能被反对的"观点句"，不是"技术方案"这类类别标签；② 看两条验证路径——自上而下问"<b>凭什么</b>"，每层都要答得上；自下而上问"<b>所以呢</b>"，下层事实必须撑得起上层观点；③ 看塔基——踩不到可核查事实（数据、资质、案例）的塔是空塔，答辩一问就塌。</figcaption>
+    </figure>
+  </div>
+
+
+  <div class="mod">
+    <div class="mod-t"><span class="pill">模块 D</span>🃏 模板工具卡 · 搭塔工作表</div>
+    <div class="tbl-wrap"><table class="tpl">
+      <tr><th style="width:170px">步骤</th><th>填写区</th></tr>
+      <tr><td>① 塔尖句（一句话）</td><td class="fill"><span class="hint">（谁）在（什么范围）做到（什么结果），凭什么选我们……</span></td></tr>
+      <tr><td>② 支撑理由一</td><td class="fill"><span class="hint">观点句，≤ 20 字</span></td></tr>
+      <tr><td>③ 支撑理由二</td><td class="fill"></td></tr>
+      <tr><td>④ 支撑理由三</td><td class="fill"></td></tr>
+      <tr><td>⑤ 证据（每条理由 ≥ 2 个）</td><td class="fill"><span class="hint">数据 / 资质 / 案例三选二，标注可核查来源</span></td></tr>
+      <tr><td>⑥ MECE 自检</td><td class="fill"><span class="hint">三理由有重叠吗？（不 ME）有遗漏吗？（不 CE）标题连读能还原论证吗？</span></td></tr>
+    </table></div>
+  </div>
+
+  <div class="mod">
+    <div class="quickref">
+      <div class="qr-h">📌 一页速查卡 · 金字塔原理<small>结论先行 · 以上统下 · 归类分组 · 逻辑递进</small></div>
+      <div class="qr-b">
+        <div class="qr-grid">
+          <div><h5>五步</h5><ol><li>先写塔尖结论句</li><li>MECE 拆 2-4 个支撑</li><li>每层下探到事实</li><li>向上问"所以呢"</li><li>向下问"凭什么"</li></ol></div>
+          <div><h5>三句救急话术</h5><ul><li>"一句话说，我们的建议是……"</li><li>"这三条共同说明……"</li><li>"凭什么？证据在第 X 页"</li></ul></div>
+          <div><h5>开工自检</h5><ul><li>第一段有完整结论吗</li><li>标题是判断句吗</li><li>每层要点 ≤ 5 个吗</li><li>正文不超过 3 层吗</li><li>塔基是可核查事实吗</li></ul></div>
+        </div>
+        <div class="quote">陷阱提醒：先有结论再找证据 = 给确认偏误开绿灯；塔尖必须经得起逐层"凭什么"检验，答不上先修结论。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5.1 艾森豪威尔矩阵 ================= -->
+<section class="model" id="m-5-1">
+  <div class="model-head">
+    <div class="model-no" style="background:linear-gradient(135deg,#d97706,#f59e0b)">5.1</div>
+    <div>
+      <h2>艾森豪威尔矩阵 <span class="en">Eisenhower Matrix</span></h2>
+      <div class="oneline">「重要 × 紧急」四象限——本节演示 <b>象限型图解</b> + 模板 + 速查卡。</div>
+    </div>
+  </div>
+
+  <div class="mod">
+    <div class="mod-t"><span class="pill">模块 A</span>📊 核心图解</div>
+    <figure class="fig">
+      <img src="../assets/m5-1-eisenhower.svg" alt="艾森豪威尔四象限图：重要与紧急两轴，四格分别为立即做、计划做、委派、删除">
+      <figcaption><b>怎么看这张图：</b>① 看两轴——横轴"紧急"是<b>时间压力，别人定义的</b>；纵轴"重要"是<b>与目标的关系，自己定义的</b>，两轴分开量，才不会把"别人的急"当"自己的要"；② 看四格策略——立即做 / 计划做 / 委派 / 删除，策略不同；③ 看底部心法——<b>第二象限是战略主场</b>：不喂它，它就变成明天的第一象限。</figcaption>
+    </figure>
+  </div>
+
+
+  <div class="mod">
+    <div class="mod-t"><span class="pill">模块 D</span>🃏 模板工具卡 · 四象限周计划表</div>
+    <div class="tbl-wrap"><table class="tpl">
+      <tr><th>象限</th><th>本周任务（每格 ≤ 5 条）</th><th>处理策略</th><th>下周检查</th></tr>
+      <tr><td>Q1 重要 × 紧急</td><td class="fill"><span class="hint">截标、危机处置……</span></td><td>立即做，整块时间</td><td class="fill"></td></tr>
+      <tr><td>Q2 重要 × 不紧急</td><td class="fill"><span class="hint">规划、能力建设、关系维护（本周至少 3 条）</span></td><td>计划做，日历锁定时间块</td><td class="fill"></td></tr>
+      <tr><td>Q3 紧急 × 不重要</td><td class="fill"></td><td>委派 / 模板化 / 简化</td><td class="fill"></td></tr>
+      <tr><td>Q4 不重要 × 不紧急</td><td class="fill"></td><td>删除 / 限时娱乐</td><td class="fill"></td></tr>
+      <tr><td>自检</td><td colspan="3"><span class="hint">Q2 时间块进日历了吗？本周 Q1 有几件事源自上周 Q2 欠账？</span></td></tr>
+    </table></div>
+  </div>
+
+  <div class="mod">
+    <div class="quickref">
+      <div class="qr-h">📌 一页速查卡 · 艾森豪威尔矩阵<small>先分轻重，再排先后</small></div>
+      <div class="qr-b">
+        <div class="qr-grid">
+          <div><h5>四步</h5><ol><li>列全任务清单</li><li>逐条问：和目标有关吗</li><li>再问：不做立刻有后果吗</li><li>按格选策略并排期</li></ol></div>
+          <div><h5>三句救急话术</h5><ul><li>"这件事的 deadline 是谁定的？"</li><li>"它推进我的季度目标吗？"</li><li>"这个必须我来做吗？"</li></ul></div>
+          <div><h5>开工自检</h5><ul><li>Q2 列了至少 3 条吗</li><li>Q2 时间块进日历了吗</li><li>Q3 有能模板化的吗</li><li>Q4 敢删吗</li><li>本周 Q1 源自哪格欠账</li></ul></div>
+        </div>
+        <div class="quote">陷阱提醒：别把"紧急"当"重要"——通知、群消息、临时取数都自带紧迫感包装。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2.3 非暴力沟通 ================= -->
+<section class="model" id="m-2-3">
+  <div class="model-head">
+    <div class="model-no" style="background:linear-gradient(135deg,#0284c7,#38bdf8)">2.3</div>
+    <div>
+      <h2>非暴力沟通 <span class="en">Nonviolent Communication</span></h2>
+      <div class="oneline">观察、感受、需要、请求四要素——本节演示 <b>流程卡图解</b> + 对话实录 + 速查卡。</div>
+    </div>
+  </div>
+
+  <div class="mod">
+    <div class="mod-t"><span class="pill">模块 A</span>📊 核心图解</div>
+    <figure class="fig">
+      <img src="../assets/m2-3-nvc.svg" alt="非暴力沟通四要素流程卡：观察、感受、需要、请求，每卡附正反例句">
+      <figcaption><b>怎么看这张图：</b>① 看四张卡的顺序——从"发生了什么"（观察）一路走到"我想请你做什么"（请求），指责就变成了合作；② 看每张卡下方的 ✗ 污染句——日常脱口而出的版本问题出在哪；③ 看底部完整表达——四要素合成一句，战斗力最强的是"可拒绝的请求"。</figcaption>
+    </figure>
+  </div>
+
+  <div class="mod">
+    <div class="mod-t"><span class="pill">模块 B</span>🗣️ 对话实录 · 客户在验收会上发难</div>
+    <div class="dlg">
+      <div class="col bad">
+        <h4>❌ 直觉版（辩解 + 诉苦）</h4>
+        <div class="line"><span class="tag">辩解</span>"告警多是因为贵司资产规模大，这很正常。"</div>
+        <div class="line"><span class="tag">诉苦</span>"我们团队已经连续加班两周在调优了。"</div>
+        <div class="line"><span class="tag">反攻</span>"而且有些告警是贵司自己业务变更引起的。"</div>
+        <div class="note">结果：客户的情绪没有被接住，从"解决问题"滑向"争对错"。</div>
+      </div>
+      <div class="col good">
+        <h4>✅ 模型版（四要素 + 共情）</h4>
+        <div class="line"><span class="tag">观察</span>"上线首周日均告警 3 万条，本周已降到 8000，其中需要人工研判的约 2000 条。"</div>
+        <div class="line"><span class="tag">感受（共情）</span>"您着急是应该的——屏幕上每天滚几千条告警，换谁都不放心。"</div>
+        <div class="line"><span class="tag">需要</span>"您真正需要的，是把'必须人看的'提炼出来。"</div>
+        <div class="line"><span class="tag">请求</span>"我们建议：每周给您一页'必处置清单'，只列 20 条高危项。这个周五先出一版，您看可以吗？"</div>
+        <div class="note">结果：数字接住事实，共情接住情绪，请求给出可验证的下一步。</div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="mod">
+    <div class="quickref">
+      <div class="qr-h">📌 一页速查卡 · 非暴力沟通<small>不评判地说，不指责地要</small></div>
+      <div class="qr-b">
+        <div class="qr-grid">
+          <div><h5>四要素</h5><ol><li>观察：摄像机拍得到的</li><li>感受：纯情绪词</li><li>需要：中性、属于自己</li><li>请求：具体、可执行、可拒绝</li></ol></div>
+          <div><h5>三句救急话术</h5><ul><li>"当我看到……我感到……"</li><li>"因为我需要……"</li><li>"你是否愿意……？"</li></ul></div>
+          <div><h5>开口前四问</h5><ul><li>观察可拍吗</li><li>感受是纯情绪词吗</li><li>需要中性吗</li><li>请求被拒后愿协商吗</li></ul></div>
+        </div>
+        <div class="quote">陷阱提醒：对方情绪激烈时先别表达自己——用 3F 倾听（2.4）接住事实、情绪、意图，再回到四要素。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4.3 间隔重复 ================= -->
+<section class="model" id="m-4-3">
+  <div class="model-head">
+    <div class="model-no" style="background:linear-gradient(135deg,#059669,#34d399)">4.3</div>
+    <div>
+      <h2>间隔重复 <span class="en">Spaced Repetition</span></h2>
+      <div class="oneline">在快要忘记的节点安排复习——本节演示 <b>曲线型图解</b> + 排程模板 + 速查卡。</div>
+    </div>
+  </div>
+
+  <div class="mod">
+    <div class="mod-t"><span class="pill">模块 A</span>📊 核心图解</div>
+    <figure class="fig">
+      <img src="../assets/m4-3-spaced-repetition.svg" alt="间隔重复遗忘曲线图：不复习的衰减线与在临界点多次复习重置的锯齿曲线对比">
+      <figcaption><b>怎么看这张图：</b>① 看灰色虚线——不复习，30 天几乎忘光，这是默认结局；② 看紫色锯齿线——每次复习都落在"临界点"（快要忘记时），曲线重置后<b>一段比一段平缓</b>，忘得越来越慢；③ 看复习间隔——1→3→7→15→30 天逐次拉长：用最少的复习次数，换最长的记忆保留。</figcaption>
+    </figure>
+  </div>
+
+
+  <div class="mod">
+    <div class="mod-t"><span class="pill">模块 D</span>🃏 模板工具卡 · 复习排程表</div>
+    <div class="tbl-wrap"><table class="tpl">
+      <tr><th>知识点</th><th>学习日</th><th>D+1</th><th>D+3</th><th>D+7</th><th>D+15</th><th>D+30</th><th>毕业标准</th></tr>
+      <tr><td class="fill"><span class="hint">等保 2.0 通用要求</span></td><td class="fill"><span class="hint">9/5</span></td><td class="fill">☐</td><td class="fill">☐</td><td class="fill">☐</td><td class="fill">☐</td><td class="fill">☐</td><td class="fill"><span class="hint">默写全对 / 能讲清</span></td></tr>
+      <tr><td class="fill"></td><td class="fill"></td><td class="fill">☐</td><td class="fill">☐</td><td class="fill">☐</td><td class="fill">☐</td><td class="fill">☐</td><td class="fill"></td></tr>
+      <tr><td class="fill"></td><td class="fill"></td><td class="fill">☐</td><td class="fill">☐</td><td class="fill">☐</td><td class="fill">☐</td><td class="fill">☐</td><td class="fill"></td></tr>
+      <tr><td>规则</td><td colspan="6"><span class="hint">每格打 ☑ 前先自测；答得出 → 跳到下一档；答不出 → 本次复习后重置当前档。连续两次 D+30 通过 → 毕业。</span></td></tr>
+    </table></div>
+  </div>
+
+  <div class="mod">
+    <div class="quickref">
+      <div class="qr-h">📌 一页速查卡 · 间隔重复<small>在快要忘记时复习</small></div>
+      <div class="qr-b">
+        <div class="qr-grid">
+          <div><h5>三步</h5><ol><li>学完当天记下日期</li><li>按 1/3/7/15/30 天排程</li><li>复习前先自测再决定</li></ol></div>
+          <div><h5>三句救急话术</h5><ul><li>"这个点我上次是什么时候看的？"</li><li>"先默写，再翻书。"</li><li>"答得出就推迟，答不上立即。"</li></ul></div>
+          <div><h5>排程自检</h5><ul><li>先自测了吗</li><li>用提取还是重读</li><li>间隔在拉长吗</li><li>学完有记日期吗</li><li>毕业标准明确吗</li></ul></div>
+        </div>
+        <div class="quote">陷阱提醒：通读笔记 = 流利度错觉；只有"合上材料提取"才算复习。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 12.1 增强回路与调节回路 ================= -->
+<section class="model" id="m-12-1">
+  <div class="model-head">
+    <div class="model-no" style="background:linear-gradient(135deg,#2563eb,#60a5fa)">12.1</div>
+    <div>
+      <h2>增强回路与调节回路 <span class="en">Reinforcing &amp; Balancing Loops</span></h2>
+      <div class="oneline">一个放大变化，一个拉回目标——本节演示 <b>因果回路型图解</b> + 诊断画布 + 速查卡。</div>
+    </div>
+  </div>
+
+  <div class="mod">
+    <div class="mod-t"><span class="pill">模块 A</span>📊 核心图解</div>
+    <figure class="fig">
+      <img src="../assets/m12-1-loops.svg" alt="增强回路与调节回路对照图：左侧售前素材沉淀的增强回路，右侧水位调节的调节回路">
+      <figcaption><b>怎么看这张图：</b>① 看"环"——回路的核心是箭头首尾相接成闭环，任何一环断掉就不是回路，是一串事件；② 看符号——R 全是 +（同向放大：越…越…），B 有一个 −（修正偏差：越接近目标，动作越轻）；③ 看底部判型口诀——不背定义，问"转一圈之后发生了什么"。</figcaption>
+    </figure>
+  </div>
+
+
+  <div class="mod">
+    <div class="mod-t"><span class="pill">模块 D</span>🃏 模板工具卡 · 回路诊断画布</div>
+    <div class="tbl-wrap"><table class="tpl">
+      <tr><th style="width:150px">诊断步骤</th><th>填写区</th></tr>
+      <tr><td>① 什么在积累？（存量）</td><td class="fill"><span class="hint">客户信任 / 技术债 / 复用率 / 体重……任一时点可测的量</span></td></tr>
+      <tr><td>② 因果链（越…越…）</td><td class="fill"><span class="hint">A→B→C→……→A，每一环自问：有反例吗？</span></td></tr>
+      <tr><td>③ 判型</td><td class="fill"><span class="hint">转一圈放大初始变化 = R；转一圈拉回目标 = B；目标是谁定的？</span></td></tr>
+      <tr><td>④ 滞延</td><td class="fill"><span class="hint">干预到见效大约几周？观察窗设为它的 2-3 倍</span></td></tr>
+      <tr><td>⑤ 干预点</td><td class="fill"><span class="hint">断链 / 改目标 / 另起良性回路——只写一个，先试</span></td></tr>
+    </table></div>
+  </div>
+
+  <div class="mod">
+    <div class="quickref">
+      <div class="qr-h">📌 一页速查卡 · 增强回路与调节回路<small>结构决定行为</small></div>
+      <div class="qr-b">
+        <div class="qr-grid">
+          <div><h5>四步</h5><ol><li>找存量（什么在积累）</li><li>写因果链回起点</li><li>判型：放大 or 拉回</li><li>标滞延，选干预点</li></ol></div>
+          <div><h5>三句救急话术</h5><ul><li>"这件事是越…越…吗？"</li><li>"这条回路在守谁定的目标？"</li><li>"干预多久能见效？"</li></ul></div>
+          <div><h5>诊断自检</h5><ul><li>回路真的闭合吗</li><li>每个箭头经得起反例吗</li><li>滞延标了吗</li><li>当前主导回路是哪条</li><li>画图之后有行动吗</li></ul></div>
+        </div>
+        <div class="quote">陷阱提醒：与 B 回路硬碰硬只会反弹更大——先改它守的目标，再顺势推动。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 易混淆辨析 ================= -->
+<section class="model" id="compare">
+  <div class="model-head">
+    <div class="model-no" style="background:linear-gradient(135deg,#dc2626,#f87171)">E</div>
+    <div>
+      <h2>易混淆辨析 · 登门槛 vs 留面子 <span class="en">模块 E 演示</span></h2>
+      <div class="oneline">全书已识别 12 组高混淆模型对，每组补一张对比表——这里是说服领域最容易混的一对。</div>
+    </div>
+  </div>
+  <div class="mod">
+    <div class="mod-t"><span class="pill">模块 E</span>⚖️ 四行对比表</div>
+    <div class="tbl-wrap"><table class="cmp">
+      <tr><th style="width:120px">维度</th><th>登门槛效应（9.2）</th><th>留面子效应（9.3）</th></tr>
+      <tr><td>一句话区分</td><td colspan="2" class="key">登门槛由小到大（先要小的，再要大的）；留面子由大到小（先要大的，退到真实目标）</td></tr>
+      <tr><td>核心机制</td><td>承诺一致性：小承诺重塑自我形象（"我是认真考虑安全的人"），为保持一致而接受大请求</td><td>互惠让步 + 对比效应：我的退让触发你的让步义务，大请求抬高了小请求的接受度</td></tr>
+      <tr><td>典型时机</td><td>关系建立期、长周期客户经营、习惯养成路径铺设</td><td>报价与谈判、规则协商（亲子屏幕时间）、资源争取</td></tr>
+      <tr><td>翻车点</td><td>两级跨度过大吓退对方；上一步价值未兑现就急着升级</td><td>首请求不真诚（纯套路）被识破；真实目标也超出对方预算带</td></tr>
+    </table></div>
+    <div style="font-size:12.5px;color:var(--muted);margin-top:10px">记忆锚点：<b>登门槛</b> = 一只脚先迈进门（小→大）；<b>留面子</b> = 先伸手要全套，被拒后留面子地退一步（大→小）。</div>
+  </div>
+</section>
+
+</main>
+
+<div class="footer">
+  <b>思维模型百科 · 增强格式演示</b><br>
+  本页 5 个模型为全模块标准形态样例；其余 71 个模型的补充规格见根目录《内容增强方案.md》第四、五节 ｜ 图解素材：assets/ 目录（SVG，可缩放打印）
+</div>
+
+</body>
+</html>

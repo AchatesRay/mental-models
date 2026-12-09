@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 620" font-family="system-ui,'Segoe UI','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="axe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+  <rect width="940" height="620" fill="#ffffff"/>
+  <text x="470" y="38" text-anchor="middle" font-size="19" font-weight="700" fill="#1e293b">教养方式四类型：要求性 × 回应性定位图</text>
+  <line x1="510" y1="575" x2="510" y2="65" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#axe)"/>
+  <line x1="175" y1="320" x2="855" y2="320" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#axe)"/>
+  <text x="510" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">要求性 高</text>
+  <text x="510" y="593" text-anchor="middle" font-size="11.5" fill="#64748b">要求性 低</text>
+  <text x="860" y="312" font-size="13" font-weight="700" fill="#334155">回应性 高</text>
+  <text x="168" y="312" text-anchor="end" font-size="11.5" fill="#64748b">回应性 低</text>
+  <!-- 专制型：高要求 × 低回应（左上） -->
+  <rect x="180" y="85" width="315" height="223" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="200" y="115" font-size="16" font-weight="700" fill="#334155">专制型</text>
+  <text x="200" y="134" font-size="11.5" fill="#64748b">高要求 × 低回应</text>
+  <rect x="196" y="145" width="283" height="48" rx="9" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="206" y="159" font-size="9.5" fill="#94a3b8">家长原话</text>
+  <text x="337.5" y="180" text-anchor="middle" font-size="11.5" fill="#334155">『我说了算』</text>
+  <rect x="196" y="227" width="283" height="56" rx="9" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="208" y="249" font-size="11" fill="#475569">结果：只有服从，没有理解</text>
+  <text x="208" y="267" font-size="11" fill="#64748b">信号：规则靠权力执行</text>
+  <!-- 权威型：高要求 × 高回应（右上，金框高亮） -->
+  <rect x="525" y="85" width="315" height="223" rx="14" fill="#ffedd5" stroke="#f59e0b" stroke-width="3"/>
+  <text x="545" y="115" font-size="16" font-weight="700" fill="#9a3412">权威型</text>
+  <text x="820" y="115" text-anchor="end" font-size="11" font-weight="700" fill="#b45309">★ 最优</text>
+  <text x="545" y="134" font-size="11.5" fill="#9a3412">高要求 × 高回应</text>
+  <rect x="541" y="145" width="283" height="48" rx="9" fill="#ffffff" stroke="#fed7aa"/>
+  <text x="551" y="159" font-size="9.5" fill="#94a3b8">家长原话</text>
+  <text x="682.5" y="180" text-anchor="middle" font-size="11.5" fill="#431407">『规则是保护你的，我陪你一起想办法』</text>
+  <text x="545" y="213" font-size="11" fill="#7c2d12">结果：规则内化，自控与发展最优</text>
+  <rect x="541" y="227" width="283" height="56" rx="9" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="682.5" y="249" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b45309">权威 ≠ 严厉</text>
+  <text x="682.5" y="267" text-anchor="middle" font-size="11" fill="#b45309">权威来自解释的质量</text>
+  <!-- 忽视型：低要求 × 低回应（左下） -->
+  <rect x="180" y="332" width="315" height="223" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="200" y="362" font-size="16" font-weight="700" fill="#334155">忽视型</text>
+  <text x="200" y="381" font-size="11.5" fill="#64748b">低要求 × 低回应</text>
+  <rect x="196" y="392" width="283" height="48" rx="9" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="206" y="406" font-size="9.5" fill="#94a3b8">家长原话</text>
+  <text x="337.5" y="427" text-anchor="middle" font-size="11.5" fill="#334155">『随便你』</text>
+  <rect x="196" y="474" width="283" height="56" rx="9" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="208" y="496" font-size="11" fill="#475569">结果：四型中表现最差</text>
+  <text x="208" y="514" font-size="11" fill="#64748b">信号：人在，心不在</text>
+  <!-- 放任型：低要求 × 高回应（右下） -->
+  <rect x="525" y="332" width="315" height="223" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="545" y="362" font-size="16" font-weight="700" fill="#334155">放任型</text>
+  <text x="545" y="381" font-size="11.5" fill="#64748b">低要求 × 高回应</text>
+  <rect x="541" y="392" width="283" height="48" rx="9" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="551" y="406" font-size="9.5" fill="#94a3b8">家长原话</text>
+  <text x="682.5" y="427" text-anchor="middle" font-size="11.5" fill="#334155">『你开心就好』</text>
+  <rect x="541" y="474" width="283" height="56" rx="9" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="553" y="496" font-size="11" fill="#475569">结果：有温暖，无边界</text>
+  <text x="553" y="514" font-size="11" fill="#64748b">信号：规则随心情浮动</text>
+  <text x="470" y="613" text-anchor="middle" font-size="12.5" fill="#475569">先接住情绪，再执行规则：高要求与高回应缺一不可</text>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 540" font-family="system-ui,'Segoe UI','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="go" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#65a30d"/>
+    </marker>
+  </defs>
+  <rect width="940" height="540" fill="#ffffff"/>
+  <text x="470" y="38" text-anchor="middle" font-size="19" font-weight="700" fill="#1e293b">SPIN 销售法：四类提问的递进漏斗</text>
+
+  <text x="52" y="80" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">客户的态度</text>
+  <line x1="52" y1="92" x2="52" y2="440" stroke="#65a30d" stroke-width="2.5" marker-end="url(#go)"/>
+  <text x="66" y="113" font-size="12" font-weight="700" fill="#64748b">无感</text>
+  <text x="66" y="287" font-size="12" font-weight="700" fill="#64748b">着急</text>
+  <text x="66" y="419" font-size="12" font-weight="700" fill="#64748b">想要</text>
+
+  <polygon points="120,66 580,66 534,152 148,152" fill="#f7fee7" stroke="#d9f99d" stroke-width="1.5"/>
+  <text x="310" y="100" text-anchor="middle" font-size="15" font-weight="700" fill="#3f6212">① S 背景问题</text>
+  <text x="310" y="124" text-anchor="middle" font-size="11" fill="#4d7c0f">少而准地摸清现状</text>
+
+  <polygon points="154,168 526,168 479,254 182,254" fill="#ecfccb" stroke="#d9f99d" stroke-width="1.5"/>
+  <text x="310" y="202" text-anchor="middle" font-size="15" font-weight="700" fill="#3f6212">② P 难点问题</text>
+  <text x="310" y="226" text-anchor="middle" font-size="11" fill="#4d7c0f">让客户说出困难与隐忧</text>
+
+  <polygon points="188,270 471,270 425,356 216,356" fill="#d9f99d" stroke="#bef264" stroke-width="1.5"/>
+  <text x="310" y="304" text-anchor="middle" font-size="15" font-weight="700" fill="#365314">③ I 暗示问题</text>
+  <text x="310" y="328" text-anchor="middle" font-size="11" fill="#4d7c0f">把小麻烦放大成大代价</text>
+
+  <polygon points="221,372 416,372 370,458 250,458" fill="#65a30d" stroke="#4d7c0f" stroke-width="1.5"/>
+  <text x="310" y="406" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">④ N' 需求-效益</text>
+  <text x="310" y="426" text-anchor="middle" font-size="10.5" fill="#f7fee7">让客户自己说价值</text>
+
+  <line x1="560" y1="109" x2="604" y2="109" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="510" y1="211" x2="604" y2="211" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="452" y1="313" x2="604" y2="313" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="398" y1="415" x2="604" y2="415" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+  <rect x="610" y="66" width="310" height="86" rx="10" fill="#ecfccb" stroke="#d9f99d" stroke-width="1.5"/>
+  <text x="626" y="96" font-size="12.5" fill="#3f6212">“您现在安全团队几个人？”</text>
+  <text x="626" y="124" font-size="11" fill="#64748b">了解现状——问题要少而准，五分钟内问完</text>
+
+  <rect x="610" y="168" width="310" height="86" rx="10" fill="#ecfccb" stroke="#d9f99d" stroke-width="1.5"/>
+  <text x="626" y="198" font-size="12.5" fill="#3f6212">“这些告警看不过来，痛点有多大？”</text>
+  <text x="626" y="226" font-size="11" fill="#64748b">让客户亲口说出困难，这是需求的种子</text>
+
+  <rect x="610" y="270" width="310" height="86" rx="10" fill="#fef2f2" stroke="#fecaca" stroke-width="1.8"/>
+  <text x="626" y="294" font-size="13" font-weight="700" fill="#dc2626">灵魂一问（成败手）</text>
+  <text x="626" y="314" font-size="12" fill="#7f1d1d">“这些告警没人看，万一真有攻击</text>
+  <text x="626" y="330" font-size="12" fill="#7f1d1d">混在里面，后果是什么？”</text>
+  <text x="626" y="346" font-size="10.5" fill="#991b1b">开发痛感：从业务、合规、人三个角度问代价</text>
+
+  <rect x="610" y="372" width="310" height="86" rx="10" fill="#ecfccb" stroke="#d9f99d" stroke-width="1.5"/>
+  <text x="626" y="402" font-size="12" fill="#3f6212">“如果有套系统，只把必须您看的</text>
+  <text x="626" y="419" font-size="12" fill="#3f6212">20 条挑出来，对您意味着什么？”</text>
+  <text x="626" y="440" font-size="11" fill="#64748b">让客户自己说出方案的价值</text>
+
+  <text x="470" y="508" text-anchor="middle" font-size="12" fill="#475569">四类问题越问越深，需求在提问中成熟——等客户主动问“你们怎么解决”，再呈现方案</text>
+</svg>

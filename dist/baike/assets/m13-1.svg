@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 620" font-family="system-ui,'Segoe UI','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="axe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+  <rect width="940" height="620" fill="#ffffff"/>
+  <text x="470" y="38" text-anchor="middle" font-size="19" font-weight="700" fill="#1e293b">依恋理论：两问定位四种依恋</text>
+  <line x1="510" y1="575" x2="510" y2="65" stroke="#cbd5e1" stroke-width="1.6" marker-end="url(#axe)"/>
+  <line x1="175" y1="320" x2="855" y2="320" stroke="#cbd5e1" stroke-width="1.6" marker-end="url(#axe)"/>
+  <text x="510" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">↑ 自我价值感：我值得被爱吗</text>
+  <text x="864" y="325" font-size="13" font-weight="700" fill="#334155">他人可靠 →</text>
+  <text x="168" y="325" text-anchor="end" font-size="11.5" fill="#64748b">← 他人靠不住</text>
+  <text x="470" y="594" text-anchor="middle" font-size="11.5" fill="#64748b">横轴：他人可靠性（左：靠不住 → 右：靠得住）</text>
+
+  <rect x="180" y="85" width="315" height="223" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="200" y="113" font-size="11" fill="#64748b">他人靠不住 × 我有价值</text>
+  <text x="200" y="142" font-size="18" font-weight="700" fill="#334155">回避型（疏离）</text>
+  <text x="200" y="163" font-size="11" fill="#475569">不指望别人，自己扛</text>
+  <rect x="200" y="177" width="275" height="26" rx="13" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="212" y="194" font-size="11.5" fill="#334155">内化：我不需要、他人靠不住</text>
+  <rect x="200" y="209" width="275" height="26" rx="13" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="212" y="226" font-size="11.5" fill="#334155">应对：情绪收起来，只靠自己</text>
+  <text x="200" y="255" font-size="10" fill="#94a3b8">孩子长大后说出口的话</text>
+  <rect x="200" y="263" width="275" height="32" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="212" y="283" font-size="11.5" fill="#475569">『我自己就行，不用麻烦别人。』</text>
+
+  <rect x="525" y="85" width="315" height="223" rx="14" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+  <text x="545" y="113" font-size="11" fill="#9a3412">他人可靠 × 我有价值</text>
+  <text x="545" y="142" font-size="18" font-weight="700" fill="#9a3412">安全型（安全基地）</text>
+  <text x="545" y="163" font-size="11" fill="#475569">安心探索，摔了有人接</text>
+  <rect x="545" y="177" width="275" height="26" rx="13" fill="#ffffff" stroke="#fed7aa"/>
+  <text x="557" y="194" font-size="11.5" fill="#334155">内化：我值得爱、他人可靠</text>
+  <rect x="545" y="209" width="275" height="26" rx="13" fill="#ffffff" stroke="#fed7aa"/>
+  <text x="557" y="226" font-size="11.5" fill="#334155">应对：需求敢说，求助自然</text>
+  <text x="545" y="255" font-size="10" fill="#94a3b8">孩子长大后说出口的话</text>
+  <rect x="545" y="263" width="275" height="32" rx="10" fill="#ffffff" stroke="#fed7aa"/>
+  <text x="557" y="283" font-size="11.5" fill="#ea580c">『我难过可以说出来，你会听。』</text>
+
+  <rect x="180" y="332" width="315" height="223" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="200" y="360" font-size="11" fill="#64748b">他人可怕 × 我不好</text>
+  <text x="200" y="389" font-size="18" font-weight="700" fill="#334155">混乱型（冻结）</text>
+  <text x="200" y="410" font-size="11" fill="#475569">想靠近又想逃，进退失据</text>
+  <rect x="200" y="424" width="275" height="26" rx="13" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="212" y="441" font-size="11.5" fill="#334155">内化：我不好、他人可怕</text>
+  <rect x="200" y="456" width="275" height="26" rx="13" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="212" y="473" font-size="11.5" fill="#334155">应对：既黏又推，靠近又攻击</text>
+  <text x="200" y="502" font-size="10" fill="#94a3b8">孩子长大后说出口的话</text>
+  <rect x="200" y="510" width="275" height="32" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="212" y="530" font-size="11.5" fill="#475569">『别丢下我……你别过来！』</text>
+
+  <rect x="525" y="332" width="315" height="223" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="545" y="360" font-size="11" fill="#64748b">他人时好时坏 × 我不可爱</text>
+  <text x="545" y="389" font-size="18" font-weight="700" fill="#334155">矛盾型（焦虑）</text>
+  <text x="545" y="410" font-size="11" fill="#475569">盯紧大人，怕一松手就没</text>
+  <rect x="545" y="424" width="275" height="26" rx="13" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="557" y="441" font-size="11.5" fill="#334155">内化：我不可爱、他人难测</text>
+  <rect x="545" y="456" width="275" height="26" rx="13" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="557" y="473" font-size="11.5" fill="#334155">应对：放大信号，过度黏人</text>
+  <text x="545" y="502" font-size="10" fill="#94a3b8">孩子长大后说出口的话</text>
+  <rect x="545" y="510" width="275" height="32" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="557" y="530" font-size="11.5" fill="#475569">『你到底爱不爱我？多看看我。』</text>
+
+  <text x="470" y="616" text-anchor="middle" font-size="12.5" fill="#475569">心法：别拿象限给孩子贴标签——你今天的千百次响应，正在替孩子写下这两问的答案</text>
+</svg>

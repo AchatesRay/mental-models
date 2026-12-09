@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>沟通表达 · 思维模型百科</title>
+<style>
+
+:root{--accent:#6366f1;--bg:#f5f6fa;--card:#fff;--text:#1e293b;--muted:#64748b;--border:#e2e8f0;
+--radius:16px;--shadow:0 1px 2px rgba(15,23,42,.05),0 10px 30px rgba(15,23,42,.07)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+background:var(--bg);color:var(--text);line-height:1.75;font-size:15.5px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.topbar{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);
+border-bottom:1px solid var(--border)}
+.topbar-in{max-width:1180px;margin:0 auto;padding:8px 22px;min-height:60px;display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:17px;color:var(--text);white-space:nowrap}
+.brand .b-ic{margin-right:8px}
+.topnav{display:flex;gap:3px;flex-wrap:wrap;flex:1;justify-content:flex-end}
+.topnav a{padding:4px 10px;border-radius:99px;font-size:12.5px;color:var(--muted);white-space:nowrap;transition:.18s;background:#f1f3f9}
+.topnav a:hover{background:color-mix(in srgb,var(--accent) 14%,#fff);color:var(--accent);text-decoration:none}
+.topnav a.active{background:var(--accent);color:#fff;font-weight:600}
+main{max-width:1180px;margin:0 auto;padding:34px 22px 70px}
+.footer{border-top:1px solid var(--border);padding:26px 22px;text-align:center;color:var(--muted);font-size:13px;background:#fff}
+/* ---------- hero ---------- */
+.hero{background:linear-gradient(135deg,#fff,#fbfbff);border:1px solid var(--border);border-radius:18px;
+padding:20px 26px 18px;margin-bottom:20px;position:relative;overflow:hidden;box-shadow:var(--shadow);
+display:grid;grid-template-columns:auto 1fr;column-gap:16px;row-gap:4px;align-items:center}
+.hero::before{content:"";position:absolute;right:-70px;top:-70px;width:260px;height:260px;border-radius:50%;
+background:radial-gradient(circle,color-mix(in srgb,var(--accent) 18%,transparent),transparent 70%)}
+.hero-badge{grid-row:span 2;width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+font-size:26px;background:color-mix(in srgb,var(--accent) 12%,#fff);border:1px solid color-mix(in srgb,var(--accent) 25%,#fff)}
+.hero h1{font-size:24px;letter-spacing:.5px}
+.hero-en{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0}
+.hero-intro{grid-column:1/-1;max-width:900px;color:var(--muted);font-size:14px}
+.hero-meta{grid-column:1/-1;margin-top:6px;display:flex;gap:10px;flex-wrap:wrap}
+.pill{background:color-mix(in srgb,var(--accent) 10%,#fff);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 30%,#fff);
+padding:4px 14px;border-radius:99px;font-size:13px;font-weight:600}
+/* ---------- 首页 ---------- */
+.idx-hero{text-align:center;padding:32px 20px 26px}
+.idx-hero h1{font-size:34px;font-weight:900;letter-spacing:1px;background:linear-gradient(120deg,#4f46e5,#0ea5e9 45%,#10b981);
+-webkit-background-clip:text;background-clip:text;color:transparent}
+.idx-hero .sub{color:var(--muted);font-size:15px;margin:10px 0 18px}
+.idx-hero .sub span{display:block}
+.stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.stat{background:#fff;border:1px solid var(--border);border-radius:14px;padding:8px 20px;box-shadow:var(--shadow);min-width:132px;text-align:center}
+.stat b{display:block;font-size:20px;color:var(--text)}
+.stat span{font-size:12.5px;color:var(--muted)}
+.sec-title{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;margin:32px 0 16px}
+.sec-title .dot{width:10px;height:10px;border-radius:3px;background:linear-gradient(135deg,#6366f1,#0ea5e9)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.d-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;
+box-shadow:var(--shadow);transition:.22s;position:relative;overflow:hidden}
+.d-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--accent) 45%,var(--border))}
+.d-card .dc-top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.d-card .dc-ic{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:23px;
+background:color-mix(in srgb,var(--accent) 12%,#fff);border:1px solid color-mix(in srgb,var(--accent) 24%,#fff)}
+.d-card h3{font-size:18px}
+.d-card h3 a{color:var(--text)}
+.d-card .dc-en{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-weight:700}
+.d-card .dc-intro{font-size:13.5px;color:var(--muted);margin-bottom:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.dc-chips{display:flex;flex-wrap:wrap;gap:6px}
+.dc-chips a{font-size:12px;color:var(--muted);background:#f1f3f9;border:1px solid var(--border);
+padding:3px 10px;border-radius:99px;transition:.15s}
+.dc-chips a:hover{background:color-mix(in srgb,var(--accent) 12%,#fff);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 35%,var(--border));text-decoration:none}
+/* ---------- 速查总表 ---------- */
+.tbl-wrap{overflow-x:auto}
+.qi-table{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--radius);overflow:hidden;
+box-shadow:var(--shadow);font-size:14px}
+.qi-table th{background:#f1f3f9;text-align:left;padding:12px 14px;font-size:13px;color:var(--muted);border-bottom:2px solid var(--border)}
+.qi-table td{padding:11px 14px;border-bottom:1px solid #eef1f6;vertical-align:top}
+.qi-table tr:last-child td{border-bottom:none}
+.qi-table tr:hover td{background:#f8f9fd}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;
+background:color-mix(in srgb,var(--accent) 11%,#fff);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 28%,#fff)}
+/* ---------- 领域页：页签 ---------- */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 10px;margin-bottom:22px;scrollbar-width:thin}
+.tab-btn{border:1px solid var(--border);background:#fff;border-radius:12px;padding:9px 18px;font-size:14px;
+cursor:pointer;white-space:nowrap;color:var(--muted);font-family:inherit;transition:.18s;box-shadow:var(--shadow)}
+.tab-btn b{color:var(--accent);margin-right:7px;font-size:12.5px}
+.tab-btn:hover{border-color:color-mix(in srgb,var(--accent) 40%,var(--border));color:var(--text)}
+.tab-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tab-btn.active b{color:#fff}
+.tab-panel{display:none}
+.tab-panel.active{display:block;animation:fadein .28s}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* ---------- 模型卡 ---------- */
+.m-card{background:var(--card);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);
+margin-bottom:28px;overflow:hidden;scroll-margin-top:96px}
+.m-head{padding:26px 30px 20px;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 6%,#fff),#fff);
+border-bottom:1px solid var(--border)}
+.m-title-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.m-num{display:inline-block;background:var(--accent);color:#fff;font-weight:800;font-size:13px;
+padding:3px 11px;border-radius:9px;letter-spacing:.5px}
+.m-head h2{font-size:25px;display:inline}
+.m-en{color:var(--muted);font-size:13.5px;font-weight:600}
+.m-oneline{margin-top:12px;font-size:15.5px;padding:12px 16px;border-left:4px solid var(--accent);
+background:color-mix(in srgb,var(--accent) 6%,#fff);border-radius:0 12px 12px 0;color:var(--text)}
+.m-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:14px}
+.fact{background:#f8f9fd;border:1px solid var(--border);border-radius:12px;padding:10px 14px}
+.fact .fk{display:block;font-size:11.5px;color:var(--muted);margin-bottom:2px;letter-spacing:.5px}
+.fact .fv{font-size:13.5px;font-weight:600}
+.fact .fv.gold{color:#d97706}
+.m-body{padding:8px 30px 28px}
+.sec{margin-top:22px}
+.sec h3{font-size:17.5px;font-weight:800;display:flex;align-items:center;gap:9px;margin-bottom:12px;
+padding-bottom:8px;border-bottom:2px solid color-mix(in srgb,var(--accent) 22%,transparent)}
+.sec-ic{width:30px;height:30px;border-radius:9px;background:color-mix(in srgb,var(--accent) 12%,#fff);
+display:inline-flex;align-items:center;justify-content:center;font-size:15px;border:1px solid color-mix(in srgb,var(--accent) 22%,#fff)}
+.sec p{margin:10px 0;color:#334155}
+.sec ul,.sec ol{margin:10px 0 10px 4px;list-style:none}
+.sec ul>li{position:relative;padding-left:22px;margin:7px 0}
+.sec ul>li::before{content:"";position:absolute;left:4px;top:11px;width:7px;height:7px;border-radius:50%;
+background:color-mix(in srgb,var(--accent) 60%,#fff)}
+.sec ol{counter-reset:oli}
+.sec ol>li{position:relative;padding-left:34px;margin:9px 0;counter-increment:oli}
+.sec ol>li::before{content:counter(oli);position:absolute;left:0;top:3px;width:22px;height:22px;border-radius:7px;
+background:color-mix(in srgb,var(--accent) 13%,#fff);color:var(--accent);font-weight:800;font-size:12.5px;
+display:flex;align-items:center;justify-content:center;border:1px solid color-mix(in srgb,var(--accent) 25%,#fff)}
+.sec ul ul,.sec ol ul{margin:6px 0 2px}
+.sec ul ul>li::before{background:color-mix(in srgb,var(--accent) 30%,#fff)}
+.sec table{border-collapse:collapse;width:100%;margin:12px 0;background:#fff;font-size:14px;border-radius:12px;overflow:hidden}
+.sec th{background:color-mix(in srgb,var(--accent) 9%,#fff);text-align:left;padding:9px 13px;font-size:13px;
+border-bottom:2px solid color-mix(in srgb,var(--accent) 25%,var(--border))}
+.sec td{padding:9px 13px;border-bottom:1px solid #eef1f6}
+.sec tr:last-child td{border-bottom:none}
+.sec code{background:#eef1f8;border:1px solid var(--border);border-radius:6px;padding:1px 7px;font-size:13px;
+font-family:Consolas,"Microsoft YaHei",monospace;color:#c2410c}
+.sec strong{color:var(--text)}
+/* ---------- pager ---------- */
+.pager{display:flex;gap:12px;margin-top:38px}
+.pager a{display:block;flex:1;background:#fff;border:1px solid var(--border);border-radius:14px;padding:12px 18px;font-size:14px;
+color:var(--text);box-shadow:var(--shadow);transition:.18s;text-align:center}
+.pager a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none;transform:translateY(-2px)}
+.pager small{display:block;color:var(--muted);font-size:11.5px;margin-bottom:2px}
+.pager b{font-size:14.5px}
+@media (max-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:620px){.grid{grid-template-columns:1fr}}
+@media (max-width:900px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  main{padding:22px 14px 50px}
+  .hero{padding:30px 22px}
+  .idx-hero h1{font-size:32px}
+  .m-head,.m-body{padding-left:18px;padding-right:18px}
+  .topbar-in{padding:8px 14px}
+  .topnav{justify-content:flex-start;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
+  .pager{flex-direction:column}
+}
+/* ---------- 增强模块 ---------- */
+.sec figure.fig{margin:14px 0}
+.sec figure.fig img{width:100%;height:auto;border:1px solid var(--border);border-radius:12px;display:block}
+.sec figure.fig figcaption{margin-top:10px;font-size:13px;color:#475569;background:#f8fafc;
+border:1px dashed #cbd5e1;border-radius:10px;padding:11px 15px;line-height:1.7}
+.sec-qr{border:2px solid color-mix(in srgb,var(--accent) 40%,transparent);border-radius:16px;
+padding:6px 20px 12px;background:color-mix(in srgb,var(--accent) 3%,#fff)}
+.sec-dlg .sec-body p:first-of-type{background:#fef2f2;border-radius:10px;padding:10px 14px}
+.scene-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:8px}
+@media (max-width:760px){.scene-grid{grid-template-columns:1fr}}
+.scene{background:#fff;border:1px solid var(--border);border-radius:14px;padding:14px 18px;box-shadow:var(--shadow)}
+.scene b{display:block;margin-bottom:8px;font-size:14.5px}
+.scene .sc-chips{display:flex;flex-wrap:wrap;gap:6px}
+.scene .sc-chips a{font-size:12px;color:var(--muted);background:#f1f3f9;border:1px solid var(--border);
+padding:3px 10px;border-radius:99px;transition:.15s}
+.scene .sc-chips a:hover{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 35%,var(--border));text-decoration:none}
+.map-wrap{background:#fff;border:1px solid var(--border);border-radius:14px;padding:10px;box-shadow:var(--shadow)}
+.map-wrap img{width:100%;height:auto;border-radius:8px;display:block}
+/* ---------- 领域页：使用场景页签 ---------- */
+.dsc-intro{margin:2px 0 18px;color:var(--muted);font-size:14px;line-height:1.75;
+background:color-mix(in srgb,var(--accent) 5%,#fff);border:1px dashed color-mix(in srgb,var(--accent) 30%,var(--border));
+border-radius:12px;padding:12px 18px}
+.dsc-card{background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);
+padding:20px 26px;margin-bottom:16px}
+.dsc-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.dsc-no{flex:none;width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+font-weight:700;font-size:14.5px;color:var(--accent);
+background:color-mix(in srgb,var(--accent) 12%,#fff);border:1px solid color-mix(in srgb,var(--accent) 30%,#fff)}
+.dsc-card h4{margin:0;font-size:17px;color:var(--text)}
+.dsc-card .sec-body ul{list-style:none;margin:4px 0 0;padding:0}
+.dsc-card .sec-body li{position:relative;padding:8px 0 8px 20px;line-height:1.9;color:var(--text);
+border-bottom:1px dashed #eef1f6}
+.dsc-card .sec-body li:last-child{border-bottom:none}
+.dsc-card .sec-body li::before{content:"";position:absolute;left:3px;top:17px;width:7px;height:7px;border-radius:50%;
+background:color-mix(in srgb,var(--accent) 45%,#fff)}
+.dsc-card .sec-body li strong{color:var(--accent);margin-right:5px}
+a.dsc-chip{display:inline-block;padding:1px 9px;margin:0 1px;border-radius:99px;font-size:12.5px;font-weight:600;
+background:color-mix(in srgb,var(--accent) 10%,#fff);color:var(--accent);
+border:1px solid color-mix(in srgb,var(--accent) 30%,#fff);text-decoration:none;white-space:nowrap;cursor:pointer}
+a.dsc-chip:hover{background:color-mix(in srgb,var(--accent) 20%,#fff)}
+.dsc-tag{flex:none;padding:1px 10px;border-radius:99px;font-size:12px;font-weight:600;
+background:color-mix(in srgb,var(--accent) 10%,#fff);color:var(--accent);
+border:1px solid color-mix(in srgb,var(--accent) 30%,#fff)}
+.dsc-filter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.dsc-filter button{border:1px solid var(--border);background:#fff;border-radius:999px;
+padding:4px 14px;font-size:13px;color:var(--muted);cursor:pointer;font-family:inherit;line-height:1.5}
+.dsc-filter button:hover{border-color:color-mix(in srgb,var(--accent) 40%,var(--border));color:var(--accent)}
+.dsc-filter button.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+
+</style>
+</head>
+<body style="--accent:#0284c7">
+<header class="topbar"><div class="topbar-in">
+<a class="brand" href="index.html"><span class="b-ic">🧭</span>思维模型百科</a>
+<nav class="topnav">
+<a href="index.html" class="">🏠 总览</a>
+<a href="01-thinking.html">🧠 思考与思维</a>
+<a href="02-communication.html" class="active">💬 沟通表达</a>
+<a href="03-decision.html">⚖️ 决策判断</a>
+<a href="04-learning.html">📚 学习成长</a>
+<a href="05-efficiency.html">⏱️ 时间与效率</a>
+<a href="06-management.html">🎯 目标与管理</a>
+<a href="07-innovation.html">💡 创新方法</a>
+<a href="08-psychology.html">🌱 心理认知</a>
+<a href="09-persuasion.html">🎭 影响力与说服</a>
+<a href="10-critical.html">🔍 信息甄别与批判性思维</a>
+<a href="11-emotion.html">🧘 情绪与压力管理</a>
+<a href="12-systems.html">🔄 系统思考</a>
+<a href="13-parenting.html">👨‍👩‍👧 育儿理念</a>
+<a href="14-questioning.html">❓ 学会提问</a>
+<a href="15-sales.html">🤝 销售沟通</a>
+</nav>
+</div></header>
+<main>
+<div class="hero" style="--accent:#0284c7">
+<div class="hero-badge">💬</div>
+<h1>沟通表达</h1>
+<div class="hero-en">COMMUNICATION</div>
+<p class="hero-intro">沟通模型解决「信息如何无损传递」的问题：怎么说对方才听得进，怎么听才听得到真话。本领域聚焦单次交互的信息质量，与「影响力与说服」（改变态度）和「销售沟通」（成交流程）相区分，覆盖说、听、问三个环节。</p>
+<div class="hero-meta"><span class="pill">5 个模型</span><span class="pill">图解 · 模板 · 速查卡</span><span class="pill">页签切换</span></div>
+</div>
+<nav class="tabs"><button class="tab-btn active" data-tab="m-2-1"><b>2.1</b>SCQA 叙事框架</button><button class="tab-btn" data-tab="m-2-2"><b>2.2</b>乔哈里视窗</button><button class="tab-btn" data-tab="m-2-3"><b>2.3</b>非暴力沟通</button><button class="tab-btn" data-tab="m-2-4"><b>2.4</b>3F 倾听法</button><button class="tab-btn" data-tab="m-2-5"><b>2.5</b>PREP 结构化表达</button><button class="tab-btn" data-tab="sc-02"><b>🗺</b>使用场景</button></nav>
+<section class="m-card tab-panel active" id="m-2-1"><div class="m-head">
+  <div class="m-title-row"><span class="m-num">2.1</span><h2>SCQA 叙事框架</h2><span class="m-en">SCQA Framework</span></div>
+  <div class="m-oneline">“用"情境—冲突—疑问—答案"四步开场，先让听众自己走到问题面前，再听你的答案。”</div>
+  <div class="m-facts"><div class="fact"><span class="fk">提出者</span><span class="fv">芭芭拉·明托（Barbara Minto），《金字塔原理》序言写法，1987 年成书</span></div><div class="fact"><span class="fk">上手难度</span><span class="fv gold">★★☆☆☆</span></div><div class="fact"><span class="fk">最佳用途</span><span class="fv">汇报开场、标书与安全方案引言、售前交流、重要邮件</span></div></div>
+</div>
+<div class="m-body">
+<div class="sec sec-fig"><h3><span class="sec-ic">📊</span>核心图解</h3><div class="sec-body"><figure class="fig"><img src="../assets/m2-1.svg" alt="SCQA 叙事框架：S 铺地面 → C 撕裂口 → Q 浮问题 → A 合拢口"><figcaption>SCQA 叙事框架：S 铺地面 → C 撕裂口 → Q 浮问题 → A 合拢口</figcaption></figure>
+<p><strong>怎么看</strong>：① 看四张卡的接力方向——S 铺平地面让对方先点头，C 撕开裂口制造张力，Q 让问题自己浮现，A 合拢给核心建议，听众是一步步自己走到答案面前的，不是被硬拽过去的；② 看每张卡内的投标示意句——四句拆自同一段医院防勒索投标引言，句句落在对方的处境上，没有一句在自我介绍；③ 看红色 ✗ 行与底部提示——四个环节各有典型塌法，总闸门只有一条：倒着写，先定 A 再倒推。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔬</span>核心原理</h3><div class="sec-body"><p>SCQA 出自管理咨询行业。芭芭拉·明托 1963 年加入麦肯锡，是公司最早的女性专业顾问之一，负责审阅各项目组的咨询报告，发现高质量报告的共性不在文笔而在结构，遂于 20 世纪 70 年代将其提炼为"金字塔原理"（The Pyramid Principle），1987 年成书。SCQA（Situation 情境、Complication 冲突、Question 疑问、Answer 答案）即其中"序言怎么写"的部分：报告在亮出结论前，需要一段让读者愿意往下读的开场。</p>
+<p>机制上四个环节各司其职：</p>
+<ul><li><span><strong>S 建立共识</strong>：陈述一段听众无法反驳的稳定背景，激活既有认知，完成"对频"——确认双方谈的是同一件事。</span></li><li><span><strong>C 打破平衡</strong>：引入变化、差距或风险制造张力。C 是框架的灵魂，冲突来自四个方面：外部变化（新法规、新威胁）、目标与现状的差距、不作为的代价、资源约束。</span></li><li><span><strong>Q 打开缺口</strong>：冲突自然引出听众心里的问题。Q 的最佳状态，是说出对方本来就要问的那句话。</span></li><li><span><strong>A 收口给塔尖</strong>：给出核心主张，同时是全文金字塔的塔尖；缺口填上的瞬间，注意力转化为认同。</span></li></ul>
+<p>认知科学为这套机制提供了旁证。行为经济学家乔治·洛温斯坦（George Loewenstein）1994 年提出信息缺口理论（information gap theory）：好奇心源于"已知"与"想知道"的落差，缺口一旦打开，人会主动找材料填补——C 与 Q 开缺口，A 负责填。心理学家格林与布洛克 2000 年提出"叙事传输"（narrative transportation），研究趋势表明：被故事带入的受众更少启动反驳、更易接受故事指向的结论。S 与 C 构成一段微型故事，正是利用这种低防御的接收状态。这正是先讲故事的优势：听众质疑的不再是"你的结论"，而是"我们共同面对的问题"。</p>
+<p>边界上有三点要分清。其一，SCQA 不是金字塔原理本身，它只是序言模块：钩住注意力靠 SCQA，论证说服靠金字塔正文。其二，它不是完整的故事模型——英雄之旅一类叙事框架用于展开情节，SCQA 只是四句话的钩子。其三，它与 STAR 法则形似神异：STAR 复述已发生的经历（面试答题），SCQA 面向未来的说服与决策；与 5W2H 的分工则是，5W2H 保证信息完备（对内自查），SCQA 保证信息被接住（对外钩人）。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🛠️</span>使用方法</h3><div class="sec-body"><p>推荐"倒着写"——先定答案，再倒推问题：</p>
+<ol><li><span><strong>先写 A</strong>：一句话写出核心主张，主语是"我们建议"。自查它是否回应一个具体决策——"AI 很重要"不是 A，"建议采购 X 平台替代人工研判"才是。</span></li><li><span><strong>倒推 Q</strong>：问自己"什么问题的第一答案是这个 A"，并用听众的口吻写出："人力不加，每天 200 万条日志怎么看过来？"</span></li><li><span><strong>倒推 C</strong>：从四个来源里挑最能引出该 Q 的——新法规出台（变化）、要求全覆盖而实际覆盖 5%（差距）、监管检查窗口临近（风险）、安全团队仅 3 人（约束）。</span></li><li><span><strong>补 S</strong>：只放对方会点头的内容，如"贵司核心业务系统已全面上云三年"。</span></li><li><span><strong>按场景调序</strong>：标准式 S-C-Q-A 最稳；高管短汇报用开门见山式 A-S-C-A；风险预警用忧虑突出式 C-S-A。</span></li><li><span><strong>过检查清单</strong>：S 有没有人会皱眉？C 是对方的痛还是我的痛？Q 与 A 是否咬合？全段是否不超过四句话？A 之后正文是否已按金字塔排好？</span></li><li><span><strong>说给同事听</strong>：30 秒讲完，对方第一反应若是"那怎么办"，说明 Q 成立；若开始挑数据毛病，说明 S 或 C 有争议。</span></li></ol>
+<p>工具建议：用四格卡片（S/C/Q/A 各占一格）先填空再成文；投标团队可将其固化为标书引言模板，每轮评审先过这四句，不过关不动笔写正文。</p></div></div>
+<div class="sec sec-dlg"><h3><span class="sec-ic">🗣️</span>对话实录</h3><div class="sec-body"><p><strong>场景</strong>：向领导汇报项目延期：无结构版 vs SCQA 版对照。安全运营平台二阶段联调，客户中途加需求，月底上线面临两难。</p>
+<p><strong>❌ 直觉版</strong>（先抛结论再找外因，领导的火反而被点着）：</p>
+<ol><li><span>"王总，二阶段可能要延两周，主要是客户上周临时把三代系统的日志也加进来了。"（甩锅外因）</span></li><li><span>"其实原计划本来就紧，兄弟们一直在加班。"（诉苦换谅解）</span></li><li><span>"我们尽量月底搞定，实在不行……您看能不能再宽限几天？"（把难题丢回给领导）</span></li></ol>
+<p><strong>✅ 模型版</strong>（四要素，接住翻旧账）：</p>
+<ol><li><span>"王总，平台一期上线四个月，日均研判告警 200 万条、自动化率 58%——这是您三月定下的目标，兑现了。"【S：摆双方认可的战果，先立共识】</span></li><li><span>"但上周客户要求把三代系统日志全部接入，联调量翻了一倍；若仍按月底上线，一半接口将带病投产。"【C：目标没变，资源被抽走】</span></li><li><span>王总沉下脸："上次你们也说两周，最后拖了一个多月，这次哪天能上？"（对方不配合：翻旧账，把话堵死）</span></li><li><span>"您问到根上了——真正要回答的不是能不能晚两周，而是月底上线的东西该包含什么。"【Q：接住逼问，把工期问题重定义为范围问题】</span></li><li><span>"我的建议：月底照常上线，首期只接 6 类核心日志，其余两周内分两批补齐——这个顺序客户上午已书面确认，下午把清单发您备案。"【A：直接回应"哪天能上"，具体且可验证】</span></li></ol>
+<p><strong>要点</strong>：领导翻旧账的逼问"哪天能上"恰好替你问出了 Q——模型版的动作不是辩解工期，而是接住这句话，把冲突从"你不守时"挪到"上线范围"上，A 一出口，对话回到解决态。</p></div></div>
+<div class="sec sec-tpl"><h3><span class="sec-ic">🃏</span>模板工具卡</h3><div class="sec-body"><p>SCQA 倒写四格卡（投标引言、汇报开场、售前交流前五分钟，动笔前填）：</p>
+<div class="tbl-wrap"><table><thead><tr><th>环节</th><th>这次怎么填（倒着写）</th><th>自检</th></tr></thead><tbody><tr><td>④ A 答案（先写）</td><td>（一句话主张：建议＋动作＋可衡量结果，主语是"我们建议"）</td><td>它回应的是一个具体决策吗？</td></tr><tr><td>③ Q 疑问（倒推）</td><td>（什么问题的第一答案是它？用听众的原话或沉默的自问）</td><td>A 是 Q 的第一句直接回应吗？</td></tr><tr><td>② C 冲突（倒推）</td><td>（四选一：外部变化 / 目标与现状差距 / 不作为的代价 / 资源约束）</td><td>这份痛落在对方身上吗？</td></tr><tr><td>① S 情境（最后补）</td><td>（对方无法反驳的共同事实，一句话，不放公司介绍）</td><td>有任何人会皱眉吗？有则删</td></tr></tbody></table></div>
+<p><strong>使用规则</strong>：倒着填完再顺着读一遍，全段四句封顶；A 之后立即按金字塔原理展开正文，序言里只开缺口、不做论证。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🎯</span>适用与不适用</h3><div class="sec-body"><ul><li><span>✅ 适合：向决策者汇报与申请资源、投标方案与安全方案的技术引言、售前交流前五分钟定调、说服型文章与重要邮件的开头、给客户做威胁态势分享的宣讲开场、内训课件的导入页。</span></li><li><span>❌ 不适合：情感支持与日常闲聊——对方要共情不要论证，改用非暴力沟通；对方已掌握全部背景、只等结论的场合——直接给 A，别再铺垫；纯事务性通知——用 5W2H 直说人时地事更高效。</span></li></ul></div></div>
+<div class="sec "><h3><span class="sec-ic">📖</span>实例</h3><div class="sec-body"><p><strong>实例一：政务云安全投标（工作）</strong>。某安全厂商参与政务云安全运营项目投标，技术标中"需求理解与针对性"权重最高。复盘上轮失标发现：评委在每份方案上停留不足 10 分钟，而自家开篇用三页介绍公司资质。本轮用 SCQA 重写引言：S——"贵市 80% 核心政务系统已迁移上云，等保三级测评全部通过。"C——"《数据安全法》实施后监管检查与处罚力度显著上升，而云上暴露面与边界防护体系错位：东西向流量不可见，3 个委办局自建系统处于监测盲区。"Q——"如何在不推翻现有体系的前提下，让防护能力对齐云环境？"A——"本方案以'零信任为纲、态势感知为目'，构建边界、主机、应用、数据四层纵深防御，可复用现有 60% 的安全设备投资。"四句话约 130 字，正文按 A 的四层展开。结果：项目中标，评审意见特别提到"开篇直击痛点"——同一套技术架构，换个开场，两轮两种命运。</p>
+<p><strong>实例二：说服父母更换超龄热水器（生活）</strong>。父母家的燃气热水器已用满 10 年（设计寿命 8 年），几次提议更换都被"还能用，别浪费钱"顶回。硬讲"一氧化碳危险"无效，改用 SCQA 组织谈话。S（先认同，无争议）："爸，这热水器用十年了，一直挺好，你保养得不错。"C（外部事件＋不作为的代价）："小区群里在说，上月隔壁楼有户人家热水器一氧化碳泄漏，全家送医，燃气公司查下来是超龄阀门老化。"Q（父母心里的问题）：母亲自己接话："那我们这台怎么办？"A（具体、可执行、代价透明）："我查好了，安全机型 2000 元出头，再配两个一氧化碳报警器 200 元，这周末我找师傅来装，一天搞定。"结果：当场同意，周末完成更换。前几轮争论焦点是"要不要花这个钱"，这次因为父母自己问出了"怎么办"，钱不再是问题。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔗</span>延伸与组合</h3><div class="sec-body"><p><strong>变体与演进</strong>。明托本人允许调序与省略：Q 常可隐而不发，留给听众自己冒出来。常用变体：标准式（S-C-Q-A）、开门见山式（A-S-C-A，先结论后背景）、忧虑突出式（C-S-A，冲突先行）。文案领域的 PAS 公式、AIDA 模型与 SCQA 同源，都在"先造缺口、再填缺口"；麦肯锡的"电梯测验"要求 30 秒讲清建议，SCQA 正是其骨架。</p>
+<p><strong>组合用法</strong>。与「01 思考与思维」的金字塔原理是天生一对：SCQA 是序言、A 是塔尖，正文按金字塔展开——一个管钩人，一个管论证。与本领域的 3F 倾听法配合：售前访谈用 3F 听出真实冲突，C 的素材来自倾听而非想象。「15 销售沟通」场景可先让客户自己说出 C 与 Q，再给 A。「12 系统思考」提示 C 应指向结构性变化（监管环境、威胁模型迁移）而非一次性事件。</p>
+<p><strong>延伸阅读</strong>：《金字塔原理》（芭芭拉·明托）；《华尔街日报是如何讲故事的》（威廉·E. 布隆代尔）；《故事思维》（安妮特·西蒙斯）。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">⚠️</span>常见误区</h3><div class="sec-body"><ul><li><span><strong>S 写成自我介绍</strong>：开场堆砌"我司成立于 1998 年、资质齐全"——S 只放听众认可的共同事实，公司介绍放正文或附录；S 一处有争议，后面的 C 就没人听了。</span></li><li><span><strong>冲突是"你的"不是"他的"</strong>：C 讲"我们希望拿下项目""我们的技术需要落地场景"——冲突必须落在对方的业务风险、KPI 压力、监管问责上，对方没有痛感，就不会有 Q。</span></li><li><span><strong>Q 和 A 对不上</strong>：Q 问"如何降低成本"，A 答"我们功能全面"——先定 A 再倒推 Q；A 必须是对 Q 的第一句直接回应，中间跳跃的推理链留给正文补齐。</span></li><li><span><strong>把序言写成论证</strong>：SCQA 里塞满数据、案例与推理，长达两页——序言四句话封顶，只开缺口、不在缺口里填料，论证是金字塔正文的事。</span></li><li><span><strong>替听众问假问题</strong>：自问自答"难道我们不该重视安全吗？"——Q 要用听众的原话或其沉默的自问；拿不准就让 Q 隐含不说，等听众心里自己冒出来，再顺势给 A。</span></li></ul></div></div>
+<div class="sec sec-qr"><h3><span class="sec-ic">📌</span>速查卡</h3><div class="sec-body"><p><strong>四步</strong>：先定 A（一句话主张）→ 倒推 Q（听众原话）→ 挑 C（变化 / 差距 / 代价 / 约束）→ 补 S（对方必点头）。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"我们都知道：……。"</span></li><li><span>"但最近变了：……，再照旧会……。"</span></li><li><span>"所以真正的问题是：……？我的建议是……。"</span></li></ol>
+<p><strong>开工自检</strong>：S 有争议点吗 / C 痛在对方吗 / Q 是他的原话吗 / A 直答 Q 吗 / 全段四句内吗。</p>
+<p><strong>陷阱提醒</strong>：听众开始挑 S 或 C 的数据毛病时，别辩护——那说明共识没建立，换一处对方必点头的事实重来。</p></div></div>
+</div></section>
+<section class="m-card tab-panel" id="m-2-2"><div class="m-head">
+  <div class="m-title-row"><span class="m-num">2.2</span><h2>乔哈里视窗</h2><span class="m-en">Johari Window</span></div>
+  <div class="m-oneline">“用"自己知道与否 × 他人知道与否"两条轴把人际信息切成四格，靠主动披露与主动求反馈持续扩大公开区。”</div>
+  <div class="m-facts"><div class="fact"><span class="fk">提出者</span><span class="fv">约瑟夫·卢夫特（Joseph Luft）与哈林顿·英厄姆（Harrington Ingham），1955 年</span></div><div class="fact"><span class="fk">上手难度</span><span class="fv gold">★★☆☆☆</span></div><div class="fact"><span class="fk">最佳用途</span><span class="fv">团队信任建设、新客户关系磨合、自我认知校准、向上管理</span></div></div>
+</div>
+<div class="m-body">
+<div class="sec sec-fig"><h3><span class="sec-ic">📊</span>核心图解</h3><div class="sec-body"><figure class="fig"><img src="../assets/m2-2.svg" alt="乔哈里视窗：两轴切四格，两个动作把信息搬进公开区"><figcaption>乔哈里视窗：两轴切四格，两个动作把信息搬进公开区</figcaption></figure>
+<p><strong>怎么看</strong>：① 看两轴切出的四格——横轴"他人知道与否"、纵轴"自己知道与否"，左上公开区是双方共有的信息，右上隐藏区是你知道但没说的，左下盲区是他人看得见而你没察觉的，右下未知区双方都未触及；② 看两条蓝粗箭头——公开区只有两条扩大路径："自我披露"把隐藏区搬过来，"请求反馈"把盲区搬过来，且两个动作都得自己先发起；③ 看各格底部灰字——四格出路各不相同：隐藏区主动说、盲区请人说、未知区借新情境开采，而公开区越大，同一句话的沟通成本越低。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔬</span>核心原理</h3><div class="sec-body"><p>1955 年，心理学家约瑟夫·卢夫特与哈林·英厄姆在加州大学洛杉矶分校（UCLA）研究小群体互动时提出，"Johari"即二人名字 Joseph 与 Harrington 拼合；卢夫特在《人类互动》（1969）中将其系统化，此后成为组织发展领域最常用的模型之一。</p>
+<p>关系中的信息按"自己是否知道 × 他人是否知道"切成四区：</p>
+<ul><li><span><strong>公开区</strong>：双方都掌握的——岗位、立场、共同经历，公开区越大沟通成本越低。</span></li><li><span><strong>盲区</strong>：他人看得见而你不知道——口头禅、打断别人的习惯、被误读的动机、能力短板，往往"人人看见，没人好意思说"。</span></li><li><span><strong>隐藏区</strong>：你知道但没说的——背景苦衷、真实诉求、对方缺少的事实。</span></li><li><span><strong>未知区</strong>：双方都未察觉的潜能与问题。</span></li></ul>
+<p>四区边界随两个动作移动：<strong>自我披露</strong>把隐藏区搬进公开区，<strong>寻求反馈</strong>把盲区搬进公开区。二者互相牵引：你先交底，对方更愿说真话；你接住反馈，对方也更敢交底，形成"披露→反馈→信任→更多披露"的正循环。多数沟通失灵即区域错配：你从隐藏区说话，对方缺背景；对方的话卡在你的盲区，你毫无察觉。未知区需借新情境开采。</p>
+<p>支撑上，朱拉德 1960 年代的自我披露研究发现"披露的互惠性"——适度披露引发对等披露；1999 年邓宁与克鲁格的认知偏差效应则印证盲区的顽固：人无法靠内省发现能力盲区，只能靠外部反馈；艾德蒙森 1999 年起的心理安全感研究亦表明，安全氛围显著提高披露与反馈的频率。</p>
+<p>边界上，它是<strong>关于人际信息流动的过程模型</strong>：不是性格测评——MBTI、DiSC 回答"你是什么样的人"，它回答"哪些信息在谁手里、如何流动"；也不是话术工具，给的是信息策略而非表达模板。四区亦无好坏，隐藏区承担分寸功能，目标是让公开区覆盖协作所需。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🛠️</span>使用方法</h3><div class="sec-body"><ol><li><span><strong>画格子盘点</strong>：对一段关系（客户、上级、团队）画四象限，列出隐藏区里"对方需要但我没说"的信息、盲区里"我怀疑但不确定"的问题、公开区里"以为对方知道"的信息。</span></li><li><span><strong>定向披露，优先搬协作必需</strong>：按"背景→约束→诉求"顺序说，如"先交代个背景，免得你走弯路""我在赶两个标书，回复慢不是不重视你这边"。情绪点到为止——披露是补背景，不是倒苦水。</span></li><li><span><strong>具体化求反馈</strong>：泛问"我有什么问题"只换得客气话，要钉在具体事件："今天交流，哪个环节我答得最虚？"收到先复述确认——"你是说我讲方案跳得太快？"——再区分事实与评价。</span></li><li><span><strong>为反馈创造安全</strong>：他人指出你的盲区有社交风险，需先示范再索取——领导者率先认错、公开理由，团队才敢说真话；收到反馈只说"谢谢，我想想"，不辩解。</span></li><li><span><strong>制度化与闭环自查</strong>：复盘会、匿名问卷、360 评估是批量压缩盲区的机制；新岗位、新客户前两周刻意加倍执行。披露前自查"这条信息对方需要吗"，求反馈一个月后自查"我有没有可见的改变"——没有改变，渠道会枯竭。</span></li></ol></div></div>
+<div class="sec sec-dlg"><h3><span class="sec-ic">🗣️</span>对话实录</h3><div class="sec-body"><p><strong>场景</strong>：向同事请教，用请求反馈缩小盲区——首轮讲标当晚，找同去的老售前复盘。</p>
+<p><strong>❌ 直觉版</strong>（泛问＋逼表态＋推责，问不到真话还伤关系）：</p>
+<ol><li><span>"哥，我昨天讲得怎么样？"（泛问：只能换回一句"挺好的"）</span></li><li><span>"你别敷衍我，是不是觉得我方案不行？"（逼表态：把求反馈变成对质）</span></li><li><span>"算了，客户需求本来就拧巴，谁来讲都一样。"（推责：把话题从自己身上引开）</span></li></ol>
+<p><strong>✅ 模型版</strong>（钉住事件求反馈＋用披露换真话）：</p>
+<ol><li><span>"想占用你十分钟：昨天讲标那一场，你觉得我最掉链子的是哪一段？"【具体化：钉住事件，不给客套话留空间】</span></li><li><span>"你就当我是客户，想到什么直说，我扛得住。"【先给安全：降低对方说真话的社交成本】</span></li><li><span>"挺好的，真没什么问题。"（对方敷衍，不愿展开）</span></li><li><span>"肯定有——客户中途看了两次手机，我自己心里都没底。你就从客户看手机的那两段开始挑。"【接住敷衍：先自我披露一层，再钉回事件】</span></li><li><span>"嗯……技术细节讲太久，业务价值压到最后，客户早走神了。"（对方开口，盲区现形）</span></li><li><span>"复述一下：把'这对你们意味着什么'从压轴提到第二部分，是这个意思吗？下次讲完我再来找你对一次。"【复述确认＋闭环：让对方看到反馈有了下文】</span></li></ol>
+<p><strong>要点</strong>：把"我有什么问题"这种泛问换成钉在具体事件上的追问，客套话就没了退路；对方敷衍时先自己交一层底——披露给反馈创造安全，两个动作就此咬合。</p></div></div>
+<div class="sec sec-tpl"><h3><span class="sec-ic">🃏</span>模板工具卡</h3><div class="sec-body"><p>盲区挖掘问题清单（10 问）——用在重大讲标、述职或方案评审后 24 小时内，找一两位在场者当面问，只记录不辩解：</p>
+<div class="tbl-wrap"><table><thead><tr><th>十问</th><th>记录要点（写对方原话）</th></tr></thead><tbody><tr><td>① 这次讲标，哪个环节我答得最虚？</td><td>（写具体页码或环节，"整体不错"不算数）</td></tr><tr><td>② 你当时最想插话是在哪一刻？想说什么？</td><td>（那一刻的吐槽往往最真实）</td></tr><tr><td>③ 我哪个习惯让你不舒服但一直没说？</td><td>（口头禅、抢话、眼神等具体行为）</td></tr><tr><td>④ 如果只让我改一件事，改哪件？</td><td>（只记一件，贪多则一件也改不动）</td></tr><tr><td>⑤ 我讲到哪一段时你走神了？</td><td>（走神处＝信息错配处，记下时间点）</td></tr><tr><td>⑥ 我哪句话最容易被听成别的意思？</td><td>（原句＋对方听到的版本，两句都记）</td></tr><tr><td>⑦ 客户私下是怎么评价我的？</td><td>（第三方视角：只听、记录、不辩解）</td></tr><tr><td>⑧ 跟同行比，我最短的那块板在哪？</td><td>（记能力项，拒绝"你就是不行"式标签）</td></tr><tr><td>⑨ 你一直没敢跟我提的提醒是什么？</td><td>（问前先给免责："说完就翻篇"）</td></tr><tr><td>⑩ 我哪项优势一直没被用上？</td><td>（盲区不只有短板，还有闲置的长板）</td></tr></tbody></table></div>
+<p><strong>使用规则</strong>：一次只问其中三问——全问完，对方只会给礼貌答案；听的时候只复述不辩解；三十天内让对方看到一条由反馈触发的可见改变，否则下一次就问不出真话。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🎯</span>适用与不适用</h3><div class="sec-body"><ul><li><span>✅ 适合：团队组建与磨合期的信任建设；新岗位、新客户关系的破冰加速；向上管理——让上级及时掌握你的进展与难处；个人成长复盘与领导力发展、复盘会等机制设计。</span></li><li><span>❌ 不适合：零和谈判与博弈——单方披露等于亮底牌，每条信息先评估代价；政治化、低信任组织——贸然暴露弱点可能被利用，可先从低风险求反馈或匿名机制做起；点单式纯事务沟通无需此分析。</span></li></ul></div></div>
+<div class="sec "><h3><span class="sec-ic">📖</span>实例</h3><div class="sec-body"><p><strong>实例一（工作·投标方案）</strong>：某安全厂商售前团队为轨道交通集团的安全整改项目投标，首轮交流被客户评价"没听懂需求"。视窗复盘：隐藏区压着关键事实——团队上一年为该集团做过渗透测试，37 个高危漏洞中 12 个未闭环，但无人提起；盲区是没人意识到会上处长反复追问等保测评，实因集团刚被监管提示。</p>
+<p>第二轮开场即披露："去年的渗透测试就是我们做的，37 个漏洞还有 12 个未闭环，方案第二章就是这 12 个的整改路径。"会后他问对接人："哪个环节最虚？"答："只讲产品，不敢承诺生产网不停机。"盲区暴露：团队习惯讲功能、回避实施风险。投标前将实施风险控制单独成章，最终技术分第一中标——不是赢在产品，是赢在信息按时公开。</p>
+<p><strong>实例二（生活·家庭沟通）</strong>：双职工家庭，妻子抱怨丈夫"回家就钻书房不管孩子"，丈夫辩不清。四区拆解：隐藏区——部门裁员在即，他每晚在书房改简历，怕说出来让妻子更焦虑；盲区——每天进门先刷十分钟手机，被妻子解读为"这个家留不住他的心"。</p>
+<p>转机是争吵后的长谈：妻子先披露，"我抱怨不是要你多干活，是我一个人带娃到九点，觉得被剩下了"；丈夫也交了底。此后约定：周三哄睡归丈夫、进门放下手机陪娃二十分钟——这正是妻子反馈的盲区条目。三个月后复盘，两人都认可那晚是转折点——问题没消失，但都进入了公开区。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔗</span>延伸与组合</h3><div class="sec-body"><ul><li><span><strong>演进脉络</strong>：卢夫特后来把模型从静态四格升级为动态过程，强调边界随互动移动；培训界据此发展出"形容词练习"——双方用同一张形容词表互评，呈现四区分布；"伸展性任务"用于开采未知区。</span></li><li><span><strong>组合用法</strong>：与 2.4 3F 倾听法组合接反馈——按"事实、情绪、意图"三层拆解，盲区开采更准；与 2.3 非暴力沟通组合做披露——用"观察-感受-需要-请求"把不满译成请求，避免变指责；与 09 影响力与说服呼应——公开区即信任资产，说服成本与其成反比；与 06 复盘机制结合——复盘会即团队级视窗的定期校准。</span></li><li><span><strong>延伸阅读</strong>：卢夫特《人类互动》（1969）；斯通与蕙恩《谢谢你的反馈》（2014）。</span></li></ul></div></div>
+<div class="sec "><h3><span class="sec-ic">⚠️</span>常见误区</h3><div class="sec-body"><ul><li><span><strong>把披露当倒苦水</strong>：错误表现——把披露做成情绪倾倒，还要求对方承接。正确做法——只搬"对方需要的背景、约束、诉求"，情感一句带过。</span></li><li><span><strong>只要反馈不改行为</strong>：错误表现——收集了反馈做了笔记，然后一切照旧。正确做法——选一两个改变公开执行，让反馈者看到话有结果。</span></li><li><span><strong>一次性掏空隐藏区</strong>：错误表现——关系初期过度自我暴露，对方被吓退或信息被滥用。正确做法——披露深度与信任程度匹配，每次推进一小格。</span></li><li><span><strong>把四区当性格标签</strong>：错误表现——给人贴"盲区大""隐藏区深"的标签并定论。正确做法——四区边界随互动实时移动，它是过程模型而非分类工具。</span></li><li><span><strong>在危险环境强推公开</strong>：错误表现——在政治化、低信任环境贸然披露弱点，成为被利用的素材。正确做法——先评估环境，用低风险披露试探，或只求反馈不交底。</span></li></ul></div></div>
+<div class="sec sec-qr"><h3><span class="sec-ic">📌</span>速查卡</h3><div class="sec-body"><p><strong>四步</strong>：画格子盘点 → 先披露（背景、约束、诉求）→ 求反馈（钉事件、复述确认）→ 让改变被看见。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"先交个底：我这边还有个约束……"</span></li><li><span>"今天这场，哪一段我最没讲透？"</span></li><li><span>"你的意思是……？记下了，我改。"</span></li></ol>
+<p><strong>开工自检</strong>：这条信息对方需要吗 / 问题钉住具体事件了吗 / 听完先复述了吗 / 三十天内有可见改变吗 / 环境安全吗。</p>
+<p><strong>陷阱提醒</strong>：零和谈判与政治化环境里先别交底——可以只求反馈、不掏底牌。</p></div></div>
+</div></section>
+<section class="m-card tab-panel" id="m-2-3"><div class="m-head">
+  <div class="m-title-row"><span class="m-num">2.3</span><h2>非暴力沟通</h2><span class="m-en">Nonviolent Communication</span></div>
+  <div class="m-oneline">“不评判、不指责，把话组织成"观察、感受、需要、请求"四要素，让对话从对抗走向合作。”</div>
+  <div class="m-facts"><div class="fact"><span class="fk">提出者</span><span class="fv">马歇尔·卢森堡（Marshall Rosenberg），1960 年代创立</span></div><div class="fact"><span class="fk">上手难度</span><span class="fv gold">★★★☆☆</span></div><div class="fact"><span class="fk">最佳用途</span><span class="fv">客诉与冲突处理、绩效反馈、跨部门协调、家庭沟通</span></div></div>
+</div>
+<div class="m-body">
+<div class="sec sec-fig"><h3><span class="sec-ic">📊</span>核心图解</h3><div class="sec-body"><figure class="fig"><img src="../assets/m2-3-nvc.svg" alt="非暴力沟通四要素流程卡"><figcaption>非暴力沟通四要素流程卡</figcaption></figure>
+<p><strong>怎么看</strong>：① 看四张卡的顺序——从"发生了什么"（观察）一路走到"我想请你做什么"（请求），指责就变成了合作；② 看每张卡下方的 ✗ 污染句——日常脱口而出的版本问题出在哪；③ 看底部完整表达——四要素合成一句，其中战斗力最强的是"可拒绝的请求"：给对方留了说"不"的空间，反而更容易得到"好"。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔬</span>核心原理</h3><div class="sec-body"><p><strong>提出背景</strong>：马歇尔·卢森堡（Marshall Rosenberg，1934—2015），美国临床心理学博士，师从人本主义心理学家卡尔·罗杰斯（Carl Rogers）。童年在底特律经历种族冲突的他终身追问"人为何互相伤害"：1960 年代起在美国学校种族融合项目中实践，1984 年创立非暴力沟通中心（CNVC），1990 年代赴卢旺达等冲突地区调解，1999 年出版《非暴力沟通》。</p>
+<p><strong>机制详解</strong>：卢森堡归纳出四类系统触发防御的表达，称为"生命疏离的沟通"：道德评判（"你就是不负责"）、比较、推卸责任（"我不得不"）、强人所难，即"豺狗语言"；对应的"长颈鹿语言"以陆地上心脏最大的动物喻指用"心"说话。机制在于：人一旦被评判，注意力立刻转向"谁对谁错"的自我辩护，协作通道就此关闭；而激烈情绪的背面都是未被满足的普遍需要，把对话从对错之争切换到"各自需要什么"，防御才会松动。四要素即操作：<strong>观察</strong>（Observation），只说摄像机拍得到的事实，与评价严格区分——"不带评论的观察是人类智力的最高形式"（克里希那穆提）；<strong>感受</strong>（Feeling），用纯粹的情绪词（焦虑、委屈），"我觉得被忽视"实为伪装的判断；<strong>需要</strong>（Need），感受背后不指向对错的普遍人性需要（确定性、尊重等）；<strong>请求</strong>（Request），具体、正向、允许拒绝的行动邀请。四要素兼指两个方向：表达时组织语言，倾听时翻译对方。</p>
+<p><strong>支撑研究</strong>：NVC 根系于人本主义心理学：罗杰斯 1940—1950 年代研究表明共情倾听是促成改变的核心条件。约翰·戈特曼（John Gottman）1990 年代的纵向研究发现，"批评、蔑视、辩护、冷战"能以超 90% 的准确率预测婚姻破裂——NVC 的"观察"正对应"批评"一环。托马斯·戈登（Thomas Gordon）1970 年提出"我-信息"（I-message），与 NVC 一脉相承。2010 年代以来护理、教育领域的实证研究总体支持其提升共情、降低冲突强度，但样本有限，一般认为属方向性证据。</p>
+<p><strong>边界辨析</strong>：NVC 是一套"把注意力从评判引向需要"的语言结构与意识训练；它不是话术模板（内核是连接意愿）、不是无原则妥协（请求可以很坚定）、更不是压抑情绪（恰恰要求说出情绪）。与相近概念的区别：相比"我-信息"，它多出"需要"层与倾听侧；相比共情式倾听，它还提供表达结构；相比沟通技巧课，它主张"连接先于解决"——先修复关系，再传输信息。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🛠️</span>使用方法</h3><div class="sec-body"><ol><li><span><strong>先处理自己</strong>：开口前用 60 秒自我核对——"我现在感到____，因为我需要____。"填不出就先不谈。</span></li><li><span><strong>把评判改写成观察</strong>：用"摄像机测试"：这句话能被拍下来吗？警惕"总是、从不"等词。示例："你完全不把投标当回事"改为"第二章等保级别本周第二次写错"。</span></li><li><span><strong>说出纯感受</strong>：只用自己的情绪词（着急、失望、委屈）；两条红线："我觉得你/他……"是想法不是感受，"被"字句（被忽视）是指责的伪装。</span></li><li><span><strong>连到需要</strong>：追问"感受背后我缺的是什么"——确定性、支持、尊重、效率；需要越中性越易被听到。</span></li><li><span><strong>提出可执行的请求</strong>：正向、具体、允许拒绝。示例："你能不能上点心"改为"今天 18 点前把第二章终版发我，愿意吗？"被拒时追问对方难处，而非施压。</span></li><li><span><strong>倾听时反向翻译</strong>：把对方的攻击默译成四要素后复述——"您三次提到误报（观察），您很着急（感受），需要告警可信（需要），对吗？"</span></li></ol>
+<p><strong>检查清单</strong>（开口前四问）：观察可拍吗？感受是纯情绪词吗？需要中性吗？请求被拒后愿协商吗？四个"是"齐了再开口。</p>
+<p><strong>工具建议</strong>：打印 CNVC 官网"感受/需要清单"贴在工位；每周与同事用真实小冲突对练 10 分钟；备忘录存两条模板："当我看到……我感到……因为我需要……你是否愿意……"与"你是不是感到……因为你需要……"。</p></div></div>
+<div class="sec sec-dlg"><h3><span class="sec-ic">🗣️</span>对话实录</h3><div class="sec-body"><p><strong>场景</strong>：项目验收会上，客户当众发难："你们这系统上线后告警还是一大堆，你们到底行不行？"</p>
+<p><strong>❌ 直觉版</strong>（辩解 + 诉苦 + 反攻，客户的情绪没有被接住，从"解决问题"滑向"争对错"）：</p>
+<ol><li><span>"告警多是因为贵司资产规模大，这很正常。"（辩解）</span></li><li><span>"我们团队已经连续加班两周在调优了。"（诉苦）</span></li><li><span>"而且有些告警是贵司自己业务变更引起的。"（反攻）</span></li></ol>
+<p><strong>✅ 模型版</strong>（四要素 + 共情）：</p>
+<ol><li><span>"上线首周日均告警 3 万条，本周已降到 8000，其中需要人工研判的约 2000 条。"【观察】</span></li><li><span>"您着急是应该的——屏幕上每天滚几千条告警，换谁都不放心。"【感受·共情】</span></li><li><span>"您真正需要的，是把'必须人看的'提炼出来。"【需要】</span></li><li><span>"我们建议每周给您一页'必处置清单'，只列 20 条高危项，这个周五先出第一版，您看可以吗？"【请求】</span></li></ol>
+<p><strong>要点</strong>：数字接住事实，共情接住情绪，请求给出可验证的下一步；对方火气再大，也没有一句在"争对错"。</p></div></div>
+<div class="sec sec-tpl"><h3><span class="sec-ic">🃏</span>模板工具卡</h3><div class="sec-body"><p>开口前四栏速写卡（每次冲突对话前填 2 分钟）：</p>
+<div class="tbl-wrap"><table><thead><tr><th>要素</th><th>这次我要说的</th><th>自检</th></tr></thead><tbody><tr><td>① 观察（摄像机拍得到）</td><td>（写具体次数与事实）</td><td>句子里有"总是 / 从不 / 根本"吗？有则重写</td></tr><tr><td>② 感受（纯情绪词）</td><td>（焦虑 / 委屈 / 不踏实……）</td><td>是"我觉得你……"吗？那是想法，不是感受</td></tr><tr><td>③ 需要（中性、属于我）</td><td>（我需要节点可控……）</td><td>听起来像要求或指责吗？</td></tr><tr><td>④ 请求（具体、可执行、可拒绝）</td><td>（下次能否……？）</td><td>被拒后我愿意协商吗？</td></tr></tbody></table></div></div></div>
+<div class="sec "><h3><span class="sec-ic">🎯</span>适用与不适用</h3><div class="sec-body"><ul><li><span>✅ 适合：客诉与售前被当众质疑、绩效面谈与项目复盘、跨部门责任冲突、向上提不同意见、伴侣亲子等长期关系的高冲突对话。</span></li><li><span>❌ 不适合：安全违规、合规红线等需立即叫停的场合（先下指令划线，平息后再用 NVC 复盘修复）；对方持续攻击且无意沟通（先止损退出）；纯事务性快交互；对方只谈利益与数字时，改用利益语言（见领域 09、15）。</span></li></ul></div></div>
+<div class="sec "><h3><span class="sec-ic">📖</span>实例</h3><div class="sec-body"><p><strong>实例一：投标前 72 小时（工作）</strong>。距投标截止 72 小时，售前经理复核 300 页标书发现：第二章仍把招标要求的"等保三级"写成"等保二级"，本周第二次版本错误，该章节在评标中占 20 分。本能反应是"你到底有没有用心？"——评判加指责，只会换来辩解。他改用四要素："第二章还写着等保二级，这是本周第二次（观察）。我很焦虑，也有点恼火（感受）。我需要对交付质量的确定性（需要）。你愿意今天 18 点前一起核对完，之后每天下班前发我一版带修改标记的目录吗？（请求）"工程师沉默片刻道出实情：孩子住院一周，连续加班不敢请假。经理用翻译接住："这两周你撑得很累，需要的是支持而非压力，对吗？"随后把校对分给同事。结果：标书如期递交并中标，团队新增"每日版本快照"机制，此后一个月零版本错误——冲突处理了，没留在关系里。</p>
+<p><strong>实例二：沙发上的手机（生活）</strong>。丈夫连续加班一个月，每晚到家就刷手机，一周三天没和妻子吃晚饭。第一次尝试失败："你就知道玩手机，这个家还要不要了？"——道德评判加反问，换来摔门。妻子用 NVC 重启对话："这周你有三天没和我吃晚饭，到家后一直在看手机（观察）。我感到孤单，也有些委屈（感受）。我需要我们像队友一样，有真正在一起的时间（需要）。你愿意每周挑两个晚上，八点后关掉手机陪我散步半小时吗？（请求）"丈夫愣了几秒，说出压力：验收在即，刷手机是他仅剩的减压方式。陪伴与减压并不互斥，两人协商出"散步半小时，回程各自刷手机"，两周后固定为惯例。她的复盘：改变的不是"让他放下手机"，而是两人第一次把需要摆上桌面。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔗</span>延伸与组合</h3><div class="sec-body"><ul><li><span><strong>演进与变体</strong>：NVC 属人本主义心理学的沟通应用：罗杰斯（共情）→戈登（1970，我-信息）→卢森堡（四要素）。职场简化变体是创造性领导力中心（CCL）的 SBI 反馈法（情境—行为—影响）；微软 CEO 纳德拉推动文化转型时公开推荐此书，NVC 由此进入企业管理主流。</span></li><li><span><strong>组合用法</strong>：与 02.4 3F 倾听法配合：3F 拆听（事实、情绪、意图），NVC 组织回应，一管输入、一管输出；与 11 情绪与压力管理的情绪 ABC 合用：先用 ABC 看清"引发情绪的是解读而非事实"，再用 NVC 表达；与 06 目标与管理的绩效反馈合用：SBI 说事实，NVC 说需要与请求；售前先用 NVC 接住质疑情绪，再用领域 09、15 的影响力与销售框架推进主张；在 13 育儿理念中，它是亲子沟通的基础语言。</span></li><li><span><strong>延伸阅读</strong>：《非暴力沟通》（马歇尔·卢森堡，1999）；《父母效能训练》（托马斯·戈登，1970）；《高难度谈话》（道格拉斯·斯通等，1999）。</span></li></ul></div></div>
+<div class="sec "><h3><span class="sec-ic">⚠️</span>常见误区</h3><div class="sec-body"><ul><li><span><strong>机械套公式</strong>：逐字背诵四要素，被对方听出"你在用话术"——先自问"我是想连接还是想赢"；四要素是思维清单而非台词，语言可自由组织。</span></li><li><span><strong>感受变相指责</strong>："我觉得被你们抛弃了""你让我很失望"——"被"字句与"你让我"句式都是伪装的评判；改用纯情绪词、主语留给自己："我感到失望，因为我需要……"</span></li><li><span><strong>请求实为命令</strong>：对方一拒绝就翻脸、冷战、施压——试金石是"被拒绝后是否愿意继续协商"；被拒时先了解对方难处与需要，再调整方案。</span></li><li><span><strong>只用来改变别人</strong>：把 NVC 当操控工具，期待"我都这样说了你就该照做"——NVC 的第一应用对象是自己：先觉察自己的需要，再发出邀请；对方没有义务配合你。</span></li><li><span><strong>不分场合硬用</strong>：安全违规、原则问题当前还在"我感到……"——红线先划："立刻停止操作，这是合规红线。"事态平息后再用 NVC 复盘修复；先守住边界，再谈连接。</span></li></ul></div></div>
+<div class="sec sec-qr"><h3><span class="sec-ic">📌</span>速查卡</h3><div class="sec-body"><p><strong>四要素</strong>：观察（摄像机拍得到）→ 感受（纯情绪词）→ 需要（中性、属于自己）→ 请求（具体、可执行、可拒绝）。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"当我看到……我感到……"</span></li><li><span>"因为我需要……"</span></li><li><span>"你是否愿意……？"</span></li></ol>
+<p><strong>开工自检</strong>：观察可拍吗 / 感受是纯情绪词吗 / 需要中性吗 / 请求被拒后愿协商吗。</p>
+<p><strong>陷阱提醒</strong>：对方情绪激烈时先别表达自己——用 3F 倾听（2.4）接住事实、情绪、意图，再回到四要素；安全违规先叫停，平息后再复盘。</p></div></div>
+</div></section>
+<section class="m-card tab-panel" id="m-2-4"><div class="m-head">
+  <div class="m-title-row"><span class="m-num">2.4</span><h2>3F 倾听法</h2><span class="m-en">3F Listening</span></div>
+  <div class="m-oneline">“把听到的话拆成事实、情绪、意图三层分别接住，三层都对齐了才算真正"听见"。”</div>
+  <div class="m-facts"><div class="fact"><span class="fk">提出者</span><span class="fv">教练技术（Coaching）领域归纳，思想源头为罗杰斯的积极倾听（1957）</span></div><div class="fact"><span class="fk">上手难度</span><span class="fv gold">★★★☆☆</span></div><div class="fact"><span class="fk">最佳用途</span><span class="fv">需求访谈、售前澄清、客诉处理、绩效面谈</span></div></div>
+</div>
+<div class="m-body">
+<div class="sec sec-fig"><h3><span class="sec-ic">📊</span>核心图解</h3><div class="sec-body"><figure class="fig"><img src="../assets/m2-4.svg" alt="3F 倾听法：一句话过三层滤网"><figcaption>3F 倾听法：一句话过三层滤网</figcaption></figure>
+<p><strong>怎么看</strong>：① 看顶部灰卡——『太贵了』是评价不是事实，数字、情绪、诉求三层都没说透，只回字面必然答非所问；② 看三层滤网自上而下的顺序——事实还原成数字、情绪用软化词命名、意图靠开放式提问确认，跳过哪层就漏听哪层；③ 看每层的『接住它』——三句连读就是一次完整回应：先核对数字，再接住为难，最后问出真实诉求，价格之争才有下一步。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔬</span>核心原理</h3><div class="sec-body"><p>语言产出速度远低于倾听的理解能力，两者之间存在"带宽差"。倾听研究先驱拉尔夫·尼科尔斯（Ralph Nichols）与史蒂文斯在 1957 年的《你在听吗？》中指出，人们听完一段话往往只能准确复述一半——富余的注意力若无任务占用，就会跑去走神、评判或组织反驳。3F 倾听法的本质，就是给富余注意力派一个任务：把对方话语拆为三层信号，逐一识别、逐一回应。</p>
+<p>三个 F 分别是：</p>
+<ul><li><span><strong>Fact（事实）</strong>：对方陈述的客观信息——"系统上周中断了两次"是可核验的事实；"你们系统不行"是评价，需还原成事实。</span></li><li><span><strong>Feeling（情绪）</strong>：字里行间的情绪温度——语气、语速、重复用词都在泄露情绪，情绪的强度本身就是信息。</span></li><li><span><strong>Focus（意图/焦点）</strong>：对方真正想要什么——要方案、要承诺、要安抚，还是要"有人承认问题"。意图很少被直接说出，需从事实与情绪中推断再确认。</span></li></ul>
+<p>三层经常错位。售前场景最典型：客户嘴上说的是事实层（"报告写得太浅"），情绪层在表达失望（"我在领导面前栽了面子"），真正要的是意图层（"给我能向上交差的材料"）。只回应事实层注定答非所问——报告写得再厚，客户依然不满意。</p>
+<p>思想脉络：卡尔·罗杰斯（Carl Rogers）1940 年代在来访者中心疗法中提出共情式倾听是起效核心，1957 年与法森合著《积极倾听》，确立"倾听是可训练的技术"；戈登 1970 年的《父母效能训练》将其推广到亲子与管理场景；艾伯特·梅拉宾 1967 年的实验发现，传递情绪与态度时，语调与表情的信息量远超字面词汇——即常被引用的"7/38/55 法则"，适用范围有限，但方向上支持"不能只听字面"。1990 年代教练技术兴起，国际教练联合会（ICF）将积极倾听列为教练核心能力，3F 即其在企业培训中的操作化版本。</p>
+<p>边界辨析：3F 与积极倾听是"清单"与"方法论"的关系——后者是包含复述、共情等技巧的总称；3F 回答更具体的问题："听到的内容里，我该找什么？"它与非暴力沟通（见 02.3）互补：NVC 是组织表达的语言框架，3F 是接收信息的分析框架，Fact 近似观察、Feeling 近似感受、Focus 近似需要与请求的合并。它也不是话术表演——复述必须出于真实好奇，被识破的套路比不倾听更伤信任；不是测谎工具——对方刻意隐瞒时拆层无济于事，那需要证据；也不等于认同——接住情绪不代表同意观点。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🛠️</span>使用方法</h3><div class="sec-body"><ol><li><span><strong>听事实：复述确认</strong>。用自己的话提炼关键信息，留出纠正空间："您的意思是 X，我理解得对吗？"重点是把评价还原为事实——对方说"你们响应太慢"，先还原成"上周四告警次日上午才响应"再确认。</span></li><li><span><strong>听情绪：命名并求证</strong>。用"听上去""看起来"等软化词给情绪命名："听得出这次故障让您在领导那里很被动。"命名错了也无妨，求证本身就是在接住对方。</span></li><li><span><strong>听意图：开放式确认</strong>。不猜死，直接问："这件事上，您最希望我们先保证什么？"区分"要道歉、要方案、要承诺"三种意图，应对完全不同。</span></li><li><span><strong>三层回应：按"情绪→事实→意图"排序</strong>。先接情绪（人被看见后才愿意讲道理），再对齐事实（确保没听错），最后确认意图（决定下一步动作）。</span></li><li><span><strong>记录法</strong>。左栏记事实关键词，右栏记情绪词与疑似意图，会后书面核对三层理解——投标澄清这类高信息密度场合尤其必要。</span></li></ol>
+<p><strong>检查清单</strong>（对话后自查）：对方的话我能复述吗；情绪我命名并回应了吗；对方想要什么，我确认过还是我以为；有没有在对方说到一半时就开始组织反驳。</p>
+<p><strong>练法</strong>：先在低风险对话（同事日常、家人闲聊）中默拆三层，一至两周后趋于自动化；听不下去时自查——多半是自己被情绪层（被指责的不适）带跑了。</p></div></div>
+<div class="sec sec-dlg"><h3><span class="sec-ic">🗣️</span>对话实录</h3><div class="sec-body"><p><strong>场景</strong>：客户说『你们方案太贵了』：只接事实 / 接情绪 / 三层全接，三种回应三种走向。</p>
+<p><strong>❌ 直觉版</strong>（只接一层，各有各的翻车）：</p>
+<ol><li><span>"贵有贵的道理——我们的探针覆盖是友商的两倍，日志留存也是顶配。"（只接事实：摆数据辩解，滑进比价）</span></li><li><span>"您别急，价格都好商量。"（只接情绪：无原则安抚，没有下一步）</span></li><li><span>"要不砍掉安全运营模块，还能再降 8 个点？"（急于让价：没问过对方要什么就先自砍）</span></li></ol>
+<p><strong>✅ 模型版</strong>（三层逐层接住）：</p>
+<ol><li><span>"『太贵』我想先确认——您是说这次报价超出立项预算了吗？大概超多少方便说吗？"【Fact：把评价还原成可核对的数字】</span></li><li><span>（客户摆手："数字不谈，反正你们比另一家贵一截，看着办。"——不配合，把话堵回降价）</span></li><li><span>"好，数字先放一放。听得出这个报价确实让您很为难，预算卡在领导那里不好交代。"【Feeling：不硬撬事实，先用软化词接住情绪】</span></li><li><span>"想跟您确认，您最想解决的是哪个：总价超预算，还是怕低报的那家上线后加项？"【Focus：开放式提问，把意图问出来】</span></li><li><span>（客户："就怕低价进去、实施时乱加项，到时候我背锅。"——意图浮出：要的是可控，不是低价）</span></li><li><span>"明白。那我把三年持有成本、分阶段付款和未达标退出条款放进报价首页，超支部分分三年摊薄，明天给您一页对比，您看行吗？"【收口：回应落在 Focus 上，给出可验证的下一步】</span></li></ol>
+<p><strong>要点</strong>：只接事实，对话变成比价；只接情绪，对话停在安抚。把意图问出来的那一问，才把冲突从『降多少』拉回到『买什么才放心』。</p></div></div>
+<div class="sec sec-tpl"><h3><span class="sec-ic">🃏</span>模板工具卡</h3><div class="sec-body"><p>3F 拆听速记卡（客户带着情绪开口时，回应前 30 秒拆完再开口）：</p>
+<div class="tbl-wrap"><table><thead><tr><th>要素</th><th>我听到的（写关键词）</th><th>接住它的话</th></tr></thead><tbody><tr><td>Fact 事实</td><td>（数字、时间、事件；『太贵 / 太慢』这类评价先还原成事实）</td><td>（"您是说……，对吗？"）</td></tr><tr><td>Feeling 情绪</td><td>（情绪词＋强度：着急、失望、为难……）</td><td>（"听得出您……"）</td></tr><tr><td>Focus 意图</td><td>（要方案、要承诺、要安抚，还是要有人担责？）</td><td>（"您最想解决的是……？"）</td></tr><tr><td>回应顺序</td><td>（情绪 → 事实 → 意图，缺一层不开口）</td><td>（一句收口："那我们下一步……您看行吗？"）</td></tr></tbody></table></div>
+<p><strong>使用规则</strong>：任何一层空着就不开口；Focus 栏只准写问句——猜出来的意图必须带回对话里确认，问过才许用。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🎯</span>适用与不适用</h3><div class="sec-body"><ul><li><span>✅ 适合：客户需求访谈与售前澄清、客诉与售后处理、绩效面谈与下属辅导、跨部门协调、伴侣与家人沟通——一切"对方没把话说透"的场景。</span></li><li><span>❌ 不适合：纯事务性快速交互（点单式沟通无需拆层，反而拖慢节奏）；对方刻意隐瞒或博弈场景（3F 是倾听框架不是测谎工具，应转向证据收集）；对方情绪激烈失控时（先保障安全与连接，暂缓核对事实）。</span></li></ul></div></div>
+<div class="sec "><h3><span class="sec-ic">📖</span>实例</h3><div class="sec-body"><p><strong>实例一：投标澄清会</strong></p>
+<p>某安全厂商入围政务云安全项目，技术澄清会上客户信息中心主任开场就说："你们的同行我们也接触过，方案都是堆产品清单，落地全变样，去年那个项目到现在还没验收。"</p>
+<p>三层拆解——事实：客户去年有项目至今未验收，对"方案与落地脱节"有切身体会；情绪：失望、警惕，还有被坑过的怨气；意图：客户要的不是更漂亮的产品清单，而是"能落地"的证据与可约束的承诺。</p>
+<p>售前经理按"情绪→事实→意图"回应："您的顾虑我听明白了——上一个项目确实让你们对纸面方案有了戒心（情绪）。您是说问题主要出在落地环节，至今没验收，对吗（事实）？这次评标，您最看重哪类落地保障——实施资源投入，还是分阶段验收的机制（意图）？"</p>
+<p>客户随即给出答案：最看重实施投入和可量化的验收标准。厂商把应标方案中原本放在附页的"实施团队配置、三阶段验收、未达标退出条款"提到正文第二章细化到 4 页。最终两家候选厂商技术分仅差 0.3 分，该厂商胜出——评委反馈，落选者的落地保障部分只有一页纸。</p>
+<p><strong>实例二：家庭场景</strong></p>
+<p>伴侣说："你可真行，孩子的家长会你又没去成。"</p>
+<p>三层拆解——事实：家长会缺席，"又"字提示已是多次；情绪：一个人扛下家庭事务的委屈和疲惫，还有点愤怒；意图：不是要解释，而是要"下次真的在场"的承诺，或至少被看见辛苦。</p>
+<p>错误回应只接事实层："我这不是在赶标书吗？标丢了你负责？"——把对话变成辩论，情绪和意图全部落空。</p>
+<p>3F 回应："这学期都是你在跑，一个人连轴转，委屈你了（情绪）。家长会我已经缺席了三次（事实）。期中那场我提前锁进日程，之前那次的请假沟通我来做，行吗（意图）？"对话没有升级为争吵，还落成了一个日历行动——判断回应是否成功，不看气氛，看是否产生了下一步。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔗</span>延伸与组合</h3><div class="sec-body"><ul><li><span><strong>变体与演进</strong>：脉络是罗杰斯的积极倾听（1957）→ 戈登《父母效能训练》的大众化（1970）→ 教练技术与 ICF 核心能力的操作化（1990 年代至今）。部分教练流派增加第四个 F——Firm Belief（深层信念），用于探查言语背后的价值观假设；第三层 F 也常写作 Intention（意图）。</span></li><li><span><strong>与 02.1 SCQA 叙事框架</strong>：3F 听到的内容是 SCQA 的原料——客户亲口说出的焦虑就是最好的 C（冲突），真正想解决的问题就是 Q（疑问）。用 3F 收集素材，用 SCQA 组织输出。</span></li><li><span><strong>与 02.3 非暴力沟通</strong>：3F 负责接收端拆解，NVC 四要素负责表达端组织，组合构成"听—说"闭环，客诉处理尤其有效。</span></li><li><span><strong>与 14 学会提问、15 销售沟通</strong>：Focus 层的确认依赖好问题——SPIN 式暗示问题（"这个问题不解决，会影响您哪项指标？"）能帮客户把没说透的意图自己讲出来。</span></li><li><span><strong>与 11 情绪与压力管理</strong>：倾听的最大干扰是自己被触发，配合该领域的自我觉察练习可降低滑入辩解模式的概率。</span></li><li><span><strong>延伸阅读</strong>：《你为什么不倾听》（迈克尔·P·尼科尔斯，1995）、《父母效能训练》（托马斯·戈登，1970）、《共创式教练》（亨利·吉西-豪斯等，1998）。</span></li></ul></div></div>
+<div class="sec "><h3><span class="sec-ic">⚠️</span>常见误区</h3><div class="sec-body"><ul><li><span><strong>跳过情绪直奔方案</strong>：对方情绪没被接住之前，任何方案都会被"但是"顶回——先处理心情，再处理事情，售前与客诉场景尤甚，顺序不可颠倒。</span></li><li><span><strong>机械复述鹦鹉学舌</strong>：逐字重复对方的话会被听出套路——复述要提炼关键事实、留出纠正空间并以问句结尾，核对的是理解而非态度。</span></li><li><span><strong>意图猜测代替确认</strong>：把猜的意图当结论直接行动，猜错比不猜代价更大，这是意图层最常见的事故来源——猜测要带着问号说出来："您是不是希望……？"</span></li><li><span><strong>情绪标签化</strong>：断言式地说"你现在很愤怒"会激化防御——改用"听上去您有些着急"这类软化表达，把判断权还给对方，让对方自己确认。</span></li><li><span><strong>忽视自己的 3F</strong>：被指责时的不适会让人滑入辩解模式而不自知——倾听别人之前先扫一眼自己的情绪层，确认自己没被触发；一旦被触发，宁可暂停十秒再回应。</span></li></ul></div></div>
+<div class="sec sec-qr"><h3><span class="sec-ic">📌</span>速查卡</h3><div class="sec-body"><p><strong>三步</strong>：听事实（还原成数字）→ 听情绪（软化词命名）→ 听意图（开放式确认），回应倒序：情绪 → 事实 → 意图。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"您是说……，我没理解错吧？"</span></li><li><span>"听得出您……（情绪词）。"</span></li><li><span>"眼下您最想先解决什么？"</span></li></ol>
+<p><strong>开工自检</strong>：能复述对方的话吗 / 情绪命名了吗 / 意图是确认的还是我以为 / 自己被触发了吗 / 三层过完再开口吗。</p>
+<p><strong>陷阱提醒</strong>：接住不等于同意——先看见人再谈事；组织回应可切到非暴力沟通四要素（02.3）。</p></div></div>
+</div></section>
+<section class="m-card tab-panel" id="m-2-5"><div class="m-head">
+  <div class="m-title-row"><span class="m-num">2.5</span><h2>PREP 结构化表达</h2><span class="m-en">PREP Method</span></div>
+  <div class="m-oneline">“先抛观点，再给理由，配一个实例，末尾重申观点——四步把即席表达钉成首尾闭合、有理有据的最小说服单元。”</div>
+  <div class="m-facts"><div class="fact"><span class="fk">提出者</span><span class="fv">无单一署名提出者，一般认为源自 Toastmasters 即席演讲训练（1980 年代成型）</span></div><div class="fact"><span class="fk">上手难度</span><span class="fv gold">★☆☆☆☆</span></div><div class="fact"><span class="fk">最佳用途</span><span class="fv">会议表态与即席发言、评标答辩应答、面试答题、观点邮件</span></div></div>
+</div>
+<div class="m-body">
+<div class="sec sec-fig"><h3><span class="sec-ic">📊</span>核心图解</h3><div class="sec-body"><figure class="fig"><img src="../assets/m2-5.svg" alt="PREP 结构化表达：观点出发，四步回到原点的 30 秒小闭环"><figcaption>PREP 结构化表达：观点出发，四步回到原点的 30 秒小闭环</figcaption></figure>
+<p><strong>怎么看</strong>：① 看四张卡的首尾——第一张与第四张都是 P（用主色描边标出），中间夹着理由与实例，说明 PREP 的结构就是把同一观点放在记忆曲线的开头与结尾两个峰值上；② 看第四卡指回第一卡的回环箭头——收尾不是逐字复读，而是换措辞重申并带出下一步，首尾闭合；③ 看底部时间分配——实例一格独占六成篇幅，理由一到两条为限，观点各三秒即止，即席发言短而不散。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔬</span>核心原理</h3><div class="sec-body"><p>PREP 属于"训练场发明"，无单一署名提出者：一般认为它成型于国际演讲会（Toastmasters International，1924 年创立的公众演讲训练组织）的即席问答练习，1980 年代前后已是其培训材料中的标准应答结构，后经日本商务培训包装普及。它针对即席场景的两类典型翻车：要么铺垫过长没讲到结论，听众耐心先耗尽；要么想到哪说到哪，讲完连自己都不确定讲了什么。PREP 用四个字母把起手式与收尾式钉死：</p>
+<ul><li><span><strong>P（Point，观点）</strong>：第一句就给结论，执行彻底的"结论先行"。明托在《金字塔原理》（1987）中论证：听众的注意力应消耗在消化论证上，而不是消耗在猜测"你想说什么"上。让听众边听内容边自行拼装结构，最浪费认知资源——人的工作记忆容量有限（米勒，1956）。</span></li><li><span><strong>R（Reason，理由）</strong>：紧随观点给出少量直接支撑。理由的力量有经典实验背书：心理学家兰格（Ellen Langer）1978 年的复印机实验发现，请求插队时附一句"因为我在赶时间"，配合率从约 60% 升至 94%；换成"因为我需要复印"这种空理由，配合率仍达 93%——人脑对"因为"之后的说法有近乎自动的接受倾向。R 不必精彩，但必须在场。</span></li><li><span><strong>E（Example，实例）</strong>：用具体案例、数据或场景把抽象理由落地。抽象论断触发防御，具体画面绕过防御；研究趋势表明，叙事化信息更少被反驳、更易被复述——售前场景里，一个"上个月某客户"的真实案例，胜过十句形容词。</span></li><li><span><strong>P（Point，重申）</strong>：结尾回到观点，首尾闭合。依据是序列位置效应（serial position effect）：艾宾浩斯（1885）发现系列开头项目回忆最牢（首因效应），墨多克（Bennet Murdock，1962）的自由回忆实验确认开头与结尾项目回忆率显著高于中段（近因效应）。PREP 把同一观点放在记忆曲线的两个峰值上——开头让人听见，结尾让人记住。</span></li></ul>
+<p>边界上分清三件事。其一，PREP 是"装"观点的容器，不是"找"观点的工具：它不帮你想清楚判断，只负责传递——观点站不住，结构越好错得越远，那归「10 信息甄别与批判性思维」管。其二，与金字塔原理是细胞与器官的关系：金字塔管多观点、多层级的整篇文档，PREP 是"一个观点加一层支撑"的最小单元，金字塔的每个节点都可视作一个 PREP。其三，与同领域框架分工不同：SCQA（02.1）让人愿意听（制造缺口），PREP 让人听懂并相信（填补缺口）；与 STAR 法则的区别在用途——STAR 复述经历，PREP 表达主张，前者常被用作后者 E 的内容。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🛠️</span>使用方法</h3><div class="sec-body"><p>PREP 的练法是先"写"后"说"，把提示卡变成肌肉记忆：</p>
+<ol><li><span><strong>写下 P</strong>：用"我建议/我认为 + 一个可判断对错的句子"。话术："我建议本期先做主机安全加固，Web 应用防护放到下期。"自查：这句话前面能否加"我们是否"变成一个问题？能，才是观点；不能（如"我谈谈项目进展"），说明还没想清楚。</span></li><li><span><strong>配 R</strong>：给 1-2 条最硬的理由，宁缺毋滥。话术："主要两点考虑：一是攻击队最常拿未加固的主机当跳板；二是主机日志我们已具备采集条件，见效最快。"自查：P 与 R 连读，中间有没有需要听众脑补的跳步。</span></li><li><span><strong>造 E</strong>：备一个含时间、对象、数字的实例。话术："举个例子：上个月攻防演练，红队先拿下一台未打补丁的运维主机，我们第 11 分钟告警阻断。"E 控制在 30-60 秒；没有现成案例时改用行业数据或场景推演。</span></li><li><span><strong>收 P</strong>：换措辞重申观点，并顺势指向行动。话术："所以我的建议还是先做主机加固——今天想请大家定的，是本月排期。"</span></li><li><span><strong>控时分配</strong>：篇幅按约 10%–20%–60%–10% 分配，1 分钟表态即 P 6 秒、R 12 秒、E 36 秒、P 6 秒——E 最值得花篇幅，也最常缺席。</span></li><li><span><strong>过检查清单</strong>：P 能被一句话复述吗；R 超过 3 条了吗，超过就删；E 有时间、对象、数字吗；结尾的 P 带出下一步了吗。</span></li><li><span><strong>练法与工具</strong>：会前用便签写 P/R/E 三行草稿；先在低风险场合刻意使用；进阶练法是"抽词 30 秒"——随机一个词按四步说满 30 秒，直到内化为本能。</span></li></ol></div></div>
+<div class="sec sec-dlg"><h3><span class="sec-ic">🗣️</span>对话实录</h3><div class="sec-body"><p><strong>场景</strong>：客户明早要临时加听 15 分钟线上汇报，内部碰头会上你被点名："要不要在汇报里加零信任这块？说说看法。"</p>
+<p><strong>❌ 直觉版</strong>（铺陈背景，结论迟到，最后把判断推回给会议）：</p>
+<ol><li><span>"零信任这两年挺火，客户上个月还问过我们……"（绕开立场，用背景开场）</span></li><li><span>"不过加进去工作量不小，商务那边可能有顾虑……"（两头各说一半，没有观点）</span></li><li><span>"要不先看看竞品怎么讲的？"（把判断推回给会议）</span></li></ol>
+<p><strong>✅ 模型版</strong>：</p>
+<ol><li><span>"我的看法：值得加，但只加一页零信任路线图，不展开产品清单。"【P 观点先行】</span></li><li><span>"一是最近三个项目的评分表里零信任权重都在涨，先占位比讲透更要紧；二是 15 分钟汇报也装不下完整论证。"【R 理由支撑】</span></li><li><span>"举个例子：去年那个金融项目，我们只放了一页演进路线图，答辩时评委反而追问了三分钟——占位就赢了。"【E 实例落地】</span></li><li><span>（同事插话："客户明早就要材料，你现在画来得及吗？"）</span></li><li><span>"来得及——路线图只画现状、目标、三步走三栏，两小时出初稿。所以我的建议还是加这一页，今晚发群里大家过一眼。"【P 重申，顺手接住质疑带出行动】</span></li></ol>
+<p><strong>要点</strong>：同事的"来不及"没有被否认也没有被绕开，而是被顺势装进收尾 P 的下一步里——首尾闭合的最后一环，恰好用来接住质疑。</p></div></div>
+<div class="sec sec-tpl"><h3><span class="sec-ic">🃏</span>模板工具卡</h3><div class="sec-body"><p>PREP 便签卡（会前或被点名前 2 分钟填三行，第四行临场出口）：</p>
+<div class="tbl-wrap"><table><thead><tr><th>步骤</th><th>这次我要说的</th></tr></thead><tbody><tr><td>P 观点（可拍板的主张句）</td><td>（我建议 / 我认为 + 一个动作，别写成话题）</td></tr><tr><td>R 理由（最多两条）</td><td>（最硬的一条放第一，开口前删到只剩一到两条）</td></tr><tr><td>E 实例（30-60 秒）</td><td>（时间 + 对象 + 数字，凑不齐就换行业数据或场景推演）</td></tr><tr><td>P 重申（换措辞）</td><td>（所以我的建议还是…… + 今天想请大家定的是……）</td></tr></tbody></table></div>
+<p><strong>使用规则</strong>：便签只写关键词不写整句，开口时照骨架即兴成句；E 实在想不出案例，宁可用数据替代，不许改成形容词自夸。辨析对方为金字塔原理（1.3）——一句话区分：金字塔管整篇文档的骨架（多层级），PREP 管 30 秒即席发言（单层小闭环）。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🎯</span>适用与不适用</h3><div class="sec-body"><ul><li><span>✅ 适合：会议表态与即席发言、电梯与走廊上的简短汇报、评标答辩与客户质询的限时应答、面试与述职答题、观点邮件。</span></li><li><span>❌ 不适合：批评、安慰等情绪敏感对话——开门抛结论显得冷硬，改用非暴力沟通（02.3）；多方案比较的决策汇报——PREP 单观点单线，改用金字塔原理（01）搭配加权决策矩阵（03）；头脑风暴等发散讨论——提前定 P 会过早收束，先发散后收敛；长篇论证——PREP 撑不起整篇标书。</span></li></ul></div></div>
+<div class="sec "><h3><span class="sec-ic">📖</span>实例</h3><div class="sec-body"><p><strong>实例一：政务项目评标答辩（工作）</strong>。某安全厂商入围政务云安全运营项目评标答辩，评委自由提问限时 2 分钟作答。技术负责人抽到的问题不客气："态势感知平台三家都有，你们和 A、B 比，凭什么选你？"</p>
+<p>他按 PREP 作答。P："一句话：同等价位里，我们是唯一把检测规则做成本地化运营的。"R："理由有两个：两家竞品的规则库对国内攻防手法覆盖不足，我们驻场团队调优规则按天响应；本项目六成资产是政务系统，通用规则误报率高。"E："举个例子：今年 3 月某委办局攻防演练，红队用钓鱼加内网横移打法，本地化规则第 11 分钟告警，复盘确认两条横向链路均被拦断。"P（收尾）："所以我们交付的不只是平台，是本地化的检测运营能力，这也是我们与另外两家的本质差别。"</p>
+<p>全程 1 分 40 秒。该项目最终中标，技术答辩得分第一——同样的内容，差的只是组织方式。</p>
+<p><strong>实例二：说服父母体检（生活）</strong>。父母年过六十，连续几年用"没病找病、浪费钱"拒绝体检。此前几次劝说只停在"你们该体检了"这句观点上，被"我身体我知道"一句顶回。</p>
+<p>这次按 PREP 重新组织。P："爸、妈，我建议这周五去做一次全面体检，号我已约好，我请假陪你们去。"R："两个考虑：一是爸刚过六十、妈有轻度脂肪肝，都到该年检的年纪；二是体检中心周年活动，平时 2200 的夫妻套餐现在 1280，钱我已交了。"E："上个月同事的爸爸单位体检，查出早期肠息肉，门诊小手术就处理完了——医生说这种拖到有症状再查，性质就变了。"P："所以就当全家出门活动，周五上午我开车，查完带你们吃顿好的。"</p>
+<p>父亲沉默几秒："那把号改到周六吧，周五你妈要买菜。"——争点从"去不去"变成了"哪天去"：理由和实例把抽象的"应该"变成具体安排后，父母拒绝的不再是健康逻辑，而是已交的费用和请好的假。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔗</span>延伸与组合</h3><div class="sec-body"><ul><li><span><strong>变体与演进</strong>：单元可替换——E 换成 D（Data 数据）成 PRD，换成 S（Story 故事）成 PRS；10 秒表态可砍掉 E 成 P-R-P；需当场推动决议时，结尾 P 后可追加一句行动请求。Toastmasters 即席问答至今仍是它最系统的训练场；电梯演讲是它的极限压缩版，麦肯锡"电梯法则"是同一思想的文档化。</span></li><li><span><strong>与 01 思考与思维的金字塔原理</strong>：PREP 是金字塔的"单细胞"——长文档每个论证节点都是一个 PREP 单元；金字塔定整篇骨架，PREP 管局部展开。</span></li><li><span><strong>与 02.1 SCQA、02.4 3F 倾听法</strong>：售前链路是 3F 听清问题 → SCQA 开场定调 → 正文与答疑用 PREP 立论应答；被质询时先拆问题再作答，防止"结构漂亮但答非所问"。</span></li><li><span><strong>与 09 影响力与说服、15 销售沟通</strong>：R 层把理由翻译成听众利益，E 层用同行案例触发社会认同；异议处理的标准动作就是压缩版 PREP。</span></li><li><span><strong>与 10 信息甄别与批判性思维</strong>：反向使用——按 P/R/E 拆解他人发言，缺 P（说了半天没观点）、R 撑不起 P、E 全是形容词的发言可当场识别，评审评标最常用。</span></li><li><span><strong>延伸阅读</strong>：《金字塔原理》（芭芭拉·明托）；《麦肯锡教我的写作武器》（高杉尚孝）；《关键对话》（科里·帕特森 等）。</span></li></ul></div></div>
+<div class="sec sec-cmp"><h3><span class="sec-ic">⚖️</span>易混淆辨析</h3><div class="sec-body"><p>与 <strong>金字塔原理（1.3）</strong> 的一句话区分：金字塔是"多个观点分层搭骨架"的整篇材料工程，PREP 是"一个观点当场说清"的 30 秒单元——金字塔的每个论证节点展开来，就是一个 PREP。</p>
+<div class="tbl-wrap"><table><thead><tr><th>维度</th><th>本模型（PREP 结构化表达）</th><th>金字塔原理（1.3）</th></tr></thead><tbody><tr><td>性质</td><td>即席表达的四步口头容器</td><td>整篇文档的多层级论证骨架</td></tr><tr><td>回答的问题</td><td>这个观点怎么 30 秒说清</td><td>这份材料怎么组织才立得住</td></tr><tr><td>典型时机</td><td>会议表态、评标应答、被点名谈看法</td><td>写标书、方案、汇报材料时定框架</td></tr><tr><td>使用动作</td><td>便签三行，开口即说</td><td>结论先行，先列标题树再填正文</td></tr></tbody></table></div></div></div>
+<div class="sec "><h3><span class="sec-ic">⚠️</span>常见误区</h3><div class="sec-body"><ul><li><span><strong>P 不是观点</strong>：开口是话题（"我谈谈安全建设"）或事实（"我们通过了等保测评"）——P 必须是可争论、可拍板的主张句，自查是问"我是否在建议一个动作"，答不上就还没想清楚。</span></li><li><span><strong>R 堆砌稀释</strong>：一口气报五六个理由，最硬的一条被埋没——理由只留 1-3 条、最硬的放第一，其余备着答疑再放。</span></li><li><span><strong>E 又空又长</strong>：例子是"我们经验丰富、技术领先"式自夸，或一开讲就收不住——E 要含时间、对象、数字三要素，控制在 30-60 秒；没有现成案例就给数据或场景推演。</span></li><li><span><strong>结尾逐字复读</strong>：机械重复开头的原话，像在背课文——收尾的 P 换措辞重申，并升级为行动指向："所以建议还是……今天想请各位定的是排期。"</span></li><li><span><strong>当万能模板用</strong>：安慰、批评时开门抛结论显得冷硬，脑暴时提前定 P 掐断发散——敏感对话换非暴力沟通（02.3），发散讨论先收集后收敛；PREP 只在"已有明确观点要传递"时出场。</span></li></ul></div></div>
+<div class="sec sec-qr"><h3><span class="sec-ic">📌</span>速查卡</h3><div class="sec-body"><p><strong>四步</strong>：观点 → 理由 → 实例 → 观点。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"我的看法是：……"</span></li><li><span>"一是……二是……"</span></li><li><span>"举个例子：……所以建议还是……"</span></li></ol>
+<p><strong>开工自检</strong>：第一句是主张吗 / 理由不超过两条吗 / 实例带数字吗 / 收尾换措辞了吗 / 带出下一步了吗。</p>
+<p><strong>陷阱提醒</strong>：容器装不下没想清楚的判断——被点名先默问自己"我要建议什么动作"，想不出就先要 10 秒定 P，再开口。</p></div></div>
+</div></section>
+<section class="tab-panel" id="sc-02"><div class="dsc-intro">按任务场景查用法：每张场景卡给出「何时用 → 动线 → 话术 → 避坑」四要素；动线中的模型名可点击直达对应详解页签。</div><div class="dsc-filter"><button class="on" data-ftag="">全部 24</button><button data-ftag="对领导">对领导 5</button><button data-ftag="对同事">对同事 4</button><button data-ftag="对客户">对客户 2</button><button data-ftag="对伴侣">对伴侣 3</button><button data-ftag="对家人">对家人 3</button><button data-ftag="对朋友">对朋友 4</button><button data-ftag="泛场景">泛场景 3</button></div><div class="dsc-card" data-tag="对领导"><div class="dsc-head"><span class="dsc-no">1</span><span class="dsc-tag">对领导</span><h4>向领导汇报进展 / 争取资源</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：周会、季度汇报，或需要申请人手、预算、授权等资源时——领导时间有限，你要在五分钟内让他听懂进展、看清缺口、愿意出手。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-2-5">PREP 结构化表达</a>（开口先说结论与请求）→ <a class="dsc-chip" href="#m-2-1">SCQA 叙事框架</a>（背景铺一句、冲突点透一句，让对方明白为什么现在要动）→ 数字化进展（说"完成了 3/5 项"而不是"进展顺利"）→ 明确请求（要什么、要多少、什么时候要）。</span></li><li><span><strong>话术</strong>："李总，先说结论：等保整改按计划推进，五个系统完成三个，卡点在核心业务系统的停机窗口。今天想请您协调的，是让运维在下周五前给一次凌晨窗口。"</span></li><li><span><strong>避坑</strong>：① 按时间线讲过程流水账，结论埋在最后，领导替你着急；② 只提困难不给选项，把问答题甩给领导——至少带两个方案，让他做选择题。</span></li></ul></div></div><div class="dsc-card" data-tag="对领导"><div class="dsc-head"><span class="dsc-no">2</span><span class="dsc-tag">对领导</span><h4>向领导汇报坏消息</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：项目要延期、投标失利、出了事故——坏消息必须由你先说，抢在消息自己跑之前。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-2-4">3F 倾听法</a>（开口前先预判：领导的情绪会是什么、他最关心哪个事实、他要拿这个信息向谁交代）→ <a class="dsc-chip" href="#m-2-5">PREP 结构化表达</a>（30 秒内说清结论、影响、原因）→ 带方案不带情绪（每个坏消息配两到三个下一步选项）→ 请求决策（把"怎么办"收敛成"选哪个"）。</span></li><li><span><strong>话术</strong>："王总，先说结论：这个标我们没中，第二名。失分主要在价格，低了两分。原因初步锁定两条：人力报价结构偏保守、没踩到预算上限。下一步有三个选项——需要您拍板的是走哪条。"</span></li><li><span><strong>避坑</strong>：① 铺垫过长，先解释半天才说结果，领导替你说结论，印象更差；② 只报忧不带方案，等于把压力原样上交；③ 当场过度承诺翻盘时间，二次失信比坏消息本身更伤信任。</span></li></ul></div></div><div class="dsc-card" data-tag="对领导"><div class="dsc-head"><span class="dsc-no">3</span><span class="dsc-tag">对领导</span><h4>被领导批评 / 方案被当场质疑</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：方案评审被批、数据被挑战、会上被点名批评——你的当场反应，决定了这次是减分还是扳回一分。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-2-4">3F 倾听法</a>（把批评拆三层接住：事实层听清到底错在哪，情绪层允许对方有火，意图层听出他真正要什么）→ <a class="dsc-chip" href="#m-2-3">非暴力沟通</a>（不辩解、不翻旧账，只回应观察到的事实与可行的动作）→ <a class="dsc-chip" href="#m-2-5">PREP 结构化表达</a>（30 秒回应：认可对的部分、说清保留的部分、给出行动项与时间点）。</span></li><li><span><strong>话术</strong>："您指出响应时长没给依据，确实——这版我只算了理想情况，我不辩解。会后我补三个真实业务场景的压测数据，明早十点前发您；如果撑不住这个指标，我主动把方案调低一档。"</span></li><li><span><strong>避坑</strong>：① 当场反辩"这不是我的问题"，把技术讨论升级成态度问题；② 全盘认错但没听懂错在哪，回去改不动、下次原样再犯；③ 沉默挨训不回应——领导读不到你接收到了信息。</span></li></ul></div></div><div class="dsc-card" data-tag="对领导"><div class="dsc-head"><span class="dsc-no">4</span><span class="dsc-tag">对领导</span><h4>被表扬时怎么接住</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：复盘会被领导当众表扬、群里被客户点赞、评优先点名——接得谦虚像做作，接得坦然像傲慢，一句话回应定印象。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-2-2">乔哈里视窗</a>（把表扬当外部反馈接住，顺带校准自我认知：哪些是真实贡献、哪些是团队与运气，别让公开区里的自我评价失真）→ <a class="dsc-chip" href="#m-2-5">PREP 结构化表达</a>（30 秒接住：致谢-归功-带下一步，三句封顶）。</span></li><li><span><strong>话术</strong>："谢谢王总。这次能按期过测评，交付组连续两周驻场调基线是关键，张工的整改清单尤其漂亮。两条经验我已写进复盘文档，明天发群里，下个项目直接复用。"</span></li><li><span><strong>避坑</strong>：① "都是我应该做的"式全揽谦虚，顺手抹掉团队功劳，下次没人跟你干；② 全推出去"都是大家的功劳"，晋升评审时你的案例库里什么都没留下；③ 趁机展开三分钟工作汇报——表扬场合超过一分钟就是抢戏。</span></li></ul></div></div><div class="dsc-card" data-tag="对领导"><div class="dsc-head"><span class="dsc-no">5</span><span class="dsc-tag">对领导</span><h4>电梯偶遇领导 / 大老板</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：电梯里就你们俩，三十秒到楼层——憋着看手机尴尬，硬聊"今天天气"更尴尬。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-2-5">PREP 结构化表达</a>（极简版：一句手头进展加一句需要拍板的事，不要铺垫、不要客套，电梯场景 P 越短越显从容）→ <a class="dsc-chip" href="#m-2-2">乔哈里视窗</a>（电梯闲聊是低成本披露窗口：让领导记住你在做什么，比聊天气值钱）。</span></li><li><span><strong>话术</strong>："王总早。昨天的攻防演练报告出来了，红队两条路径都被拦了，有一处配置问题我下午发您邮箱，占用您一分钟。"电梯到，"您先请，我这就发。"</span></li><li><span><strong>避坑</strong>：① 现场现挤话题、磕磕绊绊讲细节——没想好不如微笑问好，留个精神焕发的印象就好；② 趁机打小报告或诉苦——三十秒装不下复杂语境，只剩片面；③ 说"回头我详聊"却没下文——电梯偶遇许的愿，当天就得兑现。</span></li></ul></div></div><div class="dsc-card" data-tag="对同事"><div class="dsc-head"><span class="dsc-no">6</span><span class="dsc-tag">对同事</span><h4>跨部门要人配合 / 推动协作</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：要推动安全整改但业务部门不买账、要兄弟团队出人出时间——你对对方没有考核权，只能靠沟通换配合。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-2-2">乔哈里视窗</a>（先自我披露：把你的目标、掌握的信息、约束主动摊开，换取对方也摊牌，把公开区做大）→ <a class="dsc-chip" href="#m-2-3">非暴力沟通</a>（说影响不说指责：讲这件事对对方的影响，而不是给对方"不配合"的态度定性）→ 给对方台阶与收益（把"帮我做"翻译成"对你们有什么用"）。</span></li><li><span><strong>话术</strong>："张经理，这个整改不是给我们安全部冲业绩——是你们过等保测评的硬性项。我先把我们摸到的隐患清单和监管通报同步给你，你看是咱们一起排个期，还是等测评组开整改通知？"</span></li><li><span><strong>避坑</strong>：① 上来就搬制度、搬领导压人，对方当场答应、转头拖延；② 只讲自己的 KPI，不接对方的顾虑（排期挤占、人力紧张）；③ 一次谈崩就硬顶到底，没有留第二步的余地。</span></li></ul></div></div><div class="dsc-card" data-tag="对同事"><div class="dsc-head"><span class="dsc-no">7</span><span class="dsc-tag">对同事</span><h4>夸奖别人怎么夸到点子上</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：想表扬下属、同事、孩子，"你真棒""辛苦了"说过就忘，想让夸奖真的激励人、还被记住。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-2-3">非暴力沟通</a>（夸奖四步变体：说观察到的具体行为，不说人格标签；说这个行为带来的影响，不说空泛形容词）→ <a class="dsc-chip" href="#m-2-4">3F 倾听法</a>（听对方接话的方向：他在意能力被认可还是辛苦被看见，第二次夸奖往那边打）。</span></li><li><span><strong>话术</strong>："这版方案评审一次过，你提前把评委上次的质疑做成了问答附录，现场没有一个问题问倒我们，我松了一大口气。这个思路是怎么想到的？"</span></li><li><span><strong>避坑</strong>：① "你真聪明"式夸天赋——夸的是不可改变的东西，失败了反而成负担，夸努力和做法才有复制性；② 夸完立刻接"但是"——表扬变批评铺垫，前面全白夸；③ 当众夸不愿被曝光的贡献——有人不喜欢被点名，私下夸有时更重。</span></li></ul></div></div><div class="dsc-card" data-tag="对同事"><div class="dsc-head"><span class="dsc-no">8</span><span class="dsc-tag">对同事</span><h4>表达感谢怎么让人记住</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：跨部门同事救过急、客户帮你说过话、下属替你顶了压力——一句"多谢啦"过了嘴瘾，人情没记到你账上。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-2-3">非暴力沟通</a>（三段式感谢：他具体做了什么-帮你解决了什么问题-你的真实感受，全是事实与感受，不带客套）→ <a class="dsc-chip" href="#m-2-2">乔哈里视窗</a>（感谢是主动披露"我知道你帮了我"，把这份知情感写进双方的公开区，关系资产才算入账）。</span></li><li><span><strong>话术</strong>："张工，上周六你远程支援客户告警到凌晨一点，客户周一例会专门表扬了响应速度，我们组躲过一次通报，这份情我记着。回头我给你们领导发封感谢邮件，抄送你。"</span></li><li><span><strong>避坑</strong>：① 群发式感谢——"感谢大家"等于谁都没感谢，点名才有分量；② 感谢带尾巴——谢完紧跟一个新请求，之前的人情立刻变成预付款；③ 只在出事时才想起谢——平时不记账，急用时不升温。</span></li></ul></div></div><div class="dsc-card" data-tag="对同事"><div class="dsc-head"><span class="dsc-no">9</span><span class="dsc-tag">对同事</span><h4>拒绝请求怎么开口</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：同事想甩活、朋友开口借钱、熟人求免费出方案——不想接又怕伤关系，拖着不回更伤。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-2-5">PREP 结构化表达</a>（先给结论再给理由，拒绝不绕弯、不铺垫，"这次帮不了"放在第一句）→ <a class="dsc-chip" href="#m-2-3">非暴力沟通</a>（理由说自己的边界与需要，不编借口不甩锅对方；给一个力所能及的替代，把关系留在门口）。</span></li><li><span><strong>话术</strong>："这周真接不了。手上两个标周四截标，抽身出来两边都得崩。上次做的等保自查模板发你，照着填能省一半时间，卡住了随时来问。"</span></li><li><span><strong>避坑</strong>：① 模糊拖延——"我看看吧"吊着对方一周，比直接拒绝更耗信任；② 编借口——"领导不让"被拆穿一次，以后句句被打折扣；③ 拒绝后过度道歉——解释超过三遍，反而暗示"拒绝了你是我的错"。</span></li></ul></div></div><div class="dsc-card" data-tag="对客户"><div class="dsc-head"><span class="dsc-no">10</span><span class="dsc-tag">对客户</span><h4>客户需求访谈（售前调研）</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：售前调研、需求沟通会——时间有限，你要挖出客户嘴上没说、但决策时真正在乎的东西。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-2-4">3F 倾听法</a>（客户每句抱怨都拆三层：事实层他遭遇了什么、情绪层他最烦什么、意图层他想向上交代什么）→ <a class="dsc-chip" href="14-questioning.html#m-14-3">开放式与封闭式提问</a>（先开放探边界："现在最影响你们的是什么？"再封闭钉事实："这类告警一天大概多少条？"）→ <a class="dsc-chip" href="#m-2-2">乔哈里视窗</a>（主动披露行业案例与常见坑，换客户吐真话）。</span></li><li><span><strong>话术</strong>："您说之前那家做得不行——具体是哪类告警响应慢？这块是直接影响你们对上考核的吗？我们上家客户也踩过这个坑，原因一般有三个，我展开讲讲，您看是不是这种情况？"</span></li><li><span><strong>避坑</strong>：① 把访谈做成产品宣讲，客户关闭输出；② 只记录需求原话，不追一层"这个要求背后是什么业务原因"；③ 现场承诺没有依据的指标，给后续方案埋雷。</span></li></ul></div></div><div class="dsc-card" data-tag="对客户"><div class="dsc-head"><span class="dsc-no">11</span><span class="dsc-tag">对客户</span><h4>安抚情绪激动的客户 / 同事</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：客诉现场、事故通报会、同事情绪崩溃——此刻对方要的不是道理，是被接住。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-2-4">3F 倾听法</a>（先接情绪，再接事实，最后接意图——顺序不能反，情绪没落地之前讲任何事实都是火上浇油）→ <a class="dsc-chip" href="#m-2-3">非暴力沟通</a>（复述对方的感受与需要，让他确认"你听懂了"）→ 给确定性承诺（时间点加动作，可验证、可追责，比道歉一百次都管用）。</span></li><li><span><strong>话术</strong>："您先消消气——这次故障影响了你们对外业务，换我我也急。我听下来您最担心的是数据有没有丢。我现在能承诺的：十五分钟内给出影响范围，一小时内给处置进展，之后每半小时同步一次。"</span></li><li><span><strong>避坑</strong>：① 急着解释技术原因，在对方听来全是推责；② 承诺做不到的时间点，二次失信；③ 用"这是规定"回绝对方的请求——把矛盾引向制度而不是解决方案。</span></li></ul></div></div><div class="dsc-card" data-tag="对伴侣"><div class="dsc-head"><span class="dsc-no">12</span><span class="dsc-tag">对伴侣</span><h4>和伴侣 / 家人沟通家务分歧</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：家务分工、育儿分工、老人照护——家里的事讲情不讲理，但长期单方扛着一定会出问题。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-2-3">非暴力沟通</a>（只说观察到的具体事实，不贴标签、不翻旧账；说自己的感受和需要，而不是细数对方的过错）→ <a class="dsc-chip" href="#m-2-4">3F 倾听法</a>（对方抱怨时，听事实、听情绪、听他真正想要的分担方式）→ 一起列清单、认领任务（把"你应该多干点"翻译成"这五项你认领哪两项"）。</span></li><li><span><strong>话术</strong>："这周我加班四天，晚饭基本是你做的，我心里挺过意不去。我不想让你一个人扛——要不把每周的家务列一下，你挑最不想干的，剩下的我来？"</span></li><li><span><strong>避坑</strong>：① "你总是""你从来不"式开场，一句话把对话变成对抗；② 在家里争对错、讲道理——赢了道理输了关系；③ 事后补救式表态（"下周我多做点"）而不落实到具体事项，承诺必然落空。</span></li></ul></div></div><div class="dsc-card" data-tag="对伴侣"><div class="dsc-head"><span class="dsc-no">13</span><span class="dsc-tag">对伴侣</span><h4>跟伴侣吵架后怎么修复</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：昨晚吵翻了，冷战一天——谁先开口、怎么开口，决定这事三天过完还是记三年。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-2-4">3F 倾听法</a>（先想清楚对方到底在气什么：事实层他记住了哪句话、情绪层他觉得被忽视了什么、意图层他要的是道歉还是改变——猜不出就带着问号开口）→ <a class="dsc-chip" href="#m-2-3">非暴力沟通</a>（修复三段：我理解你在意的是……（确认）+ 那句话我讲重了，对不起（担责）+ 以后遇到这种情况我们……（约定））。</span></li><li><span><strong>话术</strong>："我想了一晚上，你气的好像不是我晚归本身，是我说了会早回却没做到、连消息都没发一条。是我不对。以后加班超过八点我提前说一声，你回个'好'就行，别等我。"</span></li><li><span><strong>避坑</strong>：① 拿"我道歉还不行吗"当终止符——修复是给方案不是堵嘴；② 修复合并算账——把上周的碗、上个月的事一起翻，战火重燃；③ 只用行动不说破——默默做一周家务，对方不知道你在修复，账没销。</span></li></ul></div></div><div class="dsc-card" data-tag="对伴侣"><div class="dsc-head"><span class="dsc-no">14</span><span class="dsc-tag">对伴侣</span><h4>跟伴侣谈钱 / 大额消费分歧</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：一方想换车、一方想提前还贷；给孩子报班还是留钱养老——谈钱伤感情，不谈伤更多。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-2-1">SCQA 叙事框架</a>（别从"我想要"开场：情境摆共同事实——存款与收入，冲突讲分歧背后的风险，疑问聚焦"这笔钱怎么安排对家里最好"，答案给带数字的方案）→ <a class="dsc-chip" href="#m-2-2">乔哈里视窗</a>（把各自的财务焦虑主动摊开——怕没安全感还是怕生活质量下降，公开区大了数字之争才好谈）。</span></li><li><span><strong>话术</strong>："咱俩账上现在有二十万，每月能存八千。分歧在这笔钱先换车还是先还贷——不商量好，谁花得都不踏实。我算了两个方案：先还贷省利息四万、明年再换车，或者现在换车、贷款多背两年，表我做好了，今晚一起选一个？"</span></li><li><span><strong>避坑</strong>：① "你怎么又乱花钱"式开场——谈钱立刻变审判，先摆事实再谈感受；② 只谈钱不谈怕——分歧背后常是安全感差异，藏起来数字就永远谈不拢；③ 当着孩子或老人谈——外部在场让让步变成丢面子，两难收场。</span></li></ul></div></div><div class="dsc-card" data-tag="对家人"><div class="dsc-head"><span class="dsc-no">15</span><span class="dsc-tag">对家人</span><h4>孩子回来说委屈：被批评 / 被欺负了</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：孩子放学摔书包进屋、眼睛红红的——此刻第一句话是安抚还是追问，决定他以后还告不告诉你。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-2-4">3F 倾听法</a>（先接情绪再问事实："你现在很难过吧"——情绪落地了他才讲得清；不急着教、更不急着判对错）→ <a class="dsc-chip" href="#m-2-3">非暴力沟通</a>（听完后回应感受与需要："你需要妈妈做点什么？"把主动权递回去，而不是替他出头）。</span></li><li><span><strong>话术</strong>："看你进门就摔书包，今天在学校受委屈了？想说的话妈妈听着，不着急。……换我被人这么说，我也会难受。你希望我明天去找老师，还是你自己先试试怎么回他，需要时我再上？"</span></li><li><span><strong>避坑</strong>：① 第一反应"肯定是你先惹事"——审判式开场，下次有事他就不说了；② 冲去学校比孩子还激动——你的情绪盖过他的，事情变成你的战；③ 追问细节不停——他还没准备好讲，问急了就关上；先陪着，等他开口。</span></li></ul></div></div><div class="dsc-card" data-tag="对家人"><div class="dsc-head"><span class="dsc-no">16</span><span class="dsc-tag">对家人</span><h4>劝父母别买保健品 / 别信偏方</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：爸妈又下单了三千块的磁疗床垫，往家族群转发养生文章——硬怼"都是骗局"只会换来"你嫌弃我老了"。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-2-4">3F 倾听法</a>（先听懂买的动机：怕病、怕拖累子女、想要关注——产品满足的是情感需求，这是撕不下来的原因）→ <a class="dsc-chip" href="#m-2-1">SCQA 叙事框架</a>（从他们最信的"官方"入手：用电视台曝光、市场监管通报替代"我说"；情境认同健康重要，冲突讲这个产品的问题，答案给可替代的正经动作）。</span></li><li><span><strong>话术</strong>："妈，你们想身体好、少给我添麻烦，这份心我懂。这个床垫的事，你看这是市场监管总局上个月的通报，同类产品罚了一百多万，截图我发你。钱我去退。要不把这三千挪一挪——周日我陪你去医院做个全面体检，那才是真查病。"</span></li><li><span><strong>避坑</strong>：① "这是智商税"式嘲讽——否定的不是产品是他这个人，立刻被拉黑；② 只拆台不给替代——退了床垫留下恐慌，他转头买下一个；③ 家族群公开处刑——爸拉不下脸只能硬顶；私下谈，给台阶。</span></li></ul></div></div><div class="dsc-card" data-tag="对家人"><div class="dsc-head"><span class="dsc-no">17</span><span class="dsc-tag">对家人</span><h4>跟父母报忧：工作变动 / 生病之类</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：裁员、降薪、体检异常——瞒着吧瞒不住，说了怕他们整宿睡不着，还连夜赶过来"帮忙"。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-2-5">PREP 结构化表达</a>（结论先行但配上"已有安排"：先说发生了什么、再说你的应对、最后说需要他们做什么——多数时候答案是"什么都不用做，稳住自己就行"）→ <a class="dsc-chip" href="#m-2-2">乔哈里视窗</a>（主动披露加给边界："有进展我第一时间说"——不透明他们才会脑补更坏的版本）。</span></li><li><span><strong>话术</strong>："妈，跟你说个事，你先别急：公司业务收缩，我被裁了。赔偿金已谈好，手里的钱够撑大半年，下周开始投简历。不需要你做什么，我就是不想让你从我姐那听到。有新消息我每周跟你说一次。"</span></li><li><span><strong>避坑</strong>：① 瞒到瞒不住——他们从别人嘴里听到时，打击翻倍；② 只报忧不报方案——他们连夜想"我能帮什么"，比你还熬；③ "别问了说了你也不懂"——关掉的是参与感，越不让问越焦虑；给他们留一件能做的小事。</span></li></ul></div></div><div class="dsc-card" data-tag="对朋友"><div class="dsc-head"><span class="dsc-no">18</span><span class="dsc-tag">对朋友</span><h4>朋友开口借钱</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：老同学深夜发来"在吗"，绕了半天说到"最近手头紧，周转一下"——借怕收不回，不借怕丢朋友。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-2-4">3F 倾听法</a>（先听清楚三件事：多少钱、干什么用、什么时候还——不开口问清就拒绝，对方觉得你连听都没听）→ <a class="dsc-chip" href="#m-2-5">PREP 结构化表达</a>（给结论不含糊：能借就给明确的数与期限；不能借就说死，并给力所能及的替代）。</span></li><li><span><strong>话术</strong>："听下来是开店差三万，到年底周转开。实话跟你说：三万我拿不出，家里的钱有规划。这样，一万以内我当随礼，不用还；再要多的话，打借条、年底还。你要觉得不行咱也别伤感情，先问问别人。"</span></li><li><span><strong>避坑</strong>：① "我回去问问老婆"式太极——拖三天再拒，对方希望落空两次；② 借了不立字据——"咱俩谁跟谁"的结局常是钱和朋友一起没；③ 金额与还期含糊——"先转你五千周转"没说还期，催的时候比拒绝还难开口。</span></li></ul></div></div><div class="dsc-card" data-tag="对朋友"><div class="dsc-head"><span class="dsc-no">19</span><span class="dsc-tag">对朋友</span><h4>被朋友拉去评理 / 站队</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：朋友跟同事闹翻、两口子吵架各自找你——说句公道话得罪两边，和稀泥又被嫌滑头。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-2-4">3F 倾听法</a>（他要的多半不是判决而是支持：先听透他的情绪与立场，让他把话说完）→ <a class="dsc-chip" href="#m-2-3">非暴力沟通</a>（共情但不裁决："换我我也气"是接情绪，"我觉得他也有道理"是站对面——把"评理"转成"你接下来想怎么办"，把决策还给当事人）。</span></li><li><span><strong>话术</strong>："听下来这事你憋了挺久，换我我也窝火。你问我谁对谁错——你们俩我都在乎，我判了你也不舒服。我更想帮你的是：这事你是想撕破脸，还是想找个台阶继续处？两条路我都陪你捋。"</span></li><li><span><strong>避坑</strong>：① 顺着骂"他就是人渣"——你说过的话会一字不差传到对面；② 真下场判对错——输了的那方从此连你也拉黑；③ "你俩都有错"式和稀泥——没人被看见，两头都觉得你偏心；先各接情绪，再退回军师位。</span></li></ul></div></div><div class="dsc-card" data-tag="对朋友"><div class="dsc-head"><span class="dsc-no">20</span><span class="dsc-tag">对朋友</span><h4>拒绝聚会邀约 / 劝酒</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：周五晚的饭局、婚礼上的敬酒、KTV 里"不喝就是不给面子"——不想扫兴，也不想硬着头皮伤身。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-2-5">PREP 结构化表达</a>（给一个不再追问的硬理由加一个软补偿：结论-原因-下次的替代安排，一句话闭环）→ <a class="dsc-chip" href="#m-2-3">非暴力沟通</a>（拒绝的是事不是人：话落在"这次去不了"，而不是"你们没意思"，把关系留在场外）。</span></li><li><span><strong>话术</strong>："今天真不行，明早要开标，方案还没过完，你们好好喝。下次我组局、挑地方、我买单。——酒就免了，医生盯着我尿酸呢，下回体检过了我主动敬你。"</span></li><li><span><strong>避坑</strong>：① "改天一定"式空头支票——"改天"不来，第三次再约就不叫你了；② 理由太软——"有点事"必被追问，一个具体的硬理由顶十个模糊的；③ 拒到底伤了气氛——拒酒可以配动作：以茶代酒、起身碰杯，面子给足，身体自己留。</span></li></ul></div></div><div class="dsc-card" data-tag="对朋友"><div class="dsc-head"><span class="dsc-no">21</span><span class="dsc-tag">对朋友</span><h4>安慰失落的同事 / 朋友</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：同事方案被毙、朋友晋升落空、家人面试被拒——对方情绪在谷底，"别难过""想开点"句句帮倒忙。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-2-4">3F 倾听法</a>（先接情绪再谈事实：他此刻最需要被看见的是委屈，不是解决方案；听不清就问"你是气自己白干了，还是觉得没被公平对待"）→ <a class="dsc-chip" href="#m-2-3">非暴力沟通</a>（回应感受与需要，不评判处境、不给未经请求的建议，把选择权还给对方）。</span></li><li><span><strong>话术</strong>："熬了两周的方案直接被毙，换我我也得缓两天。你是想捋捋哪里出了问题，还是就想吐个槽？都想的话，先吐槽，我听着。"</span></li><li><span><strong>避坑</strong>：① "至少……"式安慰——"至少学到了东西"否定对方的损失感，等于说他的痛不值钱；② 抢着给建议——他要的是被听见，不是被指导；③ 比惨——"这算啥，我当年更惨"把舞台抢到自己身上，对方只剩陪听的份。</span></li></ul></div></div><div class="dsc-card" data-tag="泛场景"><div class="dsc-head"><span class="dsc-no">22</span><span class="dsc-tag">泛场景</span><h4>会议被突然点名，即席表态</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：领导突然点名"你谈谈看法"——没有准备时间，三十秒内必须给出结构。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-2-5">PREP 结构化表达</a>（观点 → 理由 → 例子 → 重申观点，四步正好三十秒）→ <a class="dsc-chip" href="#m-2-1">SCQA 叙事框架</a>（被要求展开时，用它组织一分钟以上的完整陈述：情境一句、冲突一句、疑问一句、答案两三句）。</span></li><li><span><strong>话术</strong>："我倾向方案 B。理由两个：交付周期短一半，而且不依赖那个还没落地的采购。上周数据中心项目就是这么处理的，两周就上了线。所以我建议走 B。"</span></li><li><span><strong>避坑</strong>：① "我随便说说""我补充两句"式开场，自降权重；② 讲了一分钟还没到观点，领导已经开始看手机；③ 把即席表态当成必须给结论——没想清楚时可以说"我提一个风险点"，一样有信息量。</span></li></ul></div></div><div class="dsc-card" data-tag="泛场景"><div class="dsc-head"><span class="dsc-no">23</span><span class="dsc-tag">泛场景</span><h4>道歉怎么说才算数</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：交付延期、方案算错数、说话伤到人——"对不起"说了，对方还气着，关系反而更僵。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-2-3">非暴力沟通</a>（四步道歉：复述对方受到的影响-认下自己的责任-给出改正动作-留验证方式，全程不出现"但是"）→ <a class="dsc-chip" href="#m-2-1">SCQA 叙事框架</a>（开口先摆对方视角的损失（冲突），再给自己的补救（答案）——顺序反了就成辩解）。</span></li><li><span><strong>话术</strong>："这版方案安全预算算漏了二十万，你们周三上会前发现不了就麻烦了。是我核对时跳了步骤。今晚十点前给修订版，核对清单已经补进流程，以后每版报价发你看一眼再交。"</span></li><li><span><strong>避坑</strong>：① "对不起，但是……"——转折一出口，道歉变成辩解，前面的诚意清零；② 道歉掺条件——"如果你觉得受伤"暗示对方玻璃心，锅又甩回去了；③ 只道歉不改正——同一个错出现第三次，前两次道歉自动作废。</span></li></ul></div></div><div class="dsc-card" data-tag="泛场景"><div class="dsc-head"><span class="dsc-no">24</span><span class="dsc-tag">泛场景</span><h4>被问隐私：工资 / 婚育 / 房贷</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：亲戚饭桌上"一个月挣多少"、同学会"怎么还不生"、同事打听"你男朋友哪的"——答了难受，翻脸失礼。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-2-4">3F 倾听法</a>（先判断动机：真关心、随口聊、还是找比较的素材——动机不同，接法不同）→ <a class="dsc-chip" href="#m-2-3">非暴力沟通</a>（不答具体但回应善意：模糊化加转移话题；真关心的人，私下再给真实答案）。</span></li><li><span><strong>话术</strong>："哈哈，行业里就那样，饿不死撑不着。对了，你家孩子不是要中考了吗？我表弟明年也考，求个经验。——真到点上了，饭桌不适合聊，改天私聊。"</span></li><li><span><strong>避坑</strong>：① 如实报数——你的数字立刻变成别人饭桌的素材，升职降薪都被议论；② 阴阳怪气回怼"你问这个干嘛"——一句把天聊死还结仇；③ 编假数字——圆谎成本高，被拆穿更难看；模糊、转向、留私聊口子，三层都接住。</span></li></ul></div></div></section>
+<nav class="pager"><div class="pg-side "><a href="01-thinking.html"><small>← 上一领域</small><b>🧠 思考与思维</b></a></div><div class="pg-mid"><a href="index.html"><small>目录</small><b>🏠 返回总览</b></a></div><div class="pg-side r"><a href="03-decision.html"><small>下一领域 →</small><b>⚖️ 决策判断</b></a></div></nav>
+</main>
+<div class="footer">思维模型百科 · 个人学习速查手册 · 生成于 2026-09-15</div>
+<script>
+(function(){
+  var tabs=document.querySelectorAll('.tab-btn');
+  if(!tabs.length)return;
+  function act(id,scroll){
+    tabs.forEach(function(b){b.classList.toggle('active',b.dataset.tab===id);});
+    var panels=document.querySelectorAll('.tab-panel');
+    panels.forEach(function(p){p.classList.toggle('active',p.id===id);});
+    if(scroll!==false){
+      var t=document.querySelector('.tabs');
+      var y=t.getBoundingClientRect().top+window.pageYOffset-84;
+      window.scrollTo({top:y,behavior:'smooth'});
+    }
+  }
+  tabs.forEach(function(b){
+    b.addEventListener('click',function(){
+      act(b.dataset.tab);
+      history.replaceState(null,'','#'+b.dataset.tab);
+    });
+  });
+  var h=location.hash?location.hash.slice(1):'';
+  if(h&&document.getElementById(h)){act(h);}
+  window.addEventListener('hashchange',function(){
+    var hh=location.hash?location.hash.slice(1):'';
+    if(hh&&document.getElementById(hh)){act(hh);}
+  });
+  var filters=document.querySelectorAll('.dsc-filter');
+  filters.forEach(function(f){
+    f.addEventListener('click',function(e){
+      var b=e.target.closest('button');if(!b)return;
+      f.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});
+      b.classList.add('on');
+      var t=b.getAttribute('data-ftag');
+      var panel=f.closest('.tab-panel')||document;
+      panel.querySelectorAll('.dsc-card').forEach(function(c){
+        c.style.display=(!t||c.getAttribute('data-tag')===t)?'':'none';
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" font-family="system-ui,'Segoe UI','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="tre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6366f1"/>
+    </marker>
+    <marker id="trr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect width="960" height="580" fill="#ffffff"/>
+  <text x="480" y="38" text-anchor="middle" font-size="19" font-weight="700" fill="#1e293b">第二序思维：一条"免费送检测"决策的后果链</text>
+  <rect x="700" y="27" width="14" height="14" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="722" y="39" font-size="11" fill="#64748b">红色＝负反馈支路</text>
+
+  <text x="325" y="82" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">一阶结果 · 立即可见</text>
+  <text x="565" y="82" text-anchor="middle" font-size="13" font-weight="700" fill="#b91c1c">然后呢？二阶结果 · 各方反应</text>
+  <text x="815" y="82" text-anchor="middle" font-size="13" font-weight="700" fill="#b91c1c">然后呢？三阶结果 · 连锁显现</text>
+
+  <rect x="25" y="258" width="165" height="64" rx="10" fill="#6366f1"/>
+  <text x="107" y="282" text-anchor="middle" font-size="11" fill="#c7d2fe">行动（一阶视角）</text>
+  <text x="107" y="305" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">免费送检测换签单</text>
+
+  <path d="M190,278 C212,278 212,146 225,146" fill="none" stroke="#6366f1" stroke-width="2" marker-end="url(#tre)"/>
+  <path d="M190,290 L225,290" fill="none" stroke="#6366f1" stroke-width="2" marker-end="url(#tre)"/>
+  <path d="M190,302 C212,302 212,434 225,434" fill="none" stroke="#6366f1" stroke-width="2" marker-end="url(#tre)"/>
+
+  <rect x="225" y="98" width="200" height="92" rx="9" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1.6"/>
+  <text x="325" y="127" text-anchor="middle" font-size="12.5" font-weight="700" fill="#312e81">① 快速赢单</text>
+  <text x="325" y="149" text-anchor="middle" font-size="10.5" fill="#475569">季度营收入账</text>
+  <text x="325" y="169" text-anchor="middle" font-size="10.5" fill="#475569">投标价格分领先</text>
+
+  <rect x="225" y="244" width="200" height="92" rx="9" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1.6"/>
+  <text x="325" y="273" text-anchor="middle" font-size="12.5" font-weight="700" fill="#312e81">② 客户零成本拿报告</text>
+  <text x="325" y="295" text-anchor="middle" font-size="10.5" fill="#475569">全网资产摸底一遍</text>
+  <text x="325" y="315" text-anchor="middle" font-size="10.5" fill="#475569">提需求毫不心疼</text>
+
+  <rect x="225" y="390" width="200" height="92" rx="9" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1.6"/>
+  <text x="325" y="419" text-anchor="middle" font-size="12.5" font-weight="700" fill="#312e81">③ 检测团队满负荷</text>
+  <text x="325" y="441" text-anchor="middle" font-size="10.5" fill="#475569">免费工单排满季度</text>
+  <text x="325" y="461" text-anchor="middle" font-size="10.5" fill="#475569">人天成本自己贴</text>
+
+  <path d="M425,144 L460,144" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#trr)"/>
+  <path d="M425,158 C446,158 438,272 460,284" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#trr)"/>
+  <path d="M425,290 C446,290 440,164 460,152" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#trr)"/>
+  <path d="M425,436 L460,436" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#trr)"/>
+
+  <rect x="460" y="98" width="210" height="92" rx="9" fill="#fee2e2" stroke="#fecaca" stroke-width="1.6"/>
+  <text x="565" y="127" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b91c1c">客户预期改变</text>
+  <text x="565" y="149" text-anchor="middle" font-size="10.5" fill="#7f1d1d">「检测＝赠品」被锚定</text>
+  <text x="565" y="169" text-anchor="middle" font-size="10.5" fill="#7f1d1d">付费意愿归零</text>
+
+  <rect x="460" y="244" width="210" height="92" rx="9" fill="#fee2e2" stroke="#fecaca" stroke-width="1.6"/>
+  <text x="565" y="273" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b91c1c">对手跟进</text>
+  <text x="565" y="295" text-anchor="middle" font-size="10.5" fill="#7f1d1d">同样免费送检测应战</text>
+  <text x="565" y="315" text-anchor="middle" font-size="10.5" fill="#7f1d1d">价格战一触即发</text>
+
+  <rect x="460" y="390" width="210" height="92" rx="9" fill="#fee2e2" stroke="#fecaca" stroke-width="1.6"/>
+  <text x="565" y="419" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b91c1c">内部资源挤占</text>
+  <text x="565" y="441" text-anchor="middle" font-size="10.5" fill="#7f1d1d">付费项目人天被挪</text>
+  <text x="565" y="461" text-anchor="middle" font-size="10.5" fill="#7f1d1d">交付质量开始下滑</text>
+
+  <path d="M670,144 L700,144" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#trr)"/>
+  <path d="M670,158 C690,158 682,272 700,284" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#trr)"/>
+  <path d="M670,290 L700,290" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#trr)"/>
+  <path d="M670,436 L700,436" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#trr)"/>
+
+  <rect x="700" y="98" width="230" height="92" rx="9" fill="#fee2e2" stroke="#fecaca" stroke-width="1.6"/>
+  <text x="815" y="127" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b91c1c">续约压价</text>
+  <text x="815" y="149" text-anchor="middle" font-size="10.5" fill="#7f1d1d">检测线失去议价权</text>
+  <text x="815" y="169" text-anchor="middle" font-size="10.5" fill="#7f1d1d">赠品身份甩不掉</text>
+
+  <rect x="700" y="244" width="230" height="92" rx="9" fill="#fee2e2" stroke="#fecaca" stroke-width="1.6"/>
+  <text x="815" y="273" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b91c1c">市场价格坍塌</text>
+  <text x="815" y="295" text-anchor="middle" font-size="10.5" fill="#7f1d1d">全行业检测白菜价</text>
+  <text x="815" y="315" text-anchor="middle" font-size="10.5" fill="#7f1d1d">谁做谁亏本</text>
+
+  <rect x="700" y="390" width="230" height="92" rx="9" fill="#fee2e2" stroke="#fecaca" stroke-width="1.6"/>
+  <text x="815" y="419" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b91c1c">付费项目延期</text>
+  <text x="815" y="441" text-anchor="middle" font-size="10.5" fill="#7f1d1d">老客户满意度下滑</text>
+  <text x="815" y="461" text-anchor="middle" font-size="10.5" fill="#7f1d1d">口碑续约双双受损</text>
+
+  <text x="480" y="548" text-anchor="middle" font-size="12.5" fill="#475569">一阶只看到第一列的好账；把红色链条并入总账再拍板——或改用"首检免费、复检收费"这类有边界的钩子</text>
+</svg>

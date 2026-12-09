@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 372" font-family="system-ui,'Segoe UI','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0891b2"/>
+    </marker>
+  </defs>
+  <rect width="960" height="372" fill="#ffffff"/>
+  <text x="480" y="34" text-anchor="middle" font-size="19" font-weight="700" fill="#1e293b">GROW 教练提问模型：从目标到行动的四站路线</text>
+  <rect x="40" y="56" width="205" height="170" rx="12" fill="#ffffff" stroke="#a5f3fc" stroke-width="1.8"/>
+  <text x="142" y="88" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7490">① Goal · 目标站</text>
+  <text x="142" y="108" text-anchor="middle" font-size="10.5" fill="#64748b">你想达成什么？怎么算达成？</text>
+  <line x1="60" y1="118" x2="225" y2="118" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="142" y="142" text-anchor="middle" font-size="11.5" fill="#155e75">· 你想达到什么状态？</text>
+  <text x="142" y="164" text-anchor="middle" font-size="11.5" fill="#155e75">· 达成后有什么不同？</text>
+  <text x="142" y="186" text-anchor="middle" font-size="11.5" fill="#155e75">· 为什么现在对它重要？</text>
+  <line x1="251" y1="146" x2="269" y2="146" stroke="#0891b2" stroke-width="2.5" marker-end="url(#arw)"/>
+  <rect x="275" y="56" width="205" height="170" rx="12" fill="#ffffff" stroke="#a5f3fc" stroke-width="1.8"/>
+  <text x="377" y="88" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7490">② Reality · 现状站</text>
+  <text x="377" y="108" text-anchor="middle" font-size="10.5" fill="#64748b">现在做到哪了？最大障碍？</text>
+  <line x1="295" y1="118" x2="460" y2="118" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="377" y="142" text-anchor="middle" font-size="11.5" fill="#155e75">· 已经试过什么？效果如何？</text>
+  <text x="377" y="164" text-anchor="middle" font-size="11.5" fill="#155e75">· 最大的障碍是什么？</text>
+  <text x="377" y="186" text-anchor="middle" font-size="11.5" fill="#155e75">· 哪些是你能影响的？</text>
+  <line x1="486" y1="146" x2="504" y2="146" stroke="#0891b2" stroke-width="2.5" marker-end="url(#arw)"/>
+  <rect x="510" y="56" width="205" height="170" rx="12" fill="#ffffff" stroke="#a5f3fc" stroke-width="1.8"/>
+  <text x="612" y="88" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7490">③ Options · 方案站</text>
+  <text x="612" y="108" text-anchor="middle" font-size="10.5" fill="#64748b">有哪些办法？资源无限呢？</text>
+  <line x1="530" y1="118" x2="695" y2="118" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="612" y="142" text-anchor="middle" font-size="11.5" fill="#155e75">· 有哪些办法？不靠谱也算</text>
+  <text x="612" y="164" text-anchor="middle" font-size="11.5" fill="#155e75">· 如果资源无限呢？</text>
+  <text x="612" y="186" text-anchor="middle" font-size="11.5" fill="#155e75">· 还有吗？</text>
+  <line x1="721" y1="146" x2="739" y2="146" stroke="#0891b2" stroke-width="2.5" marker-end="url(#arw)"/>
+  <rect x="745" y="56" width="205" height="170" rx="12" fill="#ffffff" stroke="#a5f3fc" stroke-width="1.8"/>
+  <text x="847" y="88" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7490">④ Will · 意愿站</text>
+  <text x="847" y="108" text-anchor="middle" font-size="10.5" fill="#64748b">先做哪一步？什么时候开始？</text>
+  <line x1="765" y1="118" x2="930" y2="118" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="847" y="142" text-anchor="middle" font-size="11.5" fill="#155e75">· 选哪个方案？为什么？</text>
+  <text x="847" y="164" text-anchor="middle" font-size="11.5" fill="#155e75">· 第一步做什么？哪天开始？</text>
+  <text x="847" y="186" text-anchor="middle" font-size="11.5" fill="#155e75">· 承诺度打 1-10 分打几分？</text>
+  <rect x="40" y="252" width="880" height="64" rx="12" fill="#cffafe" stroke="#a5f3fc" stroke-width="1.5"/>
+  <text x="480" y="280" text-anchor="middle" font-size="14" font-weight="700" fill="#155e75">『教练不给答案，答案在对方身上』</text>
+  <text x="480" y="302" text-anchor="middle" font-size="11" fill="#0e7490">全程只问不评判——方案要从对方自己嘴里说出来，才会变成承诺</text>
+  <text x="480" y="346" text-anchor="middle" font-size="12" fill="#475569">教练只说 30%、听 70%；一旦发现自己在陈述而不是提问，立刻退回「你觉得呢？」</text>
+</svg>

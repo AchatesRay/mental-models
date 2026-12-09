@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>信息甄别与批判性思维 · 思维模型百科</title>
+<style>
+
+:root{--accent:#6366f1;--bg:#f5f6fa;--card:#fff;--text:#1e293b;--muted:#64748b;--border:#e2e8f0;
+--radius:16px;--shadow:0 1px 2px rgba(15,23,42,.05),0 10px 30px rgba(15,23,42,.07)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+background:var(--bg);color:var(--text);line-height:1.75;font-size:15.5px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.topbar{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);
+border-bottom:1px solid var(--border)}
+.topbar-in{max-width:1180px;margin:0 auto;padding:8px 22px;min-height:60px;display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:17px;color:var(--text);white-space:nowrap}
+.brand .b-ic{margin-right:8px}
+.topnav{display:flex;gap:3px;flex-wrap:wrap;flex:1;justify-content:flex-end}
+.topnav a{padding:4px 10px;border-radius:99px;font-size:12.5px;color:var(--muted);white-space:nowrap;transition:.18s;background:#f1f3f9}
+.topnav a:hover{background:color-mix(in srgb,var(--accent) 14%,#fff);color:var(--accent);text-decoration:none}
+.topnav a.active{background:var(--accent);color:#fff;font-weight:600}
+main{max-width:1180px;margin:0 auto;padding:34px 22px 70px}
+.footer{border-top:1px solid var(--border);padding:26px 22px;text-align:center;color:var(--muted);font-size:13px;background:#fff}
+/* ---------- hero ---------- */
+.hero{background:linear-gradient(135deg,#fff,#fbfbff);border:1px solid var(--border);border-radius:18px;
+padding:20px 26px 18px;margin-bottom:20px;position:relative;overflow:hidden;box-shadow:var(--shadow);
+display:grid;grid-template-columns:auto 1fr;column-gap:16px;row-gap:4px;align-items:center}
+.hero::before{content:"";position:absolute;right:-70px;top:-70px;width:260px;height:260px;border-radius:50%;
+background:radial-gradient(circle,color-mix(in srgb,var(--accent) 18%,transparent),transparent 70%)}
+.hero-badge{grid-row:span 2;width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+font-size:26px;background:color-mix(in srgb,var(--accent) 12%,#fff);border:1px solid color-mix(in srgb,var(--accent) 25%,#fff)}
+.hero h1{font-size:24px;letter-spacing:.5px}
+.hero-en{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0}
+.hero-intro{grid-column:1/-1;max-width:900px;color:var(--muted);font-size:14px}
+.hero-meta{grid-column:1/-1;margin-top:6px;display:flex;gap:10px;flex-wrap:wrap}
+.pill{background:color-mix(in srgb,var(--accent) 10%,#fff);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 30%,#fff);
+padding:4px 14px;border-radius:99px;font-size:13px;font-weight:600}
+/* ---------- 首页 ---------- */
+.idx-hero{text-align:center;padding:32px 20px 26px}
+.idx-hero h1{font-size:34px;font-weight:900;letter-spacing:1px;background:linear-gradient(120deg,#4f46e5,#0ea5e9 45%,#10b981);
+-webkit-background-clip:text;background-clip:text;color:transparent}
+.idx-hero .sub{color:var(--muted);font-size:15px;margin:10px 0 18px}
+.idx-hero .sub span{display:block}
+.stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.stat{background:#fff;border:1px solid var(--border);border-radius:14px;padding:8px 20px;box-shadow:var(--shadow);min-width:132px;text-align:center}
+.stat b{display:block;font-size:20px;color:var(--text)}
+.stat span{font-size:12.5px;color:var(--muted)}
+.sec-title{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;margin:32px 0 16px}
+.sec-title .dot{width:10px;height:10px;border-radius:3px;background:linear-gradient(135deg,#6366f1,#0ea5e9)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.d-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;
+box-shadow:var(--shadow);transition:.22s;position:relative;overflow:hidden}
+.d-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--accent) 45%,var(--border))}
+.d-card .dc-top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.d-card .dc-ic{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:23px;
+background:color-mix(in srgb,var(--accent) 12%,#fff);border:1px solid color-mix(in srgb,var(--accent) 24%,#fff)}
+.d-card h3{font-size:18px}
+.d-card h3 a{color:var(--text)}
+.d-card .dc-en{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-weight:700}
+.d-card .dc-intro{font-size:13.5px;color:var(--muted);margin-bottom:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.dc-chips{display:flex;flex-wrap:wrap;gap:6px}
+.dc-chips a{font-size:12px;color:var(--muted);background:#f1f3f9;border:1px solid var(--border);
+padding:3px 10px;border-radius:99px;transition:.15s}
+.dc-chips a:hover{background:color-mix(in srgb,var(--accent) 12%,#fff);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 35%,var(--border));text-decoration:none}
+/* ---------- 速查总表 ---------- */
+.tbl-wrap{overflow-x:auto}
+.qi-table{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--radius);overflow:hidden;
+box-shadow:var(--shadow);font-size:14px}
+.qi-table th{background:#f1f3f9;text-align:left;padding:12px 14px;font-size:13px;color:var(--muted);border-bottom:2px solid var(--border)}
+.qi-table td{padding:11px 14px;border-bottom:1px solid #eef1f6;vertical-align:top}
+.qi-table tr:last-child td{border-bottom:none}
+.qi-table tr:hover td{background:#f8f9fd}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;
+background:color-mix(in srgb,var(--accent) 11%,#fff);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 28%,#fff)}
+/* ---------- 领域页：页签 ---------- */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 10px;margin-bottom:22px;scrollbar-width:thin}
+.tab-btn{border:1px solid var(--border);background:#fff;border-radius:12px;padding:9px 18px;font-size:14px;
+cursor:pointer;white-space:nowrap;color:var(--muted);font-family:inherit;transition:.18s;box-shadow:var(--shadow)}
+.tab-btn b{color:var(--accent);margin-right:7px;font-size:12.5px}
+.tab-btn:hover{border-color:color-mix(in srgb,var(--accent) 40%,var(--border));color:var(--text)}
+.tab-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tab-btn.active b{color:#fff}
+.tab-panel{display:none}
+.tab-panel.active{display:block;animation:fadein .28s}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* ---------- 模型卡 ---------- */
+.m-card{background:var(--card);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);
+margin-bottom:28px;overflow:hidden;scroll-margin-top:96px}
+.m-head{padding:26px 30px 20px;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 6%,#fff),#fff);
+border-bottom:1px solid var(--border)}
+.m-title-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.m-num{display:inline-block;background:var(--accent);color:#fff;font-weight:800;font-size:13px;
+padding:3px 11px;border-radius:9px;letter-spacing:.5px}
+.m-head h2{font-size:25px;display:inline}
+.m-en{color:var(--muted);font-size:13.5px;font-weight:600}
+.m-oneline{margin-top:12px;font-size:15.5px;padding:12px 16px;border-left:4px solid var(--accent);
+background:color-mix(in srgb,var(--accent) 6%,#fff);border-radius:0 12px 12px 0;color:var(--text)}
+.m-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:14px}
+.fact{background:#f8f9fd;border:1px solid var(--border);border-radius:12px;padding:10px 14px}
+.fact .fk{display:block;font-size:11.5px;color:var(--muted);margin-bottom:2px;letter-spacing:.5px}
+.fact .fv{font-size:13.5px;font-weight:600}
+.fact .fv.gold{color:#d97706}
+.m-body{padding:8px 30px 28px}
+.sec{margin-top:22px}
+.sec h3{font-size:17.5px;font-weight:800;display:flex;align-items:center;gap:9px;margin-bottom:12px;
+padding-bottom:8px;border-bottom:2px solid color-mix(in srgb,var(--accent) 22%,transparent)}
+.sec-ic{width:30px;height:30px;border-radius:9px;background:color-mix(in srgb,var(--accent) 12%,#fff);
+display:inline-flex;align-items:center;justify-content:center;font-size:15px;border:1px solid color-mix(in srgb,var(--accent) 22%,#fff)}
+.sec p{margin:10px 0;color:#334155}
+.sec ul,.sec ol{margin:10px 0 10px 4px;list-style:none}
+.sec ul>li{position:relative;padding-left:22px;margin:7px 0}
+.sec ul>li::before{content:"";position:absolute;left:4px;top:11px;width:7px;height:7px;border-radius:50%;
+background:color-mix(in srgb,var(--accent) 60%,#fff)}
+.sec ol{counter-reset:oli}
+.sec ol>li{position:relative;padding-left:34px;margin:9px 0;counter-increment:oli}
+.sec ol>li::before{content:counter(oli);position:absolute;left:0;top:3px;width:22px;height:22px;border-radius:7px;
+background:color-mix(in srgb,var(--accent) 13%,#fff);color:var(--accent);font-weight:800;font-size:12.5px;
+display:flex;align-items:center;justify-content:center;border:1px solid color-mix(in srgb,var(--accent) 25%,#fff)}
+.sec ul ul,.sec ol ul{margin:6px 0 2px}
+.sec ul ul>li::before{background:color-mix(in srgb,var(--accent) 30%,#fff)}
+.sec table{border-collapse:collapse;width:100%;margin:12px 0;background:#fff;font-size:14px;border-radius:12px;overflow:hidden}
+.sec th{background:color-mix(in srgb,var(--accent) 9%,#fff);text-align:left;padding:9px 13px;font-size:13px;
+border-bottom:2px solid color-mix(in srgb,var(--accent) 25%,var(--border))}
+.sec td{padding:9px 13px;border-bottom:1px solid #eef1f6}
+.sec tr:last-child td{border-bottom:none}
+.sec code{background:#eef1f8;border:1px solid var(--border);border-radius:6px;padding:1px 7px;font-size:13px;
+font-family:Consolas,"Microsoft YaHei",monospace;color:#c2410c}
+.sec strong{color:var(--text)}
+/* ---------- pager ---------- */
+.pager{display:flex;gap:12px;margin-top:38px}
+.pager a{display:block;flex:1;background:#fff;border:1px solid var(--border);border-radius:14px;padding:12px 18px;font-size:14px;
+color:var(--text);box-shadow:var(--shadow);transition:.18s;text-align:center}
+.pager a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none;transform:translateY(-2px)}
+.pager small{display:block;color:var(--muted);font-size:11.5px;margin-bottom:2px}
+.pager b{font-size:14.5px}
+@media (max-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:620px){.grid{grid-template-columns:1fr}}
+@media (max-width:900px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  main{padding:22px 14px 50px}
+  .hero{padding:30px 22px}
+  .idx-hero h1{font-size:32px}
+  .m-head,.m-body{padding-left:18px;padding-right:18px}
+  .topbar-in{padding:8px 14px}
+  .topnav{justify-content:flex-start;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
+  .pager{flex-direction:column}
+}
+/* ---------- 增强模块 ---------- */
+.sec figure.fig{margin:14px 0}
+.sec figure.fig img{width:100%;height:auto;border:1px solid var(--border);border-radius:12px;display:block}
+.sec figure.fig figcaption{margin-top:10px;font-size:13px;color:#475569;background:#f8fafc;
+border:1px dashed #cbd5e1;border-radius:10px;padding:11px 15px;line-height:1.7}
+.sec-qr{border:2px solid color-mix(in srgb,var(--accent) 40%,transparent);border-radius:16px;
+padding:6px 20px 12px;background:color-mix(in srgb,var(--accent) 3%,#fff)}
+.sec-dlg .sec-body p:first-of-type{background:#fef2f2;border-radius:10px;padding:10px 14px}
+.scene-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:8px}
+@media (max-width:760px){.scene-grid{grid-template-columns:1fr}}
+.scene{background:#fff;border:1px solid var(--border);border-radius:14px;padding:14px 18px;box-shadow:var(--shadow)}
+.scene b{display:block;margin-bottom:8px;font-size:14.5px}
+.scene .sc-chips{display:flex;flex-wrap:wrap;gap:6px}
+.scene .sc-chips a{font-size:12px;color:var(--muted);background:#f1f3f9;border:1px solid var(--border);
+padding:3px 10px;border-radius:99px;transition:.15s}
+.scene .sc-chips a:hover{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 35%,var(--border));text-decoration:none}
+.map-wrap{background:#fff;border:1px solid var(--border);border-radius:14px;padding:10px;box-shadow:var(--shadow)}
+.map-wrap img{width:100%;height:auto;border-radius:8px;display:block}
+/* ---------- 领域页：使用场景页签 ---------- */
+.dsc-intro{margin:2px 0 18px;color:var(--muted);font-size:14px;line-height:1.75;
+background:color-mix(in srgb,var(--accent) 5%,#fff);border:1px dashed color-mix(in srgb,var(--accent) 30%,var(--border));
+border-radius:12px;padding:12px 18px}
+.dsc-card{background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);
+padding:20px 26px;margin-bottom:16px}
+.dsc-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.dsc-no{flex:none;width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+font-weight:700;font-size:14.5px;color:var(--accent);
+background:color-mix(in srgb,var(--accent) 12%,#fff);border:1px solid color-mix(in srgb,var(--accent) 30%,#fff)}
+.dsc-card h4{margin:0;font-size:17px;color:var(--text)}
+.dsc-card .sec-body ul{list-style:none;margin:4px 0 0;padding:0}
+.dsc-card .sec-body li{position:relative;padding:8px 0 8px 20px;line-height:1.9;color:var(--text);
+border-bottom:1px dashed #eef1f6}
+.dsc-card .sec-body li:last-child{border-bottom:none}
+.dsc-card .sec-body li::before{content:"";position:absolute;left:3px;top:17px;width:7px;height:7px;border-radius:50%;
+background:color-mix(in srgb,var(--accent) 45%,#fff)}
+.dsc-card .sec-body li strong{color:var(--accent);margin-right:5px}
+a.dsc-chip{display:inline-block;padding:1px 9px;margin:0 1px;border-radius:99px;font-size:12.5px;font-weight:600;
+background:color-mix(in srgb,var(--accent) 10%,#fff);color:var(--accent);
+border:1px solid color-mix(in srgb,var(--accent) 30%,#fff);text-decoration:none;white-space:nowrap;cursor:pointer}
+a.dsc-chip:hover{background:color-mix(in srgb,var(--accent) 20%,#fff)}
+.dsc-tag{flex:none;padding:1px 10px;border-radius:99px;font-size:12px;font-weight:600;
+background:color-mix(in srgb,var(--accent) 10%,#fff);color:var(--accent);
+border:1px solid color-mix(in srgb,var(--accent) 30%,#fff)}
+.dsc-filter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.dsc-filter button{border:1px solid var(--border);background:#fff;border-radius:999px;
+padding:4px 14px;font-size:13px;color:var(--muted);cursor:pointer;font-family:inherit;line-height:1.5}
+.dsc-filter button:hover{border-color:color-mix(in srgb,var(--accent) 40%,var(--border));color:var(--accent)}
+.dsc-filter button.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+
+</style>
+</head>
+<body style="--accent:#475569">
+<header class="topbar"><div class="topbar-in">
+<a class="brand" href="index.html"><span class="b-ic">🧭</span>思维模型百科</a>
+<nav class="topnav">
+<a href="index.html" class="">🏠 总览</a>
+<a href="01-thinking.html">🧠 思考与思维</a>
+<a href="02-communication.html">💬 沟通表达</a>
+<a href="03-decision.html">⚖️ 决策判断</a>
+<a href="04-learning.html">📚 学习成长</a>
+<a href="05-efficiency.html">⏱️ 时间与效率</a>
+<a href="06-management.html">🎯 目标与管理</a>
+<a href="07-innovation.html">💡 创新方法</a>
+<a href="08-psychology.html">🌱 心理认知</a>
+<a href="09-persuasion.html">🎭 影响力与说服</a>
+<a href="10-critical.html" class="active">🔍 信息甄别与批判性思维</a>
+<a href="11-emotion.html">🧘 情绪与压力管理</a>
+<a href="12-systems.html">🔄 系统思考</a>
+<a href="13-parenting.html">👨‍👩‍👧 育儿理念</a>
+<a href="14-questioning.html">❓ 学会提问</a>
+<a href="15-sales.html">🤝 销售沟通</a>
+</nav>
+</div></header>
+<main>
+<div class="hero" style="--accent:#475569">
+<div class="hero-badge">🔍</div>
+<h1>信息甄别与批判性思维</h1>
+<div class="hero-en">CRITICAL THINKING</div>
+<p class="hero-intro">信息模型回答「这条信息该不该信」：论证如何拆解、谬误长什么样、证据如何分级、信源如何核查。在 AI 生成内容泛滥、真假难辨的时代，这套工具是知识工作者的护城河——输入的质量决定了你全部思考的质量。</p>
+<div class="hero-meta"><span class="pill">5 个模型</span><span class="pill">图解 · 模板 · 速查卡</span><span class="pill">页签切换</span></div>
+</div>
+<nav class="tabs"><button class="tab-btn active" data-tab="m-10-1"><b>10.1</b>图尔敏论证模型</button><button class="tab-btn" data-tab="m-10-2"><b>10.2</b>常见逻辑谬误</button><button class="tab-btn" data-tab="m-10-3"><b>10.3</b>证据金字塔</button><button class="tab-btn" data-tab="m-10-4"><b>10.4</b>横向阅读法</button><button class="tab-btn" data-tab="m-10-5"><b>10.5</b>CRAAP 信息检验法</button><button class="tab-btn" data-tab="sc-10"><b>🗺</b>使用场景</button></nav>
+<section class="m-card tab-panel active" id="m-10-1"><div class="m-head">
+  <div class="m-title-row"><span class="m-num">10.1</span><h2>图尔敏论证模型</h2><span class="m-en">Toulmin Model of Argument</span></div>
+  <div class="m-oneline">“把任何论证拆成主张、数据、正当理由、支援、限定词、反驳六个部件，看清"结论凭什么成立"。”</div>
+  <div class="m-facts"><div class="fact"><span class="fk">提出者</span><span class="fv">斯蒂芬·图尔敏（Stephen Toulmin），1958 年</span></div><div class="fact"><span class="fk">上手难度</span><span class="fv gold">★★★☆☆</span></div><div class="fact"><span class="fk">最佳用途</span><span class="fv">投标方案论证自检、评审安全报告推理链、售前质疑分歧定位、网传信息快速体检</span></div></div>
+</div>
+<div class="m-body">
+<div class="sec sec-fig"><h3><span class="sec-ic">📊</span>核心图解</h3><div class="sec-body"><figure class="fig"><img src="../assets/m10-1.svg" alt="图尔敏论证模型：资料经正当理由之桥推出主张，支援托底、阀门守边"><figcaption>图尔敏论证模型：资料经正当理由之桥推出主张，支援托底、阀门守边</figcaption></figure>
+<p><strong>怎么看</strong>：① 看"资料"到"主张"中间那道桥——正当理由是从"大厂都选了它"通往"应选 A"的许可证，这一步最常被省略，省略处正是分歧高发区；② 看桥下的"支援"——它托住理由凭什么成立（大厂有专业选型团队），理由断了桥就塌，堆再多资料也没用；③ 看主张旁两个小阀门——限定词给结论降档（"通常/在同类场景下"），反驳列出失守条件（"除非场景不可迁移"），承认例外反而让论证更可信。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔬</span>核心原理</h3><div class="sec-body"><p>1958 年，英国科学哲学家斯蒂芬·图尔敏在《论证的使用》中提出这一框架。他先后修习数学、物理与哲学，不满逻辑学把三段论当作论证的唯一范本：三段论追求与内容无关的形式必然性，而科学论证、法庭辩论、方案评审从不是演绎证明。他主张回到"实质逻辑"——论证更像一场诉讼，而非一道几何题。该书在英国一度遇冷，1970 年代起被美国传播学界引入论证课程，成为论证分析的经典框架。他在书中还批评当时的哲学只顾分析数学式论证，任由现实世界的论证缺乏分析工具。</p>
+<p>机制上，模型把一段论证解剖为六个部件（术语借自法学）：<strong>主张（Claim）</strong>是要确立的结论，回答"你要我信什么"；<strong>资料（Data）</strong>是支撑主张的事实基础，如实验结果、日志、案例、统计，回答"你有什么证据"；<strong>正当理由（Warrant）</strong>是从资料推出主张的"许可证"，回答"凭什么能这么推"，它最常被省略，也最容易藏病——资料如"事实认定"，理由如"适用法条"；<strong>支援（Backing）</strong>回答"理由凭什么成立"，指向领域共识、法规标准、基本原理，相当于"立法依据"；<strong>限定词（Qualifier）</strong>标定结论强度，如"大概率""通常情况下"，承认论证天然是概率性的；<strong>反驳（Rebuttal）</strong>列出主张不适用的例外条件，是论证的防御工事而非自我否定。</p>
+<p>两个关键洞见：其一，论证的"形式"跨领域一致，"合格标准"却随领域而变——什么算好数据、什么算强支援，安全行业与医学各有一套；其二，资料不会自动推出主张，中间必须经过正当理由这道闸门，多数薄弱论证的病灶就藏在这道被省略的闸门里。评审时先问一句"这算不算本领域的好数据"，比笼统争论"证据够不够"有效得多。</p>
+<p>后续影响：2004 年，Erduran、Simon、Osborne 等学者在科学教育研究中提出 TAP 编码方案，用六要素为课堂论证质量分级；论证地图软件与人工智能中的论证挖掘（argument mining）研究，也普遍以六要素为标注体系。</p>
+<p>边界辨析：它是论证的"解剖学"而非"修辞学"，只拆结构、不教临场说服（那是 09 领域的课题）；它区别于三段论的演绎必然性，坦然接纳概率与例外；科学教育中的 CER（主张—证据—推理）框架是它的简化版；它也是分析框架而非真值机器——拆解之后，各要素的真假与强度仍需另行检验。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🛠️</span>使用方法</h3><div class="sec-body"><p>按六步拆解：先拿别人的文章练手，再拆自己的方案；拆他人论证按 1→6 顺序推进，自检自己的方案则倒过来，先看反驳与限定词是否诚实，再回查数据与理由。</p>
+<ol><li><span><strong>钉住主张</strong>：把结论复述成一句话，确认明确唯一。话术："先确认一下，您的结论是'应当选 A 而不是 B'，对吗？"</span></li><li><span><strong>追问数据</strong>：列出全部支撑事实，逐条标来源与时间。话术："这个结论依据的是哪几条数据？分别从哪来？"</span></li><li><span><strong>显式化正当理由</strong>（关键一步）：写出隐含推理。话术："从'三家客户中招'到'行业普遍面临该威胁'，中间的推理是'个案可代表整体'，您是这个意思吗？"</span></li><li><span><strong>检验支援</strong>：理由凭什么成立。话术："'个例可外推'这个前提，在本行业有公认依据吗？"</span></li><li><span><strong>校准限定词</strong>：把"必然""一定"改写为与证据强度匹配的"在……前提下，预计……"。</span></li><li><span><strong>预演反驳</strong>：列出例外与最强质疑，逐条配应对。话术："评审最可能从哪三点挑战这个结论？"</span></li></ol>
+<p>自检清单（方案写完后过一遍）：</p>
+<ul><li><span>主张唯一，没有中途偷换？</span></li><li><span>每条数据可核查、可追溯、注明时效？</span></li><li><span>正当理由至少显式写过一次？</span></li><li><span>支援来自本领域共识而非外行直觉？</span></li><li><span>限定词强度与证据强度匹配？</span></li><li><span>反驳覆盖了评审最可能提的三类质疑？</span></li></ul>
+<p>工具：六列表格（要素—内容—来源—强度—改进）成本最低；开源软件 Argdown 可用纯文本生成论证地图；团队评审可用 Kialo 协作拆解争议。</p></div></div>
+<div class="sec sec-dlg"><h3><span class="sec-ic">🗣️</span>对话实录</h3><div class="sec-body"><p><strong>场景</strong>：售前技术交流会，客户 IT 负责人说："头部几家大厂的安全平台都选了 A 厂商，我们也直接定 A 就行，不用再评了。"</p>
+<p><strong>❌ 直觉版</strong>（顺着资料滑向结论，没人检查那道桥）：</p>
+<ol><li><span>"对，A 确实是目前的主流选择。"（认同大厂背书）</span></li><li><span>"我们和 A 的合作也很深，走我们采购还有折扣。"（急于推进）</span></li><li><span>"那这周就把选型结论写进方案吧。"（直接锁死）</span></li></ol>
+<p><strong>✅ 模型版</strong>（六要素逐层拆，把分歧定位到桥上）：</p>
+<ol><li><span>"先确认一下，您的结论是'应当选 A 厂商'？"【主张】</span></li><li><span>"依据是'头部大厂都选了它'这几例，还有别的数据吗？"【资料】</span></li><li><span>"从'大厂选了它'推到'我们也选'，中间的假设是'大厂的选择可靠、且场景可迁移'——您是这个意思吗？"【正当理由】</span></li><li><span>"这个前提值得掂量：大厂是集团化安全运营，贵司现场只有 3 人团队、还有一批国产化设备，选型逻辑未必相同。"【检验支援】</span></li><li><span>"所以更稳的写法是：在与大厂同类规模和运维条件下，A 是首选；若设备兼容验证不过，B 方案作为备选。"【限定词+反驳】</span></li></ol>
+<p><strong>要点</strong>：分歧不在数据层——大厂确实选了 A（资料为真），坏的是那道桥；先写出隐含理由再检验它，比争论"证据够不够"有效得多。</p></div></div>
+<div class="sec sec-tpl"><h3><span class="sec-ic">🃏</span>模板工具卡</h3><div class="sec-body"><p>六要素论证自检表（方案论证段写完后、投标答辩前各过一遍）：</p>
+<div class="tbl-wrap"><table><thead><tr><th>要素</th><th>填写</th></tr></thead><tbody><tr><td>① 主张</td><td>（一句话复述结论，确认唯一、中途没偷换）</td></tr><tr><td>② 资料</td><td>（列出全部事实：数据、日志、案例，逐条标来源与时效）</td></tr><tr><td>③ 正当理由</td><td>（写出从资料到主张的隐含推理——最易省略的一步）</td></tr><tr><td>④ 支援</td><td>（理由靠什么成立：标准、法规、本领域公认依据）</td></tr><tr><td>⑤ 限定词</td><td>（把"必然、彻底"改写为与证据强度匹配的"在……前提下预计……"）</td></tr><tr><td>⑥ 反驳</td><td>（列例外条件与评审最可能提的三类质疑，逐条配应对）</td></tr></tbody></table></div>
+<p><strong>使用规则</strong>：拆别人的论证按①→⑥正序推进，自检自己的方案倒过来——先看⑥⑤是否诚实，再回查②③是否扎实；同一论证至少互审一次，别自己拆自己过。辨析对方为常见逻辑谬误（10.2）——一句话区分：图尔敏拆『论证由什么构成』（结构视角），谬误清单抓『论证哪里坏了』（故障视角）；先懂结构，再识故障</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🎯</span>适用与不适用</h3><div class="sec-body"><ul><li><span>✅ <strong>适合</strong>：投标方案中"为什么选这套架构"论证段的自检与互审；评审安全事件研判报告、漏洞危害评级、厂商 PoC 测试报告的推理链；售前被质疑时快速定位分歧在数据层还是推理层；对研报、自媒体文章、群转发信息做快速体检。</span></li><li><span>❌ <strong>不适合</strong>：高度情绪化的冲突现场（对方要共情不要解剖，先用 11 情绪与压力管理降温）；从零发散的创意脑暴（改用 07 创新方法工具）；信息严重不足又必须立即决策时（先记下判断，事后复盘）。</span></li></ul></div></div>
+<div class="sec "><h3><span class="sec-ic">📖</span>实例</h3><div class="sec-body"><p><strong>实例一：安全方案投标（工作）</strong>。背景：公司投标某单位态势感知平台项目，技术方案须论证"采用 XDR 与 SIEM 融合架构而非传统 SOC"。初稿只有一句"融合架构可大幅缩短响应时间"，评审前团队做六要素自检。过程：拆解发现四处缺口——主张无限定词（"大幅"是多少）；数据仅一条厂商白皮书，不可核查；正当理由（关联分析减少人工回溯、从而缩短排查）从未写出；客户现场 3 类老旧设备日志不兼容的反驳只字未提。随后补齐：数据补充客户调研（12 类安全设备形成日志孤岛、平均事件处置 72 小时）与 3 个同行业案例；支援引用等级保护 2.0 标准与行业基准报告；限定词改为"在完成日志接入改造的前提下，预计平均处置时间由 72 小时压缩至 36 小时左右"；反驳处主动列出兼容问题并附两种改造方案。结果：答辩时评委追问"36 小时怎么算的"，团队按数据—理由—支援逐层作答，技术分第一，顺利中标。</p>
+<p><strong>实例二：家庭群养生文（生活）</strong>。背景：母亲在家庭群转发《某茶降血糖，亲测有效》，问你信不信。过程：不直接反驳，先套六要素拆解——主张是"喝这种茶能降血糖"；数据只有"一位读者的亲测体验"，样本为 1 且来自营销号；隐含理由是"对一人有效则对所有人有效"，写出来后母亲自己摇头；支援缺失，查不到临床研究；原文用"根治"这类无限定表述；禁忌人群等反驳被完全忽略。你把拆解念给她听，补一句："不争结论，先看数据——真有效应该查得到公开研究，我帮你搜。"结果：检索发现该产品只有带货链接。母亲删掉了转发，此后遇到类似文章会先问你"这个数据够不够硬"。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔗</span>延伸与组合</h3><div class="sec-body"><p>演进脉络：图尔敏本人后来转向科学哲学，主张以"可错性"取代"确定性"理解理性；框架在应用中不断被改写——科学教育界简化为 CER（主张—证据—推理）写作框架，论证研究界用 TAP 方案为论证分级，人工智能领域把六要素用作论证挖掘的标注体系。</p>
+<p>组合用法：与 <strong>10 信息甄别</strong>的证据分级模型组合，用证据金字塔为"数据"定级，弱证据配弱限定词；与 <strong>14 学会提问</strong>组合，用苏格拉底式提问逐要素拷问；与 <strong>03 决策判断</strong>组合，对每个备选方案的主张分别拆解、比较证据链强度；与 <strong>02 沟通表达</strong>组合，图尔敏管内容结构、金字塔原理管呈现顺序；与 <strong>09 影响力与说服</strong>组合，先拆对方论证找准分歧层级，再定说服路径。</p>
+<p>延伸阅读：《论证的使用》（斯蒂芬·图尔敏）、《论证是一门学问》（安东尼·韦斯顿）、《学会提问》（尼尔·布朗、斯图尔特·基利）。</p></div></div>
+<div class="sec sec-cmp"><h3><span class="sec-ic">⚖️</span>易混淆辨析</h3><div class="sec-body"><p>与 <strong>常见逻辑谬误（10.2）</strong> 的一句话区分：图尔敏先拆"论证由什么构成"，谬误清单再抓"论证哪里坏了"——先懂结构，再识故障。</p>
+<div class="tbl-wrap"><table><thead><tr><th>维度</th><th>本模型（图尔敏论证模型）</th><th>常见逻辑谬误（10.2）</th></tr></thead><tbody><tr><td>性质</td><td>论证的结构解剖学，六部件逐一就位</td><td>推理故障清单，按断点对号入座</td></tr><tr><td>回答的问题</td><td>结论凭什么成立</td><td>哪一步推理撑不住</td></tr><tr><td>典型时机</td><td>写方案、答辩前自检与互审论证链</td><td>会上被质询、读研报时识别话术</td></tr><tr><td>使用动作</td><td>拆解、显式化、补齐缺口</td><td>转写骨架、对照清单、指出断点</td></tr></tbody></table></div></div></div>
+<div class="sec "><h3><span class="sec-ic">⚠️</span>常见误区</h3><div class="sec-body"><ul><li><span><strong>六格填满就等于论证成立</strong>：机械凑齐六要素便宣布论证完备——结构完整不等于内容为真，每条数据仍要核查来源，每层推理仍要单独质检。</span></li><li><span><strong>把正当理由当废话省略</strong>：方案里只堆事实和结论，认为"数据自己会说话"——数据与主张之间的推理跳跃恰是分歧高发区，必须显式写出并接受检验。</span></li><li><span><strong>把限定词当说服力的包袱</strong>：投标与汇报满篇"必然""彻底解决"——限定强度超出证据强度会被专家一眼识破，反而扣分；"在……前提下，预计……"这类恰当限定是专业度信号。</span></li><li><span><strong>把反驳当自我拆台</strong>：只写正面论证，回避例外与风险——主动列出已知局限与应对预案，展示对边界的把握，比"完美无缺"更可信。</span></li><li><span><strong>拿模型当抬杠工具</strong>：开会逐句拆同事发言，句句追问"你的正当理由在哪"——模型首先用于自我审视与建设性讨论；对外使用时先复述确认对方结论，再指出最关键的一处缺口，其余留作内部改进。</span></li></ul></div></div>
+<div class="sec sec-qr"><h3><span class="sec-ic">📌</span>速查卡</h3><div class="sec-body"><p><strong>六步</strong>：钉住主张 → 列出资料 → 显式化正当理由 → 验支援 → 加限定词 → 预演反驳。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"先确认结论：您的意思是……对吗？"</span></li><li><span>"从这份数据到这个结论，中间的推理是……您认吗？"</span></li><li><span>"在……前提下预计……，除非出现……"</span></li></ol>
+<p><strong>开工自检</strong>：主张唯一吗 / 资料可核查吗 / 理由写过一次吗 / 支援是本领域共识吗 / 限定词配得上证据吗。</p>
+<p><strong>陷阱提醒</strong>：六格填满不等于论证成立——先把省略的那道桥显式写出来，再谈结论强度。</p></div></div>
+</div></section>
+<section class="m-card tab-panel" id="m-10-2"><div class="m-head">
+  <div class="m-title-row"><span class="m-num">10.2</span><h2>常见逻辑谬误</h2><span class="m-en">Common Logical Fallacies</span></div>
+  <div class="m-oneline">“一套系统识别论证中"理由撑不起结论"的推理漏洞清单，用于诊断他人与自己的论证质量，是信息甄别的基础功。”</div>
+  <div class="m-facts"><div class="fact"><span class="fk">提出者</span><span class="fv">亚里士多德《辨谬篇》约公元前 350 年；现代框架经汉布林（1970）、沃尔顿（1990 年代）重构</span></div><div class="fact"><span class="fk">上手难度</span><span class="fv gold">★★☆☆☆</span></div><div class="fact"><span class="fk">最佳用途</span><span class="fv">方案评审质询应对、投标答辩预判、售前异议拆解、日常信息甄别</span></div></div>
+</div>
+<div class="m-body">
+<div class="sec sec-fig"><h3><span class="sec-ic">📊</span>核心图解</h3><div class="sec-body"><figure class="fig"><img src="../assets/m10-2.svg" alt="常见逻辑谬误：断在前提、推理还是结论——六种高频谬误族谱"><figcaption>常见逻辑谬误：断在前提、推理还是结论——六种高频谬误族谱</figcaption></figure>
+<p><strong>怎么看</strong>：① 看根节点分出的三枝——先判断对方的话断在前提（理由站不住）、推理（从理由跳不到结论）还是结论（情绪替代论证），定位断点比背出谬误名词更重要；② 看六张卡的安全行业原话——这六句是评审、投标与售前现场出现频率最高的版本，听到即可对号入座；③ 看每张卡第三行的"病灶"——回应时只指出缺的那一环并请对方补齐，全程不宣判名词，对抗就变成了补论证。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔬</span>核心原理</h3><div class="sec-body"><p>逻辑谬误的系统研究始于亚里士多德的《辨谬篇》（Sophistical Refutations，约公元前 350 年）：为帮弟子识破诡辩家（Sophist）话术，他归纳出 13 种"表面反驳"，"以人为据""混淆多义"等条目沿用至今。1970 年，逻辑学家查尔斯·汉布林在《谬误》中批评传统教学把谬误当成名词背诵，掀起非形式逻辑运动；1990 年代，道格拉斯·沃尔顿（Douglas Walton）提出论证图式（argumentation scheme）理论，把谬误重新定义为"用错场合的合理论证模式"——诉诸专家本是合理图式，越界使用才构成谬误。</p>
+<p>机制上，论证由三段构成：前提（理由）→推理（通往结论的桥）→结论。谬误即某一环断裂，分两类：形式谬误（formal fallacy）是推理结构本身无效，如"若系统被入侵则日志必有异常；日志确有异常；故系统被入侵"（肯定后件）；非形式谬误（informal fallacy）结构貌似成立，前提与结论的实际支持关系却是空心的。断裂点集中在三个位置：</p>
+<ul><li><span><strong>前提与结论无关</strong>：诉诸人身攻击提出者而非论证；转移话题（red herring）把讨论引向别处；诉诸动机（"他是厂商，当然这么说"）用立场代替论证内容的检验。</span></li><li><span><strong>推理跳步</strong>：滑坡谬误（slippery slope）默认因果链上每一步都必然发生；虚假两难（false dilemma）把连续谱系压缩成非此即彼；后此谬误（post hoc）把时间先后当作因果。</span></li><li><span><strong>证据失真</strong>：轶事证据（anecdotal evidence）用个案冒充规律；幸存者偏差（survivorship bias）只统计"还站着的"样本；诉诸流行（bandwagon）把"大家都这么做"当作"这么做正确"。</span></li></ul>
+<p>谬误为何有效？卡尼曼与特沃斯基于 1970 年代的研究表明，人在时间紧、信息杂时依赖启发式（heuristic）快速判断：可得性启发让容易想起的事显得更普遍，恐惧诉求因此有效；具体故事比抽象统计更易被记住转述，轶事因此比数据更有传播力。沃森（Peter Wason）1966 年的四卡片实验则揭示确认偏差（confirmation bias）：人倾向寻找支持己方结论的证据，"我认识的人用了都有效"式证据随之自我强化。</p>
+<p>边界上需澄清三点。其一，它诊断论证质量，判断"推理是否成立"而非"结论是否为真"，满是谬误的论证结论也可能碰巧正确，仍需另行核查事实；其二，它不等于认知偏差——偏差是大脑的系统性心理倾向，谬误是这种倾向在语言论证中留下的痕迹，一个偏差可催生多种谬误；其三，它不等于诡辩指控——诡辩是明知故犯，谬误分析不猜测动机，只评估论证本身。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🛠️</span>使用方法</h3><div class="sec-body"><ol><li><span><strong>转写成论证骨架</strong>。把待评估观点写成三行：前提（因为……）、隐含前提（默认了……）、结论（所以……）。"头部大厂都选了这家"一经转写立即显形：前提（大厂选了 A）→隐含前提（大厂的选择一定正确且场景可迁移）→结论（我们也选 A）。断点常藏在隐含前提里。</span></li><li><span><strong>对照高频清单检查</strong>。安全评审、投标与售前的谬误可收敛为六个：诉诸权威（"头部厂商都在用"）、滑坡（"不上这套系统迟早出事"）、虚假两难（"要安全还是要效率，二选一"）、轶事证据（"某客户上线后再没出过事"）、诉诸恐惧（"攻击者一天就能打穿全网"）、稻草人（把"建议分期建设"改写成"反对安全建设"再攻击）。</span></li><li><span><strong>用定位断点的话术回应，而非宣判名词</strong>。常用模板："结论我暂不质疑，但从前提到结论之间缺了 X 这一环，能补充吗？""这里的关键假设是 A 必然导致 B，推导有几步？每步依据是什么？""这个案例是单点样本，有对照组或行业基线吗？"对客户："您担心的本质是怕 X，我们回到方案第 3 节看它如何被覆盖。"</span></li><li><span><strong>输出前自查</strong>。用同一清单反向检查自己：引用的权威是否领域对口？"业内普遍认为"有无出处？案例有无对照基线？"不上就出事"的推演每步有无依据？</span></li><li><span><strong>工具固化</strong>。把图尔敏模型（Toulmin，1958）六要素（主张、数据、正当理由、支持、限定词、反驳）做成评审表格模板；团队内设轮值"谬误检查员"，会上只对论证链提问、不评价方案，降低人际对抗。</span></li></ol></div></div>
+<div class="sec sec-dlg"><h3><span class="sec-ic">🗣️</span>对话实录</h3><div class="sec-body"><p><strong>场景</strong>：售前交流会上，客户技术负责人连环发难，售前工程师小林按"定位断点"逐轮回应。</p>
+<p><strong>第 1 轮</strong> 客户："头部大厂全都在用那套架构，你们反而不推荐，是不是能力不行？" 小林："大厂的选型我不质疑，但从'他们选了'到'适合贵司'之间，隔着场景与规模这一环——贵司三类老旧系统的日志接入，那套架构覆盖了吗？我们回到需求清单逐条看。"【诉诸权威——补"场景可迁移"这一环】</p>
+<p><strong>第 2 轮</strong> 客户："现在攻击者一天就能打穿全网，这期不全额投入，出了事谁负责？" 小林："您真正担心的是核心业务中断。这件事不是'全投或不投'的二选一——方案第七章给了分期路径，第一期先保结算系统，每期都有威胁排序依据。"【诉诸恐惧＋虚假两难——把连续谱还给对方】</p>
+<p><strong>第 3 轮</strong> 客户："我上一家单位用过类似平台，也就那样，没什么效果。" 小林："这是一次个人体验，先不当结论用——当时平台管哪些资产、告警怎么处置的，能展开说说吗？我们把'有没有用'换成'怎么验证效果'，方案里有三条可量化指标。"【轶事证据——单点样本不当类别结论】</p>
+<p><strong>第 4 轮</strong> 客户："你们建议分期建设，说白了就是想让我们裸奔到明年。" 小林："先确认一下：我们的建议是'按威胁等级排优先级'，不是'暂缓安全建设'——这两件事差别很大。第一期覆盖的正是暴露面最大的三套系统，您看优先级排序是否认同？"【稻草人——复述并还原原观点】</p>
+<p><strong>要点</strong>：四轮都没有出现一个谬误名词，每轮只做两件事——复述确认、指出缺环；四次发难最终都变成方案讲解的入口。散会后小林用同一张清单反向检查自己的话术，删掉了初稿里"三家客户零投诉、证明平台成熟"一句——个案撑不起"成熟"，改为引用检测原理与评测数据。</p></div></div>
+<div class="sec sec-tpl"><h3><span class="sec-ic">🃏</span>模板工具卡</h3><div class="sec-body"><p>谬误定位五步卡（听到可疑论证，一分钟填完再开口）：</p>
+<div class="tbl-wrap"><table><thead><tr><th>步骤</th><th>这次填什么</th></tr></thead><tbody><tr><td>① 原话</td><td>（把对方的话原样抄一行，不改写不脑补）</td></tr><tr><td>② 论证骨架</td><td>（前提是……；隐含前提是……；结论是……）</td></tr><tr><td>③ 断点定位</td><td>（前提 / 推理 / 结论，断在哪一环）</td></tr><tr><td>④ 缺的那一环</td><td>（从前提到结论之间缺失的具体一步）</td></tr><tr><td>⑤ 回应句</td><td>（"结论我暂不质疑，但缺了 X 这一环，能补充吗？"）</td></tr></tbody></table></div>
+<p><strong>使用规则</strong>：先复述确认、再定位断点，全程不出现谬误名词；同一张卡必须反向用于自查——方案里引用的权威是否对口、案例有无对照、推演每步有无依据。与图尔敏论证模型（10.1）的分工——一句话区分：谬误清单是故障速查表，图尔敏是全结构 X 光。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🎯</span>适用与不适用</h3><div class="sec-body"><ul><li><span>✅ 适合：投标答辩前预判评委质询并准备回应口径；售前交流中识别客户异议背后的推理断点，把对抗转为补论证；审读厂商白皮书、安全自媒体与情报报告时甄别营销化论证；团队复盘时检验决策依据。</span></li><li><span>❌ 不适合：纯事实争议（如"该漏洞是否已修复"），应改用信源核查与证据分级工具；对方情绪激动时当场指谬，应先安抚情绪再回到论证（见领域 11）；头脑风暴等发散阶段，过早挑错压制产出，谬误检查宜后置到筛选环节。</span></li></ul></div></div>
+<div class="sec "><h3><span class="sec-ic">📖</span>实例</h3><div class="sec-body"><p><strong>实例一：投标答辩（工作场景）</strong></p>
+<p>背景：安全公司售前工程师老周参加一家三甲医院的勒索防护项目投标，质询环节评委连出两问："隔壁市那家医院上了防护产品照样中招，可见这类产品都不顶用；我们马上要过等保测评，这次不全套上齐，出了事谁负责？"</p>
+<p>过程：老周先把两句话转写成论证骨架。第一句以偏概全：单次事故否定整个产品类别，且那家医院的部署完整度、备份演练频次均未知；第二句诉诸恐惧加滑坡，因果跳步被"谁负责"的压力话术掩盖。他按定位断点话术回应："您举的案例恰好说明勒索防护不是买一个盒子的事——公开通报显示那家医院的备份从未做过恢复演练，这正是我们方案第三章'四小时恢复目标'要解决的。投入节奏上，方案第七章给了分期路径，第一期先保核心系统，等保测评项一条不落。"</p>
+<p>结果：两条质询都成了方案讲解的入口，项目中标。复盘时老周把话术写进题库，并删掉初稿中"某客户上线后三年零事故，证明产品有效"一句——零事故无对照基线，属轶事证据，改为引用检测原理与行业基线。</p>
+<p><strong>实例二：家庭群消息（生活场景）</strong></p>
+<p>背景：作者父亲在家庭群转发某保健品消息，理由有三："研究所退休老教授都在吃，肯定有用；隔壁楼老王吃了三个月血压稳了；厂家说这批卖完就涨价。"</p>
+<p>过程：作者没有回"这是骗人的"，而是把三句话拆开对应：第一句模糊诉诸权威（哪家研究所？方向对口吗？）；第二句轶事证据加未控制变量（血压受多因素影响，单例无对照）；第三句虚假紧迫（涨价与有效性无关）。回应话术："爸，分开看：教授是谁、研究什么的？老王这三个月药量调过吗？涨价跟能不能降压是两码事。真想试，先查批号和蓝帽子批文更实在。"</p>
+<p>结果：父亲次日没查到批文，放弃购买；此后他转发健康消息前会先问一句"这个算不算隔壁老王证据"。半年内群里两位长辈也学会了用这句话互相提醒。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔗</span>延伸与组合</h3><div class="sec-body"><p>演进脉络：谬误研究经历三次转向——亚里士多德时代的诡辩分类学，以清单罗列为主；1970 年汉布林批判"标准谬误处理"，带动非形式逻辑运动；1990 年代沃尔顿以论证图式完成重构：谬误不是坏论证本身，而是合理论证模式被用在错误场合，判断标准从"是什么谬误"变为"图式适用条件是否满足"。</p>
+<p>组合用法：与同领域的论证拆解模型（图尔敏模型）前后串联，先拆骨架、再查断点，构成完整审读流程；与 08 心理认知偏差互为表里——偏差解释谬误为何有效（可得性偏差撑起诉诸恐惧，确认偏差制造轶证依赖）；与 14 学会提问组合，把谬误清单改写为苏格拉底式提问句式；与 09 影响力与说服互为镜像，识破说服术的同时约束自己的论证；售前场景再叠加 15 销售沟通，按谬误类型给客户异议分类并匹配澄清策略。</p>
+<p>推荐延伸阅读：《学会提问》（尼尔·布朗、斯图尔特·基利）、《简单的逻辑学》（D. Q. 麦克伦尼）、《非形式逻辑》（道格拉斯·沃尔顿）。</p></div></div>
+<div class="sec sec-cmp"><h3><span class="sec-ic">⚖️</span>易混淆辨析</h3><div class="sec-body"><p>与 <strong>图尔敏论证模型（10.1）</strong> 的一句话区分：谬误清单只回答"这段话断在哪"，图尔敏拆解"整段论证由什么构成、强度多高"——前者速查故障点，后者透视全结构。</p>
+<div class="tbl-wrap"><table><thead><tr><th>维度</th><th>本模型（常见逻辑谬误）</th><th>图尔敏论证模型（10.1）</th></tr></thead><tbody><tr><td>性质</td><td>漏洞清单，标记论证断在哪一环</td><td>结构框架，拆解论证的六个部件</td></tr><tr><td>回答的问题</td><td>这段话哪里撑不起结论？</td><td>结论凭什么成立、强度有多高？</td></tr><tr><td>典型时机</td><td>质询应对、异议拆解的临场速查</td><td>方案编写、报告评审的全程自检</td></tr><tr><td>使用动作</td><td>定位断点，用提问请对方补环</td><td>六要素逐项填写并校验强度</td></tr></tbody></table></div></div></div>
+<div class="sec "><h3><span class="sec-ic">⚠️</span>常见误区</h3><div class="sec-body"><ul><li><span><strong>谬误谬误</strong>：发现对方论证有漏洞，就断定其结论必然错误——正确做法：区分"论证不成立"与"结论不成立"，结论可能碰巧为真，仍需另行验证证据本身。</span></li><li><span><strong>贴标签代替反驳</strong>：脱口而出"你这是稻草人""典型的诉诸权威"，把名词当武器——正确做法：先复述对方论证，指出断在哪一步，再给改进建议；用提问句式代替名词宣判，既有效又不伤关系。</span></li><li><span><strong>把价值分歧当逻辑错误</strong>：对方基于不同价值排序（如合规优先于效率）得出不同结论，并非谬误——正确做法：先分辨事实、逻辑、价值三类分歧，只对逻辑分歧启用谬误分析，价值分歧放到需求澄清环节处理。</span></li><li><span><strong>单向使用清单</strong>：只拿谬误清单扫描对手，从不自查——正确做法：方案输出与发言前用同一清单反向检查自己，团队内可设轮值红队角色，评审中只挑论证、不挑人。</span></li><li><span><strong>扩大化"诉诸权威"</strong>：把一切引用专家意见都判为谬误——正确做法：领域对口、有同行共识支撑的专家意见是正常证据，只有无关领域权威、孤证权威或以专家个人意见凌驾数据时才构成谬误。</span></li></ul></div></div>
+<div class="sec sec-qr"><h3><span class="sec-ic">📌</span>速查卡</h3><div class="sec-body"><p><strong>三步</strong>：转写论证骨架 → 对照六谬误定位断点 → 提问补环，再反向自查。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"结论我暂不质疑，但从理由到结论缺了哪一环？"</span></li><li><span>"这是单点样本，有对照或行业基线吗？"</span></li><li><span>"A 必然导致 B，推导有几步、每步依据是什么？"</span></li></ol>
+<p><strong>开工自检</strong>：先转写再判断吗 / 定位断点不贴名词吗 / 区分论证错与结论错吗 / 用同一清单查自己吗。</p>
+<p><strong>陷阱提醒</strong>：驳倒论证不等于推翻结论——断点找到后，事实本身仍要另行核查。</p></div></div>
+</div></section>
+<section class="m-card tab-panel" id="m-10-3"><div class="m-head">
+  <div class="m-title-row"><span class="m-num">10.3</span><h2>证据金字塔</h2><span class="m-en">Hierarchy of Evidence</span></div>
+  <div class="m-oneline">“按研究方法对偏倚的控制强度给证据分级，回答"该信谁、信多少"，是循证决策的排序工具。”</div>
+  <div class="m-facts"><div class="fact"><span class="fk">提出者</span><span class="fv">循证医学学派（Gordon Guyatt、David Sackett 等，1980-1990 年代），GRADE 工作组完善</span></div><div class="fact"><span class="fk">上手难度</span><span class="fv gold">★★☆☆☆</span></div><div class="fact"><span class="fk">最佳用途</span><span class="fv">评估厂商技术声明、投标数据交叉验证、健康与投资信息筛查</span></div></div>
+</div>
+<div class="m-body">
+<div class="sec sec-fig"><h3><span class="sec-ic">📊</span>核心图解</h3><div class="sec-body"><figure class="fig"><img src="../assets/m10-3.svg" alt="证据金字塔：六级偏倚控制排序与安全行业对应物"><figcaption>证据金字塔：六级偏倚控制排序与安全行业对应物</figcaption></figure>
+<p><strong>怎么看</strong>：① 看塔身颜色由上至下由深变浅——深浅代表偏倚控制的强弱，来源冲突时先信塔尖；② 看每层右侧的安全行业对应物——MITRE ATT&amp;CK 评测约等于对照试验，厂商白皮书只是利益相关方自评，同一行业里两类材料差着四个等级；③ 看左侧向上的箭头——越往塔尖证据越贵越少，配证据时在"更可信"与"更可得"之间权衡，升不了级就如实标注局限。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔬</span>核心原理</h3><div class="sec-body"><p>证据金字塔诞生于循证医学（Evidence-Based Medicine, EBM）。1972 年，英国流行病学家 Archie Cochrane 出版《效果与效率》，批评医疗实践依赖未经验证的经验与权威；1980 年代，加拿大麦克马斯特大学的 David Sackett、Gordon Guyatt 等人将流行病学方法引入临床培训；1992 年 Guyatt 团队在《美国医学会杂志》发表纲领性论文，正式命名"循证医学"。为让一线医生快速判断"手头证据值多少钱"，学界将各类研究按方法学严谨度排序，金字塔由此成为循证决策的通用语言。</p>
+<ul><li><span><strong>分层标尺是偏倚控制（bias control），不是数据多少</strong>。同一条结论用不同方法得出，可信度可能相差一个数量级。自下而上依次是：专家意见与个案——量大易得，却混入主观经验与幸存者偏差；横断面调查——只见相关，难断因果；病例对照与队列研究——观察性研究，能提示关联，难以排除混杂；随机对照试验（Randomized Controlled Trial, RCT）——随机分组把已知与未知混杂因素在组间抹平，因果推断最强；系统评价与元分析（Systematic Review &amp; Meta-Analysis）——按预定方案检索、合并多项研究并评估各自偏倚风险，居于塔尖。</span></li><li><span><strong>等级越高，成本越高、数量越少</strong>。RCT 昂贵耗时，系统评价更甚，现实决策常需在"更可信"与"更可得"之间权衡。</span></li><li><span><strong>排序是被教训反复校准的</strong>。经典案例是激素替代疗法（HRT）：1990 年代，大型观察性研究（如护士健康研究）提示绝经后补充雌激素可降低心血管病风险，一度成为处方依据；2002 年美国国立卫生研究院"妇女健康倡议"的随机对照试验却显示该疗法反而增加乳腺癌与血栓风险——主动选择激素疗法的女性本就更关注健康，这一混杂因素制造了虚假关联。</span></li></ul>
+<p>概念边界：它是证据质量的优先级索引，回答"来源冲突时先信谁"；不是"低等级即错误"的判决书——个案可生成假设，专家意见可提供线索，只是不能独立支撑结论。与相近概念的区别：同行评审（peer review）是发表前的质量控制，通过评审不等于高等级证据；统计显著性衡量随机误差，不改变方法学等级；本领域的论证拆解回答"推理是否成立"，证据金字塔回答"材料是否可靠"。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🛠️</span>使用方法</h3><div class="sec-body"><ol><li><span><strong>给信息定级</strong>。拿到任何声明——厂商白皮书、行业报告、同事判断——先问："这个结论靠什么类型的证据支撑？"归入四档：观点/个案、观察性数据、有对照的试验、系统性汇总。</span></li><li><span><strong>沿塔逐级追问</strong>。对厂商："99% 检出率出自自建环境还是第三方独立评测？测试集是否公开？"对报告："这是单次调查还是多年数据汇总？样本怎么选的？"对同事："这是经验判断还是实测数据？若两者冲突，以哪个为准？"</span></li><li><span><strong>找塔尖证据</strong>。重大决策前先查系统评价或多机构交叉验证。安全行业可优先看公开评测（如 MITRE ATT&amp;CK Evaluations）与汇总大量真实事件的年度报告（如 Verizon DBIR）。</span></li><li><span><strong>检查升降级因素</strong>（借鉴 GRADE）：同等级内部再过五关——样本是否覆盖真实场景、多来源是否一致、效应是否大到难以用偶然解释、证据是否过时、有无利益冲突。任一项受损，置信度下调。</span></li></ol>
+<p><strong>检查清单</strong>（可抄进评审模板）：结论的证据属于哪一级？有无对照组或基线？样本与真实场景匹配吗？来源是利益相关方还是独立第三方？两个以上独立来源是否一致？</p>
+<p><strong>工具建议</strong>：用 Google Scholar、中国知网检索原始研究与综述；在方案模板中增设"证据类型"一栏，让定级沉淀为流程。</p></div></div>
+<div class="sec sec-tpl"><h3><span class="sec-ic">🃏</span>模板工具卡</h3><div class="sec-body"><p>证据升级路径三入口表（方案评审或投标前，发现关键结论只压着塔底证据时，逐行登记并执行升级动作）：</p>
+<div class="tbl-wrap"><table><thead><tr><th>升级入口</th><th>登记当前证据</th><th>升级动作</th></tr></thead><tbody><tr><td>① 自评换独立：白皮书 → 第三方评测</td><td>（写指标与出处，如"99.6% 检出率，出自厂商自建测试集"）</td><td>查 MITRE ATT&amp;CK 评测等公开结果，引用具体技术项；结果不利就调整选型理由</td></tr><tr><td>② 单点换汇总：单一报告 → 多源交叉</td><td>（写报告名、年份与被引用的数字）</td><td>换引 DBIR 等汇总型年度报告，另找独立来源互证口径，两处不一致就降格处理</td></tr><tr><td>③ 经验换实测：专家经验 → 结构化数据</td><td>（写经验来源，如"某专家判断 / 某客户个案"）</td><td>用自有日志、POC 复测或客户环境实测补数据，写明样本范围与局限</td></tr></tbody></table></div>
+<p><strong>使用规则</strong>：升级只对支撑关键结论的证据执行；找不到更高等级时如实标注证据类型与测试环境，把权重判断留给评委——标注局限比硬拔措辞更经得起质询。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🎯</span>适用与不适用</h3><div class="sec-body"><p>✅ 适合：评估厂商白皮书与技术声明的引用权重；投标与方案编写中为行业数据分级；筛查健康、财经与时事信息；团队技术选型时为"实测数据、专家经验、个人观点"排序。</p>
+<p>❌ 不适合：证据稀少的全新领域（零日漏洞研判、新兴技术趋势）——塔顶是空的，应改用本领域的信源核查与结构化专家推理；价值与伦理判断（"该不该投这条防线"）——等级只回答"是不是"，交给 03 决策判断中的价值权衡。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">📖</span>实例</h3><div class="sec-body"><p><strong>工作场景：安全方案编写与投标</strong>。背景：售前工程师老周为制造企业编写数据安全投标方案，需引用内部威胁数据，并回应招标对终端防护产品检测能力的质询。过程：初稿引用 A 厂商白皮书的"99.6% 威胁检出率"，团队评审时被问住——该数据出自厂商自建测试集，属"利益相关方+无对照"的底层证据。老周用证据金字塔重做证据链：厂商自测数据降为参考，如实标注测试环境；检索 MITRE ATT&amp;CK Evaluations 公开评测，发现 A 产品多项技术未进第一梯队，据此调整选型理由；内部威胁趋势改引 Verizon DBIR 与权威机构年度报告，两处口径互证。答辩时对手质疑产品能力，老周展示"独立评测+行业报告"的证据结构与等级标注。结果：方案在"数据严谨性"评分项接近满分；团队此后把"证据类型标注"写进方案模板。</p>
+<p><strong>生活场景：家庭健康信息甄别</strong>。背景：作者母亲转发一篇公众号文章，称某助眠保健品"临床验证有效率超九成"，问要不要买。过程：作者没有否定，而是带母亲走一遍金字塔——先定位证据：文中"临床验证"实为 60 人参与、无对照的用户自评调查，查无发表记录，等级极低；再向上检索：临床试验登记平台与文献库均无该产品的随机对照试验；最后找塔尖替代：权威机构基于系统评价的睡眠指南，首选推荐是行为干预而非保健品。作者只说一句："不是说它一定没用，而是它还没拿出值得信任的证据。"结果：母亲没有下单；此后转发养生文章前，她会先问"这个有没有做过试验"。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔗</span>延伸与组合</h3><div class="sec-body"><p><strong>变体与演进</strong>：金字塔并非定式。2000 年成立的 GRADE 工作组将"证据质量"与"推荐强度"分离，引入升降级因素；牛津循证医学中心 2011 年版分级强调"等级取决于问题类型"——疗效看 RCT，病因与长期结局反而依赖队列研究。近年学界又从"刚性金字塔"走向证据生态与证据地图，并外溢到软件工程、教育与公共政策。</p>
+<p><strong>组合用法</strong>：与本领域的论证拆解串联——先拆出"结论—理由—证据"链条，再用金字塔为证据段定级；与 14 学会提问组合——追问话术正是提问框架的落地应用；与 03 决策判断组合——把等级换算为决策权重，高等级证据才可改变关键决策；与 08 心理认知中的确认偏误对冲——先定级再下结论，暴露只找支持证据的倾向。</p>
+<p><strong>延伸阅读</strong>：《如何阅读一篇论文》（Trisha Greenhalgh）、《统计数据会说谎》（Darrell Huff）、《为什么相信科学》（Naomi Oreskes）。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">⚠️</span>常见误区</h3><div class="sec-body"><ul><li><span><strong>等级绝对化</strong>：把金字塔当判决书，认定底层证据一律不可信——正确做法：等级代表初始置信度而非终审，底层证据可生成假设、提供线索，只是不能独立支撑结论，引用时如实标注即可。</span></li><li><span><strong>权威崇拜</strong>：默认"大厂白皮书、专家站台"就是高等级证据——正确做法：专家意见位于金字塔底层，背书不改变证据类型，一律追问背后的原始研究。</span></li><li><span><strong>忽视问题适配</strong>：要求一切问题都必须有 RCT 说话——正确做法：等级排序随问题类型变化，罕见事件与长期结局往往只能依靠观察性研究，先定义问题，再选标尺。</span></li><li><span><strong>样本量崇拜</strong>：见到"百万级样本"就信服——正确做法：随机、对照、盲法等偏倚控制才决定等级，大样本只降低随机误差；选择偏倚不除，样本再大也会系统性跑偏。</span></li><li><span><strong>单点即断</strong>：找到一篇支持性论文就下结论——正确做法：先查系统评价与多来源一致性，警惕发表偏倚——阴性结果常无人发表，单一来源容易"挑樱桃"。</span></li></ul></div></div>
+<div class="sec sec-qr"><h3><span class="sec-ic">📌</span>速查卡</h3><div class="sec-body"><p><strong>三步</strong>：定级（看方法类型）→ 追问（对照与来源独立性）→ 升级（换独立评测）。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"检出率出自自建测试集还是第三方评测？"</span></li><li><span>"这条结论有两个以上独立来源印证吗？"</span></li><li><span>"先标注为厂商自评，独立评测随后补上。"</span></li></ol>
+<p><strong>开工自检</strong>：定级了吗 / 有无对照或基线 / 样本贴场景吗 / 来源独立吗 / 多源一致吗。</p>
+<p><strong>陷阱提醒</strong>：样本再大、牌子再响也定不了级——等级只认偏倚控制。</p></div></div>
+</div></section>
+<section class="m-card tab-panel" id="m-10-4"><div class="m-head">
+  <div class="m-title-row"><span class="m-num">10.4</span><h2>横向阅读法</h2><span class="m-en">Lateral Reading</span></div>
+  <div class="m-oneline">“评估一个网页的可信度时，不要垂直细读页面本身，而是先离开它——开新标签查"别人怎么说这个信源"，三分钟确认信源质量再回来。”</div>
+  <div class="m-facts"><div class="fact"><span class="fk">提出者</span><span class="fv">斯坦福历史教育研究组（SHEG，Sam Wineburg 等），2016 年起研究总结</span></div><div class="fact"><span class="fk">上手难度</span><span class="fv gold">★★☆☆☆</span></div><div class="fact"><span class="fk">最佳用途</span><span class="fv">网络信息可信度判断、AI 时代信源核查、知识库输入质量把关、舆情研判</span></div></div>
+</div>
+<div class="m-body">
+<div class="sec sec-fig"><h3><span class="sec-ic">📊</span>核心图解</h3><div class="sec-body"><figure class="fig"><img src="../assets/m10-4.svg" alt="横向阅读法：垂直阅读在页内越陷越深，横向阅读跳出查证信源"><figcaption>横向阅读法：垂直阅读在页内越陷越深，横向阅读跳出查证信源</figcaption></figure>
+<p><strong>怎么看</strong>：① 看左侧灰色路径的下坠走向——垂直阅读停在原页面里看排版、看作者自述，所有证据都由页面自己提供，于是越读越信；② 看右侧绿色路径的三步卡——第一动作是离开页面，开新标签查“别人怎么说这个信源”，再带着外部证据回来定权重；③ 看中间切换箭头与底部注解——面对同一个陌生网页，专业事实核查员的默认动作是先查信源、再读内容，三分钟即可给信源定级。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔬</span>核心原理</h3><div class="sec-body"><p>2016 年起，斯坦福历史教育研究组（SHEG）与美国传播研究团队 SAMPLC（其成果发表于 2019 年《验证新闻》相关研究）研究了一个朴素问题：受过专业训练的历史学家与事实核查员，如何判断网络信息可信度？结果令人意外——<strong>专业事实核查员平均只在一个陌生网页上停留几十秒，就开始搜索"关于这个网站本身的信息"</strong>；而受过良好教育的普通读者（包括大学生与教授）则在原页面上反复细读，从排版、文风、论证细节里推断质量——结果被骗得一塌糊涂。后者称为"垂直阅读"（vertical reading，在页面内上下求索），前者称为"横向阅读"（lateral reading，跳出页面、横向验证信源）。</p>
+<p>其原理可拆为三条：</p>
+<ol><li><span><strong>页面自带的信息几乎必然自洽</strong>：一个精心制作的不可信页面，恰恰在"看起来可信"上投入最多——排版专业、引用完整、语气克制。垂直阅读等于让嫌疑人充当自己的法官。</span></li><li><span><strong>信源的信誉是可外部验证的</strong>：一个组织是否可信，证据不在于它自己怎么说，而在于同行、监管、既往记录怎么说。横向搜索把"评价对象"从内容切换为"内容的生产者"，从信息不对称较低的维度切入。</span></li><li><span><strong>专业直觉来自"知道去哪看"而非"看得更细"</strong>：SAMPLC 的研究表明，事实核查员的核心能力是三跳查询——查这个组织的"关于我们"与外部说法是否一致、查它是否有所属行业协会与监管记录、查它历史上的专业性争议。判断"该信什么"，用的是生态位信息而非单点信息。</span></li></ol>
+<p>在 AI 生成内容泛滥的当下，这个模型的价值被急剧放大：AI 可以生成无限自洽、无限"看起来可信"的文本，垂直阅读的判断力被系统性瓦解，而横向阅读检查的是信源的<strong>现实世界锚点</strong>——谁发布的、有什么利益、同行如何评价，这恰恰是生成式内容最难伪造的部分。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🛠️</span>使用方法</h3><div class="sec-body"><ol><li><span><strong>遇到陌生信源，先别读内容，先查信源</strong>：看到关键论断，第一动作是开新标签页，搜索"网站名/机构名 + 是什么/评价/争议/Wikipedia"。</span></li><li><span><strong>三跳核查清单</strong>（按顺序问）：</span><ul><li><span>第一跳：这个机构是谁？搜机构名，看维基百科/权威百科条目怎么说它的背景与立场；</span></li><li><span>第二跳：谁在为它背书？行业资质、监管备案、所属协会、引用它的可信媒体；</span></li><li><span>第三跳：它有什么前科？既往的虚假信息记录、利益相关方（谁出的钱）。</span></li></ul></li><li><span><strong>交叉验证关键事实</strong>：重要数字与引语，至少找到两个独立信源（注意"表面多源、实际同源"的洗稿链条——追到最初发布者）。</span></li><li><span><strong>识别自己的"垂直阅读惯性"</strong>：当你发现自己正在逐段细读一个陌生页面并开始"有点信了"，这就是触发信号——立刻停下，先横向查信源。</span></li><li><span><strong>建立信源分级清单</strong>：为自己常查的主题维护一份"信源白名单/灰名单/黑名单"，可信度判断从逐条劳动变成资产复用——这也是知识库建设者的基本功：<strong>入库前先过横向阅读这一关，污染一条坏信源比漏掉十条好信息代价更大</strong>。</span></li><li><span><strong>对 AI 输出应用</strong>：AI 给出的事实性结论，横向核查其指向的现实信源——引用是否真实存在、结论在原始出处是否被支持。</span></li></ol></div></div>
+<div class="sec sec-tpl"><h3><span class="sec-ic">🃏</span>模板工具卡</h3><div class="sec-body"><p>陌生信源三跳核查卡（把任何陌生报告、文章或“权威数据”写进方案、投标文件或知识库之前，先花三分钟填一遍）：</p>
+<div class="tbl-wrap"><table><thead><tr><th>步骤</th><th>我的核查记录</th></tr></thead><tbody><tr><td>① 它是谁</td><td>（机构名＋搜索“是什么 / 评价 / 争议”，记下权威条目与同行怎么说它）</td></tr><tr><td>② 谁在背书</td><td>（行业协会、监管备案、引用它的可信媒体，各记一条）</td></tr><tr><td>③ 有何前科</td><td>（既往不实记录、出资方、它正在推销的产品线）</td></tr><tr><td>④ 回来裁决</td><td>（可信 / 存疑 / 弃用，附一句理由；存疑引用加“据某某”限定语）</td></tr></tbody></table></div>
+<p><strong>使用规则</strong>：进客户方案与投标文件的引用四步全查；日常阅读只查①④；白名单信源直接放行——核查记录留档复用，同一信源不二次劳动。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🎯</span>适用与不适用</h3><div class="sec-body"><ul><li><span>✅ 适合：网络陌生信源的快速可信度筛查、知识库与素材库的输入把关、重要决策依据的信息验证、舆情与竞品情报研判、识别营销号与"披着专业外衣的软文"。</span></li><li><span>❌ 不适合：已知可信信源的常规阅读（对每一页都横向核查是低效的强迫症）；需要深读文本本身的场景（文学作品、合同条款——那是细读法与法律审阅的领地）；以及实时对话中的快速交流（可延后核查，但别当场打断对话节奏）。</span></li></ul></div></div>
+<div class="sec "><h3><span class="sec-ic">📖</span>实例</h3><div class="sec-body"><p><strong>实例一：一条"权威报告"（工作场景）。</strong> 安全售前工程师在准备某行业方案时，搜到一份排版精美的《2025 年度数据泄露成本报告》，数据翔实、图表专业，结论"数据泄露平均损失 488 万美元"正合方案需要——他差点直接引用。横向阅读触发：这份报告是谁发的？新标签搜索机构名：维基百科无条目，官网"关于我们"语焉不详；第二跳：查不到任何行业协会或监管备案记录，倒是发现三个行业论坛的讨论帖指出该机构是某安全厂商的"研究品牌"；第三跳：该厂商正在推销的产品线，恰是报告中"损失最惨重场景"的解决方案。结论：这不是中立研究报告，是营销资产。改用 IBM 安全《数据泄露成本报告》（可横向验证的年度系列）的对应数据并标注出处——方案评审时，一位评委恰好核实过这组数字，引用的严谨性反而成了加分项。</p>
+<p><strong>实例二：家族群里的"致癌预警"（生活场景）。</strong> 母亲转来《卫生部紧急通知：这种酱油含致癌物，马上扔掉》，附检测报告截图，有图有"真相"。儿子没有直接反驳（垂直争辩伤感情且无胜者），而是花三分钟横向阅读：搜索"卫生部 紧急通知 酱油"——国家卫健委官网无任何此类通知；搜索文中提到的"检测机构"——一家注册资本 5 万元、无 CMA 资质的咨询公司；再把截图图片搜索——原图出自 2019 年某营销号，已被多地网警辟谣。他把三条证据链发给母亲："不是跟您争对错，是这消息本身有三级台阶都不成立。"母亲回了个点赞表情。此后她再转发前会先问一句"你帮我查查"——<strong>横向阅读一旦被看见，就很难再退回垂直世界</strong>。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔗</span>延伸与组合</h3><div class="sec-body"><p><strong>变体与演进。</strong> SAMPLC 团队后续提出 SIFT 法（Mike Caulfield，2019：Stop 停一停、Investigate the source 查信源、Find better coverage 找更优报道、Trace claims 追原始出处），可视为横向阅读的操作化口诀；"点击抑制"（click restraint）是配套微技能——在搜索结果页先横向扫一遍域名与摘要再点击，避免被第一个结果的标题党锚定。</p>
+<p><strong>与其他模型组合。</strong> 与 10 信息甄别与批判性思维中的 CRAAP 检验法组合：横向阅读回答"信源可信吗"（第一道门），CRAAP 回答"这条内容本身质量如何"（第二道门），先横向后纵向。与证据金字塔组合：横向阅读定位信源在证据链中的层级（观点文章还是原始研究？）。与 02 沟通表达中的 3F 倾听组合：向长辈或同事转述核查结论时，先接情绪（"您是担心家人健康"）再摆证据，事实战打不赢的，往往是关系战。与 09 影响力与说服反向组合：理解"权威与专业外观"如何触发自动信任（权威原则），就能识破伪造权威外观的话术。</p>
+<p><strong>推荐延伸阅读。</strong> Sam Wineburg 与 Sarah McGrew 的 SHEG/SAMPLC 系列论文；《为什么信任科学》（诺顿·维斯）关于科学可信度的社会验证机制；《Net Smart》（Howard Rheingold）。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">⚠️</span>常见误区</h3><div class="sec-body"><ul><li><span><strong>把横向阅读当成"怀疑一切"</strong>：错误表现——对任何信息都三跳核查，阅读效率崩塌，最终疲惫放弃核查；正确做法——分级处理：关键决策依据全量核查，日常阅读抽查，可信白名单直接放行。</span></li><li><span><strong>只查信源不查事实</strong>：错误表现——信源可信就照单全收，忽略了可信机构也会有错误与立场（某权威媒体也曾转载未经核实的消息）；正确做法——信源可信度是概率而非保证，关键数字仍需交叉验证。</span></li><li><span><strong>被"反向锚定"</strong>：错误表现——横向搜到的第一条评论（本身可能来自不可信方）就当成信源的判决书；正确做法——横向信息也要看来源，多源交叉，警惕"用谣言核查真相"。</span></li><li><span><strong>对 AI 时代失能</strong>：错误表现——"反正 AI 也会编，查了也白查"的虚无主义；正确认识——AI 伪造的是内容层，伪造不了信源的现实锚点（备案、协会、既往记录），横向阅读恰是 AI 时代依然有效的少数验证手段，应升级为默认习惯而非放弃。</span></li></ul></div></div>
+<div class="sec sec-qr"><h3><span class="sec-ic">📌</span>速查卡</h3><div class="sec-body"><p><strong>三步</strong>：离开页面 → 开新标签查『别人怎么说这个信源』→ 带外部证据回来判断。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>“这个结论是哪家机构出的？我先查查。”</span></li><li><span>“排版专业不等于可信，先看谁在背书。”</span></li><li><span>“找到最初出处前，这条数据先不进方案。”</span></li></ol>
+<p><strong>开工自检</strong>：逐段细读陌生页面了吗 / 查过『别人怎么说它』吗 / 在信源白名单里吗 / 关键数字有独立信源吗 / 查的是信源还是内容。</p>
+<p><strong>陷阱提醒</strong>：信源过关不等于内容全对，白名单也要抽查。</p></div></div>
+</div></section>
+<section class="m-card tab-panel" id="m-10-5"><div class="m-head">
+  <div class="m-title-row"><span class="m-num">10.5</span><h2>CRAAP 信息检验法</h2><span class="m-en">CRAAP Test</span></div>
+  <div class="m-oneline">“用时效性、相关性、权威性、准确性、目的性五个维度逐项检验信息源可信度的清单式工具。”</div>
+  <div class="m-facts"><div class="fact"><span class="fk">提出者</span><span class="fv">美国加州州立大学奇科分校梅里亚姆图书馆 · 莎拉·布莱克斯利（2004）</span></div><div class="fact"><span class="fk">上手难度</span><span class="fv gold">★★☆☆☆</span></div><div class="fact"><span class="fk">最佳用途</span><span class="fv">引用数据溯源、投标材料核查、甄别网络与 AI 生成内容、评估行业报告</span></div></div>
+</div>
+<div class="m-body">
+<div class="sec sec-fig"><h3><span class="sec-ic">📊</span>核心图解</h3><div class="sec-body"><figure class="fig"><img src="../assets/m10-5.svg" alt="CRAAP 信息检验法：五维雷达对比优质与劣质信源"><figcaption>CRAAP 信息检验法：五维雷达对比优质与劣质信源</figcaption></figure>
+<p><strong>怎么看</strong>：① 看绿红两个多边形的面积差——同一套五维标尺，优质信源五维全高围出大面积，劣质信源塌在中心附近，可信度差距一眼可见；② 看右侧每轴配的判别问题——引用前照着问一遍，五问问完就是 CRAAP 的全部动作；③ 看劣质信源塌得最狠的两维——权威性与目的性，它"作者是谁查不到、文末还挂着购买入口"，恰是营销内容最藏不住的破绽。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔬</span>核心原理</h3><div class="sec-body"><p>CRAAP 检验法由美国加州州立大学奇科分校梅里亚姆图书馆馆员莎拉·布莱克斯利（Sarah Blakeslee）于 2004 年提出。彼时搜索引擎已成为学生获取信息的默认入口，传统馆藏的评价方式（书评、出版商把关）难以迁移到"人人可发布"的网络环境，图书馆员遂把专业审读习惯压缩成一张五维清单，用于信息素养（Information Literacy）教学。缩写 CRAAP 与英文俚语"垃圾"谐音，自带"过滤垃圾信息"的暗示。</p>
+<p>机制上，它把"这条信息该不该信"这个模糊问题，拆成五个可独立检查的维度：</p>
+<ol><li><span><strong>时效性（Currency）</strong>：信息何时发布、何时更新？该领域变化多快？安全行业的漏洞库与合规标准迭代极快，三年前的结论可能已经失效。</span></li><li><span><strong>相关性（Relevance）</strong>：它回答的到底是不是你面对的问题？深度、受众、适用场景是否匹配？很多信源本身没错，只是被用错了场合。</span></li><li><span><strong>权威性（Authority）</strong>：作者是谁、凭什么可信？机构归属、专业资质、既往发表记录，是否经过同行评议或编辑把关。</span></li><li><span><strong>准确性（Accuracy）</strong>：结论基于什么证据？能否溯源到原始数据？有没有独立来源交叉印证？语气是克制还是煽动。</span></li><li><span><strong>目的性（Purpose）</strong>：内容为何存在——告知、说服还是销售？谁资助、谁受益？商业动机不必然推翻结论，但提示你需要加码验证。</span></li></ol>
+<p>研究也支撑这一设计：梅茨格（Miriam Metzger，2007）的综述指出，普通人极少系统核查信息，多依赖表面线索；福格（Fogg）等人 2002 年的斯坦福网络可信度研究发现，用户对网站可信度的判断主要受视觉设计而非内容质量影响。CRAAP 的价值正在于用外部清单强制打断直觉判断。</p>
+<p>概念边界需注意三点：其一，CRAAP 评估的是<strong>信源</strong>而非<strong>论证</strong>，它不分析推理是否成立，那是谬误识别的工作；其二，它是启发式清单而非证明程序，通过检验只代表"值得采信"，不等于"已被证实"；其三，它本质是页面内的"纵向阅读"，而斯坦福历史教育研究组（Wineburg 等，2016）发现，专业事实核查员更常用"横向阅读"，即立刻离开页面查证发布者，两者互补。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🛠️</span>使用方法</h3><div class="sec-body"><p>把它当成引用前的固定动作，七步走：</p>
+<ol><li><span><strong>先定风险等级</strong>：问自己"这条信息错了会怎样？"写入客户方案、投标文件属高风险，五维全查；日常浏览可只抽查时效与目的两个维度。</span></li><li><span><strong>查时效</strong>："这个数据是哪一年发布的？之后有没有被修订或推翻？"合规类内容核对最新版本号。</span></li><li><span><strong>查相关</strong>："它回答的问题与我要论证的一致吗？样本场景和客户行业、规模接近吗？"</span></li><li><span><strong>查权威</strong>："作者是谁？挂靠什么机构？资质查得到吗？"顺手搜索作者背景与既往言论。</span></li><li><span><strong>查准确</strong>："证据链在哪里？能找到原始报告和页码吗？"至少找一个独立来源交叉验证同一个数字。</span></li><li><span><strong>查目的</strong>："这段内容想让我做什么？文末有没有购买入口或赞助声明？"</span></li><li><span><strong>汇总裁决</strong>：每个维度记"通过、存疑或不通过"。五项全过才可放心引用；有存疑项，就加限定语使用，如"据 2022 年某厂商白皮书"；权威性或准确性不通过，立即弃用换源。</span></li></ol>
+<p>工具建议：无痕搜索查作者、Wayback Machine 查网页历史版本、Whois 查域名注册方；官方一手来源（CVE/NVD、监管公告、上市公司年报）永远优先于二手转载。</p></div></div>
+<div class="sec sec-tpl"><h3><span class="sec-ic">🃏</span>模板工具卡</h3><div class="sec-body"><p>CRAAP 五维评估表（任何外部数据要写进客户方案或投标文件前，花三分钟逐行填完）：</p>
+<div class="tbl-wrap"><table><thead><tr><th>检验项</th><th>评估记录</th></tr></thead><tbody><tr><td>① 时效性 Currency</td><td>（写发布/更新年份；再搜一次有无修订或推翻，如"2023 年发布，未见修订"）</td></tr><tr><td>② 相关性 Relevance</td><td>（写它支撑的结论；样本行业、规模与客户场景的匹配度）</td></tr><tr><td>③ 权威性 Authority</td><td>（写作者与机构；查证方式与结果，附链接或检索截图编号）</td></tr><tr><td>④ 准确性 Accuracy</td><td>（写原始出处与页码；交叉印证的第二个独立信源）</td></tr><tr><td>⑤ 目的性 Purpose</td><td>（告知 / 说服 / 销售三选一；记录文末有无购买入口或赞助声明）</td></tr><tr><td>汇总裁决</td><td>（通过 / 存疑加限定语 / 不通过换源，三选一）</td></tr></tbody></table></div>
+<p><strong>使用规则</strong>：高风险引用五维全查，日常浏览只抽查时效与目的两项；权威性与准确性是一票否决项，任一不通过立即换源，不进入"再看看"环节；存疑数据可带限定语使用，如"据 2022 年某厂商白皮书"，并把限定语写进脚注。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🎯</span>适用与不适用</h3><div class="sec-body"><ul><li><span>✅ <strong>适合</strong>：写安全方案、售前材料时评估第三方报告与统计数据；投标文件中引用数字前的溯源把关；团队分享漏洞情报、行业资讯时的快速过滤；个人查阅健康、财经、政策类信息的日常防护。</span></li><li><span>❌ <strong>不适合</strong>：漏洞编号、补丁等技术事实的核实——应直接查官方数据库而非给信源打分；追踪隐藏利益链的深度调查——页面级清单不够用，可改用横向阅读式事实核查流程；审查论证逻辑是否成立——需换用谬误识别与证据分级工具。</span></li></ul></div></div>
+<div class="sec "><h3><span class="sec-ic">📖</span>实例</h3><div class="sec-body"><p><strong>实例一：投标方案中的数据引用（工作）</strong></p>
+<p>某安全厂商售前工程师为电网客户编写投标方案，要论证勒索软件对能源行业的威胁，初稿引用了公众号文章的说法："攻击平均导致 21 天停机、单次损失 800 万美元"。</p>
+<p>用 CRAAP 逐项检查：时效性——文章发布于两年前，所引报告时间更早；权威性——公众号无署名作者，机构信息缺失；准确性——文中没有原始报告链接，顺关键词搜索，三处转载的数字各不相同；目的性——文末挂着安全产品购买入口，存在夸大动机。五维中三项不过，判定弃用。工程师改引 IBM《数据泄露成本报告》当期公开数据，在脚注标明发布年份与统计口径。评审时客户技术专家逐一核对引用来源，该方案因数据可溯源在技术分上拉开差距，顺利中标。</p>
+<p><strong>实例二：家庭群里的健康谣言（生活）</strong></p>
+<p>家人在群里转发《隔夜菜致癌，别再吃了》。用 CRAAP 花十分钟检查：权威性——署名"营养专家张教授"查无此人，账号主体是保健品营销号；目的性——文末挂着代餐粉购买链接；准确性——文中所谓"研究"没有出处，与权威机构的公开辟谣相矛盾；时效性——所引"实验"实为上世纪小规模研究，结论早已不被采信。随后把检验过程整理成一页说明发回群里，并附权威机构原文链接。之后家人再收到类似信息，会先问一句"这是谁发的、想卖什么"。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">🔗</span>延伸与组合</h3><div class="sec-body"><p>CRAAP 诞生于门户网站时代，针对其"页面内审查"的局限，后来出现了多个演进版本：考菲尔德（Mike Caulfield）提出的 SIFT 法——停下（Stop）、查证来源（Investigate）、寻找更优报道（Find）、追溯原始语境（Trace）——把重心转向"横向查证"，更贴合社交媒体时代的信息流；图书馆界还发展出 RADAR 等变体，将版面呈现纳入评估。</p>
+<p>组合用法：与<strong>领域 14 学会提问</strong>结合，把五个维度转译成对信源的连环追问；与<strong>领域 12 系统思考</strong>结合，从"谁受益"出发分析信源背后的利益结构；在<strong>领域 06 目标与管理</strong>中用作竞品情报与行业报告的采信标准；与本领域（10）内的证据分级方法配合——先定信源可信度，再定证据强度，构成完整的"该不该信"判断链。</p>
+<p>延伸阅读：汉斯·罗斯林《事实》；卡尔·伯格斯特罗姆、杰文·韦斯特《Calling Bullshit：数据驱动时代的怀疑论》（2020）。</p></div></div>
+<div class="sec "><h3><span class="sec-ic">⚠️</span>常见误区</h3><div class="sec-body"><ul><li><span><strong>权威迷信</strong>：只看作者头衔或机构名气就放行——头衔只解决权威性一维，仍需交叉验证准确性、审视目的性，权威机构也会出错、也有立场。</span></li><li><span><strong>凭印象跳步</strong>：扫一眼页面像"正经机构出品"就归档通过——五个维度必须逐项问、逐项记，用书面清单替代直觉判断。</span></li><li><span><strong>新旧一刀切</strong>：认定旧信息必然过期、新信息必然可靠——时效性取决于领域半衰期，密码学标准与历史事实的保鲜期完全不同，关键看结论是否被修订或推翻。</span></li><li><span><strong>清单即保险</strong>：五维全过就当作结论绝对可靠——CRAAP 提高的是采信概率而非给出保证，重大决策仍需事实核查与专家交叉验证兜底。</span></li><li><span><strong>只查别人不查自己</strong>：用它反驳对方引用，却不检验对己有利的数字——对自证材料执行同等甚至更严的标准，才是真正的可信度护城河。</span></li></ul></div></div>
+<div class="sec sec-qr"><h3><span class="sec-ic">📌</span>速查卡</h3><div class="sec-body"><p><strong>五维</strong>：时效 → 相关 → 权威 → 准确 → 目的。</p>
+<p><strong>三句救急话术</strong>：</p>
+<ol><li><span>"这个数字出自哪一年、哪份报告？"</span></li><li><span>"作者是谁、挂靠哪个机构？我查一下。"</span></li><li><span>"它是想告知我，还是想卖我东西？"</span></li></ol>
+<p><strong>开工自检</strong>：数据年龄清楚吗 / 场景对口吗 / 作者可查吗 / 数字能溯源吗 / 谁在受益吗。</p>
+<p><strong>陷阱提醒</strong>：别只拿它查对手的引用——自己方案里对己有利的数字，才是最容易放水的地方。</p></div></div>
+</div></section>
+<section class="tab-panel" id="sc-10"><div class="dsc-intro">按任务场景查用法：每张场景卡给出「何时用 → 动线 → 话术 → 避坑」四要素；动线中的模型名可点击直达对应详解页签。</div><div class="dsc-card"><div class="dsc-head"><span class="dsc-no">1</span><h4>刷到耸动信息，转发前查真假</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：工作群或朋友圈刷到"某行业大面积中招"式消息，劲爆但拿不准真假——转发怕打脸，不转又怕误事。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-10-4">横向阅读法</a>（先别细读，开新标签查发布者是谁、谁在背书、有无前科，三分钟给信源定级）→ <a class="dsc-chip" href="#m-10-5">CRAAP 信息检验法</a>（信源过关再回内容，按时效、相关、权威、准确、目的五维逐项过，汇总裁决）。</span></li><li><span><strong>话术</strong>："李经理，那条'某省医院被勒索、300 万条数据暗网挂售'我没往客户群转——首发是无备案自媒体，权威媒体 24 小时零跟进，数字在三个转载里对不上。等官方通报我再同步您。"</span></li><li><span><strong>避坑</strong>：① 在原页面越读越信——排版专业不等于可信，第一动作是离开页面；② 信源过关就照单全收——关键数字仍要两个独立来源印证；③ 五维全过当保险箱——通过检验只代表值得采信，不等于已被证实。</span></li></ul></div></div><div class="dsc-card"><div class="dsc-head"><span class="dsc-no">2</span><h4>评估对方的论证站不站得住</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：会上客户或合作方讲得头头是道，你隐约觉得不对劲却说不清问题在哪——先拆结构再开口，别硬顶。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-10-1">图尔敏论证模型</a>（按主张、资料、正当理由、支援、限定词、反驳六要素拆解，把"从资料到主张"那道被省略的桥显式写出来，定位分歧在哪层）→ <a class="dsc-chip" href="#m-10-2">常见逻辑谬误</a>（在桥上找断点：对照诉诸权威、滑坡、虚假两难等高频清单定位，用"缺了哪一环、能补充吗"的提问请对方补齐）。</span></li><li><span><strong>话术</strong>："王总，先确认结论：您的意思是'头部大厂都选了 A，我们就直接定 A'？大厂确实选了，这个事实我不质疑——但'大厂的选择可靠、场景可迁移'这一环还没验证：贵司现场只有 3 人运维、还有一批国产化设备。要不两家各做一轮适配测试再定？"</span></li><li><span><strong>避坑</strong>：① 跟着对方在事实层纠缠——分歧多半藏在推理层，先写出隐含理由再检验；② 脱口宣判"你这是诉诸权威"——复述确认加提问补环，不贴名词标签；③ 驳倒论证就当推翻结论——论证不成立不等于结论错误，事实仍要另行核查。</span></li></ul></div></div><div class="dsc-card"><div class="dsc-head"><span class="dsc-no">3</span><h4>调研拿到的资料，该信谁</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：调研或写方案查背景，同一问题不同来源结论打架——白皮书与第三方评测各执一词，不知道该引用哪个。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-10-3">证据金字塔</a>（先按观点个案、观察性数据、有对照的试验、系统性汇总四档定级，来源冲突先信塔尖；再沿塔追问有无对照、来源是否独立，关键结论只认高等级，必要时执行"自评换独立、单点换汇总"的升级动作）。</span></li><li><span><strong>话术</strong>："张工，两份数据打架不能各打五十大板——厂商白皮书是自建测试集的自评，属塔底证据；MITRE ATT&amp;CK 评测是第三方对照，等级高得多。方案里 99.6% 那个数字先标'厂商自评'，引用评测的技术项，把权重判断留给评委。"</span></li><li><span><strong>避坑</strong>：① 按牌子响、样本大定高低——等级只认偏倚控制，样本再大不除选择偏倚照样跑偏；② 把底层证据一律判死——个案可以生成假设，只是不能独立支撑结论，如实标注即可；③ 单点即断——先查系统评价与多来源一致性，别只挑支持性论文。</span></li></ul></div></div><div class="dsc-card"><div class="dsc-head"><span class="dsc-no">4</span><h4>读报告/文章被绕晕</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：读长篇研报或评审意见，逻辑绕来绕去抓不住重点——觉得有漏洞，却定位不到断在哪。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-10-2">常见逻辑谬误</a>（先扫断点：把可疑处转写成"前提—隐含前提—结论"骨架，对照滑坡、虚假两难、轶事证据、诉诸恐惧等高频清单，断点常藏在隐含前提里）→ <a class="dsc-chip" href="#m-10-1">图尔敏论证模型</a>（再拆全结构：主张、资料、正当理由、支援、限定词、反驳六要素逐一就位，看哪一格空着、哪一格强度不配）。</span></li><li><span><strong>话术</strong>："李经理，这 30 多页报告我拆完骨架了：结论是'今年必须全套上齐'，可支撑只有'某客户上线后零事故'一个案例——个案撑不起类别结论，'不上就出事'的推演每步也没给依据。咱们方案的同类引用，也按这张清单反向自查一遍再交。"</span></li><li><span><strong>避坑</strong>：① 逐段细读凭语感找毛病——先转写骨架再判断，断点才看得见；② 拿清单只查别人——自己的引用也过一遍同一张清单，个案当规律是常见病灶；③ 笼统争论"证据够不够"——先把省略的正当理由显式写出来，定位到具体一层再讨论。</span></li></ul></div></div><div class="dsc-card"><div class="dsc-head"><span class="dsc-no">5</span><h4>选型/供应商材料评估</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：技术选型或供应商比选，各家材料都把自己写成最优——商业材料自带水分，不能谁写得动听就信谁。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-10-5">CRAAP 信息检验法</a>（每份材料过五维：数据哪年发布、场景对不对口、作者挂靠谁、数字能否溯源、文末有无购买入口；权威性或准确性任一不过，直接换源）→ <a class="dsc-chip" href="#m-10-3">证据金字塔</a>（幸存材料再定级，关键结论执行升级——自评换独立评测、单点换多源交叉）。</span></li><li><span><strong>话术</strong>："王总，三家供应商材料我用同一张卡过一遍：A 的 99.6% 检出率出自自建测试集，第三方评测里多项技术没进第一梯队；B 的案例停在三年前，时效不过关；C 的行业数据能溯源到 DBIR 年度报告，独立来源对得上。建议 C 进入围，A 补第三方评测再议。"</span></li><li><span><strong>避坑</strong>：① 只看机构名气与专家站台——头衔只解决权威性一维，五维必须逐项问、逐项记；② 新旧一刀切——时效看领域半衰期，关键看结论有没有被修订或推翻；③ 只查对手材料不查自己——对己有利的数字，才是最容易放水的地方。</span></li></ul></div></div><div class="dsc-card"><div class="dsc-head"><span class="dsc-no">6</span><h4>生活：家人群养生谣言</h4></div><div class="sec-body"><ul><li><span><strong>何时用</strong>：长辈在家庭群转发养生文章或"紧急通知"，直接辟谣怕伤感情，装没看见又怕真出事。</span></li><li><span><strong>动线</strong>：<a class="dsc-chip" href="#m-10-4">横向阅读法</a>（不当场争对错，先花三分钟离开那篇文章：查发布账号与文中机构是谁、有无资质备案和造谣前科，图片反搜追到最初出处，带着外部证据回来再谈）。</span></li><li><span><strong>话术</strong>："妈，那条'致癌酱油紧急通知'我没跟您争对错——查了三处：卫健委官网没有任何通知，文里那家检测机构没有 CMA 资质，截图原图是 2019 年的营销号，网警早辟过谣。不是您看走眼，是它做得太像真的了。以后转发前先发我，我帮您把关。"</span></li><li><span><strong>避坑</strong>：① 在原文里逐句反驳——垂直争辩伤感情又没有胜者，证据链比道理有用；② 横向搜到的第一条结果就当判决书——辟谣信息本身也要看来源，多源交叉；③ 核查完只回一句"又是假的"——把三步证据摆给长辈看，他学会方法才长期管用。</span></li></ul></div></div></section>
+<nav class="pager"><div class="pg-side "><a href="09-persuasion.html"><small>← 上一领域</small><b>🎭 影响力与说服</b></a></div><div class="pg-mid"><a href="index.html"><small>目录</small><b>🏠 返回总览</b></a></div><div class="pg-side r"><a href="11-emotion.html"><small>下一领域 →</small><b>🧘 情绪与压力管理</b></a></div></nav>
+</main>
+<div class="footer">思维模型百科 · 个人学习速查手册 · 生成于 2026-09-15</div>
+<script>
+(function(){
+  var tabs=document.querySelectorAll('.tab-btn');
+  if(!tabs.length)return;
+  function act(id,scroll){
+    tabs.forEach(function(b){b.classList.toggle('active',b.dataset.tab===id);});
+    var panels=document.querySelectorAll('.tab-panel');
+    panels.forEach(function(p){p.classList.toggle('active',p.id===id);});
+    if(scroll!==false){
+      var t=document.querySelector('.tabs');
+      var y=t.getBoundingClientRect().top+window.pageYOffset-84;
+      window.scrollTo({top:y,behavior:'smooth'});
+    }
+  }
+  tabs.forEach(function(b){
+    b.addEventListener('click',function(){
+      act(b.dataset.tab);
+      history.replaceState(null,'','#'+b.dataset.tab);
+    });
+  });
+  var h=location.hash?location.hash.slice(1):'';
+  if(h&&document.getElementById(h)){act(h);}
+  window.addEventListener('hashchange',function(){
+    var hh=location.hash?location.hash.slice(1):'';
+    if(hh&&document.getElementById(hh)){act(hh);}
+  });
+  var filters=document.querySelectorAll('.dsc-filter');
+  filters.forEach(function(f){
+    f.addEventListener('click',function(e){
+      var b=e.target.closest('button');if(!b)return;
+      f.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});
+      b.classList.add('on');
+      var t=b.getAttribute('data-ftag');
+      var panel=f.closest('.tab-panel')||document;
+      panel.querySelectorAll('.dsc-card').forEach(function(c){
+        c.style.display=(!t||c.getAttribute('data-tag')===t)?'':'none';
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

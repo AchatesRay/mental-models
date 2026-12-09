@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 660" font-family="system-ui,'Segoe UI','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0284c7"/>
+    </marker>
+  </defs>
+  <rect width="960" height="660" fill="#ffffff"/>
+  <text x="480" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#1e293b">3F 倾听法：把一句话滤成三层信号</text>
+  <rect x="290" y="52" width="380" height="64" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="480" y="76" text-anchor="middle" font-size="11" fill="#64748b">客户开口第一句</text>
+  <text x="480" y="100" text-anchor="middle" font-size="15" font-weight="700" fill="#0c4a6e">『你们方案太贵了。』</text>
+  <text x="690" y="94" font-size="10.5" fill="#dc2626">✗ 这是评价，不是事实</text>
+  <line x1="480" y1="116" x2="480" y2="136" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arw)"/>
+  <rect x="110" y="140" width="740" height="122" rx="12" fill="#ffffff" stroke="#bae6fd" stroke-width="1.8"/>
+  <text x="140" y="172" font-size="15" font-weight="700" fill="#0369a1">① Fact · 事实</text>
+  <text x="820" y="172" text-anchor="end" font-size="10.5" fill="#dc2626">✗ 直接辩解『不贵』</text>
+  <text x="140" y="192" font-size="11.5" fill="#64748b">问自己：对方说了什么数字和事实？</text>
+  <rect x="140" y="202" width="680" height="46" rx="8" fill="#f0f9ff" stroke="#bae6fd"/>
+  <text x="156" y="230" font-size="11.5" fill="#0c4a6e">接住它 →「您是说这次报价超预算了，大概超了多少，方便说吗？」</text>
+  <line x1="480" y1="262" x2="480" y2="282" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arw)"/>
+  <rect x="110" y="284" width="740" height="122" rx="12" fill="#ffffff" stroke="#bae6fd" stroke-width="1.8"/>
+  <text x="140" y="316" font-size="15" font-weight="700" fill="#0369a1">② Feeling · 情绪</text>
+  <text x="820" y="316" text-anchor="end" font-size="10.5" fill="#dc2626">✗ 跳过情绪谈方案</text>
+  <text x="140" y="336" font-size="11.5" fill="#64748b">问自己：对方的情绪是什么？</text>
+  <rect x="140" y="346" width="680" height="46" rx="8" fill="#f0f9ff" stroke="#bae6fd"/>
+  <text x="156" y="374" font-size="11.5" fill="#0c4a6e">接住它 →「听得出，这个报价确实让您很为难。」</text>
+  <line x1="480" y1="406" x2="480" y2="426" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arw)"/>
+  <rect x="110" y="428" width="740" height="122" rx="12" fill="#ffffff" stroke="#bae6fd" stroke-width="1.8"/>
+  <text x="140" y="460" font-size="15" font-weight="700" fill="#0369a1">③ Focus · 意图</text>
+  <text x="820" y="460" text-anchor="end" font-size="10.5" fill="#dc2626">✗ 猜了意图不确认</text>
+  <text x="140" y="480" font-size="11.5" fill="#64748b">问自己：对方真正想要什么？</text>
+  <rect x="140" y="490" width="680" height="46" rx="8" fill="#f0f9ff" stroke="#bae6fd"/>
+  <text x="156" y="518" font-size="11.5" fill="#0c4a6e">接住它 →「您最希望我们先动哪一块——配置、服务还是付款节奏？」</text>
+  <line x1="480" y1="550" x2="480" y2="570" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arw)"/>
+  <rect x="110" y="572" width="740" height="56" rx="12" fill="#0284c7"/>
+  <text x="480" y="597" text-anchor="middle" font-size="14.5" font-weight="700" fill="#ffffff">事实核对 · 情绪命名 · 意图确认</text>
+  <text x="480" y="617" text-anchor="middle" font-size="11.5" fill="#e0f2fe">三层都接住，回应才不答非所问</text>
+  <text x="480" y="650" text-anchor="middle" font-size="12" fill="#475569">拆听自上而下过三层；回应倒过来——先接情绪，再核事实，最后确认意图</text>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 560" font-family="system-ui,'Segoe UI','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="gaze" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect width="940" height="560" fill="#ffffff"/>
+  <text x="470" y="38" text-anchor="middle" font-size="19" font-weight="700" fill="#1e293b">10/10/10 法则：一个决定，三支时间镜头</text>
+  <text x="470" y="60" text-anchor="middle" font-size="11.5" fill="#64748b">把此刻的情绪放进三个时间镜头里各过一遍，再开口</text>
+  <text x="161" y="172" text-anchor="middle" font-size="10.5" fill="#94a3b8">触发：心里翻腾、反复纠结时</text>
+  <rect x="36" y="190" width="250" height="225" rx="14" fill="#7c3aed"/>
+  <text x="161" y="228" text-anchor="middle" font-size="12" font-weight="700" fill="#ddd6fe">此刻的决策点</text>
+  <text x="161" y="264" text-anchor="middle" font-size="14.5" font-weight="700" fill="#ffffff">要不要在客户群里</text>
+  <text x="161" y="288" text-anchor="middle" font-size="14.5" font-weight="700" fill="#ffffff">公开反驳对手？</text>
+  <line x1="76" y1="314" x2="246" y2="314" stroke="#a78bfa" stroke-width="1.2"/>
+  <text x="161" y="348" text-anchor="middle" font-size="10.5" fill="#ddd6fe">情绪上头时，先写后说</text>
+  <text x="161" y="368" text-anchor="middle" font-size="10.5" fill="#ddd6fe">写完三行，再决定开不开口</text>
+  <path d="M290,288 C324,288 326,169 352,169" fill="none" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#gaze)"/>
+  <path d="M290,302 C320,302 330,302 352,302" fill="none" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#gaze)"/>
+  <path d="M290,316 C324,316 326,435 352,435" fill="none" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#gaze)"/>
+  <rect x="360" y="110" width="544" height="118" rx="12" fill="#ffffff" stroke="#ddd6fe" stroke-width="1.8"/>
+  <text x="866" y="181" text-anchor="middle" font-size="36" font-weight="800" fill="#ede9fe">近</text>
+  <text x="386" y="150" font-size="17" font-weight="700" fill="#7c3aed">10 分钟后</text>
+  <rect x="486" y="132" width="78" height="26" rx="13" fill="#ede9fe"/>
+  <text x="525" y="150" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4c1d95">情绪镜头</text>
+  <text x="386" y="186" font-size="13.5" font-weight="600" fill="#1e293b">这一下，解气吗？</text>
+  <text x="386" y="210" font-size="11" fill="#64748b">分辨冲动来源：愤怒、恐惧，还是真实需要？</text>
+  <rect x="360" y="243" width="544" height="118" rx="12" fill="#ffffff" stroke="#ddd6fe" stroke-width="1.8"/>
+  <text x="866" y="314" text-anchor="middle" font-size="36" font-weight="800" fill="#ede9fe">中</text>
+  <text x="386" y="283" font-size="17" font-weight="700" fill="#7c3aed">10 个月后</text>
+  <rect x="486" y="265" width="78" height="26" rx="13" fill="#ede9fe"/>
+  <text x="525" y="283" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4c1d95">结果镜头</text>
+  <text x="386" y="319" font-size="13.5" font-weight="600" fill="#1e293b">关系如何？项目还顺利吗？</text>
+  <text x="386" y="343" font-size="11" fill="#64748b">情绪退潮后，实际后果接得住吗？</text>
+  <rect x="360" y="376" width="544" height="118" rx="12" fill="#ffffff" stroke="#ddd6fe" stroke-width="1.8"/>
+  <text x="866" y="447" text-anchor="middle" font-size="36" font-weight="800" fill="#ede9fe">远</text>
+  <text x="386" y="416" font-size="17" font-weight="700" fill="#7c3aed">10 年后</text>
+  <rect x="486" y="398" width="78" height="26" rx="13" fill="#ede9fe"/>
+  <text x="525" y="416" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4c1d95">人格镜头</text>
+  <text x="386" y="452" font-size="13.5" font-weight="600" fill="#1e293b">我想成为那样的人吗？</text>
+  <text x="386" y="476" font-size="11" fill="#64748b">对照专业声誉与信任复利，方向一致吗？</text>
+  <text x="161" y="445" text-anchor="middle" font-size="10.5" fill="#94a3b8">镜头刻度按决策尺度缩放</text>
+  <text x="161" y="463" text-anchor="middle" font-size="10.5" fill="#94a3b8">小事用 10 小时 / 10 天</text>
+  <text x="470" y="527" text-anchor="middle" font-size="12.5" fill="#475569">三列写完并排比较：方向一致 → 放心执行；只爽 10 分钟 → 按中长期答案走</text>
+</svg>

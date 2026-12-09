@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 560" font-family="system-ui,'Segoe UI','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#059669"/>
+    </marker>
+    <marker id="arcr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect width="940" height="560" fill="#ffffff"/>
+  <text x="470" y="40" text-anchor="middle" font-size="19" font-weight="700" fill="#1e293b">费曼技巧：以教代学的四步诊断循环</text>
+  <text x="470" y="62" text-anchor="middle" font-size="11.5" fill="#64748b">讲给外行听——卡壳处即知识漏洞，回炉补漏后再教，直到全程零术语讲通</text>
+  <rect x="370" y="120" width="200" height="52" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.8"/>
+  <text x="470" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="#065f46">① 学 · 读材料</text>
+  <text x="470" y="160" text-anchor="middle" font-size="10.5" fill="#64748b">圈出讲不清的术语</text>
+  <rect x="620" y="255" width="200" height="52" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.8"/>
+  <text x="720" y="277" text-anchor="middle" font-size="13" font-weight="700" fill="#065f46">② 教 · 讲给外行听</text>
+  <text x="720" y="295" text-anchor="middle" font-size="10.5" fill="#64748b">脱稿讲解，禁用行话</text>
+  <rect x="370" y="390" width="200" height="52" rx="10" fill="#fff5f5" stroke="#dc2626" stroke-width="2"/>
+  <text x="470" y="412" text-anchor="middle" font-size="13" font-weight="700" fill="#b91c1c">③ 卡壳 · 讲不通处</text>
+  <text x="470" y="430" text-anchor="middle" font-size="10.5" fill="#dc2626">当场标记，不许圆话</text>
+  <rect x="120" y="255" width="200" height="52" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.8"/>
+  <text x="220" y="277" text-anchor="middle" font-size="13" font-weight="700" fill="#065f46">④ 回炉 · 回原始资料</text>
+  <text x="220" y="295" text-anchor="middle" font-size="10.5" fill="#64748b">补齐漏洞后重讲原理链</text>
+  <path d="M578,146 C640,150 660,185 660,250" fill="none" stroke="#059669" stroke-width="2.5" marker-end="url(#arc)"/>
+  <path d="M700,311 C700,370 640,390 556,388" fill="none" stroke="#059669" stroke-width="2.5" marker-end="url(#arc)"/>
+  <path d="M368,416 C300,412 250,370 242,312" fill="none" stroke="#059669" stroke-width="2.5" marker-end="url(#arc)"/>
+  <path d="M200,253 C195,195 260,150 362,148" fill="none" stroke="#059669" stroke-width="2.5" marker-end="url(#arc)"/>
+  <text x="290" y="150" text-anchor="middle" font-size="10.5" font-weight="600" fill="#059669">回炉后 → 再教</text>
+  <rect x="355" y="243" width="230" height="72" rx="12" fill="#d1fae5" stroke="#a7f3d0" stroke-width="1.5"/>
+  <text x="470" y="272" text-anchor="middle" font-size="13.5" font-weight="700" fill="#065f46">卡壳点</text>
+  <text x="470" y="296" text-anchor="middle" font-size="12" fill="#065f46">= 知识漏洞清单</text>
+  <path d="M470,386 L470,322" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arcr)"/>
+  <text x="470" y="530" text-anchor="middle" font-size="12.5" fill="#475569">卡壳点不是失败信号，而是精确到坐标的复习清单——直到三分钟零术语讲通为止</text>
+</svg>

@@ -74,6 +74,7 @@ def badge(level):
 
 def page(title, body, desc='', depth=0, extra='', path='', nav='', noindex=False, with_libs=True):
     up = '../' * depth
+    home = up + '../'  # 站点上一级：线上为驾驶舱首页
     canonical = ''
     og_url = ''
     robots = '<meta name="robots" content="noindex">' if noindex else ''
@@ -95,7 +96,8 @@ def page(title, body, desc='', depth=0, extra='', path='', nav='', noindex=False
 <a class="skip-link" href="#main">跳到正文</a>
 <header class="site-header"><div class="wrap header-inner">
 <a class="brand" href="{up}index.html">思维模型 Wiki</a>
-<nav aria-label="主导航"><a href="{up}index.html#graph" class="{'on' if nav == 'models' else ''}" {'aria-current="page"' if nav == 'models' else ''}>模型</a><a href="{up}p/index.html" class="{'on' if nav == 'people' else ''}" {'aria-current="page"' if nav == 'people' else ''}>人物</a></nav>
+<nav aria-label="主导航"><a href="{up}baike/html/index.html">思维模型百科</a><a href="{up}index.html#graph" class="{'on' if nav == 'models' else ''}" {'aria-current="page"' if nav == 'models' else ''}>模型</a><a href="{up}p/index.html" class="{'on' if nav == 'people' else ''}" {'aria-current="page"' if nav == 'people' else ''}>人物</a></nav>
+<a class="home-link" href="{home}" aria-label="返回驾驶舱首页" title="返回驾驶舱首页"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/><path d="M9.5 21v-6.5h5V21"/></svg></a>
 <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换明暗主题">◐</button>
 </div></header>
 <a id="main" tabindex="-1"></a>
