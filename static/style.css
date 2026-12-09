@@ -5,12 +5,12 @@
 :root {
   --bg: #fff; --paper: #fff; --card: #f6f6f4; --card-hover: #efefec; --line: #e4e4e1; --line-strong: #c9c9c5;
   --text: #111; --soft: #2e2e2c; --muted: #6b6b67; --faint: #9b9b97; --red: #b3261e; --measure: 680px;
-  /* 强调色（用于文字、图表、细节） */
+  /* 强调色（用于文字、图表、细节）；领域顺序以 tools/core.py 的 DOMAINS 为准 */
   --d-physics: #2a4bd7; --d-biology: #1f7a4c; --d-economics: #a8700a;
-  --d-psychology: #a02c76; --d-systems: #5b3fb3; --d-strategy: #c3411a; --d-game: #0b7a8c;
+  --d-game: #0b7a8c; --d-psychology: #a02c76; --d-systems: #5b3fb3; --d-strategy: #c3411a;
   /* 封面底色：两种主题下都用深色，白字可读 */
   --c-physics: #2a45b8; --c-biology: #1c6b44; --c-economics: #8f5c05;
-  --c-psychology: #8a2565; --c-systems: #4c3499; --c-strategy: #ab3512; --c-game: #0a6676;
+  --c-game: #0a6676; --c-psychology: #8a2565; --c-systems: #4c3499; --c-strategy: #ab3512;
   --chart-grid: #ececea; --chart-text: #4a4a47;
   --serif: "Noto Serif SC", "Songti SC", "STSong", "Source Han Serif SC", "Noto Serif CJK SC", serif;
   --display: "Libre Caslon Text", "Noto Serif SC", "Songti SC", "Source Han Serif SC", "STSong", Georgia, serif;
@@ -21,20 +21,21 @@
   --pele-border: color-mix(in srgb, var(--dc, var(--text)) 55%, var(--paper)); --pele-accent: var(--dc, var(--text));
   --pele-critical: var(--red); --pele-error: var(--red); --pele-radius: 6px;
   --pele-series-1: var(--d-physics); --pele-series-2: var(--d-biology); --pele-series-3: var(--d-economics);
-  --pele-series-4: var(--d-psychology); --pele-series-5: var(--d-systems); --pele-series-6: var(--d-strategy);
+  --pele-series-4: var(--d-game); --pele-series-5: var(--d-psychology); --pele-series-6: var(--d-systems);
+  --pele-series-7: var(--d-strategy);
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) {
   --bg: #0e0e0d; --paper: #151514; --card: #1a1a18; --card-hover: #222220; --line: #292926; --line-strong: #3d3d39;
   --text: #f2f0ea; --soft: #d8d5cd; --muted: #9b978e; --faint: #6f6c65; --red: #ff6b60; --chart-grid: #292926; --chart-text: #c9c6bd;
   --shadow: 0 14px 40px rgba(0,0,0,.5), 0 2px 6px rgba(0,0,0,.4);
   --d-physics: #7ba3ff; --d-biology: #5ccb90; --d-economics: #e8bb45;
-  --d-psychology: #e57cc1; --d-systems: #a08cf5; --d-strategy: #ff8f63; --d-game: #4fc6d8; } }
+  --d-game: #4fc6d8; --d-psychology: #e57cc1; --d-systems: #a08cf5; --d-strategy: #ff8f63; } }
 :root[data-theme='dark'] {
   --bg: #0e0e0d; --paper: #151514; --card: #1a1a18; --card-hover: #222220; --line: #292926; --line-strong: #3d3d39;
   --text: #f2f0ea; --soft: #d8d5cd; --muted: #9b978e; --faint: #6f6c65; --red: #ff6b60; --chart-grid: #292926; --chart-text: #c9c6bd;
   --shadow: 0 14px 40px rgba(0,0,0,.5), 0 2px 6px rgba(0,0,0,.4);
   --d-physics: #7ba3ff; --d-biology: #5ccb90; --d-economics: #e8bb45;
-  --d-psychology: #e57cc1; --d-systems: #a08cf5; --d-strategy: #ff8f63; --d-game: #4fc6d8;
+  --d-game: #4fc6d8; --d-psychology: #e57cc1; --d-systems: #a08cf5; --d-strategy: #ff8f63;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 72px; }
@@ -52,7 +53,7 @@ h1, h2, h3, h4 { font-family: var(--display); line-height: 1.35; font-weight: 70
 
 /* 领域 token */
 .dom-physics { --dc: var(--d-physics); --cv: var(--c-physics); } .dom-biology { --dc: var(--d-biology); --cv: var(--c-biology); } .dom-economics { --dc: var(--d-economics); --cv: var(--c-economics); }
-.dom-psychology { --dc: var(--d-psychology); --cv: var(--c-psychology); } .dom-systems { --dc: var(--d-systems); --cv: var(--c-systems); } .dom-strategy { --dc: var(--d-strategy); --cv: var(--c-strategy); } .dom-game { --dc: var(--d-game); --cv: var(--c-game); }
+.dom-game { --dc: var(--d-game); --cv: var(--c-game); } .dom-psychology { --dc: var(--d-psychology); --cv: var(--c-psychology); } .dom-systems { --dc: var(--d-systems); --cv: var(--c-systems); } .dom-strategy { --dc: var(--d-strategy); --cv: var(--c-strategy); }
 .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--dc, var(--muted)); margin-right: 7px; flex: none; }
 .glyph { color: var(--dc); display: block; }
 .glyph svg { width: 100%; height: 100%; display: block; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }

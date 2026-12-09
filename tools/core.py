@@ -8,10 +8,12 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / 'data' / 'models'
 DIST = ROOT / 'dist'
 
+# 领域顺序是全站唯一顺序：首页分栏、人物索引、前端配色与 CSS 序列变量都按此排列。
 DOMAINS = {
     'physics': '物理', 'biology': '生物', 'economics': '经济', 'game': '博弈',
     'psychology': '心理', 'systems': '系统', 'strategy': '战略',
 }
+DOMAIN_ORDER = tuple(DOMAINS)
 PLAY_KINDS = ('gamble', 'survivors', 'chain', 'dilemma', 'commons', 'auction')  # 可玩演示的组件类型，对应 static/play.js
 LEVELS = ('verified', 'secondary', 'draft')
 SLUG_RE = re.compile(r'^[a-z0-9]+(-[a-z0-9]+)*$')

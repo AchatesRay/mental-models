@@ -31,7 +31,9 @@ tools/verify.py      构建产物自检：死链、资源、页面结构、品�
 tools/gen.py         内容生成 Agent：add / fix，校验不过自动带反馈重试
 tools/batch.py       批量生成：按 roster 逐条生成，N 并发（默认 3）
 tools/resolve_links.py   出处链接核实：Crossref / Google Books 接口
-tools/build.py       data → dist/（首页、条目页、人物页、404、graph.json、robots）
+tools/build.py       构建入口：加载、校验、写盘与 sitemap 编排
+tools/layout.py      页面骨架、资源哈希、领域常量与共享渲染工具
+tools/views.py       首页、条目页、人物页、人物索引与 404 视图
 static/              style.css、site.js、play.js、drill.js
 static/vendor/       Pele 与 ECharts 本地副本
 deploy/              Nginx 安全头与缓存示例
@@ -43,6 +45,8 @@ dist/                构建产物（可直接静态托管）
 ```
 
 条目页的版式由数据决定：钩子和原理图固定排前两位，其余区块按领域气质排序（心理先看反例，物理与系统先动手，经济与战略先看数据）；有 `play` 字段的条目，可玩演示紧跟原理图。
+
+领域顺序以 `tools/core.py` 的 `DOMAINS` 为准：物理、生物、经济、博弈、心理、系统、战略。首页分栏、人物索引、前端配色数组与 CSS 序列变量都按这个顺序排列。
 
 ## 本地开发
 

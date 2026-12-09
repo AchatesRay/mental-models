@@ -8,14 +8,11 @@
 
 ```text
 data/models/*.json ─┐
-data/people/*.json ─┼─> tools/core.py（读取与校验）─> tools/build.py ─> dist/
-data/links/*.json  ─┤                                      ├─ 首页与知识图谱
-data/roster.json   ─┘                                      ├─ 模型页 /m/<slug>/
-                                                           ├─ 人物页 /p/<slug>/
-                                                           ├─ 人物索引 /p/
-                                                           ├─ 404.html
-                                                           ├─ graph.json
-                                                           └─ robots.txt
+data/people/*.json ─┼─> tools/core.py（读取与校验）─> tools/build.py（编排与写盘）─> dist/
+data/links/*.json  ─┤                                      ├─ layout.py（页面骨架与共享常量）
+data/roster.json   ─┘                                      └─ views.py（页面视图）
+
+产物：首页与知识图谱、模型页 /m/<slug>/、人物页 /p/<slug>/、人物索引 /p/、404.html、graph.json、robots.txt。
 ```
 
 设置 `MM_SITE` 时额外生成 `canonical`、`og:url`、`sitemap.xml` 和 robots 里的 Sitemap 行；不设置时这些绝对地址全部省略。
@@ -28,10 +25,12 @@ data/roster.json   ─┘                                      ├─ 模型页 
 | `data/people/*.json` | 人物档案，按姓名或别名与模型关联 |
 | `data/roster.json` | 规划清单，决定首页排序与生成器上下文 |
 | `data/links/` | 出处直链；`resolved.json` 是核实脚本的生成结果 |
-| `tools/core.py` | 路径、领域枚举、读取与 schema 校验 |
-| `tools/build.py` | 唯一的静态站构建器 |
+| `tools/core.py` | 路径、领域枚举（领域顺序唯一真源）、读取与 schema 校验 |
+| `tools/build.py` | 构建入口：加载数据、校验、写盘与 sitemap 编排 |
+| `tools/layout.py` | 页面骨架、资源哈希、领域常量与共享渲染工具 |
+| `tools/views.py` | 首页、条目页、人物页、人物索引与 404 视图 |
 | `tools/check.py` | 单条或全量内容校验 |
-| `tools/test_core.py` | 公共层单元测试（数据规模、schema、二选一约束） |
+| `tools/test_core.py` | 公共层单元测试（数据规模、schema、二选一与领域顺序一致性） |
 | `tools/verify.py` | 构建产物自检 |
 | `tools/gen.py` | 单条内容生成与局部修改 |
 | `tools/batch.py` | 按 roster 批量生成 |
@@ -67,7 +66,8 @@ Windows 使用 `python`，不要使用 `python3`。本地预览进入 `dist/` �
 ## 维护边界
 
 - 改内容只改 `data/`，不要改 `dist/` 里的 HTML。
-- 改版式、SEO、路由改 `tools/build.py`。
+- 改页面内容与版式改 `tools/views.py`；改页面壳、SEO 或资源引用改 `tools/layout.py`；改构建流程与写盘改 `tools/build.py`。
+- 领域顺序以 `tools/core.py` 的 `DOMAINS` 为准，`layout.py` 常量、`static/site.js` 的 `DOMS` 与 `static/style.css` 的 `--pele-series-*` 必须同序，单元测试会检查。
 - 改校验规则先跑全量回归。
 - 改行为必须同步更新 `README.md`、`AGENTS.md` 与 `docs/`。
 - `dist/` 是产物；需要发布时整体重建，不做局部手改。

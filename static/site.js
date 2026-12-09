@@ -17,7 +17,8 @@
   }
   function v(n) { return getComputedStyle(root).getPropertyValue(n).trim(); }
   function dc(domain) { return v('--d-' + domain); }
-  var DOMS = ['physics', 'biology', 'economics', 'psychology', 'systems', 'strategy', 'game'];
+  // 领域顺序以 tools/core.py 的 DOMAINS 为准；style.css 的 --pele-series-* 同步映射。
+  var DOMS = ['physics', 'biology', 'economics', 'game', 'psychology', 'systems', 'strategy'];
 
   var btn = document.querySelector('[data-theme-toggle]');
   if (btn) btn.onclick = function () {

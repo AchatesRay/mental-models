@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-"""公共层回归测试：数据规模、模型 schema、人物 schema 与 play/drill 约束。"""
+"""公共层回归测试：数据规模、schema、play/drill 约束与全站领域顺序一致性。"""
 import copy
+import re
 import sys
 import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from core import load_all, load_links, load_people, load_roster, validate, validate_person
+import layout
+from core import DOMAIN_ORDER, DOMAINS, ROOT, load_all, load_links, load_people, load_roster, validate, validate_person
 
 
 class CoreTests(unittest.TestCase):
@@ -50,6 +52,23 @@ class CoreTests(unittest.TestCase):
         person = copy.deepcopy(next(iter(self.people.values())))
         person.pop('name', None)
         self.assertTrue(any('name' in p for p in validate_person(person)))
+
+    def test_domain_order_is_consistent(self):
+        expected = list(DOMAIN_ORDER)
+        self.assertEqual(list(DOMAINS), expected)
+        self.assertEqual(list(layout.GLYPHS), expected)
+        self.assertEqual(list(layout.DOMAIN_INTRO), expected)
+        self.assertEqual(list(layout.ORDERS), expected)
+
+        js = (ROOT / 'static' / 'site.js').read_text('utf-8')
+        match = re.search(r'var DOMS = \[(.*?)\];', js)
+        self.assertIsNotNone(match)
+        self.assertEqual(re.findall(r"'([^']+)'", match.group(1)), expected)
+
+        css = (ROOT / 'static' / 'style.css').read_text('utf-8')
+        for i, name in enumerate(expected, 1):
+            self.assertRegex(css, rf'--pele-series-{i}:\s*var\(--d-{name}\)')
+        self.assertEqual(re.findall(r'\.dom-([a-z]+) \{ --dc:', css), expected)
 
 
 if __name__ == '__main__':
