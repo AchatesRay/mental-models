@@ -5,7 +5,7 @@
   var qs = JSON.parse(dataEl.textContent).drill;
   if (!qs || !qs.length) return;
   var i = 0, right = 0, picked = false;
-  function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
+  var esc = window.MM.escapeHtml;
   function bar() {
     return '<div class="dr-prog">' + qs.map(function (_, k) { return '<i class="' + (k < i ? 'done' : k === i ? 'cur' : '') + '"></i>'; }).join('') + '<span>第 ' + (i + 1) + ' / ' + qs.length + ' 题</span></div>';
   }

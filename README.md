@@ -26,6 +26,7 @@ data/people/*.json   人物档案：每位专家一页，按姓名或别名与�
 data/links/          出处直链；resolved.json 由 tools/resolve_links.py 生成
 tools/core.py        公共层：路径、领域枚举、数据读取与 schema 校验
 tools/check.py       单条或全量校验（同时校验人物）
+tools/test_core.py   公共层单元测试（标准库 unittest）
 tools/verify.py      构建产物自检：死链、资源、页面结构、品牌残留、sitemap
 tools/gen.py         内容生成 Agent：add / fix，校验不过自动带反馈重试
 tools/batch.py       批量生成：按 roster 逐条生成，N 并发（默认 3）
@@ -47,6 +48,7 @@ dist/                构建产物（可直接静态托管）
 
 ```bash
 python tools/check.py          # 全量校验（同时校验人物）
+python -m unittest discover -s tools -p "test_*.py"   # 公共层单元测试
 python tools/build.py          # 构建（默认不生成 canonical / sitemap）
 MM_SITE=<站点地址> python tools/build.py   # 可选：生成 canonical / sitemap
 python tools/verify.py         # 产物自检

@@ -31,6 +31,7 @@ data/roster.json   ─┘                                      ├─ 模型页 
 | `tools/core.py` | 路径、领域枚举、读取与 schema 校验 |
 | `tools/build.py` | 唯一的静态站构建器 |
 | `tools/check.py` | 单条或全量内容校验 |
+| `tools/test_core.py` | 公共层单元测试（数据规模、schema、二选一约束） |
 | `tools/verify.py` | 构建产物自检 |
 | `tools/gen.py` | 单条内容生成与局部修改 |
 | `tools/batch.py` | 按 roster 批量生成 |
@@ -53,6 +54,7 @@ data/roster.json   ─┘                                      ├─ 模型页 
 
 ```powershell
 python tools/check.py
+python -m unittest discover -s tools -p "test_*.py"
 python tools/build.py
 python tools/verify.py
 node --check static/site.js

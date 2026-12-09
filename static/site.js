@@ -1,6 +1,14 @@
 /* 运行时渲染：主题切换、Pele（Mermaid 渲染器）、ECharts 图表、图谱。
    颜色全部来自 style.css 的 token（pele 走 --pele-* 映射），生成内容里不允许自带颜色。 */
 (function () {
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  window.MM = window.MM || {};
+  window.MM.escapeHtml = escapeHtml;
+
   var root = document.documentElement;
   try { var t = localStorage.getItem('mm-theme'); if (t) root.setAttribute('data-theme', t); } catch (e) {}
   function isDark() {

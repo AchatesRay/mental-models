@@ -7,11 +7,7 @@
   var spec = JSON.parse(dataEl.textContent).play;
   if (!spec) return;
 
-  function escHtml(s) {
-    return String(s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-  }
+  var escHtml = window.MM.escapeHtml;
   (function escapeSpec(o) {
     if (!o || typeof o !== 'object') return;
     Object.keys(o).forEach(function (k) {
