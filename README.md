@@ -41,6 +41,7 @@ requirements.txt     仅生成器需要的第三方依赖
 docs/STYLE.md        文案风格守则
 docs/PEOPLE.md       人物档案 schema 与事实边界
 docs/ARCHITECTURE.md 当前架构、数据流与维护边界
+docs/DEPLOY.md       线上部署、白名单、验收与回滚
 dist/                构建产物（可直接静态托管）
 ```
 
@@ -62,6 +63,10 @@ cd dist && python -m http.server 8000   # 预览
 仓库已配置 GitHub Actions：校验、构建、产物自检、JS 语法与 `dist` 同步检查。
 
 Windows PowerShell 用 `$env:MM_SITE='<站点地址>'; python tools/build.py`。
+
+## 线上部署
+
+线上地址：`https://book.leich.top:8090/mental-models/`，挂在现有安全驾驶舱内，受统一登录保护。更新时只上传 `dist/`，具体步骤、白名单要求、验收和回滚见 [docs/DEPLOY.md](docs/DEPLOY.md)。
 
 ## 如何新增一个条目
 
